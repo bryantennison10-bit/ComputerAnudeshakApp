@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Anudeshak 2026 - General Science (Biology) Notes</title>
+<style>
+  :root{
+    --bg:#0f1419; --card:#1a2129; --accent:#4fd1a5; --accent2:#f6ad55;
+    --text:#e6edf3; --muted:#9aa7b2; --danger:#f56565; --blue:#63b3ed;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'Segoe UI',Roboto,Arial,sans-serif; background:linear-gradient(180deg,#0f1419,#141b22);
+    color:var(--text); line-height:1.6;
+  }
+  header{
+    padding:28px 20px; text-align:center; background:radial-gradient(circle at top,#1c2530,#0f1419);
+    border-bottom:2px solid var(--accent);
+  }
+  header h1{margin:0 0 6px; font-size:1.8rem; color:var(--accent);}
+  header p{margin:0; color:var(--muted); font-size:0.95rem;}
+  .badge-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;}
+  .badge{background:#22303c; padding:6px 14px; border-radius:20px; font-size:0.8rem; color:var(--accent2); border:1px solid #33424f;}
+  .download-btn{
+    display:inline-block; margin-top:16px; padding:12px 26px; background:var(--accent); color:#0f1419;
+    font-weight:700; border:none; border-radius:8px; cursor:pointer; font-size:0.95rem; text-decoration:none;
+  }
+  .download-btn:hover{background:#3fb98d;}
+  .container{max-width:900px; margin:0 auto; padding:20px;}
+  .toc{background:var(--card); border-radius:10px; padding:18px 20px; margin-bottom:24px; border:1px solid #263038;}
+  .toc h2{margin-top:0; color:var(--accent2); font-size:1.1rem;}
+  .toc a{color:var(--blue); text-decoration:none; display:block; padding:4px 0; font-size:0.92rem;}
+  .toc a:hover{text-decoration:underline;}
+  .weightage-box{
+    background:linear-gradient(135deg,#1a2129,#22303c); border:1px solid var(--accent2); border-radius:10px;
+    padding:16px 20px; margin-bottom:24px;
+  }
+  .weightage-box h2{margin-top:0; color:var(--accent2); font-size:1.05rem;}
+  .wbar-row{display:flex; align-items:center; gap:10px; margin:8px 0; font-size:0.85rem;}
+  .wbar-label{width:170px; flex-shrink:0; color:var(--text);}
+  .wbar-track{flex:1; background:#0f1419; border-radius:6px; overflow:hidden; height:16px;}
+  .wbar-fill{height:100%; background:linear-gradient(90deg,var(--accent),var(--blue)); border-radius:6px;}
+  .wbar-pct{width:40px; text-align:right; color:var(--accent2); font-weight:600;}
+
+  .topic-card{
+    background:var(--card); border-radius:12px; padding:22px 24px; margin-bottom:24px; border:1px solid #263038;
+    scroll-margin-top:20px;
+  }
+  .topic-card h2{color:var(--accent); border-bottom:1px solid #2c3945; padding-bottom:8px; margin-top:0; font-size:1.3rem;}
+  .tag{display:inline-block; background:#33424f; color:var(--accent2); padding:2px 10px; border-radius:12px; font-size:0.72rem; margin-left:8px; vertical-align:middle;}
+  .def-box{
+    background:#12181f; border-left:4px solid var(--blue); padding:12px 16px; border-radius:6px; margin:12px 0; font-size:0.92rem;
+  }
+  .def-box b{color:var(--blue);}
+  .imp-box{
+    background:#1f1712; border-left:4px solid var(--accent2); padding:12px 16px; border-radius:6px; margin:12px 0; font-size:0.9rem;
+  }
+  svg{display:block; margin:14px auto; max-width:100%; background:#0f1419; border-radius:8px;}
+  table{width:100%; border-collapse:collapse; margin:12px 0; font-size:0.87rem;}
+  th,td{border:1px solid #2c3945; padding:7px 10px; text-align:left;}
+  th{background:#22303c; color:var(--accent2);}
+  ul{padding-left:20px;}
+  .mcq-section{margin-top:18px; border-top:1px dashed #33424f; padding-top:14px;}
+  .mcq-section h3{color:var(--accent2); font-size:1rem; margin-bottom:10px;}
+  .mcq{background:#12181f; border-radius:8px; padding:12px 16px; margin-bottom:12px; border:1px solid #22303c;}
+  .mcq p.q{margin:0 0 8px; font-weight:600; font-size:0.92rem;}
+  .mcq .src{font-size:0.7rem; color:var(--muted); font-style:italic;}
+  .options{list-style:none; padding:0; margin:0;}
+  .options li{
+    padding:6px 10px; margin:4px 0; border-radius:6px; background:#1a2129; cursor:pointer; font-size:0.87rem;
+    border:1px solid #263038; transition:0.15s;
+  }
+  .options li:hover{border-color:var(--blue);}
+  .options li.correct-marked{background:#173625; border-color:var(--accent); color:var(--accent);}
+  .options li.wrong-marked{background:#3a1c1c; border-color:var(--danger); color:var(--danger);}
+  .ans-toggle{
+    margin-top:8px; font-size:0.78rem; color:var(--blue); cursor:pointer; display:inline-block;
+  }
+  .explain{display:none; font-size:0.83rem; color:var(--muted); margin-top:6px; padding:8px; background:#0f1419; border-radius:6px;}
+  footer{text-align:center; padding:30px; color:var(--muted); font-size:0.8rem;}
+  .diagram-caption{text-align:center; color:var(--muted); font-size:0.78rem; margin-top:-8px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧬 General Science – Biology Notes (Hinglish)</h1>
+  <p>Computer Anudeshak 2026 (RSSB) – Paper 1 ke liye | Rajasthan GK + General Science + Reasoning pattern ke हिसाब से</p>
+  <div class="badge-row">
+    <span class="badge">100 Questions | 100 Marks</span>
+    <span class="badge">Negative Marking: 1/3</span>
+    <span class="badge">Exam: 22–23 Aug 2026</span>
+  </div>
+  <button class="download-btn" onclick="downloadNotes()">⬇ Download Notes (HTML)</button>
+</header>
+
+<div class="container">
+
+  <div class="toc">
+    <h2>📑 Is Page Mein Kya Kya Hai</h2>
+    <a href="#weightage">1. Topic-wise Weightage Analysis</a>
+    <a href="#enzymes">2. Pancreatic Juice Enzymes (Emulsified Fats)</a>
+    <a href="#cloning">3. Cloning – First Mammal Cloned</a>
+    <a href="#kalaazar">4. Kala-azar Disease – Causative Organism</a>
+    <a href="#hardest">5. Hardest Substance in Human Body</a>
+    <a href="#hormone">6. Emergency Hormone – Adrenaline</a>
+    <a href="#extra-pyq">7. Extra Science PYQs (from Senior Paper 119A)</a>
+    <a href="#final-mcq">8. Mixed Practice Set (All Topics)</a>
+  </div>
+
+  <div class="weightage-box" id="weightage">
+    <h2>📊 General Science (Biology) - Weightage in Paper 1</h2>
+    <p style="font-size:0.85rem;color:var(--muted);margin-top:-6px;">Pichle papers (2022, 2021) ke analysis ke basis par — Biology General Science section ka ek important scoring part hai, usually 3-6 questions directly aate hain.</p>
+    <div class="wbar-row"><span class="wbar-label">Human Body Systems</span><div class="wbar-track"><div class="wbar-fill" style="width:85%"></div></div><span class="wbar-pct">High</span></div>
+    <div class="wbar-row"><span class="wbar-label">Hormones & Enzymes</span><div class="wbar-track"><div class="wbar-fill" style="width:75%"></div></div><span class="wbar-pct">High</span></div>
+    <div class="wbar-row"><span class="wbar-label">Diseases & Causative Agents</span><div class="wbar-track"><div class="wbar-fill" style="width:70%"></div></div><span class="wbar-pct">High</span></div>
+    <div class="wbar-row"><span class="wbar-label">Genetics / Cloning</span><div class="wbar-track"><div class="wbar-fill" style="width:45%"></div></div><span class="wbar-pct">Med</span></div>
+    <div class="wbar-row"><span class="wbar-label">Vitamins/Antioxidants</span><div class="wbar-track"><div class="wbar-fill" style="width:50%"></div></div><span class="wbar-pct">Med</span></div>
+    <div class="wbar-row"><span class="wbar-label">Nervous System (Brain parts)</span><div class="wbar-track"><div class="wbar-fill" style="width:55%"></div></div><span class="wbar-pct">Med</span></div>
+    <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0;">⭐ Strategy: Human Physiology (digestion, hormones, brain) + common diseases sabse zyada repeat hote hain. In 5 topics ko strongly cover karo, MCQ practice ke sath. Plus: Section 7 ke 8 extra PYQs (Venus atmosphere, mismatched-pairs, vitamins, eye anatomy, hydroponics, mixed gland, ELISA test, Neoprene) — ye sab Senior Paper 119A se seedhe liye gaye hain, in per bhi utna hi focus rakho.</p>
+  </div>
+
+  <!-- TOPIC 1: ENZYMES -->
+  <div class="topic-card" id="enzymes">
+    <h2>1. Pancreatic Juice ka Enzyme (Emulsified Fats) <span class="tag">High Weightage</span></h2>
+    <div class="def-box"><b>Pancreatic juice (अग्न्याशय रस)</b> pancreas (अग्न्याशय) se nikalta hai aur small intestine (duodenum) mein digestion ke liye jata hai. Ye ek alkaline (क्षारीय) juice hota hai jisme teen major enzymes hote hain: <b>Amylase, Trypsin, aur Lipase.</b></div>
+
+    <p><b>Fats ko todne wala enzyme = LIPASE</b></p>
+    <ul>
+      <li><b>Lipase:</b> Emulsified fats (chote fat droplets, jo bile se emulsify hote hain) ko todkar <i>Fatty acids + Glycerol</i> banata hai.</li>
+      <li><b>Amylase:</b> Starch (carbohydrates) ko todkar maltose/simple sugars banata hai.</li>
+      <li><b>Trypsin:</b> Proteins ko todkar peptides/amino acids banata hai (Trypsinogen se activate hota hai).</li>
+    </ul>
+
+    <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+      <style>.lbl{fill:#e6edf3;font-size:13px;font-family:Arial;} .sub{fill:#9aa7b2;font-size:11px;font-family:Arial;}</style>
+      <rect x="10" y="20" width="180" height="60" rx="10" fill="#22303c" stroke="#4fd1a5"/>
+      <text x="100" y="45" text-anchor="middle" class="lbl">Pancreatic Juice</text>
+      <text x="100" y="62" text-anchor="middle" class="sub">(Alkaline)</text>
+      <line x1="190" y1="50" x2="240" y2="50" stroke="#4fd1a5" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <rect x="245" y="10" width="150" height="40" rx="8" fill="#173625" stroke="#4fd1a5"/>
+      <text x="320" y="34" text-anchor="middle" class="lbl">Amylase → Starch</text>
+
+      <rect x="245" y="60" width="150" height="40" rx="8" fill="#3a2c12" stroke="#f6ad55"/>
+      <text x="320" y="84" text-anchor="middle" class="lbl">Trypsin → Protein</text>
+
+      <rect x="245" y="110" width="150" height="40" rx="8" fill="#1c2b3a" stroke="#63b3ed"/>
+      <text x="320" y="134" text-anchor="middle" class="lbl">Lipase → Fats</text>
+
+      <line x1="395" y1="130" x2="440" y2="130" stroke="#63b3ed" stroke-width="2" marker-end="url(#arrow2)"/>
+      <rect x="445" y="105" width="180" height="50" rx="8" fill="#0f1419" stroke="#63b3ed"/>
+      <text x="535" y="126" text-anchor="middle" class="lbl">Fatty Acids</text>
+      <text x="535" y="144" text-anchor="middle" class="lbl">+ Glycerol</text>
+
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4fd1a5"/></marker>
+        <marker id="arrow2" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#63b3ed"/></marker>
+      </defs>
+    </svg>
+    <p class="diagram-caption">Pancreatic juice ke 3 main enzymes aur unka function</p>
+
+    <div class="imp-box">💡 Yaad rakhne ka tarika: <b>"A-T-L"</b> = Amylase (starch), Trypsin (protein), Lipase (fats) — jaise "ATL Bank" fats/protein/starch ko todta hai.</div>
+
+    <div class="mcq-section">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <p class="q">Q1. Pancreatic juice contains which enzyme that breaks down emulsified fats? <span class="src">[RSSB 2022 PYQ]</span></p>
+        <ul class="options" onclick="handleOption(event,'B')">
+          <li data-opt="A">(A) Pepsin</li>
+          <li data-opt="B">(B) Lipase</li>
+          <li data-opt="C">(C) Amylase</li>
+          <li data-opt="D">(D) Trypsin</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Lipase specifically emulsified fats ko fatty acids + glycerol mein todta hai. Pepsin stomach mein hota hai, pancreas mein nahi.</div>
+      </div>
+      <div class="mcq">
+        <p class="q">Q2. Trypsin enzyme kis substrate par kaam karta hai?</p>
+        <ul class="options" onclick="handleOption(event,'C')">
+          <li data-opt="A">(A) Carbohydrates</li>
+          <li data-opt="B">(B) Fats</li>
+          <li data-opt="C">(C) Proteins</li>
+          <li data-opt="D">(D) Vitamins</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Trypsin ek proteolytic enzyme hai jo proteins ko peptides mein tod deta hai. Ye inactive trypsinogen se activate hota hai.</div>
+      </div>
+      <div class="mcq">
+        <p class="q">Q3. Pancreatic juice ka pH nature kya hota hai?</p>
+        <ul class="options" onclick="handleOption(event,'A')">
+          <li data-opt="A">(A) Alkaline (क्षारीय)</li>
+          <li data-opt="B">(B) Acidic (अम्लीय)</li>
+          <li data-opt="C">(C) Neutral</li>
+          <li data-opt="D">(D) Highly acidic</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Pancreatic juice alkaline hota hai (bicarbonate ions ki wajah se), jo stomach ke acidic chyme ko neutralize karta hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 2: CLONING -->
+  <div class="topic-card" id="cloning">
+    <h2>2. First Mammal Cloned <span class="tag">Genetics</span></h2>
+    <div class="def-box"><b>Cloning</b> ek biological process hai jisme ek genetically identical copy of an organism, cell, ya DNA sequence create ki jati hai, natural reproduction ke bina.</div>
+
+    <table>
+      <tr><th>Fact</th><th>Detail</th></tr>
+      <tr><td>Pehla cloned mammal</td><td><b>Dolly the Sheep (भेड़)</b></td></tr>
+      <tr><td>Kab</td><td>5 July 1996</td></tr>
+      <tr><td>Kahan</td><td>Roslin Institute, Scotland</td></tr>
+      <tr><td>Technique</td><td>Somatic Cell Nuclear Transfer (SCNT)</td></tr>
+      <tr><td>Death</td><td>2003 (premature aging issues)</td></tr>
+    </table>
+
+    <div class="imp-box">💡 Exam mein "Sheep" hi correct answer hai — options mein Frog/Rat/Goat distractors hote hain, dhyan se padho.</div>
+
+    <div class="mcq-section">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <p class="q">Q1. First mammal to be cloned was - <span class="src">[RSSB 2022 PYQ]</span></p>
+        <ul class="options" onclick="handleOption(event,'C')">
+          <li data-opt="A">(A) Frog</li>
+          <li data-opt="B">(B) Rat</li>
+          <li data-opt="C">(C) Sheep</li>
+          <li data-opt="D">(D) Goat</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Dolly the Sheep 1996 mein Scotland ke Roslin Institute mein clone ki gayi thi — world ka first cloned mammal.</div>
+      </div>
+      <div class="mcq">
+        <p class="q">Q2. Dolly the sheep ko clone karne mein kaunsi technique use hui thi?</p>
+        <ul class="options" onclick="handleOption(event,'B')">
+          <li data-opt="A">(A) IVF</li>
+          <li data-opt="B">(B) Somatic Cell Nuclear Transfer</li>
+          <li data-opt="C">(C) Genetic Engineering</li>
+          <li data-opt="D">(D) PCR</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">SCNT mein ek somatic cell ka nucleus ek egg cell (jiska nucleus remove kiya gaya ho) mein transfer kiya jata hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 3: KALA-AZAR -->
+  <div class="topic-card" id="kalaazar">
+    <h2>3. Kala-azar Disease – Causative Organism <span class="tag">High Weightage</span></h2>
+    <div class="def-box"><b>Kala-azar</b> (Visceral Leishmaniasis / काला-अज़ार) ek parasitic disease hai jo <b>Leishmania donovani</b> naam ke protozoan parasite se hoti hai. Ye disease sandfly (Phlebotomus) ke bite se failti hai.</div>
+
+    <table>
+      <tr><th>Disease</th><th>Causative Organism</th><th>Vector</th></tr>
+      <tr><td>Kala-azar</td><td>Leishmania donovani</td><td>Sandfly</td></tr>
+      <tr><td>Malaria</td><td>Plasmodium</td><td>Female Anopheles mosquito</td></tr>
+      <tr><td>Amoebiasis</td><td>Entamoeba histolytica</td><td>Contaminated food/water</td></tr>
+      <tr><td>TB (DOTS)</td><td>Mycobacterium tuberculosis</td><td>Airborne</td></tr>
+    </table>
+
+    <div class="imp-box">💡 Confusion mat karo: <b>Malaria = Plasmodium</b> aur <b>Kala-azar = Leishmania</b>. Dono hi mosquito-type insects se failte hain lekin different organisms.</div>
+
+    <div class="mcq-section">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <p class="q">Q1. Which organism causes the Kala-azar disease? <span class="src">[RSSB 2022 PYQ]</span></p>
+        <ul class="options" onclick="handleOption(event,'C')">
+          <li data-opt="A">(A) Plasmodium</li>
+          <li data-opt="B">(B) Amoeba</li>
+          <li data-opt="C">(C) Leishmania</li>
+          <li data-opt="D">(D) Planaria</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Kala-azar (Visceral Leishmaniasis) Leishmania donovani parasite se hota hai, jo sandfly ke bite se failta hai.</div>
+      </div>
+      <div class="mcq">
+        <p class="q">Q2. Kala-azar disease ka vector (carrier) kya hai?</p>
+        <ul class="options" onclick="handleOption(event,'A')">
+          <li data-opt="A">(A) Sandfly</li>
+          <li data-opt="B">(B) Housefly</li>
+          <li data-opt="C">(C) Anopheles mosquito</li>
+          <li data-opt="D">(D) Tsetse fly</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Kala-azar sandfly (Phlebotomus genus) ke bite se failta hai, malaria ki tarah mosquito se nahi.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 4: HARDEST SUBSTANCE -->
+  <div class="topic-card" id="hardest">
+    <h2>4. Hardest Substance in Human Body <span class="tag">Human Body</span></h2>
+    <div class="def-box"><b>Tooth Enamel (दांतों का इनेमल)</b> human body ka sabse hard substance hai. Ye teeth ki upar wali layer hoti hai jo mainly <b>hydroxyapatite (calcium phosphate mineral)</b> se bani hoti hai.</div>
+
+    <ul>
+      <li>Enamel body ke bones se bhi zyada hard hota hai.</li>
+      <li>Isme koi living cells nahi hote, isliye ye khud repair nahi ho sakta.</li>
+      <li>Bone dusra hardest tissue hai lekin enamel se soft hota hai.</li>
+    </ul>
+
+    <div class="imp-box">💡 Order (hard se soft): <b>Tooth Enamel > Bone > Dentine > Nails</b></div>
+
+    <div class="mcq-section">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <p class="q">Q1. Which is the hardest substance in the human body? <span class="src">[RSSB 2022 PYQ]</span></p>
+        <ul class="options" onclick="handleOption(event,'B')">
+          <li data-opt="A">(A) Finger Nails</li>
+          <li data-opt="B">(B) Tooth Enamel</li>
+          <li data-opt="C">(C) Skull Bones</li>
+          <li data-opt="D">(D) Kneecap</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Tooth Enamel hydroxyapatite se bana hota hai jo human body ka sabse hard substance hai — bones se bhi harder.</div>
+      </div>
+      <div class="mcq">
+        <p class="q">Q2. Tooth enamel mainly kis mineral se bana hota hai?</p>
+        <ul class="options" onclick="handleOption(event,'A')">
+          <li data-opt="A">(A) Hydroxyapatite (Calcium Phosphate)</li>
+          <li data-opt="B">(B) Calcium Carbonate</li>
+          <li data-opt="C">(C) Iron oxide</li>
+          <li data-opt="D">(D) Keratin</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Enamel hydroxyapatite (a crystalline calcium phosphate) se bana hota hai — isiliye itna hard hota hai. Keratin nails/hair mein hota hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC 5: ADRENALINE -->
+  <div class="topic-card" id="hormone">
+    <h2>5. Emergency Hormone – Adrenaline <span class="tag">Hormones</span></h2>
+    <div class="def-box"><b>Adrenaline (Epinephrine)</b> ko "Emergency Hormone" ya "Fight or Flight Hormone" kaha jata hai. Ye <b>Adrenal Medulla</b> (adrenal gland ka inner part) se secrete hota hai stress/danger ki situation mein.</div>
+
+    <p><b>Adrenaline ke effects (stress response):</b></p>
+    <ul>
+      <li>Heart rate aur blood pressure badhata hai</li>
+      <li>Blood glucose level increase karta hai (glycogen breakdown se)</li>
+      <li>Muscles ko extra blood supply deta hai</li>
+      <li>Pupils dilate karta hai, digestion slow karta hai</li>
+    </ul>
+
+    <svg viewBox="0 0 640 180" xmlns="http://www.w3.org/2000/svg">
+      <style>.lbl2{fill:#e6edf3;font-size:12px;font-family:Arial;} .sub2{fill:#9aa7b2;font-size:10px;font-family:Arial;}</style>
+      <circle cx="90" cy="90" r="55" fill="#22303c" stroke="#f6ad55" stroke-width="2"/>
+      <text x="90" y="85" text-anchor="middle" class="lbl2">Danger /</text>
+      <text x="90" y="100" text-anchor="middle" class="lbl2">Stress</text>
+      <line x1="145" y1="90" x2="200" y2="90" stroke="#f6ad55" stroke-width="2" marker-end="url(#a3)"/>
+      <rect x="205" y="60" width="150" height="60" rx="10" fill="#3a2c12" stroke="#f6ad55"/>
+      <text x="280" y="86" text-anchor="middle" class="lbl2">Adrenal Medulla</text>
+      <text x="280" y="103" text-anchor="middle" class="sub2">secretes Adrenaline</text>
+      <line x1="360" y1="90" x2="410" y2="90" stroke="#f6ad55" stroke-width="2" marker-end="url(#a3)"/>
+      <rect x="415" y="20" width="200" height="130" rx="10" fill="#12181f" stroke="#4fd1a5"/>
+      <text x="515" y="42" text-anchor="middle" class="lbl2">Body Response:</text>
+      <text x="515" y="62" text-anchor="middle" class="sub2">↑ Heart rate</text>
+      <text x="515" y="80" text-anchor="middle" class="sub2">↑ Blood glucose</text>
+      <text x="515" y="98" text-anchor="middle" class="sub2">↑ Blood to muscles</text>
+      <text x="515" y="116" text-anchor="middle" class="sub2">Pupil dilation</text>
+      <text x="515" y="134" text-anchor="middle" class="sub2">"Fight or Flight"</text>
+      <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f6ad55"/></marker></defs>
+    </svg>
+    <p class="diagram-caption">Adrenaline ka "Fight or Flight" response</p>
+
+    <div class="imp-box">💡 Compare mat karo Insulin se — Insulin pancreas se aata hai aur blood sugar KAM karta hai, Adrenaline adrenal gland se aata hai aur sugar BADHATA hai.</div>
+
+    <div class="mcq-section">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <p class="q">Q1. Which is called the emergency hormone in the human body? <span class="src">[RSSB 2022 PYQ]</span></p>
+        <ul class="options" onclick="handleOption(event,'A')">
+          <li data-opt="A">(A) Adrenaline</li>
+          <li data-opt="B">(B) Progesterone</li>
+          <li data-opt="C">(C) Insulin</li>
+          <li data-opt="D">(D) Thyroxin</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Adrenaline ko emergency/fight-flight hormone kehte hain kyunki ye danger ki situation mein turant body ko react karne ke liye ready karta hai.</div>
+      </div>
+      <div class="mcq">
+        <p class="q">Q2. Adrenaline hormone kis gland se secrete hota hai?</p>
+        <ul class="options" onclick="handleOption(event,'B')">
+          <li data-opt="A">(A) Pituitary Gland</li>
+          <li data-opt="B">(B) Adrenal Medulla</li>
+          <li data-opt="C">(C) Thyroid Gland</li>
+          <li data-opt="D">(D) Pancreas</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Adrenal glands kidney ke upar hote hain — inka outer part cortex aur inner part medulla adrenaline secrete karta hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXTRA PYQs FROM SENIOR PAPER -->
+  <div class="topic-card" id="extra-pyq">
+    <h2>7. Extra Science PYQs mile Senior Paper (119A, 2022) mein <span class="tag">Directly from Paper</span></h2>
+    <div class="def-box"><b>Ye saare questions</b> tumhare uploaded Senior Computer Instructor Paper 1 (18 June 2022, Booklet 119A) ke General Science portion (Q.42–50) se hain. Same style ke questions repeat hone ka strong chance hai, isliye inhe bhi apni core list mein add kar liya hai.</div>
+
+    <div class="mcq-section">
+      <h3>📝 Practice Questions (Paper 119A se)</h3>
+
+      <div class="mcq">
+        <p class="q">Q1. Venus grah ka vayumandal ghana safed aur peela kis se bana hai? <span class="src">[119A, Q42]</span></p>
+        <ul class="options" onclick="handleOption(event,'C')">
+          <li data-opt="A">(A) Nitric acid</li>
+          <li data-opt="B">(B) Hydrochloric acid</li>
+          <li data-opt="C">(C) Sulphuric acid</li>
+          <li data-opt="D">(D) Magnesium hydroxide</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Venus ke thick clouds mostly Sulphuric acid droplets ke bane hote hain, isliye ye solar system ka sabse garam grah hai (greenhouse effect ki wajah se).</div>
+      </div>
+
+      <div class="mcq">
+        <p class="q">Q2. Kaunsi jodi sahi match nahi hai? <span class="src">[119A, Q44]</span></p>
+        <ul class="options" onclick="handleOption(event,'D')">
+          <li data-opt="A">(A) Law of Gravitation – Newton</li>
+          <li data-opt="B">(B) Theory of Relativity – Einstein</li>
+          <li data-opt="C">(C) Dynamite – Alfred Nobel</li>
+          <li data-opt="D">(D) Telescope – Marconi</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Telescope Galileo ne invent kiya tha, na ki Marconi ne (Marconi radio/wireless telegraphy ke liye jaane jate hain). Baaki teeno jodiyan sahi hain.</div>
+      </div>
+
+      <div class="mcq">
+        <p class="q">Q3. Kaunsi jodi sahi match nahi hai (Vitamins)? <span class="src">[119A, Q45]</span></p>
+        <ul class="options" onclick="handleOption(event,'C')">
+          <li data-opt="A">(A) Vitamin A – Night Blindness</li>
+          <li data-opt="B">(B) Vitamin B – Beriberi</li>
+          <li data-opt="C">(C) Vitamin C – Colour Blindness</li>
+          <li data-opt="D">(D) Vitamin D – Rickets</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Vitamin C ki kami se Scurvy hoti hai, Colour Blindness nahi (jo ek genetic condition hai). Ye galat jodi hai isliye answer hai.</div>
+      </div>
+
+      <div class="mcq">
+        <p class="q">Q4. Eye donation mein aankh ka kaunsa part use hota hai? <span class="src">[119A, Q46]</span></p>
+        <ul class="options" onclick="handleOption(event,'B')">
+          <li data-opt="A">(A) Iris</li>
+          <li data-opt="B">(B) Cornea</li>
+          <li data-opt="C">(C) Retina</li>
+          <li data-opt="D">(D) Lens</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Cornea hi transplant hoti hai eye donation mein — ye aankh ka transparent front part hai jo damage hone par vision loss karta hai.</div>
+      </div>
+
+      <div class="mcq">
+        <p class="q">Q5. Bina mitti ke plants ugane wali horticulture technique kya kehlati hai? <span class="src">[119A, Q47]</span></p>
+        <ul class="options" onclick="handleOption(event,'C')">
+          <li data-opt="A">(A) Tillandsias</li>
+          <li data-opt="B">(B) Aglaonema</li>
+          <li data-opt="C">(C) Hydroponics</li>
+          <li data-opt="D">(D) Hygroponics</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Hydroponics mein plants ko soil ki jagah mineral-nutrient water solution mein ugaya jata hai. "Hygroponics" ek distractor option hai, real term Hydroponics hi hai.</div>
+      </div>
+
+      <div class="mcq">
+        <p class="q">Q6. In glands mein se kaunsi "mixed gland" kehlati hai? <span class="src">[119A, Q48]</span></p>
+        <ul class="options" onclick="handleOption(event,'D')">
+          <li data-opt="A">(A) Pituitary gland</li>
+          <li data-opt="B">(B) Thyroid gland</li>
+          <li data-opt="C">(C) Adrenal gland</li>
+          <li data-opt="D">(D) Pancreas</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Pancreas "mixed gland" hai kyunki ye dono kaam karta hai — Exocrine (pancreatic juice/enzymes digestion ke liye) aur Endocrine (Insulin/Glucagon hormone blood mein).</div>
+      </div>
+
+      <div class="mcq">
+        <p class="q">Q7. Elisa test kis bimari ki jaanch ke liye kiya jata hai? <span class="src">[119A, Q49]</span></p>
+        <ul class="options" onclick="handleOption(event,'D')">
+          <li data-opt="A">(A) Typhoid</li>
+          <li data-opt="B">(B) T.B.</li>
+          <li data-opt="C">(C) Diabetes</li>
+          <li data-opt="D">(D) AIDS</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">ELISA (Enzyme-Linked Immunosorbent Assay) test HIV/AIDS antibodies detect karne ke liye use hota hai.</div>
+      </div>
+
+      <div class="mcq">
+        <p class="q">Q8. Neoprene rubber kis chiz ka polymer hai? <span class="src">[119A, Q50]</span></p>
+        <ul class="options" onclick="handleOption(event,'B')">
+          <li data-opt="A">(A) Isoprene</li>
+          <li data-opt="B">(B) Chloroprene</li>
+          <li data-opt="C">(C) Monoprene</li>
+          <li data-opt="D">(D) Polyprene</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Neoprene ek synthetic rubber hai jo Chloroprene monomer ki polymerization se banta hai — heat/oil/weather resistant hone ki wajah se industrial use mein important hai.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FINAL MIXED PRACTICE -->
+  <div class="topic-card" id="final-mcq">
+    <h2>8. Mixed Practice Set (Sabhi Topics) <span class="tag">New Pattern</span></h2>
+    <div class="mcq-section">
+      <div class="mcq">
+        <p class="q">Q1. Trypsinogen ko active Trypsin mein kaun convert karta hai?</p>
+        <ul class="options" onclick="handleOption(event,'A')">
+          <li data-opt="A">(A) Enterokinase</li>
+          <li data-opt="B">(B) Pepsin</li>
+          <li data-opt="C">(C) Lipase</li>
+          <li data-opt="D">(D) HCl</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Enterokinase (small intestine mein present) inactive trypsinogen ko active trypsin mein convert karta hai.</div>
+      </div>
+      <div class="mcq">
+        <p class="q">Q2. "Dolly" ke baad, cloning technique se aur konse animals clone kiye gaye hain?</p>
+        <ul class="options" onclick="handleOption(event,'D')">
+          <li data-opt="A">(A) Sirf Sheep</li>
+          <li data-opt="B">(B) Sirf Cats</li>
+          <li data-opt="C">(C) Sirf Dogs</li>
+          <li data-opt="D">(D) Cows, Cats, Dogs, Horses — multiple species</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Dolly ke baad SCNT technique se cows, cats, dogs, horses, aur even endangered species bhi clone kiye gaye hain.</div>
+      </div>
+      <div class="mcq">
+        <p class="q">Q3. Malaria aur Kala-azar dono hi kis type ke organism se hote hain?</p>
+        <ul class="options" onclick="handleOption(event,'B')">
+          <li data-opt="A">(A) Bacteria</li>
+          <li data-opt="B">(B) Protozoa</li>
+          <li data-opt="C">(C) Virus</li>
+          <li data-opt="D">(D) Fungus</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Plasmodium (Malaria) aur Leishmania (Kala-azar) dono hi Protozoan parasites hain.</div>
+      </div>
+      <div class="mcq">
+        <p class="q">Q4. Bones aur Tooth Enamel mein se zyada hard kya hai?</p>
+        <ul class="options" onclick="handleOption(event,'B')">
+          <li data-opt="A">(A) Bones</li>
+          <li data-opt="B">(B) Tooth Enamel</li>
+          <li data-opt="C">(C) Dono equal</li>
+          <li data-opt="D">(D) Depends on age</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Tooth Enamel body ka sabse hard substance hai — bones se bhi zyada hard, kyunki isme mineral content zyada compact hai.</div>
+      </div>
+      <div class="mcq">
+        <p class="q">Q5. Adrenaline hormone body mein blood glucose level par kya effect dalta hai?</p>
+        <ul class="options" onclick="handleOption(event,'A')">
+          <li data-opt="A">(A) Increase karta hai</li>
+          <li data-opt="B">(B) Decrease karta hai</li>
+          <li data-opt="C">(C) Koi effect nahi</li>
+          <li data-opt="D">(D) Sirf night mein effect</li>
+        </ul>
+        <span class="ans-toggle" onclick="this.nextElementSibling.style.display='block'">Explanation dekhein</span>
+        <div class="explain">Adrenaline liver mein glycogen ko glucose mein tod kar blood glucose level ko increase karta hai — Insulin iska ulta karta hai.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Made for Computer Anudeshak 2026 Preparation | Source: RSSB Basic Computer Teacher Paper 1 (18 June 2022) + New Pattern Research<br>
+  All the best 🍀 — Consistency se pass hoga!
+</footer>
+
+<script>
+function handleOption(e, correct){
+  const li = e.target.closest('li');
+  if(!li) return;
+  const ul = li.parentElement;
+  if(ul.dataset.answered) return;
+  ul.dataset.answered = "true";
+  ul.querySelectorAll('li').forEach(item=>{
+    if(item.dataset.opt === correct) item.classList.add('correct-marked');
+    else if(item === li) item.classList.add('wrong-marked');
+  });
+}
+function downloadNotes(){
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Biology_Notes_Computer_Anudeshak_2026.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>

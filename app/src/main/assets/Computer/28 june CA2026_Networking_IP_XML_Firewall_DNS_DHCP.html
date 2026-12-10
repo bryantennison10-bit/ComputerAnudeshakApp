@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CA 2026 | IP Packet • XML • Firewall • DNS • DHCP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --bg:#0a0e16; --panel:#10182a; --panel2:#0d1422; --border:#1f2c44;
+    --cyan:#22d3ee; --gold:#fbbf24; --violet:#a78bfa; --green:#34d399; --red:#f87171;
+    --text:#dce6f5; --muted:#7e93b5; --code:'Fira Code','JetBrains Mono',monospace;
+    --body:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:radial-gradient(circle at 20% 0%, #122036 0%, #0a0e16 60%);
+    color:var(--text); font-family:var(--body); line-height:1.65; padding-bottom:80px;
+  }
+  a{color:var(--cyan);}
+  .topbar{
+    position:sticky; top:0; z-index:50; background:rgba(10,14,22,.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+  .topbar .brand{font-family:var(--code); font-weight:700; color:var(--gold); letter-spacing:.5px; font-size:15px;}
+  .topbar .brand span{color:var(--cyan);}
+  .nav-pills{display:flex; gap:6px; flex-wrap:wrap;}
+  .nav-pills a{
+    font-family:var(--code); font-size:11.5px; color:var(--muted); border:1px solid var(--border);
+    padding:5px 10px; border-radius:20px; text-decoration:none; transition:.2s;
+  }
+  .nav-pills a:hover{color:var(--cyan); border-color:var(--cyan);}
+  .dl-btn{
+    background:linear-gradient(135deg,var(--cyan),#0ea5b8); color:#04222b; border:none; font-family:var(--code);
+    font-weight:700; font-size:12.5px; padding:9px 16px; border-radius:8px; cursor:pointer; box-shadow:0 0 18px rgba(34,211,238,.35);
+  }
+  .dl-btn:hover{filter:brightness(1.1);}
+
+  .wrap{max-width:980px; margin:0 auto; padding:26px 18px 0;}
+  .hero{
+    border:1px solid var(--border); border-radius:14px; background:linear-gradient(145deg,#101b30,#0c1322);
+    padding:22px 24px; margin-bottom:24px; position:relative; overflow:hidden;
+  }
+  .hero::before{content:"";position:absolute; right:-60px; top:-60px; width:220px; height:220px; background:radial-gradient(circle,rgba(167,139,250,.18),transparent 70%);}
+  .hero h1{margin:0 0 6px; font-family:var(--code); font-size:21px; color:var(--text);}
+  .hero h1 .acc{color:var(--cyan);}
+  .hero p{margin:0; color:var(--muted); font-size:13.5px;}
+  .tag-row{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;}
+  .chip{font-family:var(--code); font-size:11px; padding:4px 10px; border-radius:20px; border:1px solid var(--border); color:var(--muted);}
+  .chip.cy{color:var(--cyan); border-color:rgba(34,211,238,.4);}
+  .chip.go{color:var(--gold); border-color:rgba(251,191,36,.4);}
+  .chip.vi{color:var(--violet); border-color:rgba(167,139,250,.4);}
+
+  .weight-card{border:1px solid var(--border); border-radius:14px; background:var(--panel); padding:20px 22px; margin-bottom:30px;}
+  .weight-card h2{margin:0 0 4px; font-family:var(--code); font-size:15px; color:var(--gold);}
+  .weight-card .sub{color:var(--muted); font-size:12px; margin-bottom:16px;}
+  .wbar-row{display:flex; align-items:center; gap:12px; margin-bottom:11px;}
+  .wbar-label{width:230px; font-size:12.5px; color:var(--text); flex-shrink:0;}
+  .wbar-track{flex:1; height:9px; background:#0a1120; border-radius:6px; overflow:hidden; border:1px solid var(--border);}
+  .wbar-fill{height:100%; border-radius:6px;}
+  .wbar-pct{width:45px; text-align:right; font-family:var(--code); font-size:11.5px; color:var(--muted);}
+
+  .topic{margin-bottom:46px;}
+  .topic-head{
+    display:flex; align-items:center; gap:12px; margin-bottom:14px; padding-bottom:10px; border-bottom:1px dashed var(--border);
+  }
+  .topic-num{
+    font-family:var(--code); font-size:13px; color:#04222b; background:var(--cyan); width:32px; height:32px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center; font-weight:700; flex-shrink:0;
+  }
+  .topic-head h2{margin:0; font-family:var(--code); font-size:18px; color:var(--text);}
+  .topic-head .wt{margin-left:auto; font-family:var(--code); font-size:11px; color:var(--gold); border:1px solid rgba(251,191,36,.35); padding:3px 9px; border-radius:20px; white-space:nowrap;}
+
+  .theory{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:16px;}
+  .theory h3{margin:0 0 8px; font-size:14.5px; color:var(--cyan); font-family:var(--code);}
+  .theory p{margin:6px 0; font-size:13.8px;}
+  .theory ul{margin:6px 0 6px 18px; padding:0; font-size:13.6px;}
+  .theory li{margin-bottom:5px;}
+  .def-box{
+    border-left:3px solid var(--violet); background:rgba(167,139,250,.06); padding:10px 14px; margin:10px 0; border-radius:0 8px 8px 0; font-size:13.5px;
+  }
+  .def-box b{color:var(--violet);}
+  .note-box{
+    border-left:3px solid var(--gold); background:rgba(251,191,36,.06); padding:10px 14px; margin:10px 0; border-radius:0 8px 8px 0; font-size:13.3px;
+  }
+  .note-box b{color:var(--gold);}
+  .diagram-box{background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:16px; margin:14px 0; text-align:center;}
+  .diagram-box svg{max-width:100%; height:auto;}
+  .diagram-cap{font-family:var(--code); font-size:11px; color:var(--muted); margin-top:8px;}
+
+  table.cmp{width:100%; border-collapse:collapse; font-size:13px; margin:10px 0;}
+  table.cmp th, table.cmp td{border:1px solid var(--border); padding:7px 10px; text-align:left;}
+  table.cmp th{background:#0d1626; color:var(--cyan); font-family:var(--code); font-size:12px;}
+  table.cmp td{color:var(--text);}
+
+  .mcq{
+    background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:14px;
+  }
+  .mcq-meta{display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap;}
+  .src-tag{font-family:var(--code); font-size:10.5px; padding:3px 9px; border-radius:20px; font-weight:700;}
+  .src-tag.pyq{background:rgba(52,211,153,.12); color:var(--green); border:1px solid rgba(52,211,153,.4);}
+  .src-tag.new{background:rgba(167,139,250,.12); color:var(--violet); border:1px solid rgba(167,139,250,.4);}
+  .qnum{font-family:var(--code); font-size:11px; color:var(--muted);}
+  .qtext{font-size:14px; margin-bottom:10px; color:var(--text);}
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  @media(max-width:560px){.opts{grid-template-columns:1fr;}}
+  .opt{
+    border:1px solid var(--border); background:#0a1120; padding:8px 12px; border-radius:8px; cursor:pointer; font-size:13px; transition:.15s;
+  }
+  .opt:hover{border-color:var(--cyan);}
+  .opt.correct{background:rgba(52,211,153,.15); border-color:var(--green); color:#a7f3d4;}
+  .opt.wrong{background:rgba(248,113,113,.15); border-color:var(--red); color:#fecaca;}
+  .opt.disabled{cursor:default;}
+  .explain{display:none; margin-top:10px; font-size:12.8px; color:var(--muted); background:#0a1120; padding:9px 12px; border-radius:8px; border-left:3px solid var(--cyan);}
+  .explain.show{display:block;}
+  .explain b{color:var(--cyan);}
+
+  .download-section{text-align:center; margin:40px 0 10px;}
+  .download-section .dl-btn-big{
+    font-family:var(--code); font-weight:700; font-size:14px; padding:13px 28px; border-radius:10px; cursor:pointer;
+    background:linear-gradient(135deg,var(--gold),#f59e0b); color:#241a00; border:none; box-shadow:0 0 20px rgba(251,191,36,.3);
+  }
+
+  #tracker{
+    position:fixed; bottom:18px; right:18px; background:var(--panel); border:1px solid var(--cyan); border-radius:12px;
+    padding:10px 16px; font-family:var(--code); font-size:12.5px; box-shadow:0 4px 22px rgba(0,0,0,.5); z-index:99; color:var(--text);
+  }
+  #tracker b{color:var(--gold);}
+  #tracker .sc-correct{color:var(--green);}
+  #tracker .sc-wrong{color:var(--red);}
+
+  @media print{
+    .topbar, #tracker, .download-section{display:none !important;}
+    body{background:#fff; color:#000;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">CA<span>_2026</span> // networking.deck (Hinglish)</div>
+  <div class="nav-pills">
+    <a href="#weightage">Weightage</a>
+    <a href="#ip">IP Packet</a>
+    <a href="#xml">XML/XPath</a>
+    <a href="#firewall">Firewall</a>
+    <a href="#dns">DNS</a>
+    <a href="#dhcp">DHCP</a>
+  </div>
+  <button class="dl-btn" onclick="window.print()">⬇ PDF Download Karo</button>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <h1>IP Packet • XML/XPath • Firewall • <span class="acc">DNS + DHCP</span></h1>
+    <p>RSSB Computer Anudeshak 2026 (Advt. 07/2026) — Paper II ka Networking module. Theory ke baad usi topic ke MCQ — alag se group nahi kiye. Verified PYQs tag ke saath, 2026 ke naye pattern ke questions bhi included hai.</p>
+    <div class="tag-row">
+      <span class="chip cy">Exam: 22-23 Aug 2026</span>
+      <span class="chip go">Source: RSSB 118A/118B (18 Jun 2022)</span>
+      <span class="chip vi">Syllabus confirm karta hai: IP protocol, TCP/UDP, DNS</span>
+    </div>
+  </div>
+
+  <div class="weight-card" id="weightage">
+    <h2>Topic-wise Weightage (2022 PYQ + official syllabus ke base pe)</h2>
+    <div class="sub">100 questions ke Paper II mein se Networking & Internet Tech cluster history mein 8-10 questions deta hai. Neeche aaj ke 5 topics ka share + overall context diya hai.</div>
+
+    <div class="wbar-row">
+      <div class="wbar-label">IP Packet / IPv4 header / ICMP</div>
+      <div class="wbar-track"><div class="wbar-fill" style="width:85%; background:var(--cyan);"></div></div>
+      <div class="wbar-pct">High</div>
+    </div>
+    <div class="wbar-row">
+      <div class="wbar-label">Firewall types & OSI mapping</div>
+      <div class="wbar-track"><div class="wbar-fill" style="width:70%; background:var(--gold);"></div></div>
+      <div class="wbar-pct">High</div>
+    </div>
+    <div class="wbar-row">
+      <div class="wbar-label">DNS (syllabus mein naam se hai)</div>
+      <div class="wbar-track"><div class="wbar-fill" style="width:65%; background:var(--green);"></div></div>
+      <div class="wbar-pct">Med-H</div>
+    </div>
+    <div class="wbar-row">
+      <div class="wbar-label">XML, XPath, XLink</div>
+      <div class="wbar-track"><div class="wbar-fill" style="width:55%; background:var(--violet);"></div></div>
+      <div class="wbar-pct">Med</div>
+    </div>
+    <div class="wbar-row">
+      <div class="wbar-label">DHCP</div>
+      <div class="wbar-track"><div class="wbar-fill" style="width:45%; background:#fb7185;"></div></div>
+      <div class="wbar-pct">Med</div>
+    </div>
+    <div class="note-box" style="margin-top:14px;"><b>Strategy note:</b> 2022 ke paper mein 6 confirmed networking/protocol questions the (Q14, 29, 31, 32, 70, 78) aur 2 XML wale (Q20, 33) yani 100 me se sirf is cluster se ~8% aaya. DNS/DHCP 2022 mein direct nahi pucha gaya tha, lekin official syllabus mein clearly likha hai "IP protocol including routing... TCP and UDP, DNS" toh 2026 mein 1-2 naye questions expect kar. Isliye ye pura deck ek scoring block jaisa treat karna.</div>
+  </div>
+
+  <div class="topic" id="ip">
+    <div class="topic-head">
+      <div class="topic-num">01</div>
+      <h2>IPv4 Packet Structure & ICMP</h2>
+      <div class="wt">High Weightage</div>
+    </div>
+
+    <div class="theory">
+      <h3>IP Packet kya hota hai?</h3>
+      <p>Ek <b>IPv4 packet (datagram)</b> Network Layer (Layer 3) pe bheja jaane wala data ka basic unit hota hai. Isme <b>header (20-60 bytes)</b> + <b>data/payload</b> hota hai.</p>
+      <div class="def-box"><b>Yaad rakh:</b> Min header size = 20 bytes (bina options) = IHL value 5. Max header size = 60 bytes = IHL value 15.</div>
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 660 380" xmlns="http://www.w3.org/2000/svg">
+        <style>
+          .f{font-family:'Fira Code',monospace; font-size:11px; fill:#dce6f5;}
+          .fb{font-family:'Fira Code',monospace; font-size:10px; fill:#7e93b5;}
+          .cell{stroke:#1f2c44; stroke-width:1;}
+        </style>
+        <text x="10" y="18" class="f" fill="#fbbf24" font-size="13">IPv4 Header (har row 32 bits)</text>
+
+        <rect x="10" y="30" width="80" height="40" fill="#3b2f0f" class="cell"/>
+        <text x="22" y="48" class="f" fill="#fbbf24">Version</text><text x="35" y="62" class="fb">(4b)</text>
+        <rect x="90" y="30" width="80" height="40" fill="#3b2f0f" class="cell"/>
+        <text x="103" y="48" class="f" fill="#fbbf24">IHL</text><text x="115" y="62" class="fb">(4b)</text>
+        <rect x="170" y="30" width="160" height="40" fill="#10182a" class="cell"/>
+        <text x="185" y="48" class="f">Type of Service</text><text x="218" y="62" class="fb">(8b)</text>
+        <rect x="330" y="30" width="320" height="40" fill="#10182a" class="cell"/>
+        <text x="430" y="48" class="f">Total Length</text><text x="450" y="62" class="fb">(16b, max 65535 bytes)</text>
+
+        <rect x="10" y="70" width="320" height="40" fill="#10182a" class="cell"/>
+        <text x="120" y="88" class="f">Identification</text><text x="140" y="102" class="fb">(16b)</text>
+        <rect x="330" y="70" width="60" height="40" fill="#10182a" class="cell"/>
+        <text x="338" y="88" class="f">Flags</text><text x="345" y="102" class="fb">(3b)</text>
+        <rect x="390" y="70" width="260" height="40" fill="#10182a" class="cell"/>
+        <text x="465" y="88" class="f">Fragment Offset</text><text x="480" y="102" class="fb">(13b)</text>
+
+        <rect x="10" y="110" width="160" height="40" fill="#0f2a25" class="cell"/>
+        <text x="55" y="128" class="f" fill="#34d399">TTL</text><text x="65" y="142" class="fb">(8b)</text>
+        <rect x="170" y="110" width="160" height="40" fill="#0f2a25" class="cell"/>
+        <text x="178" y="128" class="f" fill="#34d399">Protocol</text><text x="178" y="142" class="fb" font-size="9">(1=ICMP,6=TCP,17=UDP)</text>
+        <rect x="330" y="110" width="320" height="40" fill="#10182a" class="cell"/>
+        <text x="440" y="128" class="f">Header Checksum</text><text x="460" y="142" class="fb">(16b)</text>
+
+        <rect x="10" y="150" width="640" height="40" fill="#10182a" class="cell"/>
+        <text x="280" y="174" class="f">Source IP Address (32 bits)</text>
+
+        <rect x="10" y="190" width="640" height="40" fill="#10182a" class="cell"/>
+        <text x="260" y="214" class="f">Destination IP Address (32 bits)</text>
+
+        <rect x="10" y="230" width="640" height="36" fill="#10182a" stroke-dasharray="4,3" class="cell"/>
+        <text x="240" y="252" class="f" fill="#7e93b5">Options (variable, 0-40 bytes) + Padding</text>
+
+        <rect x="10" y="266" width="640" height="40" fill="#1a0f17" class="cell"/>
+        <text x="240" y="290" class="f" fill="#a78bfa">DATA / PAYLOAD</text>
+
+        <rect x="10" y="316" width="640" height="56" fill="#1a1306" stroke="#fbbf24" stroke-width="1" rx="6"/>
+        <text x="20" y="334" class="f" fill="#fbbf24" font-size="11">PYQ trick: pehla byte = Version+IHL. e.g. 01000010 -&gt; Version=0100(4)</text>
+        <text x="20" y="352" class="f" fill="#fbbf24" font-size="11">IHL=0010(2) -&gt; header=2x4=8 bytes &lt; min 20 bytes -&gt; invalid -&gt; packet REJECT</text>
+        <text x="20" y="368" class="fb" fill="#7e93b5">(RSSB Paper-2, 2022, Q29 - neeche MCQ-1 dekh)</text>
+      </svg>
+      <div class="diagram-cap">Fig 1.1 - IPv4 header fields, bit-widths, aur confirmed PYQ ka decode trick</div>
+    </div>
+
+    <div class="theory">
+      <h3>Field-by-field important facts</h3>
+      <ul>
+        <li><b>Version (4 bits):</b> 0100 = IPv4, 0110 = IPv6.</li>
+        <li><b>IHL - Header Length (4 bits):</b> value x 4 = header size bytes mein. Min=5 (20 B), Max=15 (60 B).</li>
+        <li><b>TTL - Time To Live (8 bits):</b> har router (hop) pe 1 kam hota hai. Jab 0 ho jaye, router packet drop kar deta hai aur <b>ICMP "Time Exceeded"</b> message bhej sakta hai. Ye infinite routing loop rokta hai. Max value = 255.</li>
+        <li><b>Protocol field (8 bits):</b> batata hai upar wala protocol kya hai - <b>1 = ICMP, 6 = TCP, 17 = UDP.</b></li>
+        <li><b>Flags (3 bits):</b> bit0=reserved, bit1=<b>DF</b> (Don't Fragment), bit2=<b>MF</b> (More Fragments).</li>
+        <li><b>Header Checksum:</b> sirf header ka error-check karta hai (data ka nahi).</li>
+      </ul>
+      <div class="def-box"><b>ICMP (Internet Control Message Protocol):</b> Network Layer pe kaam karta hai, error-reporting & diagnostics ke liye use hota hai - normal data transfer ke liye nahi. <code>ping</code> aur <code>traceroute</code> dono ICMP use karte hai. Protocol number = 1.</div>
+    </div>
+
+    <div class="mcq" data-correct="D">
+      <div class="mcq-meta"><span class="src-tag pyq">PYQ</span><span class="qnum">RSSB Paper-2, 18 Jun 2022, Q29</span></div>
+      <div class="qtext">Ek IP packet aaya hai jiske first 8 bits <b>01000010</b> hai. Niche se kaunsa correct hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) Yeh packet jitne hops travel kar sakta hai woh 2 hai</div>
+        <div class="opt" data-val="B">(B) Header mein total bytes 16 hai</div>
+        <div class="opt" data-val="C">(C) Upper layer protocol ICMP hai</div>
+        <div class="opt" data-val="D">(D) Receiver packet ko reject karega</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> Pehle 4 bits = Version (0100=4=IPv4). Next 4 bits = IHL (0010=2). Header length = 2x4 = 8 bytes, jo minimum valid 20 bytes se kam hai - malformed header - receiver packet reject karta hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">IPv4 header ka minimum possible size kya hota hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) 16 bytes</div>
+        <div class="opt" data-val="B">(B) 20 bytes</div>
+        <div class="opt" data-val="C">(C) 24 bytes</div>
+        <div class="opt" data-val="D">(D) 60 bytes</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> Min IHL = 5 -&gt; 5x4 = 20 bytes (options field ke bina).</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">IP header ke Protocol field mein kaunsa number batata hai ki payload TCP hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) 1</div>
+        <div class="opt" data-val="B">(B) 17</div>
+        <div class="opt" data-val="C">(C) 6</div>
+        <div class="opt" data-val="D">(D) 53</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> Protocol field: 1=ICMP, 6=TCP, 17=UDP.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">IPv4 header ka TTL field mainly kis liye use hota hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) Data payload encrypt karne ke liye</div>
+        <div class="opt" data-val="B">(B) Packets ko network mein hamesha ke liye loop hone se rokne ke liye</div>
+        <div class="opt" data-val="C">(C) Sender ka MAC address identify karne ke liye</div>
+        <div class="opt" data-val="D">(D) Header size compress karne ke liye</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> TTL har router pe 1 kam hota hai; jab 0 ho jaye toh packet discard ho jata hai - isse infinite routing loop ruk jaata hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="A">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">ICMP messages generally kaunse 2 diagnostic utilities use karte hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) ping aur traceroute</div>
+        <div class="opt" data-val="B">(B) telnet aur ftp</div>
+        <div class="opt" data-val="C">(C) nslookup aur dig</div>
+        <div class="opt" data-val="D">(D) ssh aur scp</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> ping (echo request/reply) aur traceroute (TTL-exceeded messages) dono ICMP pe depend karte hai.</div>
+    </div>
+  </div>
+
+  <div class="topic" id="xml">
+    <div class="topic-head">
+      <div class="topic-num">02</div>
+      <h2>XML, XPath & XLink (XLL)</h2>
+      <div class="wt">Medium-High Weightage</div>
+    </div>
+
+    <div class="theory">
+      <h3>XML kya hai?</h3>
+      <p><b>XML (Extensible Markup Language)</b> ek markup language hai jo data ko <b>store aur transport</b> karne ke liye banayi gayi hai, ek <b>hierarchical (tree) structure</b> mein. Ye human-readable aur machine-readable dono hai, case-sensitive hai, aur self-describing custom tags use karta hai (HTML ke fixed tags ke ulta).</p>
+      <div class="note-box"><b>Common trap (PYQ Q33 mein dikha):</b> "XML sirf data display ke liye use hota hai" - ye <b>GALAT</b> hai. XML ka real purpose data ko <b>store/transport/structure</b> karna hai - display karna HTML ka kaam hai. XML data ko actually display karne ke liye CSS/XSLT chahiye hota hai.</div>
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg">
+        <style>.t{font-family:'Fira Code',monospace; font-size:11.5px;}</style>
+        <rect x="240" y="10" width="140" height="34" rx="6" fill="#1a0f17" stroke="#a78bfa"/>
+        <text x="258" y="32" class="t" fill="#a78bfa">&lt;bookstore&gt;</text>
+
+        <line x1="310" y1="44" x2="150" y2="90" stroke="#1f2c44"/>
+        <line x1="310" y1="44" x2="450" y2="90" stroke="#1f2c44"/>
+
+        <rect x="80" y="90" width="140" height="34" rx="6" fill="#10182a" stroke="#22d3ee"/>
+        <text x="95" y="112" class="t" fill="#22d3ee">&lt;book cat="cs"&gt;</text>
+
+        <rect x="380" y="90" width="140" height="34" rx="6" fill="#10182a" stroke="#22d3ee"/>
+        <text x="398" y="112" class="t" fill="#22d3ee">&lt;book cat="gk"&gt;</text>
+
+        <line x1="150" y1="124" x2="80" y2="166" stroke="#1f2c44"/>
+        <line x1="150" y1="124" x2="220" y2="166" stroke="#1f2c44"/>
+
+        <rect x="10" y="166" width="140" height="30" rx="6" fill="#0d1626" stroke="#fbbf24"/>
+        <text x="20" y="186" class="t" fill="#fbbf24" font-size="10">&lt;title&gt;DBMS&lt;/title&gt;</text>
+
+        <rect x="155" y="166" width="140" height="30" rx="6" fill="#0d1626" stroke="#fbbf24"/>
+        <text x="165" y="186" class="t" fill="#fbbf24" font-size="10">&lt;price&gt;250&lt;/price&gt;</text>
+
+        <text x="20" y="230" class="t" fill="#7e93b5" font-size="11">XPath query: /bookstore/book[@cat='cs']/title -&gt; "DBMS" select hota hai</text>
+      </svg>
+      <div class="diagram-cap">Fig 2.1 - XML tree structure: attribute, child elements, aur XPath query ka example</div>
+    </div>
+
+    <div class="theory">
+      <h3>XPath vs XLink (XLL) - inhe confuse mat karo!</h3>
+      <table class="cmp">
+        <tr><th>Term</th><th>Full form</th><th>Asli purpose</th></tr>
+        <tr><td><b>XPath</b></td><td>XML Path Language</td><td>XML document ke andar nodes/elements/attributes navigate/select karta hai (ek tarah ka "file path" XML data ke liye)</td></tr>
+        <tr><td><b>XLink (XLL)</b></td><td>XML Linking Language</td><td>XML documents mein <b>hyperlinks</b> daalne ka standard tareeka define karta hai, dusre XML/external resources se link karne ke liye</td></tr>
+        <tr><td><b>XSLT</b></td><td>XSL Transformations</td><td>XML ko kisi aur format mein convert karta hai (jaise HTML, plain text)</td></tr>
+        <tr><td><b>DTD / XSD</b></td><td>Document Type Definition / XML Schema</td><td>XML document ka allowed structure define & validate karta hai</td></tr>
+      </table>
+      <div class="note-box"><b>Yaad rakhne wala trap:</b> XPath server ka IP address store <b>NAHI</b> karta - ye actual exam mein dikha fake distractor hai (PYQ Q33, option iii).</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <div class="mcq-meta"><span class="src-tag pyq">PYQ</span><span class="qnum">RSSB Paper-2, 18 Jun 2022, Q20</span></div>
+      <div class="qtext">XML ke application ke baare mein sabse accurate statement identify karo:</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) XML ka XML aur HTML output produce karne ke liye use hona zaroori hai</div>
+        <div class="opt" data-val="B">(B) XML presentation information specify ya contain nahi kar sakta</div>
+        <div class="opt" data-val="C">(C) XML hierarchically organized information describe karne ke liye use hota hai</div>
+        <div class="opt" data-val="D">(D) XML different e-business applications ke beech information convert karta hai</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> XML ka core design purpose data ko hierarchical, tree-like structure mein represent karna hai. Official answer key (C) confirm karti hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="D">
+      <div class="mcq-meta"><span class="src-tag pyq">PYQ</span><span class="qnum">RSSB Paper-2, 18 Jun 2022, Q33</span></div>
+      <div class="qtext">XML ke respect mein kaunse statements correct hai? (i) Sirf data display ke liye use hota hai. (ii) XML database ke roop mein use ho sakta hai. (iii) XPATH server ka IP address store karne ke liye use hota hai. (iv) XLL definition XML ke saath use hota hai dusre documents ke saath links specify karne ke liye.</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) Only (i) aur (ii)</div>
+        <div class="opt" data-val="B">(B) Only (i), (ii) aur (iii)</div>
+        <div class="opt" data-val="C">(C) Only (ii), (iii) aur (iv)</div>
+        <div class="opt" data-val="D">(D) Only (ii) aur (iv)</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> (ii) XML lightweight database ki tarah serve kar sakta hai - true. (iv) XLink/XLL exactly links specify karne ke liye hota hai - true. (i) galat hai (display XML ka kaam nahi) aur (iii) ek fake/false statement hai. Official answer key = D.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">Browser mein display ke liye XML document ko HTML mein transform karne ke liye kaunsi technology use hoti hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) XPath</div>
+        <div class="opt" data-val="B">(B) XSLT</div>
+        <div class="opt" data-val="C">(C) DTD</div>
+        <div class="opt" data-val="D">(D) XLink</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> XSLT (XSL Transformations) XML ko HTML jaise dusre formats mein convert karta hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">XML mein DTD mainly kis liye use hota hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) XML content encrypt karne ke liye</div>
+        <div class="opt" data-val="B">(B) XML ko webpage ki tarah render karne ke liye</div>
+        <div class="opt" data-val="C">(C) XML document ka allowed structure define aur validate karne ke liye</div>
+        <div class="opt" data-val="D">(D) XML file size compress karne ke liye</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> DTD (aur XSD) batate hai kaunse elements/attributes allowed hai aur document structure ko validate karte hai.</div>
+    </div>
+  </div>
+
+  <div class="topic" id="firewall">
+    <div class="topic-head">
+      <div class="topic-num">03</div>
+      <h2>Firewall Types & OSI Layer Mapping</h2>
+      <div class="wt">High Weightage</div>
+    </div>
+
+    <div class="theory">
+      <h3>Firewall kya hota hai?</h3>
+      <p>Ek <b>firewall</b> ek network security device/software hota hai jo incoming/outgoing traffic ko monitor aur filter karta hai, defined security rules ke according, ek trusted internal network aur untrusted external network (jaise Internet) ke beech baithke.</p>
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+        <style>.t{font-family:'Fira Code',monospace; font-size:11px; fill:#dce6f5;} .d{font-family:'Fira Code',monospace; font-size:10.5px;}</style>
+        <text x="10" y="16" class="t" fill="#fbbf24" font-size="12.5">OSI Layer -&gt; Firewall Type Mapping</text>
+
+        <rect x="10" y="30" width="180" height="50" fill="#10182a" stroke="#1f2c44"/>
+        <text x="20" y="59" class="t">L7 - Application</text>
+        <rect x="200" y="30" width="460" height="50" fill="#3b1f0f" stroke="#fbbf24"/>
+        <text x="212" y="50" class="d" fill="#fbbf24">Application Gateway / Proxy Firewall -</text>
+        <text x="212" y="66" class="d" fill="#fbbf24">actual data/content check karta hai, slow but strongest</text>
+
+        <rect x="10" y="84" width="180" height="36" fill="#10182a" stroke="#1f2c44"/>
+        <text x="20" y="106" class="t">L6 - Presentation</text>
+        <rect x="200" y="84" width="460" height="36" fill="#0d1422" stroke="#1f2c44"/>
+
+        <rect x="10" y="124" width="180" height="50" fill="#10182a" stroke="#1f2c44"/>
+        <text x="20" y="153" class="t">L5 - Session</text>
+        <rect x="200" y="124" width="460" height="50" fill="#1f1530" stroke="#a78bfa"/>
+        <text x="212" y="144" class="d" fill="#a78bfa">Circuit-Level Gateway -</text>
+        <text x="212" y="160" class="d" fill="#a78bfa">TCP handshake/session validate karta hai</text>
+
+        <rect x="10" y="178" width="180" height="50" fill="#10182a" stroke="#1f2c44"/>
+        <text x="20" y="207" class="t">L4 - Transport</text>
+        <rect x="200" y="178" width="460" height="50" fill="#0f2a25" stroke="#34d399"/>
+        <text x="212" y="198" class="d" fill="#34d399">Stateful Inspection Firewall -</text>
+        <text x="212" y="214" class="d" fill="#34d399">active connections ka state track karta hai</text>
+
+        <rect x="10" y="232" width="180" height="50" fill="#0a1f2e" stroke="#22d3ee"/>
+        <text x="20" y="261" class="t" fill="#22d3ee">L3 - Network *</text>
+        <rect x="200" y="232" width="460" height="50" fill="#0a1f2e" stroke="#22d3ee"/>
+        <text x="212" y="252" class="d" fill="#22d3ee">Packet-Filtering Firewall -</text>
+        <text x="212" y="268" class="d" fill="#22d3ee">sirf IP/Port headers check karta hai, fastest (PYQ Q70)</text>
+
+        <rect x="10" y="286" width="180" height="36" fill="#10182a" stroke="#1f2c44"/>
+        <text x="20" y="308" class="t">L2 - Data Link</text>
+        <rect x="200" y="286" width="460" height="36" fill="#0d1422" stroke="#1f2c44"/>
+
+        <rect x="10" y="326" width="180" height="36" fill="#10182a" stroke="#1f2c44"/>
+        <text x="20" y="348" class="t">L1 - Physical</text>
+        <rect x="200" y="326" width="460" height="36" fill="#0d1422" stroke="#1f2c44"/>
+
+        <text x="10" y="380" class="t" fill="#7e93b5" font-size="10.5">* Most-asked: Network Layer firewall = Packet Filter</text>
+      </svg>
+      <div class="diagram-cap">Fig 3.1 - Firewall types, OSI layer ke according position kiye gaye</div>
+    </div>
+
+    <div class="theory">
+      <h3>Firewall types - quick comparison</h3>
+      <table class="cmp">
+        <tr><th>Type</th><th>OSI Layer</th><th>Kya check karta hai</th><th>Speed</th></tr>
+        <tr><td>Packet Filter</td><td>Network (L3)</td><td>Source/Dest IP, Port</td><td>Fast</td></tr>
+        <tr><td>Circuit-Level Gateway</td><td>Session (L5)</td><td>TCP handshake validity</td><td>Medium</td></tr>
+        <tr><td>Application Gateway (Proxy)</td><td>Application (L7)</td><td>Actual data/content</td><td>Slow</td></tr>
+        <tr><td>Stateful Inspection</td><td>Multi-layer (L3-L4)</td><td>Connections ka state table</td><td>Medium-Fast</td></tr>
+        <tr><td>Next-Gen Firewall (NGFW)</td><td>L3-L7</td><td>Deep packet inspection + IPS + app-awareness</td><td>Slower, most secure</td></tr>
+      </table>
+      <div class="note-box"><b>2026 ka naya pattern:</b> NGFW (Next-Generation Firewall) increasingly pucha jaa raha hai - ye traditional packet filtering ko Intrusion Prevention System (IPS) aur application-level visibility ke saath combine karta hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <div class="mcq-meta"><span class="src-tag pyq">PYQ</span><span class="qnum">RSSB Paper-2, 18 Jun 2022, Q70</span></div>
+      <div class="qtext">Network layer firewall kis roop mein kaam karta hai:</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) Frame filter</div>
+        <div class="opt" data-val="B">(B) Packet filter</div>
+        <div class="opt" data-val="C">(C) Dono (A) aur (B)</div>
+        <div class="opt" data-val="D">(D) Inme se koi nahi</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> Layer 3 (Network) pe firewall IP headers check karte hai - yahi exactly "packet filter" hota hai. Official answer key = B.</div>
+    </div>
+
+    <div class="mcq" data-correct="D">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">Application Gateway firewall kaunsi OSI layer pe operate karta hai aur kya inspect karta hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) Network layer; sirf IP address</div>
+        <div class="opt" data-val="B">(B) Data link layer; sirf MAC address</div>
+        <div class="opt" data-val="C">(C) Transport layer; sirf port numbers</div>
+        <div class="opt" data-val="D">(D) Application layer; packet ka actual data/content</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> Application/Proxy gateways Layer 7 pe kaam karte hai aur actual payload/content ko deeply inspect karte hai - slow par zyada thorough.</div>
+    </div>
+
+    <div class="mcq" data-correct="A">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">Kaunsa firewall type active connections track karne ke liye "state table" maintain karta hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) Stateful Inspection Firewall</div>
+        <div class="opt" data-val="B">(B) Packet filter (stateless)</div>
+        <div class="opt" data-val="C">(C) Sirf Proxy server</div>
+        <div class="opt" data-val="D">(D) Hub firewall</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> Stateful inspection firewalls legitimate connections ka running state table rakhte hai, simple stateless packet filters ke ulta.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">Next-Generation Firewall (NGFW) traditional firewall se mainly kaise different hota hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) Sirf faster hardware</div>
+        <div class="opt" data-val="B">(B) Deep packet inspection, IPS aur application-level awareness add karke</div>
+        <div class="opt" data-val="C">(C) Saare filtering rules remove karke</div>
+        <div class="opt" data-val="D">(D) Sirf MAC filtering use karke</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> NGFWs basic filtering se aage jaake deep packet inspection, intrusion prevention (IPS), aur app-aware policies combine karte hai.</div>
+    </div>
+  </div>
+
+  <div class="topic" id="dns">
+    <div class="topic-head">
+      <div class="topic-num">04</div>
+      <h2>DNS - Domain Name System</h2>
+      <div class="wt">Medium-High (syllabus mein clearly hai)</div>
+    </div>
+
+    <div class="theory">
+      <h3>DNS kya hai?</h3>
+      <p><b>DNS (Domain Name System)</b> human-readable domain names (jaise <code>google.com</code>) ko machine-readable IP addresses (jaise <code>142.250.183.14</code>) mein translate karta hai. <b>Port 53</b> pe kaam karta hai - normal queries ke liye UDP, zone transfers/large responses ke liye TCP.</p>
+      <div class="note-box"><b>Official syllabus line confirm karti hai:</b> "...IP protocol including routing and congestion control, TCP and UDP, <b>DNS</b>" - toh ye syllabus-confirmed topic hai, chahe 2022 ke paper mein direct na aaya ho.</div>
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 620 280" xmlns="http://www.w3.org/2000/svg">
+        <style>.t{font-family:'Fira Code',monospace; font-size:11px; fill:#dce6f5;}</style>
+        <rect x="20" y="108" width="110" height="44" rx="6" fill="#10182a" stroke="#22d3ee"/>
+        <text x="40" y="135" class="t" fill="#22d3ee">Client</text>
+
+        <rect x="180" y="108" width="170" height="44" rx="6" fill="#10182a" stroke="#fbbf24"/>
+        <text x="192" y="135" class="t" fill="#fbbf24">Recursive Resolver</text>
+
+        <rect x="420" y="20" width="160" height="40" rx="6" fill="#10182a" stroke="#a78bfa"/>
+        <text x="438" y="45" class="t" fill="#a78bfa">Root Server</text>
+
+        <rect x="420" y="110" width="160" height="40" rx="6" fill="#10182a" stroke="#a78bfa"/>
+        <text x="444" y="135" class="t" fill="#a78bfa">.com TLD</text>
+
+        <rect x="420" y="200" width="160" height="40" rx="6" fill="#10182a" stroke="#34d399"/>
+        <text x="432" y="225" class="t" fill="#34d399">Authoritative NS</text>
+
+        <line x1="130" y1="130" x2="180" y2="130" stroke="#1f2c44" stroke-width="1.5"/>
+        <line x1="350" y1="122" x2="420" y2="45" stroke="#1f2c44" stroke-width="1.5"/>
+        <line x1="350" y1="130" x2="420" y2="130" stroke="#1f2c44" stroke-width="1.5"/>
+        <line x1="350" y1="138" x2="420" y2="218" stroke="#1f2c44" stroke-width="1.5"/>
+
+        <text x="20" y="186" class="t" fill="#7e93b5" font-size="10.5">5. Final: Authoritative NS se</text>
+        <text x="20" y="202" class="t" fill="#7e93b5" font-size="10.5">IP address Client ko return hota hai</text>
+      </svg>
+      <div class="diagram-cap">Fig 4.1 - DNS resolution flow: Client -&gt; Resolver -&gt; Root -&gt; TLD -&gt; Authoritative Server -&gt; IP return</div>
+    </div>
+
+    <div class="theory">
+      <h3>Common DNS record types</h3>
+      <table class="cmp">
+        <tr><th>Record</th><th>Purpose</th></tr>
+        <tr><td><b>A</b></td><td>Domain -&gt; IPv4 address map karta hai</td></tr>
+        <tr><td><b>AAAA</b></td><td>Domain -&gt; IPv6 address map karta hai</td></tr>
+        <tr><td><b>CNAME</b></td><td>Ek domain ka alias dusre domain ko</td></tr>
+        <tr><td><b>MX</b></td><td>Domain ka mail server</td></tr>
+        <tr><td><b>NS</b></td><td>Domain ka authoritative nameserver</td></tr>
+        <tr><td><b>PTR</b></td><td>Reverse lookup - IP -&gt; domain name</td></tr>
+      </table>
+      <div class="def-box"><b>2026 ka naya pattern:</b> DNS over HTTPS (DoH) aur DNS over TLS (DoT) privacy ke liye DNS queries encrypt karte hai - modern security topic increasingly test hota hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice (syllabus-confirmed topic)</span></div>
+      <div class="qtext">DNS service generally kaunse port number pe operate karta hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) 21</div>
+        <div class="opt" data-val="B">(B) 53</div>
+        <div class="opt" data-val="C">(C) 80</div>
+        <div class="opt" data-val="D">(D) 443</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> Port 53 (UDP standard queries ke liye, TCP zone transfer/large responses ke liye).</div>
+    </div>
+
+    <div class="mcq" data-correct="A">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">Kaunsa DNS record domain name ko IPv4 address pe map karta hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) A record</div>
+        <div class="opt" data-val="B">(B) MX record</div>
+        <div class="opt" data-val="C">(C) NS record</div>
+        <div class="opt" data-val="D">(D) PTR record</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> "A" = Address record, basic IPv4 mapping. AAAA IPv6 ke liye hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">Kaunsa record type domain ke mail server ko identify karta hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) CNAME</div>
+        <div class="opt" data-val="B">(B) MX</div>
+        <div class="opt" data-val="C">(C) PTR</div>
+        <div class="opt" data-val="D">(D) SOA</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> MX = Mail Exchange record.</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">DNS resolution process mein, recursive resolver ke baad contact ka correct order kya hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) Authoritative -&gt; TLD -&gt; Root</div>
+        <div class="opt" data-val="B">(B) TLD -&gt; Root -&gt; Authoritative</div>
+        <div class="opt" data-val="C">(C) Root -&gt; TLD -&gt; Authoritative</div>
+        <div class="opt" data-val="D">(D) Root -&gt; Authoritative -&gt; TLD</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> Resolver pehle Root server se puchta hai, jo TLD server (.com/.in) ki taraf direct karta hai, jo Authoritative nameserver ki taraf jaata hai jahan actual record hota hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="D">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice - 2026 modern topic</span></div>
+      <div class="qtext">DNS over HTTPS (DoH) mainly kis liye use hota hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) Webpage loading speed up karne ke liye</div>
+        <div class="opt" data-val="B">(B) A record replace karne ke liye</div>
+        <div class="opt" data-val="C">(C) IP address length reduce karne ke liye</div>
+        <div class="opt" data-val="D">(D) Privacy & security ke liye DNS queries encrypt karne ke liye</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> DoH DNS queries ko HTTPS ke andar wrap karta hai isliye ISPs/attackers ko nahi pata chalta ki user kaunse domains resolve kar raha hai.</div>
+    </div>
+  </div>
+
+  <div class="topic" id="dhcp">
+    <div class="topic-head">
+      <div class="topic-num">05</div>
+      <h2>DHCP - Dynamic Host Configuration Protocol</h2>
+      <div class="wt">Medium Weightage</div>
+    </div>
+
+    <div class="theory">
+      <h3>DHCP kya hai?</h3>
+      <p><b>DHCP</b> network ke devices ko automatically IP addresses (aur dusra network config jaise subnet mask, gateway, DNS server) assign karta hai, manual configuration ki zaroorat khatam karke. <b>Application layer</b> pe kaam karta hai, <b>UDP</b> use karta hai - Server <b>port 67</b> pe sunta hai, Client <b>port 68</b> pe.</p>
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg">
+        <style>.t{font-family:'Fira Code',monospace; font-size:11.5px; fill:#dce6f5;}</style>
+        <rect x="20" y="10" width="120" height="34" rx="6" fill="#10182a" stroke="#22d3ee"/>
+        <text x="38" y="32" class="t" fill="#22d3ee">CLIENT</text>
+        <rect x="460" y="10" width="120" height="34" rx="6" fill="#10182a" stroke="#fbbf24"/>
+        <text x="480" y="32" class="t" fill="#fbbf24">SERVER</text>
+
+        <line x1="80" y1="44" x2="520" y2="60" stroke="#34d399"/>
+        <text x="220" y="58" class="t" fill="#34d399">1. DISCOVER (broadcast)</text>
+
+        <line x1="520" y1="80" x2="80" y2="96" stroke="#fbbf24"/>
+        <text x="220" y="94" class="t" fill="#fbbf24">2. OFFER (yeh lo ek IP)</text>
+
+        <line x1="80" y1="116" x2="520" y2="132" stroke="#34d399"/>
+        <text x="220" y="130" class="t" fill="#34d399">3. REQUEST (main lunga ye)</text>
+
+        <line x1="520" y1="152" x2="80" y2="168" stroke="#fbbf24"/>
+        <text x="220" y="166" class="t" fill="#fbbf24">4. ACK (confirm, lease start)</text>
+
+        <text x="20" y="200" class="t" fill="#a78bfa" font-size="12">Mnemonic: D-O-R-A -&gt; Discover, Offer, Request, Acknowledge</text>
+      </svg>
+      <div class="diagram-cap">Fig 5.1 - DHCP DORA process (4-step handshake)</div>
+    </div>
+
+    <div class="theory">
+      <h3>Important facts</h3>
+      <ul>
+        <li>Ports: <b>67</b> = DHCP Server, <b>68</b> = DHCP Client.</li>
+        <li>Agar koi DHCP server respond nahi karta, toh Windows clients khud se <b>APIPA address (169.254.x.x)</b> assign kar lete hai.</li>
+        <li><b>DHCP Snooping</b> - ek switch security feature jo rogue/unauthorized DHCP servers ko fake IP configs dene se block karta hai.</li>
+        <li>IP addresses ek fixed time ke liye <b>lease</b> hote hai aur expiry se pehle renew karna padta hai.</li>
+      </ul>
+    </div>
+
+    <div class="mcq" data-correct="A">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">DHCP server aur client ke liye respectively kaunse 2 port numbers use hote hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) 67 aur 68</div>
+        <div class="opt" data-val="B">(B) 53 aur 80</div>
+        <div class="opt" data-val="C">(C) 20 aur 21</div>
+        <div class="opt" data-val="D">(D) 110 aur 25</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> Server port 67 pe sunta hai, client port 68 pe.</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">DHCP DORA process ka correct order kya hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) Offer, Discover, Ack, Request</div>
+        <div class="opt" data-val="B">(B) Request, Discover, Offer, Ack</div>
+        <div class="opt" data-val="C">(C) Discover, Offer, Request, Ack</div>
+        <div class="opt" data-val="D">(D) Ack, Offer, Request, Discover</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> DORA = Discover -&gt; Offer -&gt; Request -&gt; Acknowledge.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">Agar Windows client kisi bhi DHCP server se response nahi receive karta, toh woh khud kaunse range mein address assign karta hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) 10.0.0.0/8</div>
+        <div class="opt" data-val="B">(B) 169.254.0.0/16 (APIPA)</div>
+        <div class="opt" data-val="C">(C) 192.168.0.0/16</div>
+        <div class="opt" data-val="D">(D) 127.0.0.0/8</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> APIPA (Automatic Private IP Addressing) range = 169.254.x.x.</div>
+    </div>
+
+    <div class="mcq" data-correct="D">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice - 2026 security angle</span></div>
+      <div class="qtext">"DHCP Snooping" security feature mainly kis liye use hota hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) IP address leasing speed up karne ke liye</div>
+        <div class="opt" data-val="B">(B) DHCP traffic encrypt karne ke liye</div>
+        <div class="opt" data-val="C">(C) Lease duration automatically increase karne ke liye</div>
+        <div class="opt" data-val="D">(D) Switch pe rogue/unauthorized DHCP servers ko block karne ke liye</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> DHCP snooping ek Layer 2 switch security feature hai jo untrusted/rogue servers se aane wale DHCP messages ko filter karta hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="A">
+      <div class="mcq-meta"><span class="src-tag new">New Pattern</span><span class="qnum">Practice</span></div>
+      <div class="qtext">DHCP TCP/IP model ke kaunse layer pe operate karta hai aur kaunsa transport protocol use karta hai?</div>
+      <div class="opts">
+        <div class="opt" data-val="A">(A) Application layer, UDP</div>
+        <div class="opt" data-val="B">(B) Network layer, TCP</div>
+        <div class="opt" data-val="C">(C) Transport layer, UDP</div>
+        <div class="opt" data-val="D">(D) Data link layer, TCP</div>
+      </div>
+      <div class="explain"><b>Kyun:</b> DHCP ek application-layer protocol hai jo apne lightweight broadcast-based exchange ke liye UDP pe depend karta hai.</div>
+    </div>
+  </div>
+
+  <div class="download-section">
+    <button class="dl-btn-big" onclick="window.print()">Download / PDF ke roop mein Save kar</button>
+  </div>
+
+</div>
+
+<div id="tracker">Score: <b><span class="sc-correct" id="sc">0</span></b> / <span id="att">0</span> attempted</div>
+
+<script>
+let correct = 0, attempted = 0;
+document.querySelectorAll('.mcq').forEach(mcq => {
+  const correctVal = mcq.getAttribute('data-correct');
+  const opts = mcq.querySelectorAll('.opt');
+  const explain = mcq.querySelector('.explain');
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      if (mcq.classList.contains('answered')) return;
+      mcq.classList.add('answered');
+      attempted++;
+      const chosen = opt.getAttribute('data-val');
+      opts.forEach(o => o.classList.add('disabled'));
+      if (chosen === correctVal) {
+        opt.classList.add('correct');
+        correct++;
+      } else {
+        opt.classList.add('wrong');
+        opts.forEach(o => { if (o.getAttribute('data-val') === correctVal) o.classList.add('correct'); });
+      }
+      explain.classList.add('show');
+      document.getElementById('sc').textContent = correct;
+      document.getElementById('att').textContent = attempted;
+    });
+  });
+});
+</script>
+
+</body>
+</html>

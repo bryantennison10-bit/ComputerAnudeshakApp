@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Graphs — Computer Anudeshak 2026 | Paper 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1421;
+    --bg2:#141d2e;
+    --card:#18233a;
+    --card2:#1e2b45;
+    --line:#2a3a5a;
+    --ink:#e8eef7;
+    --muted:#8ea0bd;
+    --mint:#2dd4a7;
+    --mint-dim:#1a7a63;
+    --amber:#f0b429;
+    --red:#ff5d5d;
+    --blue:#5b9bff;
+    --violet:#a78bfa;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    background:
+      radial-gradient(1200px 400px at 70% -10%, rgba(45,212,167,.12), transparent),
+      linear-gradient(180deg,var(--bg2),var(--bg));
+    border-bottom:1px solid var(--line);
+    padding:54px 0 40px;
+  }
+  .badge-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .pill{
+    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;padding:5px 11px;border-radius:6px;
+  }
+  .pill.paper{background:rgba(45,212,167,.14);color:var(--mint);border:1px solid var(--mint-dim)}
+  .pill.exam{background:rgba(91,155,255,.12);color:var(--blue);border:1px solid #2c4a7a}
+  .pill.must{background:rgba(255,93,93,.12);color:var(--red);border:1px solid #7a2c2c}
+  h1.title{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(38px,7vw,62px);line-height:1.02;letter-spacing:-.02em;
+    margin-bottom:14px;
+  }
+  h1.title span{color:var(--mint)}
+  .sub{color:var(--muted);font-size:17px;max-width:640px}
+  .sub code{font-family:var(--mono);color:var(--ink);background:var(--card);padding:2px 7px;border-radius:5px;font-size:13px}
+  .dl-row{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  button.dl{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;
+    background:var(--mint);color:#06241c;border:none;
+    padding:13px 22px;border-radius:9px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:9px;transition:.15s;
+  }
+  button.dl:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(45,212,167,.28)}
+  button.dl.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  button.dl.ghost:hover{border-color:var(--mint);box-shadow:none;color:var(--mint)}
+  button.dl svg{width:18px;height:18px}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:46px 0;border-bottom:1px solid var(--line)}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--mint);margin-bottom:10px;display:block;
+  }
+  h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.01em;margin-bottom:8px}
+  h3{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;margin:26px 0 12px}
+  p.lead{color:var(--muted);font-size:16px;margin-bottom:20px}
+  p{margin-bottom:12px}
+  .hl{color:var(--mint);font-weight:600}
+  .hl-a{color:var(--amber);font-weight:600}
+
+  /* ---------- WEIGHTAGE ---------- */
+  .wt{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+  .wt-row{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px 17px}
+  .wt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px;flex-wrap:wrap}
+  .wt-name{font-weight:600;font-size:15px}
+  .wt-tag{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 9px;border-radius:20px;text-transform:uppercase}
+  .tag-vh{background:rgba(255,93,93,.14);color:var(--red)}
+  .tag-h{background:rgba(240,180,41,.14);color:var(--amber)}
+  .tag-m{background:rgba(91,155,255,.14);color:var(--blue)}
+  .bar{height:9px;background:var(--bg2);border-radius:20px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,var(--mint),var(--amber))}
+  .wt-meta{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+  /* ---------- DEFINITION CARDS ---------- */
+  .defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px}
+  .def{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--mint);border-radius:10px;padding:15px 16px}
+  .def b{font-family:'Space Grotesk',sans-serif;color:var(--mint);font-size:15px;display:block;margin-bottom:5px}
+  .def span{font-size:14px;color:var(--muted)}
+  .def span em{color:var(--ink);font-style:normal;font-family:var(--mono);font-size:13px}
+  .mini{width:100%;height:auto;background:var(--bg2);border:1px solid var(--line);border-radius:8px;margin-bottom:13px;display:block}
+  .mini .mn circle{fill:var(--card2);stroke:var(--mint);stroke-width:2}
+  .mini .mn text{fill:var(--ink);font-family:var(--mono);font-weight:700;font-size:12px;text-anchor:middle;dominant-baseline:central}
+  .mini .mn.hot circle{stroke:var(--amber);fill:rgba(240,180,41,.13)}
+  .mini .mn.hot text{fill:var(--amber)}
+  .mini .mn.faint circle{stroke:#3a4f78;fill:var(--bg2)}
+  .mini .mn.faint text{fill:#5b6f96}
+  .mini .me{stroke:#3a4f78;stroke-width:2.5;fill:none}
+  .mini .me.hot{stroke:var(--mint)}
+  .mini .me.dir{stroke:var(--blue)}
+  .mini .lbl{fill:var(--muted);font-family:var(--mono);font-size:11px;text-anchor:middle;font-weight:700}
+  .mini .lbl.m{fill:var(--mint)}
+  .mini .lbl.a{fill:var(--amber)}
+
+  /* ---------- GRAPH FIGURE ---------- */
+  .gfig{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0;align-items:start}
+  @media(max-width:640px){.gfig{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .panel h4{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+  svg.graph{width:100%;height:auto;display:block}
+  .node circle{fill:var(--card2);stroke:var(--mint);stroke-width:2}
+  .node text{fill:var(--ink);font-family:var(--mono);font-weight:700;font-size:15px;text-anchor:middle;dominant-baseline:central}
+  .edge{stroke:#3a4f78;stroke-width:2.5}
+  .lvl-label{fill:var(--muted);font-family:var(--mono);font-size:12px;font-weight:700}
+  .tree-edge{stroke:var(--mint);stroke-width:2.5;fill:none}
+  .cross-edge{stroke:#5b6f96;stroke-width:2.5;stroke-dasharray:6 5;fill:none}
+  .ord-bg{fill:var(--bg);stroke:var(--amber);stroke-width:1.5}
+  .ord{fill:var(--amber);font-family:var(--mono);font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .legend i{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:4px}
+
+  /* ---------- MATRIX / TABLE ---------- */
+  table.mono{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:14px;margin-top:4px}
+  table.mono th,table.mono td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+  table.mono th{background:var(--bg2);color:var(--mint);font-weight:700}
+  table.mono td.head{background:var(--bg2);color:var(--amber);font-weight:700}
+  table.mono td.one{color:var(--mint);font-weight:700}
+  table.mono td.zero{color:#46577a}
+
+  .adjlist{font-family:var(--mono);font-size:14px;line-height:2.1}
+  .adjlist .v{color:var(--amber);font-weight:700}
+  .adjlist .arrow{color:#46577a;margin:0 6px}
+  .adjlist .n{color:var(--mint)}
+
+  /* ---------- TRACE TABLE ---------- */
+  .scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line);margin-top:14px}
+  table.trace{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+  table.trace th{background:var(--bg2);color:var(--mint);font-family:'Space Grotesk',sans-serif;font-weight:600;
+    text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  table.trace td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.trace tr:last-child td{border-bottom:none}
+  table.trace td.q{font-family:var(--mono);color:var(--blue)}
+  table.trace td.out{font-family:var(--mono);color:var(--mint);font-weight:700}
+  table.trace td.vt{font-family:var(--mono);color:var(--amber);font-weight:700}
+  table.trace tbody tr:hover{background:rgba(45,212,167,.04)}
+
+  .note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:14px 16px;margin-top:16px;font-size:14.5px}
+  .note b{color:var(--amber)}
+  .result-line{font-family:var(--mono);background:var(--bg2);border:1px solid var(--mint-dim);border-radius:10px;padding:14px 16px;margin-top:14px;font-size:15px}
+  .result-line .lbl{color:var(--muted);font-size:12px;display:block;margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase}
+  .result-line .val{color:var(--mint);font-weight:700;letter-spacing:.08em}
+
+  .lvl-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .lvl{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-family:var(--mono);font-size:13px}
+  .lvl b{color:var(--blue)}
+  .lvl .nodes{color:var(--mint);font-weight:700}
+
+  /* ---------- MCQ ---------- */
+  .practice{margin-top:26px;background:rgba(167,139,250,.05);border:1px solid #2f3a5c;border-radius:14px;padding:16px 17px 18px}
+  .practice-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:4px}
+  .practice-label{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;color:var(--violet);display:flex;align-items:center;gap:8px}
+  .practice-label svg{width:17px;height:17px}
+  .practice-count{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--bg2);border:1px solid var(--line);padding:4px 10px;border-radius:20px}
+  .float-score{position:fixed;right:18px;bottom:18px;z-index:50;font-family:var(--mono);font-size:14px;
+    background:var(--card);border:1px solid var(--mint-dim);padding:10px 16px;border-radius:12px;
+    box-shadow:0 8px 26px rgba(0,0,0,.4);color:var(--muted)}
+  .float-score b{color:var(--mint);font-size:16px}
+  .score{font-family:var(--mono);font-size:14px;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:9px}
+  .score b{color:var(--mint)}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px 19px;margin-top:16px}
+  .q-num{font-family:var(--mono);font-size:12px;color:var(--amber);font-weight:700;letter-spacing:.08em}
+  .q-tag{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:2px 8px;border-radius:20px;text-transform:uppercase;margin-left:8px}
+  .pyq{background:rgba(167,139,250,.14);color:var(--violet)}
+  .new{background:rgba(45,212,167,.14);color:var(--mint)}
+  .q-text{font-size:16px;font-weight:500;margin:9px 0 14px}
+  .q-text code{font-family:var(--mono);background:var(--bg2);padding:1px 6px;border-radius:5px;font-size:14px;color:var(--amber)}
+  .opts{display:grid;gap:9px}
+  .opt{
+    display:flex;align-items:center;gap:11px;background:var(--bg2);border:1px solid var(--line);
+    border-radius:9px;padding:11px 14px;cursor:pointer;font-size:15px;transition:.13s;text-align:left;color:var(--ink);
+  }
+  .opt:hover:not(.locked){border-color:var(--mint);background:var(--card2)}
+  .opt .key{font-family:var(--mono);font-weight:700;color:var(--muted);min-width:18px}
+  .opt.correct{border-color:var(--mint);background:rgba(45,212,167,.13)}
+  .opt.correct .key{color:var(--mint)}
+  .opt.wrong{border-color:var(--red);background:rgba(255,93,93,.1)}
+  .opt.wrong .key{color:var(--red)}
+  .opt.locked{cursor:default}
+  .explain{display:none;margin-top:13px;background:var(--bg2);border-left:3px solid var(--mint);border-radius:8px;padding:12px 14px;font-size:14px;color:var(--muted)}
+  .explain.show{display:block}
+  .explain b{color:var(--mint)}
+
+  footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:14px}
+  footer b{color:var(--ink)}
+  @media print{
+    button.dl,.score,.float-score{display:none}
+    .explain{display:block !important}
+    .opt{break-inside:avoid}
+    body{background:#fff;color:#000}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge-row">
+      <span class="pill paper">Paper 2</span>
+      <span class="pill exam">Computer Anudeshak 2026</span>
+      <span class="pill must">Must Do</span>
+    </div>
+    <h1 class="title">DSA — <span>Graphs</span></h1>
+    <p class="sub">Adjacency Matrix + List | BFS (level-wise) + DFS (depth-wise) — complete notes, step-by-step trace, weightage aur previous-year + new-pattern MCQ practice. Target: <code>20 MCQs</code></p>
+    <div class="dl-row">
+      <button class="dl" onclick="downloadHTML()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Download Notes (HTML)
+      </button>
+      <button class="dl ghost" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-3a2 2 0 012-2h16a2 2 0 012 2v3a2 2 0 01-2 2h-2M6 14h12v7H6z"/></svg>
+        Save as PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ WEIGHTAGE ============ -->
+<section id="weightage">
+  <div class="wrap">
+    <span class="eyebrow">Exam Strategy</span>
+    <h2>Topic Weightage — kaunsa kitna important</h2>
+    <p class="lead">Graphs unit ke andar Anudeshak Paper 2 me jo sub-topics sabse zyada poochhe jaate hain, unka breakdown. Pehle <span class="hl">Very High</span> wale pakka karo.</p>
+    <div class="wt">
+      <div class="wt-row">
+        <div class="wt-top"><span class="wt-name">BFS — Breadth First Search</span><span class="wt-tag tag-vh">Very High</span></div>
+        <div class="bar"><i style="width:95%"></i></div>
+        <div class="wt-meta">Level-wise traversal, queue based, shortest path (unweighted) — direct trace wale + theory dono aate hain.</div>
+      </div>
+      <div class="wt-row">
+        <div class="wt-top"><span class="wt-name">DFS — Depth First Search</span><span class="wt-tag tag-vh">Very High</span></div>
+        <div class="bar"><i style="width:92%"></i></div>
+        <div class="wt-meta">Depth-wise traversal, stack/recursion based, cycle detect + topological sort applications.</div>
+      </div>
+      <div class="wt-row">
+        <div class="wt-top"><span class="wt-name">Adjacency Matrix vs List</span><span class="wt-tag tag-h">High</span></div>
+        <div class="bar"><i style="width:85%"></i></div>
+        <div class="wt-meta">Space complexity O(V²) vs O(V+E) — sparse/dense graph ke liye kaun sahi, ye fix poochha jaata hai.</div>
+      </div>
+      <div class="wt-row">
+        <div class="wt-top"><span class="wt-name">Graph Terminology &amp; Types</span><span class="wt-tag tag-h">High</span></div>
+        <div class="bar"><i style="width:78%"></i></div>
+        <div class="wt-meta">Degree, complete graph, edges formula, handshaking lemma — direct one-liner questions.</div>
+      </div>
+      <div class="wt-row">
+        <div class="wt-top"><span class="wt-name">Time / Space Complexity</span><span class="wt-tag tag-h">High</span></div>
+        <div class="bar"><i style="width:75%"></i></div>
+        <div class="wt-meta">BFS/DFS dono ka O(V+E) — confirm formula yaad rakho, har saal aata hai.</div>
+      </div>
+      <div class="wt-row">
+        <div class="wt-top"><span class="wt-name">Applications (Shortest Path, Topo Sort)</span><span class="wt-tag tag-m">Medium</span></div>
+        <div class="bar"><i style="width:55%"></i></div>
+        <div class="wt-meta">Konsa traversal kis kaam aata hai — match karne wale questions.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEFINITIONS ============ -->
+<section id="basics">
+  <div class="wrap">
+    <span class="eyebrow">Fundamentals</span>
+    <h2>Definitions &amp; Terminology</h2>
+    <p class="lead">Pehle base clear — ye terms har MCQ me ghoom-phir ke aate hain.</p>
+    <div class="defs">
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me" x1="62" y1="34" x2="142" y2="26"/>
+          <line class="me" x1="62" y1="34" x2="102" y2="76"/>
+          <line class="me" x1="142" y1="26" x2="102" y2="76"/>
+          <line class="me" x1="142" y1="26" x2="200" y2="64"/>
+          <g class="mn"><circle cx="62" cy="34" r="13"/><text x="62" y="34">A</text></g>
+          <g class="mn"><circle cx="142" cy="26" r="13"/><text x="142" y="26">B</text></g>
+          <g class="mn"><circle cx="102" cy="76" r="13"/><text x="102" y="76">C</text></g>
+          <g class="mn"><circle cx="200" cy="64" r="13"/><text x="200" y="64">D</text></g>
+        </svg>
+        <b>Graph</b><span>Vertices (nodes) aur edges ka collection. Likha jaata hai <em>G = (V, E)</em> — V = nodes set, E = edges set.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <g class="mn faint"><circle cx="68" cy="40" r="11"/></g>
+          <g class="mn faint"><circle cx="195" cy="66" r="11"/></g>
+          <g class="mn hot"><circle cx="132" cy="50" r="17"/><text x="132" y="50">V</text></g>
+          <text class="lbl a" x="132" y="92">1 vertex</text>
+        </svg>
+        <b>Vertex / Node</b><span>Graph ka ek point. Total count ko <em>|V|</em> ya <em>n</em> se denote karte hain.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me hot" x1="78" y1="52" x2="182" y2="52"/>
+          <text class="lbl m" x="130" y="38">edge</text>
+          <g class="mn"><circle cx="78" cy="52" r="14"/><text x="78" y="52">u</text></g>
+          <g class="mn"><circle cx="182" cy="52" r="14"/><text x="182" y="52">v</text></g>
+        </svg>
+        <b>Edge</b><span>Do vertices ko jodne wali line. Undirected me <em>(u,v) = (v,u)</em>.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me" x1="130" y1="46" x2="58" y2="22"/>
+          <line class="me" x1="130" y1="46" x2="58" y2="70"/>
+          <line class="me" x1="130" y1="46" x2="208" y2="46"/>
+          <g class="mn"><circle cx="58" cy="22" r="11"/></g>
+          <g class="mn"><circle cx="58" cy="70" r="11"/></g>
+          <g class="mn"><circle cx="208" cy="46" r="11"/></g>
+          <g class="mn hot"><circle cx="130" cy="46" r="16"/><text x="130" y="46">v</text></g>
+          <text class="lbl a" x="130" y="94">degree = 3</text>
+        </svg>
+        <b>Degree</b><span>Kisi vertex se judi edges ki sankhya. Directed me <em>in-degree</em> + <em>out-degree</em>.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <defs><marker id="arD" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#5b9bff"/></marker></defs>
+          <line class="me dir" x1="75" y1="40" x2="146" y2="32" marker-end="url(#arD)"/>
+          <line class="me dir" x1="158" y1="42" x2="122" y2="74" marker-end="url(#arD)"/>
+          <g class="mn"><circle cx="62" cy="40" r="13"/><text x="62" y="40">a</text></g>
+          <g class="mn"><circle cx="160" cy="28" r="13"/><text x="160" y="28">b</text></g>
+          <g class="mn"><circle cx="110" cy="82" r="13"/><text x="110" y="82">c</text></g>
+        </svg>
+        <b>Directed Graph</b><span>Edges me direction hoti hai (arrow). a→b, par b→a zaroori nahi.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me" x1="62" y1="40" x2="160" y2="28"/>
+          <line class="me" x1="160" y1="28" x2="110" y2="82"/>
+          <line class="me" x1="62" y1="40" x2="110" y2="82"/>
+          <g class="mn"><circle cx="62" cy="40" r="13"/><text x="62" y="40">a</text></g>
+          <g class="mn"><circle cx="160" cy="28" r="13"/><text x="160" y="28">b</text></g>
+          <g class="mn"><circle cx="110" cy="82" r="13"/><text x="110" y="82">c</text></g>
+        </svg>
+        <b>Undirected Graph</b><span>Edges bidirectional. Adjacency matrix hamesha <em>symmetric</em> hoti hai.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me hot" x1="78" y1="28" x2="182" y2="28"/>
+          <line class="me hot" x1="78" y1="28" x2="78" y2="80"/>
+          <line class="me hot" x1="182" y1="28" x2="182" y2="80"/>
+          <line class="me hot" x1="78" y1="80" x2="182" y2="80"/>
+          <line class="me hot" x1="78" y1="28" x2="182" y2="80"/>
+          <line class="me hot" x1="182" y1="28" x2="78" y2="80"/>
+          <g class="mn"><circle cx="78" cy="28" r="12"/></g>
+          <g class="mn"><circle cx="182" cy="28" r="12"/></g>
+          <g class="mn"><circle cx="78" cy="80" r="12"/></g>
+          <g class="mn"><circle cx="182" cy="80" r="12"/></g>
+          <text class="lbl m" x="130" y="58">K₄ = 6 edges</text>
+        </svg>
+        <b>Complete Graph (Kₙ)</b><span>Har vertex har dusre se juda. Undirected edges = <em>n(n−1)/2</em>.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me hot" x1="42" y1="56" x2="98" y2="34"/>
+          <line class="me hot" x1="98" y1="34" x2="158" y2="62"/>
+          <line class="me hot" x1="158" y1="62" x2="216" y2="40"/>
+          <g class="mn hot"><circle cx="42" cy="56" r="13"/><text x="42" y="56">a</text></g>
+          <g class="mn hot"><circle cx="98" cy="34" r="13"/><text x="98" y="34">b</text></g>
+          <g class="mn hot"><circle cx="158" cy="62" r="13"/><text x="158" y="62">c</text></g>
+          <g class="mn hot"><circle cx="216" cy="40" r="13"/><text x="216" y="40">d</text></g>
+        </svg>
+        <b>Path</b><span>Vertices ka sequence jaha consecutive vertices edge se jude ho. (a→b→c→d)</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me hot" x1="130" y1="22" x2="74" y2="78"/>
+          <line class="me hot" x1="74" y1="78" x2="186" y2="78"/>
+          <line class="me hot" x1="186" y1="78" x2="130" y2="22"/>
+          <g class="mn hot"><circle cx="130" cy="22" r="13"/><text x="130" y="22">a</text></g>
+          <g class="mn hot"><circle cx="74" cy="78" r="13"/><text x="74" y="78">b</text></g>
+          <g class="mn hot"><circle cx="186" cy="78" r="13"/><text x="186" y="78">c</text></g>
+        </svg>
+        <b>Cycle</b><span>Aisa path jo same vertex pe wapas aaye (a→b→c→a). Tree me koi cycle nahi hoti.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me" x1="58" y1="34" x2="128" y2="24"/>
+          <line class="me" x1="128" y1="24" x2="198" y2="40"/>
+          <line class="me" x1="58" y1="34" x2="92" y2="80"/>
+          <line class="me" x1="92" y1="80" x2="170" y2="82"/>
+          <line class="me" x1="198" y1="40" x2="170" y2="82"/>
+          <g class="mn"><circle cx="58" cy="34" r="12"/></g>
+          <g class="mn"><circle cx="128" cy="24" r="12"/></g>
+          <g class="mn"><circle cx="198" cy="40" r="12"/></g>
+          <g class="mn"><circle cx="92" cy="80" r="12"/></g>
+          <g class="mn"><circle cx="170" cy="82" r="12"/></g>
+        </svg>
+        <b>Connected Graph</b><span>Har vertex se har dusre tak path ho — ek hi component. Min edges = <em>n−1</em>.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me" x1="130" y1="22" x2="80" y2="58"/>
+          <line class="me" x1="130" y1="22" x2="180" y2="58"/>
+          <line class="me" x1="80" y1="58" x2="52" y2="90"/>
+          <line class="me" x1="80" y1="58" x2="108" y2="90"/>
+          <line class="me" x1="180" y1="58" x2="208" y2="90"/>
+          <g class="mn hot"><circle cx="130" cy="22" r="12"/></g>
+          <g class="mn"><circle cx="80" cy="58" r="11"/></g>
+          <g class="mn"><circle cx="180" cy="58" r="11"/></g>
+          <g class="mn"><circle cx="52" cy="90" r="10"/></g>
+          <g class="mn"><circle cx="108" cy="90" r="10"/></g>
+          <g class="mn"><circle cx="208" cy="90" r="10"/></g>
+        </svg>
+        <b>Tree</b><span>Connected + acyclic graph. Root upar, n nodes → exactly <em>n−1</em> edges.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me" x1="40" y1="34" x2="78" y2="68"/>
+          <line class="me" x1="78" y1="68" x2="116" y2="40"/>
+          <g class="mn"><circle cx="40" cy="34" r="10"/></g>
+          <g class="mn"><circle cx="78" cy="68" r="10"/></g>
+          <g class="mn"><circle cx="116" cy="40" r="10"/></g>
+          <text class="lbl" x="78" y="98">sparse → list</text>
+          <line class="me hot" x1="160" y1="30" x2="210" y2="30"/>
+          <line class="me hot" x1="160" y1="30" x2="160" y2="74"/>
+          <line class="me hot" x1="210" y1="30" x2="210" y2="74"/>
+          <line class="me hot" x1="160" y1="74" x2="210" y2="74"/>
+          <line class="me hot" x1="160" y1="30" x2="210" y2="74"/>
+          <line class="me hot" x1="210" y1="30" x2="160" y2="74"/>
+          <g class="mn"><circle cx="160" cy="30" r="9"/></g>
+          <g class="mn"><circle cx="210" cy="30" r="9"/></g>
+          <g class="mn"><circle cx="160" cy="74" r="9"/></g>
+          <g class="mn"><circle cx="210" cy="74" r="9"/></g>
+          <text class="lbl a" x="185" y="98">dense → matrix</text>
+        </svg>
+        <b>Sparse vs Dense</b><span>Sparse = kam edges (E ≈ V) → list. Dense = bahut edges (E ≈ V²) → matrix.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me" x1="150" y1="38" x2="208" y2="38"/>
+          <g class="mn"><circle cx="208" cy="38" r="11"/></g>
+          <g class="mn hot"><circle cx="150" cy="38" r="13"/><text x="150" y="38">p</text></g>
+          <text class="lbl a" x="180" y="66">pendant · deg 1</text>
+          <g class="mn faint"><circle cx="58" cy="38" r="13"/><text x="58" y="38">i</text></g>
+          <text class="lbl" x="58" y="66">isolated · deg 0</text>
+        </svg>
+        <b>Isolated &amp; Pendant Vertex</b><span><em>Isolated</em> = degree 0 (koi edge nahi). <em>Pendant / leaf</em> = degree 1 (sirf ek edge).</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me" x1="95" y1="28" x2="165" y2="28"/>
+          <line class="me" x1="165" y1="28" x2="165" y2="76"/>
+          <line class="me" x1="165" y1="76" x2="95" y2="76"/>
+          <line class="me" x1="95" y1="76" x2="95" y2="28"/>
+          <g class="mn"><circle cx="95" cy="28" r="12"/></g>
+          <g class="mn"><circle cx="165" cy="28" r="12"/></g>
+          <g class="mn"><circle cx="95" cy="76" r="12"/></g>
+          <g class="mn"><circle cx="165" cy="76" r="12"/></g>
+          <text class="lbl m" x="130" y="98">har vertex deg = 2</text>
+        </svg>
+        <b>Regular Graph</b><span>Har vertex ki degree barabar ho. <em>k-regular</em> = sabki degree k. (Upar 2-regular hai.)</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me" x1="82" y1="26" x2="180" y2="26"/>
+          <line class="me" x1="82" y1="26" x2="180" y2="74"/>
+          <line class="me" x1="82" y1="62" x2="180" y2="26"/>
+          <line class="me" x1="82" y1="62" x2="180" y2="74"/>
+          <g class="mn hot"><circle cx="82" cy="26" r="11"/></g>
+          <g class="mn hot"><circle cx="82" cy="62" r="11"/></g>
+          <g class="mn"><circle cx="180" cy="26" r="11"/></g>
+          <g class="mn"><circle cx="180" cy="74" r="11"/></g>
+          <text class="lbl a" x="82" y="92">Set A</text>
+          <text class="lbl" x="180" y="98">Set B</text>
+        </svg>
+        <b>Bipartite Graph</b><span>Vertices ko <em>2 sets</em> me baant sakein, har edge ek set se dusre me jaaye. Odd-length cycle nahi hoti.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <path class="me" d="M90,52 Q150,18 210,52"/>
+          <path class="me" d="M90,52 Q150,86 210,52"/>
+          <g class="mn"><circle cx="90" cy="52" r="13"/><text x="90" y="52">a</text></g>
+          <g class="mn"><circle cx="210" cy="52" r="13"/><text x="210" y="52">b</text></g>
+          <text class="lbl m" x="150" y="98">2 parallel edges</text>
+        </svg>
+        <b>Multigraph</b><span>Do vertices ke beech <em>ek se zyada (parallel) edges</em> allowed. Simple graph me ye allowed nahi.</span>
+      </div>
+
+      <div class="def">
+        <svg class="mini" viewBox="0 0 260 104">
+          <line class="me" x1="55" y1="44" x2="150" y2="30"/>
+          <line class="me" x1="150" y1="30" x2="120" y2="84"/>
+          <line class="me" x1="55" y1="44" x2="120" y2="84"/>
+          <text class="lbl a" x="98" y="28">7</text>
+          <text class="lbl a" x="148" y="62">3</text>
+          <text class="lbl a" x="78" y="74">5</text>
+          <g class="mn"><circle cx="55" cy="44" r="13"/><text x="55" y="44">a</text></g>
+          <g class="mn"><circle cx="150" cy="30" r="13"/><text x="150" y="30">b</text></g>
+          <g class="mn"><circle cx="120" cy="84" r="13"/><text x="120" y="84">c</text></g>
+        </svg>
+        <b>Weighted Graph</b><span>Har edge ke saath ek <em>weight / cost</em> juda ho (distance, time, price). Adjacency matrix me cell = weight.</span>
+      </div>
+
+    </div>
+    <div class="note"><b>Handshaking Lemma:</b> Undirected graph me sabhi vertices ki degree ka sum = 2 × (edges) → <code style="font-family:var(--mono);color:var(--amber)">Σ deg(v) = 2E</code>. Ye formula seedha MCQ me aata hai.</div>
+
+    <div class="practice">
+      <div class="practice-head">
+        <span class="practice-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Practice — Terminology</span>
+        <span class="practice-count" id="cnt-term"></span>
+      </div>
+      <div id="mcq-term"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPRESENTATION ============ -->
+<section id="representation">
+  <div class="wrap">
+    <span class="eyebrow">Topic 1</span>
+    <h2>Graph Representation</h2>
+    <p class="lead">Neeche wala example graph pure notes me use hoga (BFS/DFS trace bhi isi pe). Vertices: <span class="hl">A B C D E F</span>, undirected.</p>
+
+    <div class="gfig">
+      <div class="panel">
+        <h4>Example Graph</h4>
+        <svg class="graph" viewBox="0 0 400 300" role="img" aria-label="Example undirected graph">
+          <line class="edge" x1="200" y1="42" x2="110" y2="140"/>
+          <line class="edge" x1="200" y1="42" x2="290" y2="140"/>
+          <line class="edge" x1="110" y1="140" x2="60" y2="248"/>
+          <line class="edge" x1="110" y1="140" x2="175" y2="248"/>
+          <line class="edge" x1="290" y1="140" x2="300" y2="248"/>
+          <line class="edge" x1="175" y1="248" x2="300" y2="248"/>
+          <g class="node"><circle cx="200" cy="42" r="22"/><text x="200" y="42">A</text></g>
+          <g class="node"><circle cx="110" cy="140" r="22"/><text x="110" y="140">B</text></g>
+          <g class="node"><circle cx="290" cy="140" r="22"/><text x="290" y="140">C</text></g>
+          <g class="node"><circle cx="60" cy="248" r="22"/><text x="60" y="248">D</text></g>
+          <g class="node"><circle cx="175" cy="248" r="22"/><text x="175" y="248">E</text></g>
+          <g class="node"><circle cx="300" cy="248" r="22"/><text x="300" y="248">F</text></g>
+        </svg>
+        <div style="font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:12px;text-align:center">
+          Edges: A–B, A–C, B–D, B–E, C–F, E–F
+        </div>
+      </div>
+      <div class="panel">
+        <h4>Adjacency List — O(V+E)</h4>
+        <div class="adjlist">
+          <div><span class="v">A</span><span class="arrow">→</span><span class="n">B → C</span></div>
+          <div><span class="v">B</span><span class="arrow">→</span><span class="n">A → D → E</span></div>
+          <div><span class="v">C</span><span class="arrow">→</span><span class="n">A → F</span></div>
+          <div><span class="v">D</span><span class="arrow">→</span><span class="n">B</span></div>
+          <div><span class="v">E</span><span class="arrow">→</span><span class="n">B → F</span></div>
+          <div><span class="v">F</span><span class="arrow">→</span><span class="n">C → E</span></div>
+        </div>
+        <div style="font-size:13px;color:var(--muted);margin-top:14px">Har vertex ke aage uske <span class="hl">neighbours</span> ki list. Sparse graph ke liye best — memory bachti hai.</div>
+      </div>
+    </div>
+
+    <h3>Adjacency Matrix — O(V²)</h3>
+    <p>Size <span class="hl-a">n × n</span>. Agar edge (i,j) hai to cell = <span class="hl">1</span>, warna <span style="color:#46577a">0</span>. Undirected graph me matrix hamesha symmetric (mirror) hoti hai.</p>
+    <table class="mono">
+      <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
+      <tr><td class="head">A</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr>
+      <tr><td class="head">B</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td></tr>
+      <tr><td class="head">C</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td></tr>
+      <tr><td class="head">D</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr>
+      <tr><td class="head">E</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td></tr>
+      <tr><td class="head">F</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td></tr>
+    </table>
+    <div class="note"><b>Yaad rakho:</b> Matrix = O(V²) space (dense graph), List = O(V+E) space (sparse graph). Edge check matrix me O(1), list me O(degree). Ye comparison exam ka favourite hai.</div>
+
+    <h3>Incidence Matrix — V × E</h3>
+    <p>Rows = <span class="hl-a">vertices</span>, columns = <span class="hl-a">edges</span>. Cell = <span class="hl">1</span> agar wo vertex us edge ka endpoint hai. Same example graph ke 6 edges: e1=A–B, e2=A–C, e3=B–D, e4=B–E, e5=C–F, e6=E–F.</p>
+    <table class="mono">
+      <tr><th></th><th>e1</th><th>e2</th><th>e3</th><th>e4</th><th>e5</th><th>e6</th></tr>
+      <tr><td class="head">A</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr>
+      <tr><td class="head">B</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td></tr>
+      <tr><td class="head">C</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td></tr>
+      <tr><td class="head">D</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr>
+      <tr><td class="head">E</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td><td class="zero">0</td><td class="one">1</td></tr>
+      <tr><td class="head">F</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="one">1</td><td class="one">1</td></tr>
+    </table>
+    <div class="note"><b>Property:</b> Undirected incidence matrix me har <span class="hl">column me exactly 2 ones</span> hote hain (har edge ke do endpoints). Adjacency matrix (undirected) me total ones = <span class="hl-a">2E</span>, aur adjacency list me total entries bhi <span class="hl-a">2E</span> hoti hain — har edge dono taraf gina jaata hai.</div>
+
+    <div class="practice">
+      <div class="practice-head">
+        <span class="practice-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Practice — Representation</span>
+        <span class="practice-count" id="cnt-rep"></span>
+      </div>
+      <div id="mcq-rep"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BFS ============ -->
+<section id="bfs">
+  <div class="wrap">
+    <span class="eyebrow">Topic 2</span>
+    <h2>BFS — Breadth First Search (Level-wise)</h2>
+    <p class="lead"><span class="hl">Queue</span> use hoti hai (FIFO). Source se shuru karke ek level pura visit, phir agla level. Isiliye "breadth/level-wise" kehte hain.</p>
+    <p>Source = <span class="hl-a">A</span>. Rule: vertex dequeue karo → visit → uske un-visited neighbours enqueue karo (yaha alphabetical order me).</p>
+
+    <div class="scroll">
+      <table class="trace">
+        <thead><tr><th>Step</th><th>Dequeue</th><th>New Enqueue</th><th>Queue (front→rear)</th><th>Visited Output</th></tr></thead>
+        <tbody>
+          <tr><td>Start</td><td class="q">—</td><td class="vt">A</td><td class="q">[ A ]</td><td class="out">—</td></tr>
+          <tr><td>1</td><td class="vt">A</td><td class="q">B, C</td><td class="q">[ B, C ]</td><td class="out">A</td></tr>
+          <tr><td>2</td><td class="vt">B</td><td class="q">D, E</td><td class="q">[ C, D, E ]</td><td class="out">A B</td></tr>
+          <tr><td>3</td><td class="vt">C</td><td class="q">F</td><td class="q">[ D, E, F ]</td><td class="out">A B C</td></tr>
+          <tr><td>4</td><td class="vt">D</td><td class="q">— (B visited)</td><td class="q">[ E, F ]</td><td class="out">A B C D</td></tr>
+          <tr><td>5</td><td class="vt">E</td><td class="q">— (B,F visited)</td><td class="q">[ F ]</td><td class="out">A B C D E</td></tr>
+          <tr><td>6</td><td class="vt">F</td><td class="q">— (C,E visited)</td><td class="q">[ ] empty</td><td class="out">A B C D E F</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="result-line"><span class="lbl">BFS Traversal Order (from A)</span><span class="val">A → B → C → D → E → F</span></div>
+
+    <h3>Level-wise breakdown</h3>
+    <div class="lvl-tags">
+      <div class="lvl"><b>Level 0:</b> <span class="nodes">A</span></div>
+      <div class="lvl"><b>Level 1:</b> <span class="nodes">B, C</span></div>
+      <div class="lvl"><b>Level 2:</b> <span class="nodes">D, E, F</span></div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h4>BFS Tree — Level-wise Visualization</h4>
+      <svg class="graph" viewBox="0 0 560 350" role="img" aria-label="BFS level-wise traversal tree">
+        <line x1="118" y1="60" x2="540" y2="60" stroke="#1e2b45" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="118" y1="170" x2="540" y2="170" stroke="#1e2b45" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="118" y1="285" x2="540" y2="285" stroke="#1e2b45" stroke-width="1" stroke-dasharray="4 4"/>
+        <text class="lvl-label" x="18" y="60">Level 0</text>
+        <text class="lvl-label" x="18" y="170">Level 1</text>
+        <text class="lvl-label" x="18" y="285">Level 2</text>
+        <line class="tree-edge" x1="320" y1="60" x2="210" y2="170"/>
+        <line class="tree-edge" x1="320" y1="60" x2="420" y2="170"/>
+        <line class="tree-edge" x1="210" y1="170" x2="150" y2="285"/>
+        <line class="tree-edge" x1="210" y1="170" x2="320" y2="285"/>
+        <line class="tree-edge" x1="420" y1="170" x2="450" y2="285"/>
+        <line class="cross-edge" x1="320" y1="285" x2="450" y2="285"/>
+        <g class="node"><circle cx="320" cy="60" r="22"/><text x="320" y="60">A</text></g>
+        <g class="node"><circle cx="210" cy="170" r="22"/><text x="210" y="170">B</text></g>
+        <g class="node"><circle cx="420" cy="170" r="22"/><text x="420" y="170">C</text></g>
+        <g class="node"><circle cx="150" cy="285" r="22"/><text x="150" y="285">D</text></g>
+        <g class="node"><circle cx="320" cy="285" r="22"/><text x="320" y="285">E</text></g>
+        <g class="node"><circle cx="450" cy="285" r="22"/><text x="450" y="285">F</text></g>
+        <g><circle class="ord-bg" cx="342" cy="42" r="11"/><text class="ord" x="342" y="42">1</text></g>
+        <g><circle class="ord-bg" cx="232" cy="152" r="11"/><text class="ord" x="232" y="152">2</text></g>
+        <g><circle class="ord-bg" cx="442" cy="152" r="11"/><text class="ord" x="442" y="152">3</text></g>
+        <g><circle class="ord-bg" cx="172" cy="267" r="11"/><text class="ord" x="172" y="267">4</text></g>
+        <g><circle class="ord-bg" cx="342" cy="267" r="11"/><text class="ord" x="342" y="267">5</text></g>
+        <g><circle class="ord-bg" cx="472" cy="267" r="11"/><text class="ord" x="472" y="267">6</text></g>
+      </svg>
+      <div class="legend">
+        <span><i style="border-top:2.5px solid var(--mint)"></i>BFS tree edge (pehli baar discover hua)</span>
+        <span><i style="border-top:2.5px dashed #5b6f96"></i>cross edge (E–F, tree me nahi)</span>
+        <span><span style="display:inline-block;width:14px;height:14px;border:1.5px solid var(--amber);border-radius:50%;vertical-align:middle;margin-right:4px"></span>visit order (1–6)</span>
+      </div>
+      <div style="font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:12px;text-align:center">
+        Har level ek "wave" hai — A (L0) → B,C (L1) → D,E,F (L2). Number = kis order me visit hua.
+      </div>
+    </div>
+    <div class="note"><b>Key facts:</b> BFS = Queue. Time complexity = <code style="font-family:var(--mono);color:var(--amber)">O(V+E)</code> adjacency list ke saath, par adjacency matrix ke saath <code style="font-family:var(--mono);color:var(--amber)">O(V²)</code>. Unweighted graph me <span class="hl">shortest path</span> deta hai. Level distance = source se minimum edges.</div>
+    <div class="note" style="border-left-color:var(--blue)"><b style="color:var(--blue)">Aur yaad rakho:</b> <span class="hl">visited[]</span> array isliye rakhte hain taaki koi node dobara visit na ho (infinite loop avoid). BFS edges se ek <span class="hl">BFS spanning tree</span> banta hai. Tree pe BFS chalana = <span class="hl">Level-order traversal</span>.</div>
+
+    <div class="practice">
+      <div class="practice-head">
+        <span class="practice-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Practice — BFS</span>
+        <span class="practice-count" id="cnt-bfs"></span>
+      </div>
+      <div id="mcq-bfs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DFS ============ -->
+<section id="dfs">
+  <div class="wrap">
+    <span class="eyebrow">Topic 3</span>
+    <h2>DFS — Depth First Search (Depth-wise)</h2>
+    <p class="lead"><span class="hl">Stack</span> use hoti hai (recursion = system call stack). Ek raaste me jitna deep ja sakte ho jao, phir backtrack. Isiliye "depth-wise".</p>
+    <p>Source = <span class="hl-a">A</span>, recursive. Rule: visit karo → pehla un-visited neighbour pe deep jao (alphabetical) → dead-end pe backtrack.</p>
+
+    <div class="scroll">
+      <table class="trace">
+        <thead><tr><th>Step</th><th>Action</th><th>Visit</th><th>Call Stack (bottom→top)</th><th>Visited Output</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="q">DFS(A) — visit A</td><td class="vt">A</td><td class="q">[ A ]</td><td class="out">A</td></tr>
+          <tr><td>2</td><td class="q">A→ go to B</td><td class="vt">B</td><td class="q">[ A, B ]</td><td class="out">A B</td></tr>
+          <tr><td>3</td><td class="q">B→ go to D</td><td class="vt">D</td><td class="q">[ A, B, D ]</td><td class="out">A B D</td></tr>
+          <tr><td>4</td><td class="q">D dead-end → backtrack to B</td><td class="q">—</td><td class="q">[ A, B ]</td><td class="out">A B D</td></tr>
+          <tr><td>5</td><td class="q">B→ go to E</td><td class="vt">E</td><td class="q">[ A, B, E ]</td><td class="out">A B D E</td></tr>
+          <tr><td>6</td><td class="q">E→ go to F</td><td class="vt">F</td><td class="q">[ A, B, E, F ]</td><td class="out">A B D E F</td></tr>
+          <tr><td>7</td><td class="q">F→ go to C</td><td class="vt">C</td><td class="q">[ A, B, E, F, C ]</td><td class="out">A B D E F C</td></tr>
+          <tr><td>8</td><td class="q">All visited → backtrack all → done</td><td class="q">—</td><td class="q">[ ] empty</td><td class="out">A B D E F C</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="result-line"><span class="lbl">DFS Traversal Order (from A)</span><span class="val">A → B → D → E → F → C</span></div>
+
+    <div class="panel" style="margin-top:18px">
+      <h4>DFS Tree — Depth-wise Visualization</h4>
+      <svg class="graph" viewBox="0 0 520 410" role="img" aria-label="DFS depth-wise traversal tree">
+        <line x1="60" y1="45" x2="500" y2="45" stroke="#1e2b45" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="60" y1="120" x2="500" y2="120" stroke="#1e2b45" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="60" y1="205" x2="500" y2="205" stroke="#1e2b45" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="60" y1="290" x2="500" y2="290" stroke="#1e2b45" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="60" y1="370" x2="500" y2="370" stroke="#1e2b45" stroke-width="1" stroke-dasharray="4 4"/>
+        <text class="lvl-label" x="14" y="45">depth 0</text>
+        <text class="lvl-label" x="14" y="120">depth 1</text>
+        <text class="lvl-label" x="14" y="205">depth 2</text>
+        <text class="lvl-label" x="14" y="290">depth 3</text>
+        <text class="lvl-label" x="14" y="370">depth 4</text>
+        <line class="tree-edge" x1="200" y1="45" x2="200" y2="120"/>
+        <line class="tree-edge" x1="200" y1="120" x2="110" y2="205"/>
+        <line class="tree-edge" x1="200" y1="120" x2="290" y2="205"/>
+        <line class="tree-edge" x1="290" y1="205" x2="290" y2="290"/>
+        <line class="tree-edge" x1="290" y1="290" x2="290" y2="370"/>
+        <line class="cross-edge" x1="218" y1="58" x2="290" y2="350"/>
+        <g class="node"><circle cx="200" cy="45" r="22"/><text x="200" y="45">A</text></g>
+        <g class="node"><circle cx="200" cy="120" r="22"/><text x="200" y="120">B</text></g>
+        <g class="node"><circle cx="110" cy="205" r="22"/><text x="110" y="205">D</text></g>
+        <g class="node"><circle cx="290" cy="205" r="22"/><text x="290" y="205">E</text></g>
+        <g class="node"><circle cx="290" cy="290" r="22"/><text x="290" y="290">F</text></g>
+        <g class="node"><circle cx="290" cy="370" r="22"/><text x="290" y="370">C</text></g>
+        <g><circle class="ord-bg" cx="222" cy="28" r="11"/><text class="ord" x="222" y="28">1</text></g>
+        <g><circle class="ord-bg" cx="222" cy="103" r="11"/><text class="ord" x="222" y="103">2</text></g>
+        <g><circle class="ord-bg" cx="88" cy="188" r="11"/><text class="ord" x="88" y="188">3</text></g>
+        <g><circle class="ord-bg" cx="312" cy="188" r="11"/><text class="ord" x="312" y="188">4</text></g>
+        <g><circle class="ord-bg" cx="312" cy="273" r="11"/><text class="ord" x="312" y="273">5</text></g>
+        <g><circle class="ord-bg" cx="312" cy="353" r="11"/><text class="ord" x="312" y="353">6</text></g>
+      </svg>
+      <div class="legend">
+        <span><i style="border-top:2.5px solid var(--mint)"></i>DFS tree edge (deep jaata hua)</span>
+        <span><i style="border-top:2.5px dashed #5b6f96"></i>back edge (A–C, ancestor tak)</span>
+        <span><span style="display:inline-block;width:14px;height:14px;border:1.5px solid var(--amber);border-radius:50%;vertical-align:middle;margin-right:4px"></span>visit order (1–6)</span>
+      </div>
+      <div style="font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:12px;text-align:center">
+        Neeche-neeche deep jaao: A→B→D (dead-end, backtrack) → E→F→C. Chain jitni lambi, utni "depth".
+      </div>
+    </div>
+
+    <div class="note"><b>Key facts:</b> DFS = Stack / Recursion. Time complexity = <code style="font-family:var(--mono);color:var(--amber)">O(V+E)</code> adjacency list ke saath, adjacency matrix ke saath <code style="font-family:var(--mono);color:var(--amber)">O(V²)</code>. Applications: <span class="hl">cycle detection</span>, <span class="hl">topological sort</span>, connected components, path finding.</div>
+    <div class="note" style="border-left-color:var(--blue)"><b style="color:var(--blue)">Aur yaad rakho:</b> Tree pe DFS chalana = <span class="hl">Preorder traversal</span> (root → children). DFS recursive bhi likh sakte ho aur stack se iterative bhi. BFS shortest path deta hai, DFS nahi.</div>
+
+    <div class="practice">
+      <div class="practice-head">
+        <span class="practice-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Practice — DFS</span>
+        <span class="practice-count" id="cnt-dfs"></span>
+      </div>
+      <div id="mcq-dfs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MIXED ============ -->
+<section id="mixed">
+  <div class="wrap">
+    <span class="eyebrow">Wrap-up</span>
+    <h2>BFS + DFS — Mixed Practice</h2>
+    <p class="lead">Dono traversals ko compare karne wale aur complexity ke common questions — yaha mix karke poochhe jaate hain.</p>
+    <div class="practice">
+      <div class="practice-head">
+        <span class="practice-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Practice — Mixed</span>
+        <span class="practice-count" id="cnt-mix"></span>
+      </div>
+      <div id="mcq-mix"></div>
+    </div>
+  </div>
+</section>
+
+<div class="float-score">Score: <b id="score">0</b> / <span id="total">0</span></div>
+
+<footer>
+  <div class="wrap">
+    <b>DSA — Graphs</b> · Computer Anudeshak 2026 · Paper 2 · Made for <b>Himanshu</b><br>
+    <span style="font-size:13px">Sab kuch revise ho gaya? Download dabao aur offline rakhо. All the best 🎯</span>
+  </div>
+</footer>
+
+<script>
+const MCQS = [
+  {t:"rep", tag:"pyq", q:"Adjacency matrix me kisi graph (n vertices) ka space complexity kya hota hai?",
+   opts:["O(n)","O(n²)","O(n+E)","O(log n)"], ans:1,
+   exp:"Matrix ka size n×n hota hai, isliye space = O(V²) = O(n²), edges kitne bhi ho."},
+  {t:"bfs", tag:"pyq", q:"BFS traversal kis data structure ka use karta hai?",
+   opts:["Stack","Queue","Priority Queue","Tree"], ans:1,
+   exp:"BFS me Queue (FIFO) use hoti hai taaki level-by-level visit ho. Stack DFS me use hoti hai."},
+  {t:"dfs", tag:"pyq", q:"DFS traversal kis data structure pe based hota hai?",
+   opts:["Queue","Heap","Stack / Recursion","Hash Table"], ans:2,
+   exp:"DFS me Stack (ya recursion ka system call stack) use hoti hai — deep jaake backtrack."},
+  {t:"rep", tag:"new", q:"Adjacency list representation ka space complexity kitna hota hai?",
+   opts:["O(V²)","O(V × E)","O(V + E)","O(E²)"], ans:2,
+   exp:"List me har vertex + uske edges store hote hain → O(V+E). Sparse graph ke liye efficient."},
+  {t:"term", tag:"pyq", q:"n vertices wale complete (undirected) graph me total edges kitne honge?",
+   opts:["n−1","n(n−1)","n(n−1)/2","n²"], ans:2,
+   exp:"Complete undirected graph Kₙ me edges = n(n−1)/2. Directed me n(n−1)."},
+  {t:"term", tag:"new", q:"Handshaking lemma ke according undirected graph me sabhi degrees ka sum = ?",
+   opts:["E","2E","E/2","V+E"], ans:1,
+   exp:"Σ deg(v) = 2E, kyunki har edge do vertices ki degree me 1-1 count hoti hai."},
+  {t:"bfs", tag:"pyq", q:"Unweighted graph me do nodes ke beech shortest path nikalne ke liye best?",
+   opts:["DFS","BFS","Dijkstra zaroori","Inorder"], ans:1,
+   exp:"BFS level-wise chalti hai, isliye unweighted graph me shortest path (min edges) guarantee karti hai."},
+  {t:"mix", tag:"pyq", q:"Adjacency list se BFS ya DFS ka time complexity kya hota hai?",
+   opts:["O(V²)","O(V+E)","O(E log V)","O(V × E)"], ans:1,
+   exp:"Dono traversals adjacency list ke saath O(V+E) lete hain — har vertex aur edge ek baar process."},
+  {t:"term", tag:"new", q:"Connected aur acyclic graph ko kya kehte hain?",
+   opts:["Cycle","Tree","Complete graph","Bipartite"], ans:1,
+   exp:"Connected + no cycle = Tree. n nodes ke tree me exactly n−1 edges hote hain."},
+  {t:"term", tag:"pyq", q:"n nodes wale tree me edges ki sankhya kitni hoti hai?",
+   opts:["n","n−1","n+1","2n"], ans:1,
+   exp:"Kisi bhi tree (n nodes) me hamesha n−1 edges hote hain."},
+  {t:"dfs", tag:"new", q:"Topological sorting kis traversal ki madad se ki jaati hai?",
+   opts:["BFS only","DFS","Inorder","Level order"], ans:1,
+   exp:"Topological sort DFS (finish time / stack) se hoti hai. (Kahn's algo BFS-based bhi hota hai, par standard DFS-based answer hai.)"},
+  {t:"term", tag:"pyq", q:"n vertices wale directed simple graph me maximum edges?",
+   opts:["n(n−1)/2","n(n−1)","n²","2n"], ans:1,
+   exp:"Directed simple graph (no self-loop) me max edges = n(n−1). Undirected me n(n−1)/2."},
+  {t:"bfs", tag:"new", q:"Diye gaye graph me A se BFS traversal order kya hoga? (neighbours alphabetical)",
+   opts:["A B C D E F","A C B F E D","A B D E F C","A D B E C F"], ans:0,
+   exp:"BFS level-wise: Level0=A, Level1=B,C, Level2=D,E,F → A B C D E F."},
+  {t:"dfs", tag:"new", q:"Diye gaye graph me A se DFS traversal order kya hoga? (neighbours alphabetical)",
+   opts:["A B C D E F","A B D E F C","A C F E B D","A B D C E F"], ans:1,
+   exp:"DFS depth-wise: A→B→D(backtrack)→E→F→C → A B D E F C."},
+  {t:"rep", tag:"pyq", q:"Undirected graph ki adjacency matrix hamesha kaisi hoti hai?",
+   opts:["Symmetric","Diagonal","Upper triangular","Identity"], ans:0,
+   exp:"Undirected me edge (i,j)=(j,i) hota hai, isliye matrix symmetric (main diagonal ke around mirror)."},
+  {t:"rep", tag:"new", q:"Adjacency matrix me self-loop (vertex se khud tak edge) kaise dikhta hai?",
+   opts:["Row sum = 0","Diagonal element = 1","Column delete","Edge ignore"], ans:1,
+   exp:"Self-loop matrix ke diagonal cell M[i][i] = 1 se represent hota hai."},
+  {t:"rep", tag:"pyq", q:"Sparse graph (bahut kam edges) ke liye konsa representation behtar hai?",
+   opts:["Adjacency Matrix","Adjacency List","Incidence Matrix","Dono same"], ans:1,
+   exp:"Sparse me edges kam, to list O(V+E) memory bachati hai. Matrix O(V²) waste karega."},
+  {t:"rep", tag:"new", q:"Adjacency matrix me kisi vertex ki degree (undirected) kaise nikalte hain?",
+   opts:["Column delete karke","Us row (ya column) ke 1's ka sum","Diagonal element","Total cells/2"], ans:1,
+   exp:"Undirected matrix me vertex ki degree = us row me jitne 1 hain unka sum."},
+  {t:"mix", tag:"pyq", q:"Graph me number of connected components kis se pata chalta hai?",
+   opts:["Sirf sorting","BFS/DFS ko har un-visited node se chalakar","Matrix transpose","Degree count"], ans:1,
+   exp:"Har un-visited node se ek naya BFS/DFS start karte hain; jitni baar start karna pade = utne components."},
+  {t:"mix", tag:"new", q:"BFS aur DFS me main difference kya hai?",
+   opts:["BFS Stack, DFS Queue","BFS level-wise (Queue), DFS depth-wise (Stack)","Dono Queue use karte","Dono shortest path dete"], ans:1,
+   exp:"BFS = level-wise + Queue + shortest path; DFS = depth-wise + Stack/recursion + topo sort/cycle detect."},
+
+  {t:"term", tag:"pyq", q:"Jis vertex ki degree 0 ho use kya kehte hain?",
+   opts:["Pendant vertex","Isolated vertex","Leaf","Root"], ans:1,
+   exp:"Degree 0 = isolated vertex (koi edge nahi). Degree 1 = pendant/leaf vertex."},
+  {t:"term", tag:"new", q:"Aisa graph jisme har vertex ki degree same ho, use kya kehte hain?",
+   opts:["Complete graph","Regular graph","Bipartite graph","Tree"], ans:1,
+   exp:"Sab vertices ki degree barabar → Regular graph. k-regular = har vertex ki degree k."},
+  {t:"term", tag:"new", q:"Bipartite graph wo hota hai jisme:",
+   opts:["Sab vertices aapas me jude","Vertices 2 sets me, edge sirf alag set ke beech","Koi edge nahi","Har vertex pe self-loop"], ans:1,
+   exp:"Bipartite: vertices ko 2 sets me baanto, har edge ek set se dusre me. Odd-length cycle nahi hoti."},
+  {t:"term", tag:"pyq", q:"n vertices ke simple undirected graph me maximum edges (no self-loop, no parallel)?",
+   opts:["n","n−1","n(n−1)/2","n²"], ans:2,
+   exp:"Simple undirected me max edges = n(n−1)/2 — yahi complete graph hai."},
+  {t:"term", tag:"new", q:"Multigraph me kya allowed hota hai?",
+   opts:["Sirf 1 edge per pair","Parallel (multiple) edges","Koi edge nahi","Sirf directed edges"], ans:1,
+   exp:"Multigraph me do vertices ke beech ek se zyada (parallel) edges allowed hote hain."},
+
+  {t:"rep", tag:"pyq", q:"Incidence matrix ka size kya hota hai (V vertices, E edges)?",
+   opts:["V × V","V × E","E × E","V + E"], ans:1,
+   exp:"Incidence matrix = V × E (rows = vertices, columns = edges)."},
+  {t:"rep", tag:"new", q:"Weighted graph ki adjacency matrix ke cell me kya store hota hai?",
+   opts:["Sirf 0/1","Edge ka weight (warna 0 / ∞)","Vertex ka naam","Degree"], ans:1,
+   exp:"Weighted graph me M[i][j] = edge ka weight; edge na ho to 0 ya ∞."},
+  {t:"rep", tag:"pyq", q:"Kisi edge ka existence sabse fast (O(1)) kis representation me check hota hai?",
+   opts:["Adjacency List","Adjacency Matrix","Incidence Matrix","Edge List"], ans:1,
+   exp:"Matrix me M[i][j] seedha dekh lo → O(1). List me O(degree) lagta hai."},
+  {t:"rep", tag:"new", q:"Undirected graph (E edges) ki adjacency matrix me total kitne 1 honge?",
+   opts:["E","2E","E/2","E²"], ans:1,
+   exp:"Har edge do cells (i,j) aur (j,i) me 1 banata hai → total 2E ones."},
+  {t:"rep", tag:"pyq", q:"Undirected graph ki adjacency list me total entries (nodes) kitni hoti hain?",
+   opts:["E","2E","V","V+1"], ans:1,
+   exp:"Har edge dono vertices ki list me aata hai → total 2E entries."},
+
+  {t:"bfs", tag:"pyq", q:"Adjacency matrix use kare to BFS ka time complexity kya hota hai?",
+   opts:["O(V+E)","O(V²)","O(E)","O(log V)"], ans:1,
+   exp:"Matrix me har vertex ke liye poori row (V) scan karni padti hai → O(V²)."},
+  {t:"bfs", tag:"new", q:"BFS traversal se kya structure banta hai?",
+   opts:["Minimum spanning tree","BFS spanning tree","Binary search tree","Heap"], ans:1,
+   exp:"BFS edges use karke BFS spanning tree banata hai (har node ka ek parent)."},
+  {t:"bfs", tag:"pyq", q:"BFS/DFS me 'visited' array kis liye rakhte hain?",
+   opts:["Speed badhane","Node dobara visit na ho / infinite loop avoid","Sorting","Weight store"], ans:1,
+   exp:"Visited array cycle me phasne se bachata hai — har node sirf ek baar process."},
+  {t:"bfs", tag:"new", q:"Tree pe BFS karna kis traversal ke barabar hai?",
+   opts:["Inorder","Preorder","Level-order","Postorder"], ans:2,
+   exp:"BFS level-by-level chalti hai → tree me Level-order traversal ke barabar."},
+
+  {t:"dfs", tag:"pyq", q:"Adjacency matrix use kare to DFS ka time complexity?",
+   opts:["O(V+E)","O(V²)","O(E log V)","O(1)"], ans:1,
+   exp:"Matrix me har vertex ki row (V) scan karni padti hai → O(V²)."},
+  {t:"dfs", tag:"pyq", q:"Tree pe DFS (root → left → right) kis traversal jaisa hai?",
+   opts:["Level-order","Preorder","BFS","Reverse"], ans:1,
+   exp:"DFS pehle deep jaata hai → tree me Preorder (root phir children) jaisa."},
+
+  {t:"mix", tag:"new", q:"Bahut 'wide' graph (har level me kaafi nodes) me zyada memory kaun leta hai?",
+   opts:["DFS","BFS (queue badi ho jaati hai)","Dono same","Koi nahi"], ans:1,
+   exp:"Wide graph me BFS ki queue me ek saath bahut nodes → zyada memory. Deep graph me DFS ka stack bada hota hai."},
+  {t:"mix", tag:"pyq", q:"BFS aur DFS dono har vertex ko kitni baar visit karte hain?",
+   opts:["Do baar","Exactly ek baar","V baar","E baar"], ans:1,
+   exp:"Visited array ki wajah se har vertex exactly ek baar visit → isiliye O(V+E)."},
+  {t:"mix", tag:"new", q:"In dono me se unweighted shortest path sirf kaun guarantee karta hai?",
+   opts:["DFS","BFS","Dono","Koi nahi"], ans:1,
+   exp:"Sirf BFS unweighted shortest path deta hai; DFS deep chala jaata hai isliye nahi."},
+];
+
+const TOPICS = ["term","rep","bfs","dfs","mix"];
+const keys = ['A','B','C','D'];
+let score = 0;
+document.getElementById('total').textContent = MCQS.length;
+
+let gnum = 0; // global question number, top-to-bottom
+TOPICS.forEach(topic => {
+  const box = document.getElementById('mcq-' + topic);
+  const items = MCQS.map((m,i)=>({m,i})).filter(x => x.m.t === topic);
+  document.getElementById('cnt-' + topic).textContent = items.length + ' questions';
+  items.forEach(({m,i}) => {
+    gnum++;
+    const card = document.createElement('div');
+    card.className = 'q';
+    const tagCls = m.tag === 'pyq' ? 'pyq' : 'new';
+    const tagTxt = m.tag === 'pyq' ? 'PYQ' : 'NEW';
+    card.innerHTML = `
+      <span class="q-num">Q${gnum}</span><span class="q-tag ${tagCls}">${tagTxt}</span>
+      <div class="q-text">${m.q}</div>
+      <div class="opts">
+        ${m.opts.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}"><span class="key">${keys[j]}</span><span>${o}</span></button>`).join('')}
+      </div>
+      <div class="explain" id="exp-${i}"><b>Explanation:</b> ${m.exp}</div>`;
+    box.appendChild(card);
+  });
+});
+
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.opt');
+  if(!btn) return;
+  const qi = +btn.dataset.q, oi = +btn.dataset.o;
+  const card = btn.closest('.q');
+  if(card.dataset.done) return;
+  card.dataset.done = "1";
+  const correct = MCQS[qi].ans;
+  card.querySelectorAll('.opt').forEach(o => {
+    o.classList.add('locked');
+    const idx = +o.dataset.o;
+    if(idx === correct) o.classList.add('correct');
+    if(idx === oi && oi !== correct) o.classList.add('wrong');
+  });
+  document.getElementById('exp-'+qi).classList.add('show');
+  if(oi === correct) score++;
+  document.getElementById('score').textContent = score;
+});
+
+function downloadHTML(){
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'DSA_Graphs_Anudeshak_2026.html';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA — Full Revision | Paper 2 #1</title>
+<style>
+  :root{
+    --bg:#0b1020;--bg2:#0f1730;--card:#131c38;--card2:#172346;--line:#26345f;
+    --ink:#e8eefc;--muted:#94a3c7;--cyan:#34d4f1;--gold:#f5c542;--coral:#ff6b6b;
+    --green:#5ee08a;--violet:#a78bfa;
+    --mono:"SFMono-Regular",ui-monospace,"Cascadia Code","Consolas",monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#16224a 0%,var(--bg) 55%);
+    color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--cyan);text-decoration:none}
+  code,.mono{font-family:var(--mono)}
+
+  /* ===== EXAM HIGHLIGHT (marker) ===== */
+  .hl{background:linear-gradient(transparent 52%, rgba(245,197,66,.40) 52%);
+    color:#fff;font-weight:600;padding:0 2px;border-radius:2px}
+  .hl.star{background:linear-gradient(transparent 52%, rgba(167,139,250,.45) 52%)}
+  .hl.star::before{content:"⭐ ";font-size:.85em}
+  td .hl, th .hl{background:linear-gradient(transparent 50%, rgba(245,197,66,.45) 50%)}
+
+  header.hero{padding:34px 20px 26px;max-width:1080px;margin:0 auto}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--gold);
+    text-transform:uppercase;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .eyebrow .pill{background:#2a1d05;border:1px solid #6b4e10;color:var(--gold);padding:3px 9px;border-radius:6px;font-size:11px}
+  .eyebrow .must{background:#3a1010;border-color:#7a2222;color:var(--coral)}
+  h1.title{font-size:clamp(34px,6vw,58px);margin:.18em 0 .12em;line-height:1.02;font-weight:800;letter-spacing:-.02em;
+    background:linear-gradient(92deg,#fff 10%,var(--cyan) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:15px;max-width:700px}.sub b{color:var(--ink)}
+  .legend{margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .chip{width:26px;height:13px;border-radius:3px;display:inline-block}
+  .chip.gold{background:rgba(245,197,66,.40)}
+  .chip.viol{background:rgba(167,139,250,.45)}
+  .marks{margin-top:14px;font-family:var(--mono);font-size:13px;color:var(--green);
+    border:1px dashed #2a4d3a;background:#0d1f16;padding:8px 12px;border-radius:8px;display:inline-block}
+
+  nav.toc{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.86);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{max-width:1080px;margin:0 auto;padding:10px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+  nav.toc a{white-space:nowrap;font-family:var(--mono);font-size:12.5px;color:var(--muted);
+    border:1px solid var(--line);padding:6px 11px;border-radius:20px;transition:.15s}
+  nav.toc a:hover{color:var(--ink);border-color:var(--cyan);background:#10203d}
+
+  main{max-width:1080px;margin:0 auto;padding:8px 20px 90px}
+  section{padding:34px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .sec-num{font-family:var(--mono);font-size:14px;color:var(--cyan);opacity:.8}
+  h2{font-size:clamp(24px,4vw,32px);margin:0;font-weight:800;letter-spacing:-.01em}
+  .lead{color:var(--muted);margin:4px 0 20px;max-width:780px}
+
+  .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+  .grid{display:grid;gap:14px}
+  @media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}}
+  h3{font-size:18px;margin:2px 0 8px;color:var(--ink)}
+  h4{font-size:14px;margin:14px 0 4px;color:var(--gold);font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+  p{margin:8px 0}ul,ol{margin:8px 0;padding-left:20px}li{margin:4px 0}
+  .muted{color:var(--muted)}.kw{color:var(--cyan);font-weight:600}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted);margin:2px 4px 2px 0}
+
+  pre{background:#0a1124;border:1px solid var(--line);border-radius:10px;padding:12px 14px;overflow-x:auto;font-family:var(--mono);font-size:13px;color:#cfe0ff;margin:10px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+  th{background:#101a36;font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--cyan)}
+  td.mono{font-family:var(--mono)}tr:nth-child(even) td{background:#0e1731}
+  .note{border-left:3px solid var(--gold);background:#1a1605;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+  .note.trick{border-color:var(--violet);background:#150f24}
+  .note.warn{border-color:var(--coral);background:#1c0e0e}.note b{color:var(--ink)}
+  svg{max-width:100%;height:auto;display:block}
+  .svgwrap{background:#0a1124;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;text-align:center}
+  figcaption{color:var(--muted);font-size:12px;margin-top:8px;font-family:var(--mono)}
+
+  .quizblock{margin-top:18px}
+  .quizblock .qhead{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--gold);display:flex;align-items:center;gap:8px;margin:6px 0 4px}
+  .quizblock .qhead::before{content:"";width:18px;height:1px;background:var(--gold)}
+  .q{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+  .q .qno{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+  .q .qtext{font-weight:600;margin:5px 0 11px}
+  .opt{display:block;width:100%;text-align:left;background:#0c1530;border:1px solid var(--line);color:var(--ink);
+    padding:10px 13px;border-radius:9px;margin:6px 0;cursor:pointer;font-family:var(--sans);font-size:14px;transition:.12s}
+  .opt:hover{border-color:var(--cyan);background:#10203d}
+  .opt.correct{border-color:var(--green);background:#0e2418;color:#bdf5cf}
+  .opt.wrong{border-color:var(--coral);background:#241010;color:#ffc3c3}
+  .opt:disabled{cursor:default}
+  .expl{display:none;margin-top:9px;border-left:3px solid var(--green);background:#0d1f16;padding:9px 13px;border-radius:0 8px 8px 0;font-size:13.5px;color:#cbe7d4}
+  .expl.show{display:block}.expl b{color:var(--green)}
+
+  #floatScore{position:fixed;right:16px;bottom:16px;z-index:80;background:rgba(15,23,48,.95);
+    border:1px solid var(--cyan);border-radius:14px;padding:10px 14px;font-family:var(--mono);
+    box-shadow:0 8px 30px rgba(0,0,0,.5);display:flex;align-items:center;gap:12px}
+  #floatScore .num{font-size:20px;font-weight:800;color:var(--green)}
+  #floatScore .lbl{font-size:11px;color:var(--muted);line-height:1.3}
+  #floatScore button{background:transparent;border:1px solid var(--line);color:var(--muted);
+    border-radius:7px;padding:5px 8px;font-size:11px;cursor:pointer;font-family:var(--mono)}
+  #floatScore button:hover{border-color:var(--coral);color:var(--coral)}
+  @media(max-width:520px){#floatScore{right:10px;bottom:10px;padding:8px 11px}#floatScore .num{font-size:17px}}
+
+  footer{max-width:1080px;margin:0 auto;padding:30px 20px 70px;color:var(--muted);font-family:var(--mono);font-size:12.5px;text-align:center}
+  .topbtn{display:inline-block;margin-top:8px;color:var(--cyan)}
+  ::selection{background:var(--cyan);color:#04222b}
+</style>
+</head>
+<body id="top">
+
+<header class="hero">
+  <div class="eyebrow">
+    <span class="pill">PAPER 2 · #1</span><span>FULL DSA REVISION</span><span class="pill must">MUST DO</span>
+  </div>
+  <h1 class="title">DSA — Full Revision</h1>
+  <p class="sub">Pura syllabus + har topic ke neeche MCQs. Ab <b>exam me direct aane wale points highlight</b> kar diye hain — sirf marker wali lines bhi padh lo to revision ho jaata hai.</p>
+  <div class="legend">
+    <span><i class="chip gold"></i> Exam me direct aata hai</span>
+    <span><i class="chip viol"></i> ⭐ Most repeated (PYQ favourite)</span>
+  </div>
+  <div class="marks">EXAM MARKS (PYQ Trend) :: Full DSA = ~17 marks &nbsp;|&nbsp; Target = 25 MCQs</div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#bigo">Big-O</a><a href="#arrays">Arrays</a><a href="#linked">Linked Lists</a>
+    <a href="#stackqueue">Stack / Queue</a><a href="#search">Searching</a><a href="#sort">Sorting</a>
+    <a href="#hash">Hashing</a><a href="#trees">Trees</a><a href="#bst">BST</a>
+    <a href="#graphs">Graphs</a><a href="#expr">Expressions</a><a href="#extras">Extras ★</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ BIG O ============ -->
+<section id="bigo">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Time &amp; Space Complexity (Big-O)</h2></div>
+  <p class="lead">Big-O = input <span class="kw">n</span> badhne pe algorithm kitna slow (worst case). <span class="hl">Hamesha fastest growing term lo, constants &amp; lower terms drop</span> → <span class="mono">O(2n²+5n+7) → O(n²)</span>.</p>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 560 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Growth rate curves">
+      <line x1="55" y1="285" x2="535" y2="285" stroke="#26345f" stroke-width="1.5"/>
+      <line x1="55" y1="285" x2="55" y2="25" stroke="#26345f" stroke-width="1.5"/>
+      <text x="295" y="312" fill="#94a3c7" font-size="12" text-anchor="middle" font-family="monospace">input size  n  →</text>
+      <text x="22" y="155" fill="#94a3c7" font-size="12" text-anchor="middle" font-family="monospace" transform="rotate(-90 22 155)">operations →</text>
+      <path d="M55,278 L535,250" fill="none" stroke="#5ee08a" stroke-width="2.5"/>
+      <path d="M55,278 C160,238 320,222 535,210" fill="none" stroke="#34d4f1" stroke-width="2.5"/>
+      <path d="M55,278 L535,90" fill="none" stroke="#f5c542" stroke-width="2.5"/>
+      <path d="M55,278 C150,255 300,190 470,40 L498,30" fill="none" stroke="#ff6b6b" stroke-width="2.5"/>
+      <path d="M55,278 C120,255 200,120 245,35" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-dasharray="5 4"/>
+      <text x="500" y="246" fill="#5ee08a" font-size="12" font-family="monospace">O(1)</text>
+      <text x="500" y="205" fill="#34d4f1" font-size="12" font-family="monospace">O(log n)</text>
+      <text x="500" y="84" fill="#f5c542" font-size="12" font-family="monospace">O(n)</text>
+      <text x="430" y="28" fill="#ff6b6b" font-size="12" font-family="monospace">O(n²)</text>
+      <text x="250" y="30" fill="#a78bfa" font-size="12" font-family="monospace">O(2ⁿ)</text>
+    </svg>
+    <figcaption>Slower curve = better</figcaption>
+  </figure>
+
+  <div class="card">
+    <p><span class="hl star">Order: O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ) &lt; O(n!)</span></p>
+    <table>
+      <tr><th>Notation</th><th>Name</th><th>Example</th></tr>
+      <tr><td class="mono">O(1)</td><td>Constant</td><td>Array index, push/pop</td></tr>
+      <tr><td class="mono">O(log n)</td><td>Logarithmic</td><td>Binary search, balanced BST</td></tr>
+      <tr><td class="mono">O(n)</td><td>Linear</td><td>Linear search, single loop</td></tr>
+      <tr><td class="mono">O(n log n)</td><td>Linearithmic</td><td>Merge, Heap, Quick(avg)</td></tr>
+      <tr><td class="mono">O(n²)</td><td>Quadratic</td><td>Bubble, Selection, Insertion</td></tr>
+      <tr><td class="mono">O(2ⁿ)</td><td>Exponential</td><td>Tower of Hanoi, naive recursion</td></tr>
+    </table>
+    <div class="note"><b>Asymptotic notations:</b> <span class="hl">O = upper/worst · Ω (Omega) = lower/best · Θ (Theta) = tight bound</span>.</div>
+  </div>
+
+  <div class="quizblock" data-quiz="bigo"></div>
+</section>
+
+<!-- ============ ARRAYS ============ -->
+<section id="arrays">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Arrays</h2></div>
+  <p class="lead">Same-type elements, <span class="hl">contiguous memory, fixed size, 0-based index</span>. Random access fast, insert/delete slow (shifting).</p>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 540 130" xmlns="http://www.w3.org/2000/svg" aria-label="Array memory layout">
+      <g font-family="monospace" font-size="13">
+        <rect x="40" y="35" width="70" height="46" fill="#10203d" stroke="#34d4f1"/>
+        <rect x="110" y="35" width="70" height="46" fill="#10203d" stroke="#34d4f1"/>
+        <rect x="180" y="35" width="70" height="46" fill="#10203d" stroke="#34d4f1"/>
+        <rect x="250" y="35" width="70" height="46" fill="#10203d" stroke="#34d4f1"/>
+        <rect x="320" y="35" width="70" height="46" fill="#10203d" stroke="#34d4f1"/>
+        <rect x="390" y="35" width="70" height="46" fill="#10203d" stroke="#34d4f1"/>
+        <text x="75" y="64" fill="#e8eefc" text-anchor="middle">10</text>
+        <text x="145" y="64" fill="#e8eefc" text-anchor="middle">20</text>
+        <text x="215" y="64" fill="#e8eefc" text-anchor="middle">30</text>
+        <text x="285" y="64" fill="#e8eefc" text-anchor="middle">40</text>
+        <text x="355" y="64" fill="#e8eefc" text-anchor="middle">50</text>
+        <text x="425" y="64" fill="#e8eefc" text-anchor="middle">60</text>
+        <text x="75" y="100" fill="#94a3c7" text-anchor="middle">0</text>
+        <text x="145" y="100" fill="#94a3c7" text-anchor="middle">1</text>
+        <text x="215" y="100" fill="#94a3c7" text-anchor="middle">2</text>
+        <text x="285" y="100" fill="#94a3c7" text-anchor="middle">3</text>
+        <text x="355" y="100" fill="#94a3c7" text-anchor="middle">4</text>
+        <text x="425" y="100" fill="#94a3c7" text-anchor="middle">5</text>
+        <text x="40" y="24" fill="#f5c542">Base = 2000, each int = 4 bytes</text>
+      </g>
+    </svg>
+    <figcaption>arr[3] = 2000 + 3×4 = 2012</figcaption>
+  </figure>
+
+  <div class="grid two">
+    <div class="card"><h4>Operations</h4>
+      <table>
+        <tr><th>Op</th><th>Time</th></tr>
+        <tr><td>Access arr[i]</td><td class="mono"><span class="hl">O(1)</span></td></tr>
+        <tr><td>Search (unsorted)</td><td class="mono">O(n)</td></tr>
+        <tr><td>Insert/Delete (middle)</td><td class="mono">O(n)</td></tr>
+        <tr><td>Insert at end</td><td class="mono">O(1)</td></tr>
+      </table>
+    </div>
+    <div class="card"><h4>Key Points</h4>
+      <ul>
+        <li><span class="hl star">1D address: arr[i] = Base + i × size</span></li>
+        <li><span class="hl">Row-major: Base + ((i×cols)+j)×size</span> (C default)</li>
+        <li>Fixed size = limitation → Linked List/Dynamic array.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:22px">2D Arrays (Matrix) — ⭐ address calculation ka pakka question</h3>
+  <p class="muted">2D array memory me 1D hi store hota hai — do tareeke se: <b>Row-major</b> (rows ek ke baad ek, C/C++/Java default) ya <b>Column-major</b> (columns pehle, FORTRAN).</p>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 540 230" xmlns="http://www.w3.org/2000/svg" aria-label="Row major vs column major">
+      <g font-family="monospace" font-size="12">
+        <text x="20" y="20" fill="#f5c542">A[2][3] matrix:</text>
+        <!-- matrix grid -->
+        <g>
+          <rect x="30" y="30" width="44" height="34" fill="#10203d" stroke="#34d4f1"/><text x="52" y="52" fill="#e8eefc" text-anchor="middle">a</text>
+          <rect x="74" y="30" width="44" height="34" fill="#10203d" stroke="#34d4f1"/><text x="96" y="52" fill="#e8eefc" text-anchor="middle">b</text>
+          <rect x="118" y="30" width="44" height="34" fill="#10203d" stroke="#34d4f1"/><text x="140" y="52" fill="#e8eefc" text-anchor="middle">c</text>
+          <rect x="30" y="64" width="44" height="34" fill="#10203d" stroke="#34d4f1"/><text x="52" y="86" fill="#e8eefc" text-anchor="middle">d</text>
+          <rect x="74" y="64" width="44" height="34" fill="#10203d" stroke="#34d4f1"/><text x="96" y="86" fill="#e8eefc" text-anchor="middle">e</text>
+          <rect x="118" y="64" width="44" height="34" fill="#10203d" stroke="#34d4f1"/><text x="140" y="86" fill="#e8eefc" text-anchor="middle">f</text>
+        </g>
+        <text x="180" y="50" fill="#94a3c7">2 rows × 3 cols</text>
+        <!-- row major -->
+        <text x="20" y="135" fill="#5ee08a">Row-major:</text>
+        <g fill="#bdf5cf" text-anchor="middle">
+          <rect x="120" y="120" width="32" height="26" fill="#0e2418" stroke="#5ee08a"/><text x="136" y="138">a</text>
+          <rect x="152" y="120" width="32" height="26" fill="#0e2418" stroke="#5ee08a"/><text x="168" y="138">b</text>
+          <rect x="184" y="120" width="32" height="26" fill="#0e2418" stroke="#5ee08a"/><text x="200" y="138">c</text>
+          <rect x="216" y="120" width="32" height="26" fill="#0e2418" stroke="#5ee08a"/><text x="232" y="138">d</text>
+          <rect x="248" y="120" width="32" height="26" fill="#0e2418" stroke="#5ee08a"/><text x="264" y="138">e</text>
+          <rect x="280" y="120" width="32" height="26" fill="#0e2418" stroke="#5ee08a"/><text x="296" y="138">f</text>
+        </g>
+        <text x="330" y="138" fill="#94a3c7" font-size="11">row 0, fir row 1</text>
+        <!-- col major -->
+        <text x="20" y="185" fill="#a78bfa">Column-major:</text>
+        <g fill="#c9b8ff" text-anchor="middle">
+          <rect x="120" y="170" width="32" height="26" fill="#150f24" stroke="#a78bfa"/><text x="136" y="188">a</text>
+          <rect x="152" y="170" width="32" height="26" fill="#150f24" stroke="#a78bfa"/><text x="168" y="188">d</text>
+          <rect x="184" y="170" width="32" height="26" fill="#150f24" stroke="#a78bfa"/><text x="200" y="188">b</text>
+          <rect x="216" y="170" width="32" height="26" fill="#150f24" stroke="#a78bfa"/><text x="232" y="188">e</text>
+          <rect x="248" y="170" width="32" height="26" fill="#150f24" stroke="#a78bfa"/><text x="264" y="188">c</text>
+          <rect x="280" y="170" width="32" height="26" fill="#150f24" stroke="#a78bfa"/><text x="296" y="188">f</text>
+        </g>
+        <text x="330" y="188" fill="#94a3c7" font-size="11">col 0, col 1, col 2</text>
+      </g>
+    </svg>
+    <figcaption>Same matrix, do alag storage orders</figcaption>
+  </figure>
+
+  <div class="card">
+    <h4>Address formulas (0-based, W = element size, NR/NC = rows/cols)</h4>
+    <table>
+      <tr><th>Storage</th><th>Address of A[i][j]</th></tr>
+      <tr><td>Row-major</td><td class="mono"><span class="hl star">Base + (i × NC + j) × W</span></td></tr>
+      <tr><td>Column-major</td><td class="mono"><span class="hl star">Base + (j × NR + i) × W</span></td></tr>
+    </table>
+    <p class="muted" style="font-size:13px">Agar lower bounds diye ho (A[LR..][LC..]): row-major = Base + [(i−LR)×NC + (j−LC)]×W · column-major = Base + [(j−LC)×NR + (i−LR)]×W.</p>
+    <div class="note"><b>Worked example:</b> A[3][4], Base=1000, W=2 bytes, row-major. A[2][3] ka address?<br>
+    = 1000 + (2×4 + 3)×2 = 1000 + (11)×2 = <span class="hl">1022</span></div>
+    <div class="note trick"><b>Yaad rakh:</b> <span class="hl">Total elements = NR × NC</span> · Row-major me <b>columns (NC)</b> use hota hai, column-major me <b>rows (NR)</b>. · Sparse matrix (zyada 0s) ko <b>3-column triplet (row, col, value)</b> me store karke memory bachate hain.</div>
+  </div>
+
+  <div class="quizblock" data-quiz="arrays"></div>
+</section>
+
+<!-- ============ LINKED LISTS ============ -->
+<section id="linked">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Linked Lists</h2></div>
+  <p class="lead">Nodes scattered, joined by <b>pointers</b>. Node = <span class="mono">[ data | next ]</span>. <span class="hl">Random access nahi, par insert/delete O(1) if pointer known</span>.</p>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 560 90" xmlns="http://www.w3.org/2000/svg" aria-label="Singly linked list">
+      <g font-family="monospace" font-size="13">
+        <text x="10" y="30" fill="#f5c542">HEAD</text>
+        <line x1="10" y1="40" x2="55" y2="48" stroke="#94a3c7"/>
+        <rect x="55" y="35" width="80" height="34" fill="#10203d" stroke="#34d4f1"/>
+        <line x1="110" y1="35" x2="110" y2="69" stroke="#34d4f1"/>
+        <text x="82" y="57" fill="#e8eefc" text-anchor="middle">10</text>
+        <circle cx="122" cy="52" r="3" fill="#5ee08a"/>
+        <path d="M125,52 L175,52" stroke="#5ee08a" marker-end="url(#a)"/>
+        <rect x="180" y="35" width="80" height="34" fill="#10203d" stroke="#34d4f1"/>
+        <line x1="235" y1="35" x2="235" y2="69" stroke="#34d4f1"/>
+        <text x="207" y="57" fill="#e8eefc" text-anchor="middle">20</text>
+        <circle cx="247" cy="52" r="3" fill="#5ee08a"/>
+        <path d="M250,52 L300,52" stroke="#5ee08a" marker-end="url(#a)"/>
+        <rect x="305" y="35" width="80" height="34" fill="#10203d" stroke="#34d4f1"/>
+        <line x1="360" y1="35" x2="360" y2="69" stroke="#34d4f1"/>
+        <text x="332" y="57" fill="#e8eefc" text-anchor="middle">30</text>
+        <text x="372" y="57" fill="#ff6b6b" text-anchor="middle">⏚</text>
+        <text x="395" y="57" fill="#94a3c7">NULL</text>
+        <text x="55" y="22" fill="#94a3c7">data | next</text>
+      </g>
+      <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#5ee08a"/></marker></defs>
+    </svg>
+    <figcaption><span class="hl">Last node ka next = NULL</span></figcaption>
+  </figure>
+
+  <div class="card">
+    <h4>Types</h4>
+    <ul>
+      <li><b>Singly:</b> ek next pointer, one-way.</li>
+      <li><b>Doubly:</b> <span class="hl">[prev | data | next]</span> — dono direction.</li>
+      <li><b>Circular:</b> <span class="hl">last node ka next → head</span>.</li>
+    </ul>
+    <table>
+      <tr><th>Op</th><th>Array</th><th>Linked List</th></tr>
+      <tr><td>Access i-th</td><td class="mono">O(1)</td><td class="mono"><span class="hl">O(n)</span></td></tr>
+      <tr><td>Insert at head</td><td class="mono">O(n)</td><td class="mono"><span class="hl">O(1)</span></td></tr>
+      <tr><td>Delete known node</td><td class="mono">O(n)</td><td class="mono">O(1)</td></tr>
+    </table>
+    <div class="note"><b>Yaad rakh:</b> <span class="hl">LL me random/direct access nahi hota</span> — head se traverse karna padta hai.</div>
+  </div>
+
+  <div class="quizblock" data-quiz="linked"></div>
+</section>
+
+<!-- ============ STACK / QUEUE ============ -->
+<section id="stackqueue">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Stack &amp; Queue</h2></div>
+  <p class="lead">Restricted-access linear structures. <span class="hl star">Stack = LIFO, Queue = FIFO</span>.</p>
+
+  <div class="grid two">
+    <figure class="svgwrap">
+      <svg viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" aria-label="Stack LIFO">
+        <g font-family="monospace" font-size="13">
+          <rect x="70" y="40" width="100" height="34" fill="#241010" stroke="#ff6b6b"/>
+          <text x="120" y="62" fill="#ffc3c3" text-anchor="middle">40 ← TOP</text>
+          <rect x="70" y="74" width="100" height="34" fill="#10203d" stroke="#34d4f1"/><text x="120" y="96" fill="#e8eefc" text-anchor="middle">30</text>
+          <rect x="70" y="108" width="100" height="34" fill="#10203d" stroke="#34d4f1"/><text x="120" y="130" fill="#e8eefc" text-anchor="middle">20</text>
+          <rect x="70" y="142" width="100" height="34" fill="#10203d" stroke="#34d4f1"/><text x="120" y="164" fill="#e8eefc" text-anchor="middle">10</text>
+          <line x1="60" y1="40" x2="60" y2="176" stroke="#94a3c7"/><line x1="180" y1="40" x2="180" y2="176" stroke="#94a3c7"/><line x1="60" y1="176" x2="180" y2="176" stroke="#94a3c7"/>
+          <path d="M195,30 L195,55" stroke="#5ee08a" marker-end="url(#dn)"/><text x="200" y="42" fill="#5ee08a">push/pop</text>
+        </g>
+        <defs><marker id="dn" markerWidth="8" markerHeight="8" refX="3" refY="7" orient="auto"><path d="M0,0 L6,0 L3,7" fill="#5ee08a"/></marker></defs>
+      </svg>
+      <figcaption>STACK — push &amp; pop same end (top)</figcaption>
+    </figure>
+    <figure class="svgwrap">
+      <svg viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg" aria-label="Queue FIFO">
+        <g font-family="monospace" font-size="13">
+          <rect x="40" y="80" width="48" height="40" fill="#10203d" stroke="#34d4f1"/><text x="64" y="105" fill="#e8eefc" text-anchor="middle">10</text>
+          <rect x="88" y="80" width="48" height="40" fill="#10203d" stroke="#34d4f1"/><text x="112" y="105" fill="#e8eefc" text-anchor="middle">20</text>
+          <rect x="136" y="80" width="48" height="40" fill="#10203d" stroke="#34d4f1"/><text x="160" y="105" fill="#e8eefc" text-anchor="middle">30</text>
+          <rect x="184" y="80" width="48" height="40" fill="#10203d" stroke="#34d4f1"/><text x="208" y="105" fill="#e8eefc" text-anchor="middle">40</text>
+          <text x="64" y="70" fill="#ff6b6b" text-anchor="middle">FRONT</text><text x="208" y="70" fill="#5ee08a" text-anchor="middle">REAR</text>
+          <path d="M30,135 L70,135" stroke="#ff6b6b" marker-end="url(#l)"/><text x="35" y="155" fill="#ff6b6b" font-size="11">dequeue</text>
+          <path d="M210,135 L250,135" stroke="#5ee08a" marker-end="url(#l)"/><text x="200" y="155" fill="#5ee08a" font-size="11">enqueue</text>
+        </g>
+        <defs><marker id="l" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#94a3c7"/></marker></defs>
+      </svg>
+      <figcaption>QUEUE — insert rear, delete front</figcaption>
+    </figure>
+  </div>
+
+  <div class="card">
+    <table>
+      <tr><th>Feature</th><th>Stack (LIFO)</th><th>Queue (FIFO)</th></tr>
+      <tr><td>Insert</td><td><span class="hl">push (top)</span></td><td><span class="hl">enqueue (rear)</span></td></tr>
+      <tr><td>Delete</td><td><span class="hl">pop (top)</span></td><td><span class="hl">dequeue (front)</span></td></tr>
+      <tr><td>Pointers</td><td><span class="hl">top</span></td><td><span class="hl">front, rear</span></td></tr>
+    </table>
+    <div class="note"><b>Stack applications:</b> <span class="hl">recursion/function call, infix→postfix, postfix eval, balanced parentheses, browser back, undo</span>.</div>
+    <div class="note trick"><b>Queue variants:</b> <span class="hl">Circular Queue (wrap-around, space waste nahi)</span> · Deque (dono end) · Priority Queue (highest priority first).</div>
+  </div>
+
+  <div class="quizblock" data-quiz="stackqueue"></div>
+</section>
+
+<!-- ============ SEARCHING ============ -->
+<section id="search">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Searching</h2></div>
+  <p class="lead">Linear = anywhere; <span class="hl star">Binary search = sorted array only, divide &amp; conquer</span>.</p>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg" aria-label="Binary search">
+      <g font-family="monospace" font-size="12">
+        <text x="10" y="20" fill="#f5c542">Search 23 in [2 5 8 12 16 23 38 56 72 91]</text>
+        <rect x="20" y="40" width="50" height="40" fill="#10203d" stroke="#26345f"/>
+        <rect x="70" y="40" width="50" height="40" fill="#10203d" stroke="#26345f"/>
+        <rect x="120" y="40" width="50" height="40" fill="#10203d" stroke="#26345f"/>
+        <rect x="170" y="40" width="50" height="40" fill="#10203d" stroke="#26345f"/>
+        <rect x="220" y="40" width="50" height="40" fill="#241a05" stroke="#f5c542" stroke-width="2"/>
+        <rect x="270" y="40" width="50" height="40" fill="#0e2418" stroke="#5ee08a" stroke-width="2"/>
+        <rect x="320" y="40" width="50" height="40" fill="#10203d" stroke="#26345f"/>
+        <rect x="370" y="40" width="50" height="40" fill="#10203d" stroke="#26345f"/>
+        <rect x="420" y="40" width="50" height="40" fill="#10203d" stroke="#26345f"/>
+        <rect x="470" y="40" width="50" height="40" fill="#10203d" stroke="#26345f"/>
+        <g fill="#e8eefc" text-anchor="middle">
+          <text x="45" y="65">2</text><text x="95" y="65">5</text><text x="145" y="65">8</text><text x="195" y="65">12</text>
+          <text x="245" y="65" fill="#f5c542">16</text><text x="295" y="65" fill="#5ee08a">23</text>
+          <text x="345" y="65">38</text><text x="395" y="65">56</text><text x="445" y="65">72</text><text x="495" y="65">91</text>
+        </g>
+        <text x="245" y="100" fill="#f5c542" text-anchor="middle" font-size="11">mid=16 &lt; 23 → go right</text>
+        <text x="295" y="118" fill="#5ee08a" text-anchor="middle" font-size="11">FOUND ✓</text>
+      </g>
+    </svg>
+    <figcaption><span class="hl">mid = (low+high)/2</span></figcaption>
+  </figure>
+
+  <div class="card">
+    <table>
+      <tr><th></th><th>Linear</th><th>Binary</th></tr>
+      <tr><td>Data</td><td>Any (unsorted ok)</td><td><span class="hl">Sorted only</span></td></tr>
+      <tr><td>Best</td><td class="mono">O(1)</td><td class="mono">O(1)</td></tr>
+      <tr><td>Worst/Avg</td><td class="mono"><span class="hl">O(n)</span></td><td class="mono"><span class="hl">O(log n)</span></td></tr>
+    </table>
+    <div class="note warn"><b>Trap:</b> <span class="hl">Binary search ke liye array sorted hona zaroori</span>.</div>
+  </div>
+
+  <div class="quizblock" data-quiz="search"></div>
+</section>
+
+<!-- ============ SORTING ============ -->
+<section id="sort">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Sorting Algorithms</h2></div>
+  <p class="lead">Sabse zyada-poocha topic. <span class="hl">Complexity table + stable/in-place</span> ratta zaroori.</p>
+
+  <div class="card">
+    <h4>Master Complexity Table</h4>
+    <table>
+      <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable?</th></tr>
+      <tr><td>Bubble</td><td class="mono"><span class="hl">O(n)</span></td><td class="mono">O(n²)</td><td class="mono">O(n²)</td><td class="mono">O(1)</td><td>Yes</td></tr>
+      <tr><td>Selection</td><td class="mono">O(n²)</td><td class="mono">O(n²)</td><td class="mono">O(n²)</td><td class="mono">O(1)</td><td><span class="hl">No</span></td></tr>
+      <tr><td>Insertion</td><td class="mono"><span class="hl">O(n)</span></td><td class="mono">O(n²)</td><td class="mono">O(n²)</td><td class="mono">O(1)</td><td>Yes</td></tr>
+      <tr><td>Merge</td><td class="mono">O(n log n)</td><td class="mono">O(n log n)</td><td class="mono"><span class="hl">O(n log n)</span></td><td class="mono"><span class="hl">O(n)</span></td><td>Yes</td></tr>
+      <tr><td>Quick</td><td class="mono">O(n log n)</td><td class="mono">O(n log n)</td><td class="mono"><span class="hl" style="color:#ff6b6b">O(n²)</span></td><td class="mono">O(log n)</td><td>No</td></tr>
+      <tr><td>Heap</td><td class="mono">O(n log n)</td><td class="mono">O(n log n)</td><td class="mono">O(n log n)</td><td class="mono"><span class="hl">O(1)</span></td><td>No</td></tr>
+    </table>
+    <div class="note trick"><b>⭐ PYQ tricks:</b> <span class="hl star">Quick worst = O(n²)</span> (sorted+bad pivot) · <span class="hl">Merge hamesha O(n log n) par O(n) space</span> · <span class="hl">Heap = O(n log n) + O(1) space</span> · Bubble/Insertion best = O(n).</div>
+  </div>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" aria-label="Merge sort">
+      <g font-family="monospace" font-size="12" text-anchor="middle">
+        <rect x="210" y="15" width="140" height="26" fill="#10203d" stroke="#34d4f1"/><text x="280" y="33" fill="#e8eefc">38 27 43 3</text>
+        <line x1="250" y1="41" x2="160" y2="60" stroke="#94a3c7"/><line x1="310" y1="41" x2="400" y2="60" stroke="#94a3c7"/>
+        <rect x="110" y="60" width="100" height="26" fill="#10203d" stroke="#34d4f1"/><text x="160" y="78" fill="#e8eefc">38 27</text>
+        <rect x="350" y="60" width="100" height="26" fill="#10203d" stroke="#34d4f1"/><text x="400" y="78" fill="#e8eefc">43 3</text>
+        <line x1="140" y1="86" x2="110" y2="105" stroke="#94a3c7"/><line x1="180" y1="86" x2="210" y2="105" stroke="#94a3c7"/>
+        <line x1="380" y1="86" x2="350" y2="105" stroke="#94a3c7"/><line x1="420" y1="86" x2="450" y2="105" stroke="#94a3c7"/>
+        <rect x="85" y="105" width="50" height="24" fill="#241a05" stroke="#f5c542"/><text x="110" y="122" fill="#f5c542">38</text>
+        <rect x="185" y="105" width="50" height="24" fill="#241a05" stroke="#f5c542"/><text x="210" y="122" fill="#f5c542">27</text>
+        <rect x="325" y="105" width="50" height="24" fill="#241a05" stroke="#f5c542"/><text x="350" y="122" fill="#f5c542">43</text>
+        <rect x="425" y="105" width="50" height="24" fill="#241a05" stroke="#f5c542"/><text x="450" y="122" fill="#f5c542">3</text>
+        <text x="280" y="150" fill="#5ee08a">↑ DIVIDE&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;MERGE ↓</text>
+        <rect x="200" y="165" width="160" height="26" fill="#0e2418" stroke="#5ee08a"/><text x="280" y="183" fill="#bdf5cf">3 27 38 43</text>
+      </g>
+    </svg>
+    <figcaption>Merge Sort = Divide &amp; Conquer</figcaption>
+  </figure>
+
+  <div class="grid two">
+    <div class="card"><h4>One-line idea</h4>
+      <ul>
+        <li><b>Bubble:</b> adjacent swap, bada "bubble up".</li>
+        <li><b>Selection:</b> min dhoond ke front me.</li>
+        <li><b>Insertion:</b> cards sort — sahi jagah insert.</li>
+        <li><b>Merge:</b> divide → merge (D&amp;C, stable).</li>
+        <li><b>Quick:</b> pivot → partition (D&amp;C, in-place).</li>
+        <li><b>Heap:</b> max-heap, root nikaalte raho.</li>
+      </ul>
+    </div>
+    <div class="card"><h4>Exam facts</h4>
+      <ul>
+        <li><span class="hl">Stable: Bubble, Insertion, Merge</span></li>
+        <li><span class="hl">In-place: Bubble, Selection, Insertion, Heap, Quick</span> (Merge nahi)</li>
+        <li><span class="hl">Avg fastest = Quick Sort</span></li>
+        <li><span class="hl">External (large data) = Merge Sort</span></li>
+        <li>Min swaps = Selection Sort</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="quizblock" data-quiz="sort"></div>
+</section>
+
+<!-- ============ HASHING ============ -->
+<section id="hash">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Hashing</h2></div>
+  <p class="lead">Hash function key → index → <span class="hl star">average O(1) search/insert/delete</span>. <span class="hl">Do keys same index → collision</span>.</p>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 540 180" xmlns="http://www.w3.org/2000/svg" aria-label="Hashing chaining">
+      <g font-family="monospace" font-size="12">
+        <text x="20" y="20" fill="#f5c542">h(key) = key % 10</text>
+        <rect x="60" y="35" width="44" height="28" fill="#10203d" stroke="#34d4f1"/><text x="40" y="54" fill="#94a3c7">[0]</text>
+        <rect x="60" y="63" width="44" height="28" fill="#10203d" stroke="#34d4f1"/><text x="40" y="82" fill="#94a3c7">[1]</text>
+        <rect x="60" y="91" width="44" height="28" fill="#10203d" stroke="#34d4f1"/><text x="40" y="110" fill="#94a3c7">[2]</text>
+        <rect x="60" y="119" width="44" height="28" fill="#10203d" stroke="#34d4f1"/><text x="40" y="138" fill="#94a3c7">[3]</text>
+        <text x="82" y="82" fill="#e8eefc" text-anchor="middle">21</text>
+        <text x="82" y="110" fill="#e8eefc" text-anchor="middle">12</text>
+        <path d="M104,105 L150,105" stroke="#5ee08a" marker-end="url(#h)"/>
+        <rect x="150" y="91" width="44" height="28" fill="#150f24" stroke="#a78bfa"/><text x="172" y="110" fill="#c9b8ff" text-anchor="middle">32</text>
+        <path d="M194,105 L240,105" stroke="#5ee08a" marker-end="url(#h)"/>
+        <rect x="240" y="91" width="44" height="28" fill="#150f24" stroke="#a78bfa"/><text x="262" y="110" fill="#c9b8ff" text-anchor="middle">52</text>
+        <text x="300" y="110" fill="#94a3c7">← chaining (collision)</text>
+        <text x="82" y="138" fill="#e8eefc" text-anchor="middle">43</text>
+      </g>
+      <defs><marker id="h" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#5ee08a"/></marker></defs>
+    </svg>
+    <figcaption>Separate Chaining</figcaption>
+  </figure>
+
+  <div class="card">
+    <h4>Collision resolution</h4>
+    <ul>
+      <li><b><span class="hl">Chaining</span>:</b> har bucket pe linked list.</li>
+      <li><b><span class="hl">Open addressing</span>:</b> <span class="tag">Linear probing</span><span class="tag">Quadratic probing</span><span class="tag">Double hashing</span></li>
+    </ul>
+    <table>
+      <tr><th>Operation</th><th>Average</th><th>Worst</th></tr>
+      <tr><td>Search/Insert/Delete</td><td class="mono"><span class="hl" style="color:#5ee08a">O(1)</span></td><td class="mono" style="color:#ff6b6b">O(n)</td></tr>
+    </table>
+    <div class="note"><b><span class="hl">Load factor α = n/size</span></b> — zyada → zyada collision.</div>
+  </div>
+
+  <div class="quizblock" data-quiz="hash"></div>
+</section>
+
+<!-- ============ TREES ============ -->
+<section id="trees">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Trees &amp; Traversals</h2></div>
+  <p class="lead">Hierarchical, non-linear. <span class="hl">Binary tree = max 2 children per node</span>.</p>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 480 230" xmlns="http://www.w3.org/2000/svg" aria-label="Binary tree">
+      <g font-family="monospace">
+        <line x1="240" y1="45" x2="150" y2="105" stroke="#26345f" stroke-width="2"/>
+        <line x1="240" y1="45" x2="330" y2="105" stroke="#26345f" stroke-width="2"/>
+        <line x1="150" y1="105" x2="100" y2="165" stroke="#26345f" stroke-width="2"/>
+        <line x1="150" y1="105" x2="200" y2="165" stroke="#26345f" stroke-width="2"/>
+        <line x1="330" y1="105" x2="380" y2="165" stroke="#26345f" stroke-width="2"/>
+        <circle cx="240" cy="45" r="22" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="240" y="51" fill="#e8eefc" text-anchor="middle">A</text>
+        <circle cx="150" cy="105" r="22" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="150" y="111" fill="#e8eefc" text-anchor="middle">B</text>
+        <circle cx="330" cy="105" r="22" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="330" y="111" fill="#e8eefc" text-anchor="middle">C</text>
+        <circle cx="100" cy="165" r="22" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="100" y="171" fill="#e8eefc" text-anchor="middle">D</text>
+        <circle cx="200" cy="165" r="22" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="200" y="171" fill="#e8eefc" text-anchor="middle">E</text>
+        <circle cx="380" cy="165" r="22" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="380" y="171" fill="#e8eefc" text-anchor="middle">F</text>
+        <text x="240" y="215" fill="#f5c542" font-size="12" text-anchor="middle">root=A · leaves=D,E,F · height=2</text>
+      </g>
+    </svg>
+    <figcaption>Isi tree pe teen traversal niche</figcaption>
+  </figure>
+
+  <div class="card">
+    <h4>DFS Traversals — ⭐ bahut poocha jaata hai</h4>
+    <table>
+      <tr><th>Traversal</th><th>Order</th><th>Result</th></tr>
+      <tr><td><b>Inorder</b></td><td><span class="hl">Left → Root → Right</span></td><td class="mono">D B E A C F</td></tr>
+      <tr><td><b>Preorder</b></td><td><span class="hl">Root → Left → Right</span></td><td class="mono">A B D E C F</td></tr>
+      <tr><td><b>Postorder</b></td><td><span class="hl">Left → Right → Root</span></td><td class="mono">D E B F C A</td></tr>
+      <tr><td><b>Level order</b></td><td><span class="hl">BFS, level by level (Queue)</span></td><td class="mono">A B C D E F</td></tr>
+    </table>
+    <div class="note trick"><b>Trick:</b> <span class="hl">Pre=root pehle, In=beech, Post=baad. Left hamesha Right se pehle.</span></div>
+    <div class="note"><b>Formulas:</b> <span class="hl star">height h pe max nodes = 2^(h+1)−1</span> · <span class="hl">complete tree me node i ke children = 2i, 2i+1</span> (1-indexed).</div>
+  </div>
+
+  <div class="card">
+    <h4>Tree Terminology — ⭐ definition wala MCQ</h4>
+    <table>
+      <tr><th>Type</th><th>Rule</th></tr>
+      <tr><td>Full / Strict</td><td><span class="hl">Har node ke 0 ya 2 children</span> (1 nahi)</td></tr>
+      <tr><td>Complete</td><td><span class="hl">Last level chhod ke sab full, last left-to-right bhara</span></td></tr>
+      <tr><td>Perfect</td><td>Sab internal nodes ke 2 children + <span class="hl">sab leaves same level</span></td></tr>
+    </table>
+    <p class="muted" style="font-size:13px"><b>Degree</b> = node ke children ki sankhya · <b>Level</b> root=0 · <b>Height</b> = root se leaf tak longest path · <b>n nodes pe edges = n−1</b>.</p>
+  </div>
+
+  <div class="quizblock" data-quiz="trees"></div>
+</section>
+
+<!-- ============ BST ============ -->
+<section id="bst">
+  <div class="sec-head"><span class="sec-num">09</span><h2>Binary Search Tree (BST)</h2></div>
+  <p class="lead"><span class="hl star">Left &lt; Root &lt; Right (har node pe)</span>. Isliye search/insert/delete = O(log n) avg.</p>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" aria-label="BST">
+      <g font-family="monospace">
+        <line x1="240" y1="42" x2="150" y2="102" stroke="#26345f" stroke-width="2"/>
+        <line x1="240" y1="42" x2="330" y2="102" stroke="#26345f" stroke-width="2"/>
+        <line x1="150" y1="102" x2="100" y2="162" stroke="#26345f" stroke-width="2"/>
+        <line x1="150" y1="102" x2="200" y2="162" stroke="#26345f" stroke-width="2"/>
+        <line x1="330" y1="102" x2="380" y2="162" stroke="#26345f" stroke-width="2"/>
+        <circle cx="240" cy="42" r="22" fill="#172346" stroke="#f5c542" stroke-width="2"/><text x="240" y="48" fill="#f5c542" text-anchor="middle">50</text>
+        <circle cx="150" cy="102" r="22" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="150" y="108" fill="#e8eefc" text-anchor="middle">30</text>
+        <circle cx="330" cy="102" r="22" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="330" y="108" fill="#e8eefc" text-anchor="middle">70</text>
+        <circle cx="100" cy="162" r="22" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="100" y="168" fill="#e8eefc" text-anchor="middle">20</text>
+        <circle cx="200" cy="162" r="22" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="200" y="168" fill="#e8eefc" text-anchor="middle">40</text>
+        <circle cx="380" cy="162" r="22" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="380" y="168" fill="#e8eefc" text-anchor="middle">80</text>
+        <text x="115" y="30" fill="#94a3c7" font-size="11">&lt; 50</text><text x="300" y="30" fill="#94a3c7" font-size="11">&gt; 50</text>
+        <text x="240" y="205" fill="#5ee08a" font-size="12" text-anchor="middle">Inorder = SORTED → 20 30 40 50 70 80</text>
+      </g>
+    </svg>
+    <figcaption><span class="hl">BST ka inorder = ascending sorted</span></figcaption>
+  </figure>
+
+  <div class="note trick"><b>★ 2-Traversal Trick (PYQ winner):</b> <span class="hl star">Unique binary tree ke liye 2 traversals chahiye, aur ek Inorder hona zaroori</span>:
+    <ul><li><span class="hl">Inorder + Preorder ✓</span></li><li><span class="hl">Inorder + Postorder ✓</span></li><li><span class="hl">Preorder + Postorder ✗</span></li></ul>
+  </div>
+
+  <div class="card">
+    <table>
+      <tr><th>Operation</th><th>Balanced (avg)</th><th>Skewed (worst)</th></tr>
+      <tr><td>Search/Insert/Delete</td><td class="mono"><span class="hl" style="color:#5ee08a">O(log n)</span></td><td class="mono"><span class="hl" style="color:#ff6b6b">O(n)</span></td></tr>
+    </table>
+    <div class="note warn"><b>Skewed BST</b> (sorted input) = linked list jaisa → O(n). Fix: <span class="hl">self-balancing AVL, Red-Black trees</span>.</div>
+  </div>
+
+  <div class="quizblock" data-quiz="bst"></div>
+</section>
+
+<!-- ============ GRAPHS ============ -->
+<section id="graphs">
+  <div class="sec-head"><span class="sec-num">10</span><h2>Graphs (BFS / DFS)</h2></div>
+  <p class="lead">Vertices (V) + Edges (E). Directed/Undirected, Weighted/Unweighted, Cyclic/Acyclic.</p>
+
+  <div class="grid two">
+    <figure class="svgwrap">
+      <svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" aria-label="Graph">
+        <g font-family="monospace">
+          <line x1="60" y1="50" x2="190" y2="50" stroke="#26345f" stroke-width="2"/>
+          <line x1="60" y1="50" x2="60" y2="150" stroke="#26345f" stroke-width="2"/>
+          <line x1="190" y1="50" x2="190" y2="150" stroke="#26345f" stroke-width="2"/>
+          <line x1="60" y1="50" x2="190" y2="150" stroke="#26345f" stroke-width="2"/>
+          <line x1="60" y1="150" x2="190" y2="150" stroke="#26345f" stroke-width="2"/>
+          <circle cx="60" cy="50" r="20" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="60" y="56" fill="#e8eefc" text-anchor="middle">0</text>
+          <circle cx="190" cy="50" r="20" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="190" y="56" fill="#e8eefc" text-anchor="middle">1</text>
+          <circle cx="60" cy="150" r="20" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="60" y="156" fill="#e8eefc" text-anchor="middle">2</text>
+          <circle cx="190" cy="150" r="20" fill="#172346" stroke="#34d4f1" stroke-width="2"/><text x="190" y="156" fill="#e8eefc" text-anchor="middle">3</text>
+        </g>
+      </svg>
+      <figcaption>Undirected graph (4V, 5E)</figcaption>
+    </figure>
+    <div class="card"><h4>Representations</h4>
+      <ul>
+        <li><b>Adjacency Matrix:</b> <span class="hl">space O(V²)</span>, edge check O(1). Dense.</li>
+        <li><b>Adjacency List:</b> <span class="hl">space O(V+E)</span>. Sparse ke liye best.</li>
+      </ul>
+      <h4>Edge formula</h4>
+      <p><span class="hl star">Undirected complete: V(V−1)/2</span> · Directed: V(V−1).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <table>
+      <tr><th></th><th>BFS</th><th>DFS</th></tr>
+      <tr><td>Data structure</td><td><span class="hl">Queue</span></td><td><span class="hl">Stack/Recursion</span></td></tr>
+      <tr><td>Explores</td><td>Level by level</td><td>Deep first, backtrack</td></tr>
+      <tr><td>Use</td><td><span class="hl">Shortest path (unweighted)</span></td><td>Cycle detect, topo sort</td></tr>
+      <tr><td>Time</td><td class="mono"><span class="hl">O(V+E)</span></td><td class="mono"><span class="hl">O(V+E)</span></td></tr>
+    </table>
+    <div class="note"><b>Shortest path:</b> <span class="hl">Dijkstra (+ve), Bellman-Ford (−ve), Floyd-Warshall (all-pairs)</span>. <b>MST:</b> <span class="hl">Prim's, Kruskal's</span>.</div>
+    <div class="note trick"><b>⭐ Trick:</b> <span class="hl star">BFS = Queue, DFS = Stack</span>.</div>
+  </div>
+
+  <div class="quizblock" data-quiz="graphs"></div>
+</section>
+
+<!-- ============ EXPRESSIONS ============ -->
+<section id="expr">
+  <div class="sec-head"><span class="sec-num">11</span><h2>Expression Notations</h2></div>
+  <p class="lead">Operator position ke hisaab se 3 notations. <span class="hl">Conversion &amp; evaluation me Stack use hota hai</span>.</p>
+
+  <div class="card">
+    <table>
+      <tr><th>Notation</th><th>Operator position</th><th>Example (a+b)</th></tr>
+      <tr><td><b>Infix</b></td><td><span class="hl">Operands ke beech</span></td><td class="mono">a + b</td></tr>
+      <tr><td><b>Prefix</b> (Polish)</td><td><span class="hl">Operands se pehle</span></td><td class="mono">+ a b</td></tr>
+      <tr><td><b>Postfix</b> (Rev. Polish)</td><td><span class="hl">Operands ke baad</span></td><td class="mono">a b +</td></tr>
+    </table>
+  </div>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" aria-label="Notations">
+      <g font-family="monospace" font-size="13">
+        <text x="20" y="35" fill="#f5c542">Infix:</text><text x="110" y="35" fill="#e8eefc">A + B * C</text>
+        <text x="20" y="70" fill="#34d4f1">Postfix:</text><text x="110" y="70" fill="#5ee08a">A B C * +</text>
+        <text x="20" y="105" fill="#a78bfa">Prefix:</text><text x="110" y="105" fill="#c9b8ff">+ A * B C</text>
+        <text x="300" y="70" fill="#94a3c7" font-size="11">(* ki precedence + se zyada)</text>
+      </g>
+    </svg>
+    <figcaption><span class="hl">Precedence: ^ &gt; *,/ &gt; +,−</span></figcaption>
+  </figure>
+
+  <div class="card">
+    <h4>Infix → Postfix (quick steps)</h4>
+    <ol>
+      <li>Operand → output me.</li>
+      <li>Operator → stack top jinki precedence ≥ current, pop; fir current push.</li>
+      <li><span class="mono">(</span> push · <span class="mono">)</span> → <span class="mono">(</span> tak pop.</li>
+      <li>End me stack ke saare pop.</li>
+    </ol>
+    <div class="note"><b>Postfix eval:</b> <span class="hl">operand push; operator pe top 2 pop, apply, push</span>. (Pehla pop = second operand!)</div>
+    <div class="note trick"><span class="hl star">Postfix aur Prefix dono Stack se evaluate hote hain.</span></div>
+  </div>
+
+  <div class="quizblock" data-quiz="expr"></div>
+</section>
+
+<!-- ============ EXTRAS (syllabus-named) ============ -->
+<section id="extras">
+  <div class="sec-head"><span class="sec-num">12</span><h2>Syllabus Extras ★</h2></div>
+  <p class="lead">Ye 4 cheezein <b>official syllabus me directly named</b> hain — ADT, Symbol Table, Greedy &amp; Branch-and-Bound. Mostly definition/example wale 1-mark questions.</p>
+
+  <div class="grid two">
+    <div class="card">
+      <h3>Abstract Data Type (ADT)</h3>
+      <p><span class="hl">Data type jo apne behaviour (operations) se define hota hai, implementation hidden</span>. User ko "kya kaam karta hai" pata hota hai, "kaise" nahi.</p>
+      <ul>
+        <li><b>Examples:</b> List, Stack, Queue ADT hain.</li>
+        <li>Stack ADT = push/pop/peek operations — array ya linked list se implement.</li>
+        <li><span class="hl">Idea: "WHAT" ko "HOW" se alag karna</span> (data hiding/abstraction).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Symbol Table</h3>
+      <p><span class="hl">Key → attributes wali structure, mainly compiler use karta hai</span> identifiers (variable/function names) ko store karne ke liye (type, scope, address).</p>
+      <ul>
+        <li>Operations: insert, search, delete.</li>
+        <li>Implementation: array, linked list, <b>hash table</b> (most common), ya BST.</li>
+        <li><span class="hl">Hashing se average O(1)</span> — isliye Hashing section ise hi serve karta hai.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h3>Greedy Method</h3>
+      <p><span class="hl star">Har step pe locally best (lalchi) choice lo, global optimum ki ummeed me</span> — peeche reconsider nahi karta.</p>
+      <ul>
+        <li><b>Examples:</b> <span class="hl">Dijkstra, Prim's, Kruskal's, Huffman coding, Fractional Knapsack, Activity Selection</span>.</li>
+        <li>Fast, par <b>hamesha optimal nahi</b> (e.g. 0/1 knapsack me fail).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Branch &amp; Bound</h3>
+      <p><span class="hl star">Optimization problems ke liye — solution tree banao (branch), aur bound se aise subtrees prune karo jo best answer beat nahi kar sakte</span>. Brute-force se bachata hai.</p>
+      <ul>
+        <li><b>Examples:</b> <span class="hl">0/1 Knapsack, Travelling Salesman (TSP), Job Assignment</span>.</li>
+        <li>Backtracking ka improved version (pruning ke saath).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note trick"><b>Design techniques ek line me:</b> Divide &amp; Conquer (todo-jodo: Merge/Quick) · Greedy (lalchi best choice) · Branch &amp; Bound (prune karke optimal) · Backtracking (try → fail → wapas).</div>
+
+  <div class="quizblock" data-quiz="extras"></div>
+</section>
+
+</main>
+
+<div id="floatScore">
+  <div><span class="num" id="num">0</span><span style="color:var(--muted)"> / <span id="tot">25</span></span></div>
+  <div class="lbl" id="lbl">0 attempted</div>
+  <button onclick="resetAll()">↻ Reset</button>
+</div>
+
+<footer>
+  DSA Full Revision · Paper 2 #1 · ~17 marks &nbsp;|&nbsp; 🖍️ Marker = exam me direct aata hai · ⭐ = most repeated — All the best Himanshu 💪
+  <br><a class="topbtn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Back to top</a>
+</footer>
+
+<script>
+const QUIZ = {
+ bigo:[
+  {q:"O(2n² + 6n + 100) ki Big-O complexity?",o:["O(n)","O(2n²)","O(n²)","O(n²+n)"],a:2,e:"Constants aur lower-order terms drop. Fastest growing term → O(n²)."}
+ ],
+ arrays:[
+  {q:"arr[5] ka address? (base=1000, element=4 bytes)",o:["1005","1020","1016","1024"],a:1,e:"arr[i]=base+i×size = 1000+5×4 = 1020."},
+  {q:"Row-major A[i][j] ka address formula? (NC=columns, W=size)",o:["Base+(i×NR+j)×W","Base+(i×NC+j)×W","Base+(j×NR+i)×W","Base+(i+j)×W"],a:1,e:"Row-major: Base + (i × NC + j) × W. Columns (NC) use hota hai."},
+  {q:"A[3][4], Base=1000, W=2, row-major. A[2][3] ka address?",o:["1020","1022","1024","1018"],a:1,e:"1000 + (2×4 + 3)×2 = 1000 + 11×2 = 1022."}
+ ],
+ linked:[
+  {q:"Linked list me i-th element access ki complexity?",o:["O(1)","O(log n)","O(n)","O(n²)"],a:2,e:"Random access nahi — head se i nodes traverse → O(n)."}
+ ],
+ stackqueue:[
+  {q:"Stack kis principle pe kaam karta hai?",o:["FIFO","LIFO","Priority","Round robin"],a:1,e:"Stack = Last In First Out."},
+  {q:"Queue me insert aur delete kaha?",o:["Dono front","Insert front, delete rear","Insert rear, delete front","Dono rear"],a:2,e:"FIFO: enqueue rear, dequeue front."},
+  {q:"Circular queue ka advantage over linear queue?",o:["Zyada fast","Memory waste nahi hoti","Sorted rehti","O(1) search"],a:1,e:"Front aage badhne se khaali space ko rear wrap-around karke reuse karti hai."}
+ ],
+ search:[
+  {q:"Binary search ke liye array kaisa hona chahiye?",o:["Unsorted","Sorted","Circular","Doubly linked"],a:1,e:"Binary search mid se divide karta hai — sirf sorted pe sahi chalega."}
+ ],
+ sort:[
+  {q:"Merge Sort ki worst case time complexity?",o:["O(n²)","O(n log n)","O(log n)","O(n)"],a:1,e:"Merge sort hamesha O(n log n), par O(n) extra space."},
+  {q:"Kis algo ka worst O(n²) despite avg O(n log n)?",o:["Merge","Heap","Quick","Counting"],a:2,e:"Quick Sort — bad pivot (already sorted) pe O(n²)."},
+  {q:"Kaunsa sorting STABLE nahi hai?",o:["Bubble","Insertion","Merge","Selection"],a:3,e:"Selection sort unstable. Bubble, Insertion, Merge stable hain."},
+  {q:"Bubble sort ka BEST case (already sorted)?",o:["O(n²)","O(n)","O(log n)","O(1)"],a:1,e:"Optimized bubble already-sorted pe ek pass me ruk jata hai → O(n)."},
+  {q:"In-place sorting ka matlab?",o:["O(n) extra space","O(1) extra space","Recursion use","Stable"],a:1,e:"In-place = O(1) extra space. Merge in-place nahi (O(n))."}
+ ],
+ hash:[
+  {q:"Hashing me average search complexity?",o:["O(n)","O(log n)","O(1)","O(n log n)"],a:2,e:"Good hash function ke saath average O(1), worst O(n)."},
+  {q:"Do keys same index pe map hona kya kehlata hai?",o:["Overflow","Collision","Probing","Rehashing"],a:1,e:"Collision — resolve via chaining ya open addressing."}
+ ],
+ trees:[
+  {q:"Preorder traversal ka order?",o:["Left-Root-Right","Root-Left-Right","Left-Right-Root","Right-Root-Left"],a:1,e:"Preorder = Root → Left → Right."},
+  {q:"Postorder traversal ka order?",o:["Root-Left-Right","Left-Root-Right","Left-Right-Root","Root-Right-Left"],a:2,e:"Postorder me Root last: Left → Right → Root."},
+  {q:"Complete binary tree of height h pe max nodes?",o:["2^h","2^(h+1)−1","h²","2h+1"],a:1,e:"Max nodes = 2^(h+1) − 1 (root height=0)."},
+  {q:"Kis tree me har node ke 0 ya exactly 2 children hote hain?",o:["Complete","Perfect","Full (Strict)","Skewed"],a:2,e:"Full/Strict binary tree: har node ke ya to 0 ya 2 children (1 nahi)."}
+ ],
+ bst:[
+  {q:"BST ka inorder traversal kya deta hai?",o:["Reverse sorted","Random","Sorted (ascending)","Level order"],a:2,e:"BST property se inorder (L-Root-R) ascending sorted deta hai."},
+  {q:"Unique binary tree ke liye 2 traversals me se ek hona zaroori:",o:["Preorder","Postorder","Inorder","Level order"],a:2,e:"Inorder zaroori. Pre+Post se unique tree nahi banta."},
+  {q:"Skewed BST (sorted input) me search worst case?",o:["O(log n)","O(1)","O(n)","O(n log n)"],a:2,e:"Skewed BST = linked list jaisa → O(n). Isliye AVL/Red-Black."}
+ ],
+ graphs:[
+  {q:"BFS traversal ke liye kaunsi data structure?",o:["Stack","Queue","Heap","Tree"],a:1,e:"BFS level-by-level → Queue (FIFO)."},
+  {q:"DFS me kaunsi data structure?",o:["Queue","Stack/Recursion","Priority Queue","Hash table"],a:1,e:"DFS deep jaata hai → Stack ya recursion."},
+  {q:"Undirected complete graph with V vertices me edges?",o:["V²","V(V−1)","V(V−1)/2","V+E"],a:2,e:"C(V,2) = V(V−1)/2 edges."}
+ ],
+ expr:[
+  {q:"Infix 'A + B * C' ka postfix?",o:["A B + C *","A B C * +","+ A * B C","A B C + *"],a:1,e:"* pehle: BC*, fir A ke saath + → A B C * +."},
+  {q:"Postfix expression evaluate karne me kya use hota hai?",o:["Queue","Stack","Linked list","Sorting"],a:1,e:"Stack — operand push, operator pe top 2 pop karke apply."}
+ ],
+ extras:[
+  {q:"Stack jisme push/pop define hain par implementation hidden — ye kya hai?",o:["Primitive type","Abstract Data Type (ADT)","Pointer","Array"],a:1,e:"ADT = behaviour (operations) se defined, implementation hidden. List/Stack/Queue ADT hain."},
+  {q:"Compiler identifiers (variable/function names) store karne ke liye kaunsi structure?",o:["Stack","Symbol table","Queue","Heap"],a:1,e:"Symbol table — key→attributes (type, scope, address). Aksar hash table se O(1)."},
+  {q:"Dijkstra, Prim's, Kruskal's, Huffman kis design technique ke examples hain?",o:["Divide & Conquer","Dynamic Programming","Greedy method","Branch & Bound"],a:2,e:"Sab Greedy — har step pe locally best choice."},
+  {q:"0/1 Knapsack/TSP me solution tree prune karke optimal dhoondhne ki technique?",o:["Greedy","Branch and Bound","Linear search","Hashing"],a:1,e:"Branch and Bound — bound se non-promising subtrees prune karke brute force se bachta hai."}
+ ]
+};
+
+let total = 0, correct = 0, attempted = 0;
+Object.values(QUIZ).forEach(arr=> total += arr.length);
+document.getElementById('tot').textContent = total;
+
+document.querySelectorAll('.quizblock').forEach(block=>{
+  const key = block.dataset.quiz;
+  const arr = QUIZ[key]; if(!arr) return;
+  let html = `<div class="qhead">Quick check · ${arr.length} MCQ${arr.length>1?'s':''}</div>`;
+  arr.forEach((item,i)=>{
+    const opts = item.o.map((o,oi)=>`<button class="opt" data-k="${key}" data-i="${i}" data-o="${oi}">${String.fromCharCode(65+oi)}. ${o}</button>`).join('');
+    html += `<div class="q"><div class="qno">${key.toUpperCase()} · Q${i+1}</div>
+      <div class="qtext">${item.q}</div>${opts}
+      <div class="expl" id="ex-${key}-${i}"><b>Answer: ${String.fromCharCode(65+item.a)}.</b> ${item.e}</div></div>`;
+  });
+  block.innerHTML = html;
+});
+
+const answered = {};
+document.querySelectorAll('.opt').forEach(b=> b.addEventListener('click', pick));
+
+function pick(e){
+  const t=e.currentTarget, key=t.dataset.k, i=+t.dataset.i, oi=+t.dataset.o, id=key+'-'+i;
+  if(answered[id]) return;
+  answered[id]=true;
+  const item=QUIZ[key][i];
+  document.querySelectorAll(`.opt[data-k="${key}"][data-i="${i}"]`).forEach(btn=>{
+    btn.disabled=true;
+    const bo=+btn.dataset.o;
+    if(bo===item.a) btn.classList.add('correct');
+    if(bo===oi && oi!==item.a) btn.classList.add('wrong');
+  });
+  if(oi===item.a) correct++;
+  attempted++;
+  document.getElementById('ex-'+id).classList.add('show');
+  update();
+}
+function update(){
+  document.getElementById('num').textContent=correct;
+  document.getElementById('lbl').textContent=attempted+' attempted';
+}
+document.getElementById('lbl').textContent='0 attempted';
+function resetAll(){
+  for(const k in answered) delete answered[k];
+  correct=0; attempted=0;
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});
+  document.querySelectorAll('.expl').forEach(x=>x.classList.remove('show'));
+  update();
+}
+</script>
+</body>
+</html>

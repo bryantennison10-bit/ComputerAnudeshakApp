@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OOP + Computer Org + Web Tech/Misc | Computer Anudeshak 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e17; --panel:#111827; --panel2:#0d1420; --border:#1f2937;
+    --cyan:#22d3ee; --gold:#fbbf24; --violet:#a78bfa; --text:#e5e7eb; --muted:#8b96a8;
+    --correct:#4ade80; --wrong:#f87171; --pyq:#fb923c;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--text); font-family:'JetBrains Mono',monospace; line-height:1.6; padding-bottom:80px;}
+  .topbar{position:sticky; top:0; z-index:50; background:rgba(10,14,23,0.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;}
+  .topbar h1{font-size:15px; margin:0; color:var(--cyan); font-weight:700;}
+  .topbar .sub{font-size:11px; color:var(--muted);}
+  .dl-btn{background:linear-gradient(135deg,var(--gold),#f59e0b); color:#111; border:none; padding:9px 18px; border-radius:8px; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:12px; cursor:pointer; box-shadow:0 2px 10px rgba(251,191,36,0.3);}
+  .dl-btn:hover{filter:brightness(1.08);}
+  .wrap{max-width:960px; margin:0 auto; padding:24px 18px;}
+  .hero{background:linear-gradient(135deg,#111827,#0d1420); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:26px;}
+  .hero h2{color:var(--gold); margin:0 0 8px; font-size:20px;}
+  .hero p{color:var(--muted); font-size:13px; margin:4px 0;}
+  .weightbar{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
+  .wchip{background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:11.5px; flex:1; min-width:220px;}
+  .wchip b{color:var(--cyan); display:block; font-size:12.5px; margin-bottom:3px;}
+  .wchip .bar{height:6px; background:#1a2332; border-radius:4px; margin-top:6px; overflow:hidden;}
+  .wchip .fill{height:100%; border-radius:4px;}
+  .section{margin:38px 0;}
+  .section-head{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+  .section-head .num{width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; color:#0a0e17;}
+  .section-head h2{font-size:19px; margin:0; color:var(--text);}
+  .section-tag{font-size:10.5px; padding:3px 9px; border-radius:20px; font-weight:700; margin-left:auto;}
+  .tag-high{background:rgba(251,146,60,0.15); color:var(--pyq); border:1px solid rgba(251,146,60,0.4);}
+  .tag-med{background:rgba(167,139,250,0.15); color:var(--violet); border:1px solid rgba(167,139,250,0.4);}
+  .topic{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:16px 0;}
+  .topic h3{color:var(--cyan); font-size:15.5px; margin:0 0 10px; display:flex; align-items:center; gap:8px;}
+  .topic h3 .dot{width:8px; height:8px; border-radius:50%; background:var(--cyan);}
+  .topic p, .topic li{font-size:13px; color:#d1d5db;}
+  .topic ul{margin:8px 0; padding-left:20px;}
+  .def{background:rgba(34,211,238,0.06); border-left:3px solid var(--cyan); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:13px;}
+  .def b{color:var(--cyan);}
+  table.cmp{width:100%; border-collapse:collapse; margin:12px 0; font-size:12.5px;}
+  table.cmp th{background:#1a2332; color:var(--gold); padding:8px 10px; text-align:left; border:1px solid var(--border);}
+  table.cmp td{padding:8px 10px; border:1px solid var(--border); color:#d1d5db;}
+  .svg-box{background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:14px; margin:14px 0; text-align:center;}
+  .svg-box svg{max-width:100%; height:auto;}
+  .mcq-block{margin-top:18px;}
+  .mcq{background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin:12px 0;}
+  .mcq .q{font-size:13px; color:#f1f5f9; margin:0 0 10px; font-weight:600;}
+  .qtag{font-size:9.5px; padding:2px 7px; border-radius:10px; margin-left:6px; font-weight:700; vertical-align:middle;}
+  .qtag.pyq{background:rgba(251,146,60,0.18); color:var(--pyq); border:1px solid rgba(251,146,60,0.4);}
+  .qtag.np{background:rgba(74,222,128,0.15); color:var(--correct); border:1px solid rgba(74,222,128,0.4);}
+  .options{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .opt{background:#0f1621; border:1px solid var(--border); color:#d1d5db; padding:9px 12px; border-radius:8px; font-family:'JetBrains Mono',monospace; font-size:12px; text-align:left; cursor:pointer; transition:0.15s;}
+  .opt:hover:not(:disabled){border-color:var(--cyan); color:var(--cyan);}
+  .opt:disabled{cursor:default;}
+  .opt.correct{background:rgba(74,222,128,0.15); border-color:var(--correct); color:var(--correct); font-weight:700;}
+  .opt.wrong{background:rgba(248,113,113,0.15); border-color:var(--wrong); color:var(--wrong); font-weight:700;}
+  .explain{display:none; margin-top:10px; font-size:12px; color:var(--muted); background:#0a0e17; padding:9px 12px; border-radius:8px; border-left:3px solid var(--gold);}
+  .explain.show{display:block;}
+  .tracker{position:fixed; bottom:18px; right:18px; background:linear-gradient(135deg,#111827,#0d1420); border:1px solid var(--cyan); border-radius:12px; padding:12px 18px; z-index:60; box-shadow:0 4px 20px rgba(0,0,0,0.5); font-size:12px; text-align:center; min-width:110px;}
+  .tracker .score{font-size:22px; font-weight:800; color:var(--gold);}
+  .tracker .lbl{color:var(--muted); font-size:10px; margin-top:2px;}
+  @media(max-width:600px){ .options{grid-template-columns:1fr;} .topbar h1{font-size:13px;} }
+  @media print{ .topbar, .tracker{display:none;} body{background:#fff; color:#000;} .topic,.mcq,.hero,.wchip,.svg-box{border-color:#ccc; background:#fafafa;} }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <h1>OOP + Computer Org + Web Tech/Misc</h1>
+    <div class="sub">Computer Anudeshak 2026 · Paper-II Study Deck · 41 MCQs · Re-verified</div>
+  </div>
+  <button class="dl-btn" onclick="window.print()">⬇ Download PDF</button>
+</div>
+
+<div class="wrap">
+
+<div class="hero">
+  <h2>Aaj ka Target — 3 High-Yield Topics</h2>
+  <p>Yeh deck teen bade Paper-II blocks cover karta hai jo RSSB Computer Anudeshak 2026 ke official syllabus mein confirm ho chuke hain (Programming Fundamentals → OOPs section, Computer Organization, aur Web Tech/Misc). Har topic ke saath definitions, diagrams aur practice MCQs (PYQ + new-pattern) diye gaye hain.</p>
+  <p>Negative marking 1/3 hai — isliye concept clear karo, phir MCQ attempt karo. Score tracker neeche-right corner mein live update hoga.</p>
+  <p style="color:var(--correct);">✔ Saare 30 original MCQs manually re-verify kiye gaye hain (Q1–Q30) — sab correct paaye gaye, koi galti nahi mili. Section 4 mein Senior Computer Instructor 2022 (13/06/2022, Booklet 119B) paper se 11 additional verified PYQs add ki gayi hain.</p>
+  <div class="weightbar">
+    <div class="wchip"><b>1. OOP (Objects, Inheritance, Polymorphism, Encapsulation)</b>Weightage: High — syllabus mein explicitly named block, almost every year 4-6 questions.
+      <div class="bar"><div class="fill" style="width:85%; background:var(--pyq);"></div></div>
+    </div>
+    <div class="wchip"><b>2. Computer Organization (Deeper)</b>Weightage: High — DMA/Bus/Addressing Modes frequently repeat across Basic + Senior papers.
+      <div class="bar"><div class="fill" style="width:80%; background:var(--pyq);"></div></div>
+    </div>
+    <div class="wchip"><b>3. Web Tech + Misc (HTML/CSS/JS, Cloud, SDLC, Pedagogy, Number System)</b>Weightage: Medium — spread across multiple small questions, high recall-speed value.
+      <div class="bar"><div class="fill" style="width:60%; background:var(--violet);"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SECTION 1: OOP ================= -->
+<div class="section">
+  <div class="section-head">
+    <div class="num" style="background:var(--cyan);">1</div>
+    <h2>Object Oriented Programming (OOP)</h2>
+    <span class="section-tag tag-high">High Weightage</span>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot"></span>1.1 Objects &amp; Classes</h3>
+    <div class="def"><b>Class</b> = ek blueprint/template hoti hai jisse objects banaye jaate hain — ismein data (attributes/instance variables) aur behaviour (methods) define hote hain. <b>Object</b> = class ka runtime instance hai, jiski apni memory allocation hoti hai.</div>
+    <ul>
+      <li><b>Instance variable</b> — har object ka apna copy hota hai (state)</li>
+      <li><b>Method</b> — object ka behaviour define karta hai</li>
+      <li><b>Constructor</b> — special method jo object creation ke time automatically call hota hai, class ke naam jaisa hota hai, return type nahi hota</li>
+      <li><b>this keyword</b> — current object ko refer karta hai (Java/C++ dono mein)</li>
+      <li><b>Object creation</b> — <code>new</code> keyword se heap memory mein object banta hai (Java)</li>
+    </ul>
+    <div class="svg-box">
+      <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="65" width="150" height="60" rx="8" fill="#111827" stroke="#22d3ee" stroke-width="2"/>
+        <text x="95" y="90" fill="#22d3ee" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">Class: Car</text>
+        <text x="95" y="108" fill="#9ca3af" font-size="10" text-anchor="middle" font-family="JetBrains Mono">(Blueprint)</text>
+        <line x1="170" y1="95" x2="260" y2="45" stroke="#fbbf24" stroke-width="1.5"/>
+        <line x1="170" y1="95" x2="260" y2="95" stroke="#fbbf24" stroke-width="1.5"/>
+        <line x1="170" y1="95" x2="260" y2="145" stroke="#fbbf24" stroke-width="1.5"/>
+        <rect x="260" y="20" width="150" height="50" rx="8" fill="#0d1420" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="335" y="50" fill="#a78bfa" font-size="11" text-anchor="middle" font-family="JetBrains Mono">obj1: Honda</text>
+        <rect x="260" y="70" width="150" height="50" rx="8" fill="#0d1420" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="335" y="100" fill="#a78bfa" font-size="11" text-anchor="middle" font-family="JetBrains Mono">obj2: Maruti</text>
+        <rect x="260" y="120" width="150" height="50" rx="8" fill="#0d1420" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="335" y="150" fill="#a78bfa" font-size="11" text-anchor="middle" font-family="JetBrains Mono">obj3: Tata</text>
+        <text x="470" y="45" fill="#4ade80" font-size="10" font-family="JetBrains Mono">Each object has its</text>
+        <text x="470" y="60" fill="#4ade80" font-size="10" font-family="JetBrains Mono">own state (color,</text>
+        <text x="470" y="75" fill="#4ade80" font-size="10" font-family="JetBrains Mono">speed) but shares</text>
+        <text x="470" y="90" fill="#4ade80" font-size="10" font-family="JetBrains Mono">same method set</text>
+        <text x="470" y="105" fill="#4ade80" font-size="10" font-family="JetBrains Mono">(start(), stop())</text>
+      </svg>
+    </div>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q1. Ek class ka runtime instance kya kehlata hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Method</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) Object</button>
+          <button class="opt" onclick="ans(this,false)">C) Constructor</button>
+          <button class="opt" onclick="ans(this,false)">D) Interface</button>
+        </div>
+        <div class="explain">Object = class ka instance jo actual memory allocate karta hai.</div>
+      </div>
+      <div class="mcq"><p class="q">Q2. Constructor ke baare mein kaunsa statement galat hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Class ke naam jaisa hota hai</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) Return type hota hai (void)</button>
+          <button class="opt" onclick="ans(this,false)">C) Object creation par automatically call hota hai</button>
+          <button class="opt" onclick="ans(this,false)">D) Overload ho sakta hai</button>
+        </div>
+        <div class="explain">Constructor ka koi return type nahi hota — 'void' bhi nahi likhte.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot"></span>1.2 Inheritance</h3>
+    <div class="def"><b>Inheritance</b> = ek class (child/derived) doosri class (parent/base) ke properties aur methods ko reuse karti hai — code reusability aur IS-A relationship establish hota hai.</div>
+    <table class="cmp">
+      <tr><th>Type</th><th>Description</th></tr>
+      <tr><td>Single</td><td>Ek child, ek parent</td></tr>
+      <tr><td>Multilevel</td><td>Chain: A → B → C</td></tr>
+      <tr><td>Hierarchical</td><td>Ek parent, multiple children</td></tr>
+      <tr><td>Multiple</td><td>Ek child, multiple parents (Java classes mein NOT allowed, sirf interfaces se)</td></tr>
+      <tr><td>Hybrid</td><td>Do ya zyada types ka combination</td></tr>
+    </table>
+    <div class="svg-box">
+      <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">
+        <text x="80" y="20" fill="#fbbf24" font-size="11" font-weight="700" font-family="JetBrains Mono">Multilevel</text>
+        <rect x="30" y="30" width="100" height="30" rx="6" fill="#111827" stroke="#22d3ee"/><text x="80" y="50" fill="#22d3ee" font-size="9" text-anchor="middle" font-family="JetBrains Mono">A</text>
+        <line x1="80" y1="60" x2="80" y2="80" stroke="#8b96a8"/>
+        <rect x="30" y="80" width="100" height="30" rx="6" fill="#111827" stroke="#22d3ee"/><text x="80" y="100" fill="#22d3ee" font-size="9" text-anchor="middle" font-family="JetBrains Mono">B</text>
+        <line x1="80" y1="110" x2="80" y2="130" stroke="#8b96a8"/>
+        <rect x="30" y="130" width="100" height="30" rx="6" fill="#111827" stroke="#22d3ee"/><text x="80" y="150" fill="#22d3ee" font-size="9" text-anchor="middle" font-family="JetBrains Mono">C</text>
+
+        <text x="290" y="20" fill="#fbbf24" font-size="11" font-weight="700" font-family="JetBrains Mono">Hierarchical</text>
+        <rect x="240" y="30" width="100" height="30" rx="6" fill="#111827" stroke="#a78bfa"/><text x="290" y="50" fill="#a78bfa" font-size="9" text-anchor="middle" font-family="JetBrains Mono">Parent</text>
+        <line x1="290" y1="60" x2="220" y2="90" stroke="#8b96a8"/>
+        <line x1="290" y1="60" x2="290" y2="90" stroke="#8b96a8"/>
+        <line x1="290" y1="60" x2="360" y2="90" stroke="#8b96a8"/>
+        <rect x="180" y="90" width="80" height="30" rx="6" fill="#111827" stroke="#a78bfa"/><text x="220" y="110" fill="#a78bfa" font-size="8.5" text-anchor="middle" font-family="JetBrains Mono">Child1</text>
+        <rect x="250" y="90" width="80" height="30" rx="6" fill="#111827" stroke="#a78bfa"/><text x="290" y="110" fill="#a78bfa" font-size="8.5" text-anchor="middle" font-family="JetBrains Mono">Child2</text>
+        <rect x="320" y="90" width="80" height="30" rx="6" fill="#111827" stroke="#a78bfa"/><text x="360" y="110" fill="#a78bfa" font-size="8.5" text-anchor="middle" font-family="JetBrains Mono">Child3</text>
+
+        <text x="520" y="20" fill="#fbbf24" font-size="11" font-weight="700" font-family="JetBrains Mono">Multiple (via Interface)</text>
+        <rect x="440" y="30" width="80" height="30" rx="6" fill="#111827" stroke="#4ade80"/><text x="480" y="50" fill="#4ade80" font-size="8.5" text-anchor="middle" font-family="JetBrains Mono">Iface A</text>
+        <rect x="530" y="30" width="80" height="30" rx="6" fill="#111827" stroke="#4ade80"/><text x="570" y="50" fill="#4ade80" font-size="8.5" text-anchor="middle" font-family="JetBrains Mono">Iface B</text>
+        <line x1="480" y1="60" x2="525" y2="90" stroke="#8b96a8"/>
+        <line x1="570" y1="60" x2="525" y2="90" stroke="#8b96a8"/>
+        <rect x="475" y="90" width="100" height="30" rx="6" fill="#111827" stroke="#4ade80"/><text x="525" y="110" fill="#4ade80" font-size="9" text-anchor="middle" font-family="JetBrains Mono">Class C</text>
+      </svg>
+    </div>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q3. Java mein ek class doosri multiple classes se directly (via 'extends') inherit kar sakti hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Haan, hamesha</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) Nahi, sirf single class extend hoti hai (multiple interfaces implement ho sakti hain)</button>
+          <button class="opt" onclick="ans(this,false)">C) Sirf abstract classes ke liye possible hai</button>
+          <button class="opt" onclick="ans(this,false)">D) Sirf static classes mein</button>
+        </div>
+        <div class="explain">Java diamond problem avoid karne ke liye multiple class inheritance disallow karta hai; interfaces se ambiguity nahi hoti.</div>
+      </div>
+      <div class="mcq"><p class="q">Q4. A → B → C jaisi chain inheritance ko kya kehte hain?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Hierarchical</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) Multilevel</button>
+          <button class="opt" onclick="ans(this,false)">C) Hybrid</button>
+          <button class="opt" onclick="ans(this,false)">D) Single</button>
+        </div>
+        <div class="explain">Chain-based inheritance (grandparent → parent → child) multilevel kehlati hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot"></span>1.3 Polymorphism</h3>
+    <div class="def"><b>Polymorphism</b> = "many forms" — ek hi function/method different tareeke se behave karta hai depending on object ya arguments.</div>
+    <table class="cmp">
+      <tr><th>Compile-time (Static)</th><th>Run-time (Dynamic)</th></tr>
+      <tr><td>Method/Function Overloading</td><td>Method Overriding</td></tr>
+      <tr><td>Same method name, different parameters</td><td>Same signature, subclass redefines parent's method</td></tr>
+      <tr><td>Bind hota hai compile time par</td><td>Bind hota hai run time par (via virtual functions/dynamic dispatch)</td></tr>
+    </table>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q5. Method Overriding kis type ka polymorphism hai?<span class="qtag pyq">PYQ-pattern</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Compile-time</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) Run-time</button>
+          <button class="opt" onclick="ans(this,false)">C) Static binding</button>
+          <button class="opt" onclick="ans(this,false)">D) None of these</button>
+        </div>
+        <div class="explain">Overriding runtime decide karta hai kaunsa method call hoga (dynamic method dispatch) — isliye run-time polymorphism.</div>
+      </div>
+      <div class="mcq"><p class="q">Q6. Function Overloading mein kya same rehta hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Function name</button>
+          <button class="opt" onclick="ans(this,false)">B) Parameter list</button>
+          <button class="opt" onclick="ans(this,false)">C) Return type sirf</button>
+          <button class="opt" onclick="ans(this,false)">D) Access modifier</button>
+        </div>
+        <div class="explain">Function/method name same rehta hai, parameters (number/type) different hote hain.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot"></span>1.4 Encapsulation</h3>
+    <div class="def"><b>Encapsulation</b> = data (variables) aur methods ko ek single unit (class) mein bundle karna, aur data ko direct access se hide karna (data hiding) — access private/protected members se getters-setters ke through hota hai.</div>
+    <ul>
+      <li><b>Access modifiers:</b> private (sirf class ke andar), protected (class + subclass), public (kahin se bhi)</li>
+      <li>Encapsulation ka main benefit: <b>data hiding + security + controlled access</b></li>
+      <li>Abstraction vs Encapsulation: Abstraction "kya" dikhana hai decide karta hai (implementation hide), Encapsulation "kaise" bundle/protect karna hai decide karta hai</li>
+    </ul>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q7. Encapsulation ka primary purpose kya hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Multiple inheritance allow karna</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) Data ko bundle karke usse hide/protect karna</button>
+          <button class="opt" onclick="ans(this,false)">C) Objects create karna</button>
+          <button class="opt" onclick="ans(this,false)">D) Memory allocate karna</button>
+        </div>
+        <div class="explain">Encapsulation = data + methods ek unit mein wrap karna aur direct external access restrict karna.</div>
+      </div>
+      <div class="mcq"><p class="q">Q8. Kaunsa access modifier sirf same class ke andar accessible hota hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Private</button>
+          <button class="opt" onclick="ans(this,false)">B) Public</button>
+          <button class="opt" onclick="ans(this,false)">C) Protected</button>
+          <button class="opt" onclick="ans(this,false)">D) Default</button>
+        </div>
+        <div class="explain">Private members sirf apni class ke andar accessible hote hain, subclass ya bahar se nahi.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SECTION 2: COMPUTER ORG (DEEPER) ================= -->
+<div class="section">
+  <div class="section-head">
+    <div class="num" style="background:var(--gold);">2</div>
+    <h2>Computer Organization — Deeper</h2>
+    <span class="section-tag tag-high">High Weightage</span>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--gold);"></span>2.1 DMA (Direct Memory Access)</h3>
+    <div class="def"><b>DMA</b> = ek technique jisse I/O devices CPU ko involve kiye bina directly Main Memory ke saath data transfer kar sakte hain — isse CPU overhead kam hota hai aur transfer fast hota hai. <b>DMA Controller (DMAC)</b> yeh transfer manage karta hai.</div>
+    <ul>
+      <li><b>Cycle Stealing:</b> DMA controller CPU se bus cycles "chura" leta hai, ek time par ek word transfer karta hai</li>
+      <li><b>Burst Mode:</b> DMA controller poora block transfer karta hai continuously, tab tak CPU bus release nahi karta</li>
+      <li><b>Steps:</b> CPU DMA ko address+count deta hai → DMA memory se directly transfer karta hai → completion par CPU ko interrupt bhejta hai</li>
+    </ul>
+    <div class="svg-box">
+      <svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="50" width="110" height="50" rx="8" fill="#111827" stroke="#22d3ee" stroke-width="1.5"/><text x="75" y="80" fill="#22d3ee" font-size="11" text-anchor="middle" font-family="JetBrains Mono">CPU</text>
+        <rect x="245" y="50" width="110" height="50" rx="8" fill="#111827" stroke="#fbbf24" stroke-width="1.5"/><text x="300" y="75" fill="#fbbf24" font-size="10" text-anchor="middle" font-family="JetBrains Mono">DMA</text><text x="300" y="90" fill="#fbbf24" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Controller</text>
+        <rect x="470" y="10" width="110" height="50" rx="8" fill="#111827" stroke="#a78bfa" stroke-width="1.5"/><text x="525" y="40" fill="#a78bfa" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Memory</text>
+        <rect x="470" y="90" width="110" height="50" rx="8" fill="#111827" stroke="#4ade80" stroke-width="1.5"/><text x="525" y="120" fill="#4ade80" font-size="10" text-anchor="middle" font-family="JetBrains Mono">I/O Device</text>
+        <line x1="130" y1="75" x2="245" y2="75" stroke="#8b96a8" stroke-width="1.5" marker-end="url(#arr1)"/>
+        <text x="175" y="68" fill="#8b96a8" font-size="8" font-family="JetBrains Mono">setup/interrupt</text>
+        <line x1="355" y1="65" x2="470" y2="40" stroke="#4ade80" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr2)"/>
+        <line x1="355" y1="85" x2="470" y2="110" stroke="#4ade80" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arr2)"/>
+        <text x="380" y="30" fill="#4ade80" font-size="9" font-family="JetBrains Mono">direct data path</text>
+        <text x="380" y="140" fill="#4ade80" font-size="9" font-family="JetBrains Mono">(bypasses CPU)</text>
+        <defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8b96a8"/></marker>
+        <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4ade80"/></marker></defs>
+      </svg>
+    </div>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q9. DMA transfer ke completion par DMA controller CPU ko kya bhejta hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Reset signal</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) Interrupt</button>
+          <button class="opt" onclick="ans(this,false)">C) Clock pulse</button>
+          <button class="opt" onclick="ans(this,false)">D) Address bus request</button>
+        </div>
+        <div class="explain">Transfer complete hone par DMAC interrupt signal deta hai taaki CPU ko pata chale.</div>
+      </div>
+      <div class="mcq"><p class="q">Q10. Jab DMA controller ek time par ek word transfer karke bus cycle 'churata' hai, use kya kehte hain?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Cycle Stealing</button>
+          <button class="opt" onclick="ans(this,false)">B) Burst Mode</button>
+          <button class="opt" onclick="ans(this,false)">C) Interleaving</button>
+          <button class="opt" onclick="ans(this,false)">D) Polling</button>
+        </div>
+        <div class="explain">Cycle Stealing = ek-ek word transfer, CPU ko occasionally bus milta hai; Burst Mode mein poora block ek saath transfer hota hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--gold);"></span>2.2 Cache Coherence</h3>
+    <div class="def"><b>Cache Coherence</b> = multiprocessor systems mein ye ensure karna ki har processor ke cache mein shared data ka consistent (same) value dikhe — jab ek processor data update kare to doosre processors ke cache mein bhi correctly reflect ho.</div>
+    <ul>
+      <li><b>Problem:</b> Multiple caches same memory location ka copy rakhte hain — ek update se stale (purana) data doosri jagah reh sakta hai</li>
+      <li><b>Solution protocols:</b> MESI (Modified, Exclusive, Shared, Invalid) — sabse common protocol</li>
+      <li>Approaches: <b>Snooping</b> (bus watch karke) aur <b>Directory-based</b> protocol</li>
+    </ul>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q11. Cache Coherence problem kis type ke systems mein hota hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Single processor system</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) Multiprocessor system (shared memory)</button>
+          <button class="opt" onclick="ans(this,false)">C) Standalone embedded system</button>
+          <button class="opt" onclick="ans(this,false)">D) Secondary storage only</button>
+        </div>
+        <div class="explain">Multiple processors apne apne local caches rakhte hain — inconsistency multiprocessor environment mein hoti hai.</div>
+      </div>
+      <div class="mcq"><p class="q">Q12. MESI protocol mein 'M' ka matlab kya hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Modified</button>
+          <button class="opt" onclick="ans(this,false)">B) Master</button>
+          <button class="opt" onclick="ans(this,false)">C) Multi-cast</button>
+          <button class="opt" onclick="ans(this,false)">D) Memory-mapped</button>
+        </div>
+        <div class="explain">MESI = Modified, Exclusive, Shared, Invalid — cache line ki chaar possible states.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--gold);"></span>2.3 Micro-operations</h3>
+    <div class="def"><b>Micro-operation</b> = ek elementary operation jo ek clock pulse mein registers par perform hoti hai — instruction execution in chhoti operations ka sequence hota hai.</div>
+    <table class="cmp">
+      <tr><th>Type</th><th>Example</th></tr>
+      <tr><td>Register Transfer</td><td>R1 ← R2</td></tr>
+      <tr><td>Arithmetic Micro-op</td><td>R3 ← R1 + R2, Increment, Decrement</td></tr>
+      <tr><td>Logic Micro-op</td><td>AND, OR, XOR, Complement (bitwise)</td></tr>
+      <tr><td>Shift Micro-op</td><td>Logical Shift, Arithmetic Shift, Circular Shift</td></tr>
+    </table>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q13. R1 ← R1 + 1 jaisa micro-operation kis category mein aata hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Arithmetic Micro-operation</button>
+          <button class="opt" onclick="ans(this,false)">B) Logic Micro-operation</button>
+          <button class="opt" onclick="ans(this,false)">C) Shift Micro-operation</button>
+          <button class="opt" onclick="ans(this,false)">D) Register Transfer only</button>
+        </div>
+        <div class="explain">Increment ek arithmetic micro-operation hai (addition-based).</div>
+      </div>
+      <div class="mcq"><p class="q">Q14. Bitwise AND/OR/XOR operations kis micro-operation category mein aate hain?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Arithmetic</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) Logic</button>
+          <button class="opt" onclick="ans(this,false)">C) Shift</button>
+          <button class="opt" onclick="ans(this,false)">D) Transfer</button>
+        </div>
+        <div class="explain">Bitwise operations logic micro-operations kehlate hain.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--gold);"></span>2.4 Addressing Modes</h3>
+    <div class="def"><b>Addressing Mode</b> = CPU instruction mein operand ka address kis tarah specify kiya jaata hai, uska tareeka.</div>
+    <table class="cmp">
+      <tr><th>Mode</th><th>Description</th></tr>
+      <tr><td>Immediate</td><td>Operand khud instruction mein hota hai (e.g. MOV R1, #5)</td></tr>
+      <tr><td>Direct</td><td>Instruction mein operand ka actual memory address hota hai</td></tr>
+      <tr><td>Indirect</td><td>Instruction mein us address ka address hota hai jahan operand hai</td></tr>
+      <tr><td>Register</td><td>Operand ek register mein hota hai</td></tr>
+      <tr><td>Register Indirect</td><td>Register mein operand ka memory address hota hai</td></tr>
+      <tr><td>Indexed</td><td>Base address + Index register value</td></tr>
+      <tr><td>Relative</td><td>Program Counter (PC) + offset</td></tr>
+    </table>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q15. Jab operand instruction ke andar hi directly diya ho (e.g. #5), yeh kaunsa addressing mode hai?<span class="qtag pyq">PYQ-pattern</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Immediate Addressing</button>
+          <button class="opt" onclick="ans(this,false)">B) Direct Addressing</button>
+          <button class="opt" onclick="ans(this,false)">C) Indirect Addressing</button>
+          <button class="opt" onclick="ans(this,false)">D) Indexed Addressing</button>
+        </div>
+        <div class="explain">Immediate mode mein operand value khud instruction mein embed rehti hai.</div>
+      </div>
+      <div class="mcq"><p class="q">Q16. Register mein memory address store ho, aur us address par actual operand ho — yeh kya kehlata hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Register Addressing</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) Register Indirect Addressing</button>
+          <button class="opt" onclick="ans(this,false)">C) Immediate Addressing</button>
+          <button class="opt" onclick="ans(this,false)">D) Relative Addressing</button>
+        </div>
+        <div class="explain">Register Indirect: register operand ka address hold karta hai, direct value nahi.</div>
+      </div>
+      <div class="mcq"><p class="q">Q17. Relative Addressing mode kis register ka use karta hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Program Counter (PC)</button>
+          <button class="opt" onclick="ans(this,false)">B) Accumulator</button>
+          <button class="opt" onclick="ans(this,false)">C) Stack Pointer</button>
+          <button class="opt" onclick="ans(this,false)">D) Instruction Register</button>
+        </div>
+        <div class="explain">Relative addressing = PC + offset, mostly branch instructions mein use hota hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--gold);"></span>2.5 Bus Organization</h3>
+    <div class="def"><b>Bus</b> = ek set of parallel wires/lines jo CPU, Memory aur I/O ke beech communication ke liye common path provide karta hai.</div>
+    <ul>
+      <li><b>Address Bus:</b> Unidirectional — CPU se memory/IO ko address bhejta hai</li>
+      <li><b>Data Bus:</b> Bidirectional — actual data transfer hota hai</li>
+      <li><b>Control Bus:</b> Control signals (Read, Write, Interrupt, Clock) carry karta hai</li>
+      <li><b>Single Bus system:</b> ek hi bus sab kuch connect karti hai (simple, but slower — bottleneck)</li>
+      <li><b>Multiple Bus system:</b> alag-alag buses parallel operations allow karti hain (fast, complex)</li>
+    </ul>
+    <div class="svg-box">
+      <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="100" height="40" rx="6" fill="#111827" stroke="#22d3ee"/><text x="70" y="44" fill="#22d3ee" font-size="10" text-anchor="middle" font-family="JetBrains Mono">CPU</text>
+        <rect x="250" y="20" width="100" height="40" rx="6" fill="#111827" stroke="#fbbf24"/><text x="300" y="44" fill="#fbbf24" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Memory</text>
+        <rect x="480" y="20" width="100" height="40" rx="6" fill="#111827" stroke="#a78bfa"/><text x="530" y="44" fill="#a78bfa" font-size="10" text-anchor="middle" font-family="JetBrains Mono">I/O</text>
+        <line x1="20" y1="90" x2="580" y2="90" stroke="#4ade80" stroke-width="3"/>
+        <text x="290" y="85" fill="#4ade80" font-size="10" font-family="JetBrains Mono" text-anchor="middle">Address Bus (unidirectional)</text>
+        <line x1="20" y1="115" x2="580" y2="115" stroke="#f87171" stroke-width="3"/>
+        <text x="290" y="110" fill="#f87171" font-size="10" font-family="JetBrains Mono" text-anchor="middle">Data Bus (bidirectional)</text>
+        <line x1="20" y1="140" x2="580" y2="140" stroke="#22d3ee" stroke-width="3"/>
+        <text x="290" y="135" fill="#22d3ee" font-size="10" font-family="JetBrains Mono" text-anchor="middle">Control Bus</text>
+        <line x1="70" y1="60" x2="70" y2="140" stroke="#555" stroke-width="1" stroke-dasharray="2,2"/>
+        <line x1="300" y1="60" x2="300" y2="140" stroke="#555" stroke-width="1" stroke-dasharray="2,2"/>
+        <line x1="530" y1="60" x2="530" y2="140" stroke="#555" stroke-width="1" stroke-dasharray="2,2"/>
+      </svg>
+    </div>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q18. Address Bus ki nature kaisi hoti hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Unidirectional</button>
+          <button class="opt" onclick="ans(this,false)">B) Bidirectional</button>
+          <button class="opt" onclick="ans(this,false)">C) Multi-directional</button>
+          <button class="opt" onclick="ans(this,false)">D) Isme koi direction nahi hoti</button>
+        </div>
+        <div class="explain">Address hamesha CPU se memory/IO ki taraf jaata hai — isliye unidirectional.</div>
+      </div>
+      <div class="mcq"><p class="q">Q19. Interrupt aur Read/Write signals kaunsi bus carry karti hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Address Bus</button>
+          <button class="opt" onclick="ans(this,false)">B) Data Bus</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">C) Control Bus</button>
+          <button class="opt" onclick="ans(this,false)">D) System Bus (sirf)</button>
+        </div>
+        <div class="explain">Control Bus signals jaise Read, Write, Interrupt, Clock carry karti hai.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SECTION 3: WEB TECH + MISC ================= -->
+<div class="section">
+  <div class="section-head">
+    <div class="num" style="background:var(--violet); color:#0a0e17;">3</div>
+    <h2>Web Tech + Misc (Quick Recall)</h2>
+    <span class="section-tag tag-med">Medium Weightage</span>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--violet);"></span>3.1 HTML / CSS / JS Basics</h3>
+    <ul>
+      <li><b>HTML:</b> structure define karta hai — tags: &lt;div&gt;, &lt;span&gt;, &lt;table&gt;, &lt;form&gt;. Semantic tags: &lt;header&gt;, &lt;footer&gt;, &lt;article&gt;, &lt;section&gt;</li>
+      <li><b>CSS Selectors:</b> Class (.name), ID (#name), Element (p), Descendant, Pseudo-class (:hover)</li>
+      <li><b>CSS Box Model:</b> Content → Padding → Border → Margin</li>
+      <li><b>JavaScript:</b> client-side scripting; DOM manipulation; <code>var/let/const</code>; event handling (onclick, onchange)</li>
+      <li><b>Position property:</b> static (default), relative, absolute, fixed, sticky</li>
+    </ul>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q20. CSS Box Model mein sabse bahar kaunsa layer hota hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Content</button>
+          <button class="opt" onclick="ans(this,false)">B) Padding</button>
+          <button class="opt" onclick="ans(this,false)">C) Border</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">D) Margin</button>
+        </div>
+        <div class="explain">Order: Content → Padding → Border → Margin (bahar se andar dekhein toh reverse).</div>
+      </div>
+      <div class="mcq"><p class="q">Q21. JavaScript primarily kis side par execute hoti hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Client-side (browser)</button>
+          <button class="opt" onclick="ans(this,false)">B) Sirf Server-side</button>
+          <button class="opt" onclick="ans(this,false)">C) Database-side</button>
+          <button class="opt" onclick="ans(this,false)">D) Hardware-level</button>
+        </div>
+        <div class="explain">JavaScript traditionally browser (client-side) mein chalti hai; Node.js se server-side bhi possible hai, lekin default/primary use client-side hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--violet);"></span>3.2 IoT / Cloud (IaaS / PaaS / SaaS)</h3>
+    <div class="def"><b>IoT (Internet of Things):</b> physical devices jo sensors, software se equipped hoke internet ke through data exchange karte hain (smart devices).</div>
+    <table class="cmp">
+      <tr><th>Model</th><th>Kya Provide Karta Hai</th><th>Example</th></tr>
+      <tr><td><b>IaaS</b> (Infrastructure as a Service)</td><td>Virtual servers, storage, networking</td><td>AWS EC2, Google Compute Engine</td></tr>
+      <tr><td><b>PaaS</b> (Platform as a Service)</td><td>Development platform (runtime, DB, tools)</td><td>Google App Engine, Heroku</td></tr>
+      <tr><td><b>SaaS</b> (Software as a Service)</td><td>Ready-to-use software application</td><td>Gmail, Google Docs, Office 365</td></tr>
+    </table>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q22. Gmail jaisa ready-to-use software application kis cloud model ka example hai?<span class="qtag pyq">PYQ-pattern</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) IaaS</button>
+          <button class="opt" onclick="ans(this,false)">B) PaaS</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">C) SaaS</button>
+          <button class="opt" onclick="ans(this,false)">D) DaaS</button>
+        </div>
+        <div class="explain">SaaS = end-user ke liye ready application, install/manage karne ki zaroorat nahi.</div>
+      </div>
+      <div class="mcq"><p class="q">Q23. Jo cloud model developer ko sirf platform/tools deta hai (infrastructure manage khud provider karta hai), woh hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) IaaS</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) PaaS</button>
+          <button class="opt" onclick="ans(this,false)">C) SaaS</button>
+          <button class="opt" onclick="ans(this,false)">D) Hybrid Cloud</button>
+        </div>
+        <div class="explain">PaaS mein developer sirf application build/deploy karta hai, underlying infra provider handle karta hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--violet);"></span>3.3 SDLC Phases</h3>
+    <div class="def"><b>SDLC (Software Development Life Cycle):</b> software banane ka structured process, jisme defined phases hote hain.</div>
+    <ul>
+      <li>1. <b>Requirement Analysis</b> — client ki needs samjhna</li>
+      <li>2. <b>Design</b> — system architecture, DB design</li>
+      <li>3. <b>Implementation/Coding</b> — actual code likhna</li>
+      <li>4. <b>Testing</b> — bugs find/fix karna</li>
+      <li>5. <b>Deployment</b> — production mein release</li>
+      <li>6. <b>Maintenance</b> — post-release support/updates</li>
+    </ul>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q24. SDLC ka pehla phase kaunsa hota hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Requirement Analysis</button>
+          <button class="opt" onclick="ans(this,false)">B) Design</button>
+          <button class="opt" onclick="ans(this,false)">C) Testing</button>
+          <button class="opt" onclick="ans(this,false)">D) Deployment</button>
+        </div>
+        <div class="explain">Sabse pehle requirement gathering/analysis hoti hai, tabhi design possible hai.</div>
+      </div>
+      <div class="mcq"><p class="q">Q25. Release ke baad software mein bug fixes/updates dena kis phase mein aata hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Testing</button>
+          <button class="opt" onclick="ans(this,false)">B) Deployment</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">C) Maintenance</button>
+          <button class="opt" onclick="ans(this,false)">D) Design</button>
+        </div>
+        <div class="explain">Maintenance = deployment ke baad ka continuous support/fix phase.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--violet);"></span>3.4 Pedagogy (Quick Recall)</h3>
+    <ul>
+      <li><b>Bybee 5E Model:</b> Engage → Explore → Explain → Elaborate → Evaluate</li>
+      <li><b>Piaget's Stages:</b> Sensorimotor (0-2) → Preoperational (2-7, egocentric thinking) → Concrete Operational (7-11) → Formal Operational (11+)</li>
+      <li><b>Teaching Aids:</b> Audio-visual aids learning ko effective banate hain — retention improve karte hain</li>
+    </ul>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q26. Bybee 5E model ka sabse pehla step kaunsa hai?<span class="qtag pyq">PYQ-pattern</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Engage</button>
+          <button class="opt" onclick="ans(this,false)">B) Explore</button>
+          <button class="opt" onclick="ans(this,false)">C) Explain</button>
+          <button class="opt" onclick="ans(this,false)">D) Evaluate</button>
+        </div>
+        <div class="explain">5E sequence: Engage → Explore → Explain → Elaborate → Evaluate.</div>
+      </div>
+      <div class="mcq"><p class="q">Q27. Piaget ke anusaar 'egocentric thinking' kis stage ki characteristic hai?<span class="qtag pyq">PYQ-pattern</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Sensorimotor</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) Preoperational</button>
+          <button class="opt" onclick="ans(this,false)">C) Concrete Operational</button>
+          <button class="opt" onclick="ans(this,false)">D) Formal Operational</button>
+        </div>
+        <div class="explain">Preoperational stage (2-7 saal) mein bachche egocentric thinking dikhate hain.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--violet);"></span>3.5 Number System Revision</h3>
+    <ul>
+      <li><b>Bases:</b> Binary (2), Octal (8), Decimal (10), Hexadecimal (16)</li>
+      <li><b>1's Complement:</b> Binary number ke sabhi bits ko invert (0→1, 1→0) karna</li>
+      <li><b>2's Complement:</b> 1's complement + 1 (negative numbers represent karne ke liye use hota hai)</li>
+      <li><b>Binary to Decimal:</b> har bit ko 2^position se multiply karke sum karo</li>
+      <li><b>BCD (Binary Coded Decimal):</b> har decimal digit ko 4-bit binary mein represent karna</li>
+    </ul>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q28. Binary number (1011)₂ ka decimal equivalent kya hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) 9</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) 11</button>
+          <button class="opt" onclick="ans(this,false)">C) 13</button>
+          <button class="opt" onclick="ans(this,false)">D) 10</button>
+        </div>
+        <div class="explain">1011 = 1×8 + 0×4 + 1×2 + 1×1 = 8+0+2+1 = 11.</div>
+      </div>
+      <div class="mcq"><p class="q">Q29. 2's Complement kaise nikaalte hain?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Sirf bits invert karke</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) 1's complement lekar usmein 1 add karke</button>
+          <button class="opt" onclick="ans(this,false)">C) Number ko 2 se multiply karke</button>
+          <button class="opt" onclick="ans(this,false)">D) MSB ko drop karke</button>
+        </div>
+        <div class="explain">2's complement = 1's complement + 1 — negative numbers ke representation mein use hota hai.</div>
+      </div>
+      <div class="mcq"><p class="q">Q30. Hexadecimal number system ka base kya hota hai?<span class="qtag np">New</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) 8</button>
+          <button class="opt" onclick="ans(this,false)">B) 10</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">C) 16</button>
+          <button class="opt" onclick="ans(this,false)">D) 2</button>
+        </div>
+        <div class="explain">Hexadecimal base 16 hota hai — 0-9 aur A-F digits use hote hain.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SECTION 4: VERIFIED PYQ BONUS ================= -->
+<div class="section">
+  <div class="section-head">
+    <div class="num" style="background:var(--pyq); color:#0a0e17;">4</div>
+    <h2>Verified PYQ Practice</h2>
+    <span class="section-tag tag-high">Senior Computer Instructor 2022 · 13/06/2022 · Booklet 119B</span>
+  </div>
+  <p style="font-size:12.5px; color:var(--muted); margin:4px 0 16px;">In sab questions ko directly attached PYQ paper se cross-check kiya gaya hai — same topics (OOP, Number System, Web Tech, SDLC) ko cover karte hain jo upar padhe. Answers officially calculate/verify kiye gaye hain, candidate ke pen-markings par trust nahi kiya gaya.</p>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--pyq);"></span>4.1 OOP — Verified PYQs</h3>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q31. Interfaces ke context mein sahi statement chuniye — (i) Java multiple inheritance support nahi karta, lekin interfaces se achieve ho sakta hai (ii) Jab tak implementing class abstract na ho, interface ke saare methods class mein define karne padte hain (iii) Multiple interfaces implement karne ke liye unhe comma (,) se separate karte hain<span class="qtag pyq">PYQ</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Only (i)</button>
+          <button class="opt" onclick="ans(this,false)">B) (i) and (ii)</button>
+          <button class="opt" onclick="ans(this,false)">C) (ii) and (iii)</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">D) (i), (ii) and (iii)</button>
+        </div>
+        <div class="explain">Teeno statements sahi hain — isliye (D). Yeh interfaces ka poora concept ek saath test karta hai.</div>
+      </div>
+      <div class="mcq"><p class="q">Q32. Match kijiye — (i) Class ka instantiation banane ke liye use hone wali method (ii) Program ka normal execution rokne ka signal (iii) File mein store hone wali graphical image (iv) Ek type ki value ko doosre type mein convert karna → (a) Bitmap (b) Type casting (c) Exception (d) Constructor<span class="qtag pyq">PYQ</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) i-b, ii-c, iii-d, iv-a</button>
+          <button class="opt" onclick="ans(this,false)">B) i-c, ii-d, iii-b, iv-a</button>
+          <button class="opt" onclick="ans(this,false)">C) i-a, ii-b, iii-c, iv-d</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">D) i-d, ii-c, iii-a, iv-b</button>
+        </div>
+        <div class="explain">i-Constructor(d), ii-Exception(c), iii-Bitmap(a), iv-Type casting(b) → (D).</div>
+      </div>
+      <div class="mcq"><p class="q">Q33. C++ mein kitne types ke polymorphism supported hain?<span class="qtag pyq">PYQ</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) 1</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) 2</button>
+          <button class="opt" onclick="ans(this,false)">C) 3</button>
+          <button class="opt" onclick="ans(this,false)">D) 4</button>
+        </div>
+        <div class="explain">C++ mein 2 types: Compile-time (overloading) aur Run-time (overriding) polymorphism.</div>
+      </div>
+      <div class="mcq"><p class="q">Q34. OOP ki kaunsi feature code reusability ko sabse zyada boost karti hai?<span class="qtag pyq">PYQ</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Encapsulation</button>
+          <button class="opt" onclick="ans(this,false)">B) Polymorphism</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">C) Inheritance</button>
+          <button class="opt" onclick="ans(this,false)">D) Abstraction</button>
+        </div>
+        <div class="explain">Inheritance se parent class ka code child class dobara reuse kar leti hai — reusability ka main source.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--pyq);"></span>4.2 Number System — Verified PYQs</h3>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q35. Agar (146)ₓ + (313)ₓ₋₂ = (246)₈ hai, toh base x ki value kya hogi?<span class="qtag pyq">PYQ</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) 5</button>
+          <button class="opt" onclick="ans(this,false)">B) 6</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">C) 7</button>
+          <button class="opt" onclick="ans(this,false)">D) 9</button>
+        </div>
+        <div class="explain">(246)₈ = 166 decimal. x=7 par: (146)₇=83, (313)₅=83, sum=166 ✓ match hota hai.</div>
+      </div>
+      <div class="mcq"><p class="q">Q36. Binary number 0.0111 ka decimal equivalent kya hai?<span class="qtag pyq">PYQ</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) 4.375</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">B) 0.4375</button>
+          <button class="opt" onclick="ans(this,false)">C) 0.5375</button>
+          <button class="opt" onclick="ans(this,false)">D) -0.4375</button>
+        </div>
+        <div class="explain">0×0.5 + 1×0.25 + 1×0.125 + 1×0.0625 = 0.4375.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3><span class="dot" style="background:var(--pyq);"></span>4.3 Web Tech &amp; SDLC — Verified PYQs</h3>
+    <div class="mcq-block">
+      <div class="mcq"><p class="q">Q37. IIS (Internet Information Services) ka default authentication mode kya hai?<span class="qtag pyq">PYQ</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Anonymous</button>
+          <button class="opt" onclick="ans(this,false)">B) Windows</button>
+          <button class="opt" onclick="ans(this,false)">C) Basic authentication</button>
+          <button class="opt" onclick="ans(this,false)">D) None of these</button>
+        </div>
+        <div class="explain">IIS ka default authentication mode Anonymous hota hai — koi credential zaroori nahi.</div>
+      </div>
+      <div class="mcq"><p class="q">Q38. Hyperlink create karne ke liye correct HTML syntax kya hai?<span class="qtag pyq">PYQ</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) &lt;a name=":"&gt;A&lt;/a&gt;</button>
+          <button class="opt" onclick="ans(this,false)">B) &lt;a&gt;B&lt;/a&gt;</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">C) &lt;a href="http://www.example.com"&gt;example&lt;/a&gt;</button>
+          <button class="opt" onclick="ans(this,false)">D) &lt;a url="..."&gt;example&lt;/a&gt;</button>
+        </div>
+        <div class="explain">HTML hyperlink hamesha &lt;a href="..."&gt; tag se banta hai.</div>
+      </div>
+      <div class="mcq"><p class="q">Q39. SDLC ke kis step mein software code ki actual programming ki jaati hai?<span class="qtag pyq">PYQ</span></p>
+        <div class="options">
+          <button class="opt" data-correct="1" onclick="ans(this,true)">A) Development and documentation</button>
+          <button class="opt" onclick="ans(this,false)">B) Maintenance and evaluation</button>
+          <button class="opt" onclick="ans(this,false)">C) Design</button>
+          <button class="opt" onclick="ans(this,false)">D) Analysis</button>
+        </div>
+        <div class="explain">Actual coding "Development" step mein hoti hai (Implementation phase ka doosra naam).</div>
+      </div>
+      <div class="mcq"><p class="q">Q40. Fault-based testing technique kaunsi hai?<span class="qtag pyq">PYQ</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) Stress testing</button>
+          <button class="opt" onclick="ans(this,false)">B) Unit testing</button>
+          <button class="opt" onclick="ans(this,false)">C) Beta testing</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">D) Mutation testing</button>
+        </div>
+        <div class="explain">Mutation testing jaan-boojh kar code mein chhote faults (mutations) daal kar test suite ki effectiveness check karti hai.</div>
+      </div>
+      <div class="mcq"><p class="q">Q41. _______ specification ko SRS document ke roop mein bhi jaana jaata hai.<span class="qtag pyq">PYQ</span></p>
+        <div class="options">
+          <button class="opt" onclick="ans(this,false)">A) White box</button>
+          <button class="opt" onclick="ans(this,false)">B) Grey box</button>
+          <button class="opt" data-correct="1" onclick="ans(this,true)">C) Black box</button>
+          <button class="opt" onclick="ans(this,false)">D) None of the mentioned</button>
+        </div>
+        <div class="explain">Black-box specification sirf external behaviour describe karti hai (internal implementation nahi) — yehi SRS document ka roop hai.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="hero" style="text-align:center;">
+  <h2 style="color:var(--cyan);">41 MCQs Complete!</h2>
+  <p>OOP + Computer Org (Deeper) + Web Tech/Misc — teeno topics + verified PYQ bonus round cover ho gaye. Score tracker check karo neeche-right corner mein. Weak areas dobara revise karo, phir agla topic set start karo.</p>
+</div>
+
+</div>
+
+<div class="tracker">
+  <div class="score" id="scoreVal">0/0</div>
+  <div class="lbl">SCORE</div>
+</div>
+
+<script>
+let total=0, correct=0;
+function ans(btn, isCorrect){
+  const group = btn.parentElement;
+  if(group.classList.contains('done')) return;
+  group.classList.add('done');
+  const buttons = group.querySelectorAll('.opt');
+  buttons.forEach(b=>b.disabled=true);
+  if(isCorrect){
+    btn.classList.add('correct');
+    correct++;
+  } else {
+    btn.classList.add('wrong');
+    buttons.forEach(b=>{ if(b.dataset.correct==='1') b.classList.add('correct'); });
+  }
+  total++;
+  const explainEl = group.parentElement.querySelector('.explain');
+  if(explainEl) explainEl.classList.add('show');
+  document.getElementById('scoreVal').textContent = correct + '/' + total;
+}
+</script>
+
+</body>
+</html>

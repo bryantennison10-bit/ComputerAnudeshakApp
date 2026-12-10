@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numeracy — Full Revision | Paper 1</title>
+<style>
+  :root{
+    --bg:#0b1020;--bg2:#0f1730;--card:#131c38;--card2:#172346;--line:#26345f;
+    --ink:#e8eefc;--muted:#94a3c7;--cyan:#34d4f1;--gold:#f5c542;--coral:#ff6b6b;
+    --green:#5ee08a;--violet:#a78bfa;
+    --mono:"SFMono-Regular",ui-monospace,"Cascadia Code","Consolas",monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#16224a 0%,var(--bg) 55%);
+    color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--cyan);text-decoration:none}
+  code,.mono{font-family:var(--mono)}
+
+  .hl{background:linear-gradient(transparent 52%, rgba(245,197,66,.40) 52%);
+    color:#fff;font-weight:600;padding:0 2px;border-radius:2px}
+  .hl.star{background:linear-gradient(transparent 52%, rgba(167,139,250,.45) 52%)}
+  .hl.star::before{content:"⭐ ";font-size:.85em}
+  td .hl, th .hl{background:linear-gradient(transparent 50%, rgba(245,197,66,.45) 50%)}
+
+  header.hero{padding:34px 20px 26px;max-width:1080px;margin:0 auto}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--gold);
+    text-transform:uppercase;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .eyebrow .pill{background:#2a1d05;border:1px solid #6b4e10;color:var(--gold);padding:3px 9px;border-radius:6px;font-size:11px}
+  .eyebrow .must{background:#3a1010;border-color:#7a2222;color:var(--coral)}
+  h1.title{font-size:clamp(34px,6vw,58px);margin:.18em 0 .12em;line-height:1.02;font-weight:800;letter-spacing:-.02em;
+    background:linear-gradient(92deg,#fff 10%,var(--cyan) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:15px;max-width:720px}.sub b{color:var(--ink)}
+  .legend{margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .chip{width:26px;height:13px;border-radius:3px;display:inline-block}
+  .chip.gold{background:rgba(245,197,66,.40)}
+  .chip.viol{background:rgba(167,139,250,.45)}
+  .marks{margin-top:14px;font-family:var(--mono);font-size:13px;color:var(--green);
+    border:1px dashed #2a4d3a;background:#0d1f16;padding:8px 12px;border-radius:8px;display:inline-block}
+
+  nav.toc{position:sticky;top:0;z-index:50;background:rgba(11,16,32,.86);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{max-width:1080px;margin:0 auto;padding:10px 14px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+  nav.toc a{white-space:nowrap;font-family:var(--mono);font-size:12.5px;color:var(--muted);
+    border:1px solid var(--line);padding:6px 11px;border-radius:20px;transition:.15s}
+  nav.toc a:hover{color:var(--ink);border-color:var(--cyan);background:#10203d}
+
+  main{max-width:1080px;margin:0 auto;padding:8px 20px 90px}
+  section{padding:30px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+  .sec-num{font-family:var(--mono);font-size:14px;color:var(--cyan);opacity:.8}
+  h2{font-size:clamp(22px,4vw,30px);margin:0;font-weight:800;letter-spacing:-.01em}
+  .badge-recap{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:12px}
+  .badge-new{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+    color:#04222b;background:var(--cyan);padding:2px 8px;border-radius:12px;font-weight:700}
+  .lead{color:var(--muted);margin:4px 0 18px;max-width:780px}
+
+  .card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+  .grid{display:grid;gap:14px}
+  @media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}}
+  h3{font-size:17px;margin:2px 0 8px;color:var(--ink)}
+  h4{font-size:13px;margin:12px 0 4px;color:var(--gold);font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+  p{margin:7px 0}ul,ol{margin:7px 0;padding-left:20px}li{margin:4px 0}
+  .muted{color:var(--muted)}.kw{color:var(--cyan);font-weight:600}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:5px;border:1px solid var(--line);color:var(--muted);margin:2px 4px 2px 0}
+
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  th{background:#101a36;font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--cyan)}
+  td.mono{font-family:var(--mono)}tr:nth-child(even) td{background:#0e1731}
+  .note{border-left:3px solid var(--gold);background:#1a1605;padding:9px 13px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px}
+  .note.trick{border-color:var(--violet);background:#150f24}
+  .note.warn{border-color:var(--coral);background:#1c0e0e}.note b{color:var(--ink)}
+  svg{max-width:100%;height:auto;display:block}
+  .svgwrap{background:#0a1124;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;text-align:center}
+  figcaption{color:var(--muted);font-size:12px;margin-top:8px;font-family:var(--mono)}
+
+  .quizblock{margin-top:14px}
+  .quizblock .qhead{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--gold);display:flex;align-items:center;gap:8px;margin:6px 0 4px}
+  .quizblock .qhead::before{content:"";width:18px;height:1px;background:var(--gold)}
+  .q{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:9px 0}
+  .q .qno{font-family:var(--mono);font-size:11px;color:var(--cyan)}
+  .q .qtext{font-weight:600;margin:5px 0 11px}
+  .opt{display:block;width:100%;text-align:left;background:#0c1530;border:1px solid var(--line);color:var(--ink);
+    padding:10px 13px;border-radius:9px;margin:6px 0;cursor:pointer;font-family:var(--sans);font-size:14px;transition:.12s}
+  .opt:hover{border-color:var(--cyan);background:#10203d}
+  .opt.correct{border-color:var(--green);background:#0e2418;color:#bdf5cf}
+  .opt.wrong{border-color:var(--coral);background:#241010;color:#ffc3c3}
+  .opt:disabled{cursor:default}
+  .expl{display:none;margin-top:9px;border-left:3px solid var(--green);background:#0d1f16;padding:9px 13px;border-radius:0 8px 8px 0;font-size:13.5px;color:#cbe7d4}
+  .expl.show{display:block}.expl b{color:var(--green)}
+
+  #floatScore{position:fixed;right:16px;bottom:16px;z-index:80;background:rgba(15,23,48,.95);
+    border:1px solid var(--cyan);border-radius:14px;padding:10px 14px;font-family:var(--mono);
+    box-shadow:0 8px 30px rgba(0,0,0,.5);display:flex;align-items:center;gap:12px}
+  #floatScore .num{font-size:20px;font-weight:800;color:var(--green)}
+  #floatScore .lbl{font-size:11px;color:var(--muted);line-height:1.3}
+  #floatScore button{background:transparent;border:1px solid var(--line);color:var(--muted);
+    border-radius:7px;padding:5px 8px;font-size:11px;cursor:pointer;font-family:var(--mono)}
+  #floatScore button:hover{border-color:var(--coral);color:var(--coral)}
+  @media(max-width:520px){#floatScore{right:10px;bottom:10px;padding:8px 11px}#floatScore .num{font-size:17px}}
+
+  footer{max-width:1080px;margin:0 auto;padding:30px 20px 70px;color:var(--muted);font-family:var(--mono);font-size:12.5px;text-align:center}
+  .topbtn{display:inline-block;margin-top:8px;color:var(--cyan)}
+  ::selection{background:var(--cyan);color:#04222b}
+</style>
+</head>
+<body id="top">
+
+<header class="hero">
+  <div class="eyebrow">
+    <span class="pill">PAPER 1</span><span>NUMERACY — FULL REVISION</span><span class="pill must">MUST DO</span>
+  </div>
+  <h1 class="title">Numeracy — Full Revision</h1>
+  <p class="sub">Pehle padhe sab topics ka <b>quick recap</b> (Series, Averages, Age, TSD, %, Profit-Loss, Divisibility) + naya topic <b>Quadratic Equations full depth</b> me + end me <b>20 PYQ-style MCQs</b> sab mix karke.</p>
+  <div class="legend">
+    <span><i class="chip gold"></i> Exam me direct aata hai</span>
+    <span><i class="chip viol"></i> ⭐ Most repeated (PYQ favourite)</span>
+  </div>
+  <div class="marks">EXAM MARKS (PYQ Trend) :: Quadratic ~2 + Numeracy Revision = ~20 total &nbsp;|&nbsp; Surds/Rational/Venn = PYQ-confirmed bonus topics</div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#series">Series</a><a href="#avg">Averages</a><a href="#age">Age</a>
+    <a href="#tsd">TSD</a><a href="#pct">%</a><a href="#pl">Profit-Loss</a>
+    <a href="#div">Divisibility</a><a href="#surds">Surds</a><a href="#rational">Rational #s</a>
+    <a href="#venn">Venn Diagram</a><a href="#quad">Quadratic ★</a><a href="#marathon">PYQ Marathon</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ SERIES ============ -->
+<section id="series">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Number Series</h2><span class="badge-recap">Quick Recap</span></div>
+  <p class="lead">Pattern dhoondo — sabse common: <span class="hl">constant difference, ratio (×), squares/cubes, alternate operation, prime sequence</span>.</p>
+
+  <div class="card">
+    <h4>Pattern-check order (jaldi se try karo)</h4>
+    <ol>
+      <li><b>Difference check:</b> consecutive terms ka antar same hai? (AP)</li>
+      <li><b>Ratio check:</b> consecutive terms ka ratio same hai? (GP)</li>
+      <li><b>Difference-of-difference:</b> 2nd level differences AP/squares jaisa?</li>
+      <li><b>Alternate pattern:</b> odd positions vs even positions alag rule follow karte hain?</li>
+    </ol>
+    <div class="note">Example: <span class="mono">2, 5, 10, 17, 26, ?</span> → differences: 3,5,7,9 (odd numbers badh rahe) → next diff=11 → <span class="hl">37</span>.</div>
+    <div class="note warn"><b>Wrong term type:</b> series me ek term pattern todta hai — usko identify karna hota hai, "next term" nahi poochte.</div>
+  </div>
+
+  <div class="quizblock" data-quiz="series"></div>
+</section>
+
+<!-- ============ AVERAGES ============ -->
+<section id="avg">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Averages</h2><span class="badge-recap">Quick Recap</span></div>
+  <p class="lead"><span class="hl star">Average = Sum of items ÷ Number of items</span>. PYQ favourite = naya item add hone pe average kaise badalta/ghatata hai.</p>
+
+  <div class="card">
+    <h4>Core formula</h4>
+    <p class="mono hl">Average = Total Sum / n</p>
+    <h4>Trick: naya item aane se average change</h4>
+    <ul>
+      <li>Agar average <span class="kw">x se badh</span> jaye jab n-th item add ho: <span class="mono">naya item = purana average + (n × x)</span></li>
+      <li>Agar average <span class="kw">x se ghat</span> jaye: <span class="mono">naya item = purana average − (n × x)</span></li>
+    </ul>
+    <div class="note"><b>"13th result" type (⭐):</b> Avg of first 12 = a, avg of last 12 = b, 13th common term find karna ho to: <span class="hl">13th term = (12×a + 12×b) − Total of 23 (jo diya hota hai)</span>, ya direct: agar avg of all 23 = c diya ho → 13th = 12a+12b−23c... (overlap wala term dono groups me ek baar extra count hota hai, usi se nikalta hai).</div>
+  </div>
+
+  <div class="quizblock" data-quiz="avg"></div>
+</section>
+
+<!-- ============ AGE ============ -->
+<section id="age">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Age Problems</h2><span class="badge-recap">Quick Recap</span></div>
+  <p class="lead"><span class="hl">Ratio wale problems me chhoti quantity ko x maan lo</span> — fraction nahi aayega, algebra clean rahega.</p>
+
+  <div class="card">
+    <h4>5 Classic Types — ek line trick</h4>
+    <table>
+      <tr><th>Type</th><th>Trick</th></tr>
+      <tr><td>Ratio (e.g. 3:4)</td><td><span class="hl">Ages = 3x, 4x</span> — diya hua condition laga ke x nikalo</td></tr>
+      <tr><td>Ratio-change (years baad)</td><td>Dono ages me <span class="hl">+same number of years</span> jodo, naya ratio banao</td></tr>
+      <tr><td>Father-Son</td><td>Son = x, Father = (multiplier)×x — fraction wale case me chhota = x</td></tr>
+      <tr><td>Average-based</td><td>Sum = avg × count, fir conditions apply</td></tr>
+      <tr><td>Past-Present-Future mix</td><td>Variable ek hi rakho (present age = x), past/future = x∓n</td></tr>
+    </table>
+    <div class="note trick"><b>Yaad rakh:</b> "n years pehle/baad" wale dono persons ki age me <span class="hl">same n hi jodo/ghatao</span> — ratio badalta hai par difference of ages hamesha SAME rehta hai.</div>
+  </div>
+
+  <div class="quizblock" data-quiz="age"></div>
+</section>
+
+<!-- ============ TSD ============ -->
+<section id="tsd">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Speed, Distance &amp; Time</h2><span class="badge-recap">Quick Recap</span></div>
+  <p class="lead"><span class="hl star">Speed = Distance / Time</span>. Conversion, average speed trap, aur trains/boats variations sabse zyada poocha jaata hai.</p>
+
+  <div class="grid two">
+    <div class="card">
+      <h4>Base + Conversion</h4>
+      <p class="mono hl">S = D/T &nbsp;·&nbsp; D = S×T &nbsp;·&nbsp; T = D/S</p>
+      <p><span class="hl">km/h → m/s: ×5/18</span> &nbsp;|&nbsp; <span class="hl">m/s → km/h: ×18/5</span></p>
+    </div>
+    <div class="card">
+      <h4>⭐ Average Speed trap</h4>
+      <p>Equal distance, alag speed (x aur y) se:</p>
+      <p class="mono hl">Avg speed = 2xy / (x+y)</p>
+      <p class="muted" style="font-size:12.5px">(Simple average (x+y)/2 NAHI hota — yahi trap hai!)</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Relative Speed &amp; Trains</h4>
+    <table>
+      <tr><th>Case</th><th>Relative speed</th></tr>
+      <tr><td>Same direction</td><td class="mono hl">Speed₁ − Speed₂</td></tr>
+      <tr><td>Opposite direction</td><td class="mono hl">Speed₁ + Speed₂</td></tr>
+      <tr><td>Train crosses pole/man</td><td>Distance = <span class="hl">Train length</span></td></tr>
+      <tr><td>Train crosses platform</td><td>Distance = <span class="hl">Train length + Platform length</span></td></tr>
+    </table>
+    <div class="note"><b>Boats &amp; Streams:</b> <span class="hl">Downstream speed = u+v</span>, <span class="hl">Upstream speed = u−v</span> (u=boat speed, v=stream speed).</div>
+  </div>
+
+  <div class="quizblock" data-quiz="tsd"></div>
+</section>
+
+<!-- ============ PERCENTAGE ============ -->
+<section id="pct">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Percentage</h2><span class="badge-recap">Quick Recap</span></div>
+  <p class="lead"><span class="hl star">x% of y = (x×y)/100</span>. Reverse percentage (1% method) PYQ me bahut aata hai.</p>
+
+  <div class="card">
+    <h4>Core + Reverse</h4>
+    <p class="mono hl">x% of y = xy/100</p>
+    <p><b>Reverse (1% method):</b> agar <span class="mono">30% of N = 45</span> ho → <span class="hl">1% = 45/30 = 1.5</span> → <span class="hl">N = 1.5 × 100 = 150</span>.</p>
+    <h4>% Change formula</h4>
+    <p class="mono hl">% change = [(New − Old)/Old] × 100</p>
+    <div class="note trick"><b>Successive % change:</b> agar pehle a% badhe fir b% ghate (ya vice versa): <span class="hl">net % = a + b + (ab/100)</span> (sign ka dhyan rakho — decrease ho to negative).</div>
+  </div>
+
+  <div class="quizblock" data-quiz="pct"></div>
+</section>
+
+<!-- ============ PROFIT-LOSS ============ -->
+<section id="pl">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Profit &amp; Loss</h2><span class="badge-recap">Quick Recap</span></div>
+  <p class="lead">CP (Cost Price), SP (Selling Price), MP (Marked Price). <span class="hl">Discount MP pe lagta hai, profit/loss CP pe</span>.</p>
+
+  <div class="card">
+    <table>
+      <tr><th>Formula</th><th></th></tr>
+      <tr><td>Profit %</td><td class="mono hl">(SP−CP)/CP × 100</td></tr>
+      <tr><td>Loss %</td><td class="mono hl">(CP−SP)/CP × 100</td></tr>
+      <tr><td>SP from profit%</td><td class="mono">SP = CP × (100+P)/100</td></tr>
+      <tr><td>SP after discount</td><td class="mono hl">SP = MP × (100−D)/100</td></tr>
+    </table>
+    <div class="note trick"><b>Direction flip yaad rakh:</b> CP→SP nikalna ho to <span class="kw">×(100±%)/100</span>; SP→CP (reverse) nikalna ho to fraction <span class="kw">FLIP</span> ho jaata hai — divide karne se ulta hota hai.</div>
+  </div>
+
+  <div class="quizblock" data-quiz="pl"></div>
+</section>
+
+<!-- ============ DIVISIBILITY ============ -->
+<section id="div">
+  <div class="sec-head"><span class="sec-num">07</span><h2>Divisibility Rules</h2><span class="badge-recap">Quick Recap</span></div>
+  <p class="lead">Bina divide kiye check karne ke shortcuts.</p>
+  <div class="card">
+    <table>
+      <tr><th>Divisible by</th><th>Rule</th></tr>
+      <tr><td>2</td><td>Last digit even</td></tr>
+      <tr><td>3</td><td><span class="hl">Digit sum divisible by 3</span></td></tr>
+      <tr><td>4</td><td>Last 2 digits divisible by 4</td></tr>
+      <tr><td>5</td><td>Last digit 0 or 5</td></tr>
+      <tr><td>6</td><td>Divisible by 2 AND 3</td></tr>
+      <tr><td>8</td><td>Last 3 digits divisible by 8</td></tr>
+      <tr><td>9</td><td><span class="hl">Digit sum divisible by 9</span></td></tr>
+      <tr><td>11</td><td><span class="hl">(Odd-position sum − Even-position sum) divisible by 11</span></td></tr>
+    </table>
+  </div>
+  <div class="quizblock" data-quiz="div"></div>
+</section>
+
+<!-- ============ SURDS ============ -->
+<section id="surds">
+  <div class="sec-head"><span class="sec-num">08</span><h2>Surds (Nested Radicals)</h2><span class="badge-new">New — PYQ Confirmed</span></div>
+  <p class="lead"><span class="hl star">2022 PYQ me directly aaya:</span> √(2+√3) jaisi nested radical expressions. Trick yeh hai ki <span class="hl">infinite/repeated nested surd ko x maan ke equation bana lo</span>.</p>
+
+  <div class="card">
+    <h4>Core Trick — Nested radical ko x maano</h4>
+    <p>Agar <span class="mono">x = √(a + √(a + √(a + ...)))</span> (infinite nesting), to:</p>
+    <p class="mono hl star">x = √(a + x)  →  x² = a + x  →  x² − x − a = 0</p>
+    <p>Quadratic formula se x solve karo (sirf positive root lo, kyunki surd hamesha positive hota hai).</p>
+  </div>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 560 160" xmlns="http://www.w3.org/2000/svg" aria-label="Nested surd self-reference">
+      <g font-family="monospace" font-size="14">
+        <text x="20" y="35" fill="#f5c542">x = √(2 + √(2 + √(2 + ...)))</text>
+        <text x="20" y="70" fill="#94a3c7" font-size="12">Pura nested part bhi "x" ke barabar hai (infinite repeat):</text>
+        <text x="20" y="95" fill="#34d4f1">x = √(2 + x)</text>
+        <line x1="20" y1="105" x2="280" y2="105" stroke="#26345f"/>
+        <text x="20" y="130" fill="#5ee08a">x² = 2 + x  →  x² − x − 2 = 0  →  (x−2)(x+1)=0</text>
+        <text x="20" y="150" fill="#bdf5cf">x = 2 (positive root liya, −1 reject kyunki surd ≥ 0)</text>
+      </g>
+    </svg>
+    <figcaption>Self-referencing trick — pura expression khud ke barabar set karo</figcaption>
+  </figure>
+
+  <div class="card">
+    <h4>Worked Example (PYQ style)</h4>
+    <p class="mono">√(2+√3) · √(2+√(2+√3)) · √(2+√(2+√(2+√3))) · √(2−√(2+√(2+√3)))</p>
+    <div class="note"><b>Approach:</b> Aise long chain products me, terms ko pair karo aur <span class="hl">difference of squares (a−b)(a+b)=a²−b²</span> identity use karo step-by-step — pura expression simplify hote hote ek simple number (jaise √6, 2, ya 1) reh jaata hai. Exam me option-substitution (reverse check) bhi try kar sakte ho agar time kam ho.</div>
+    <div class="note trick"><b>Shortcut for repeated nested radical:</b> √(a+√(a+√(a+...))) = (1+√(1+4a))/2 — yeh formula seedha x²−x−a=0 ko solve karne se aata hai.</div>
+  </div>
+
+  <div class="quizblock" data-quiz="surds"></div>
+</section>
+
+<!-- ============ RATIONAL NUMBERS ============ -->
+<section id="rational">
+  <div class="sec-head"><span class="sec-num">09</span><h2>Rational Numbers — Ordering</h2><span class="badge-new">New — PYQ Confirmed</span></div>
+  <p class="lead"><span class="hl star">2022 PYQ me aaya:</span> "−4/5 aur −2/3 ke beech kaunsi fraction hai?" type questions. Negative fractions me ordering confusing hoti hai.</p>
+
+  <div class="card">
+    <h4>Method 1 — Common denominator (LCM)</h4>
+    <p>Sabhi fractions ka <span class="hl">LCM of denominators</span> nikalo, sabko same denominator pe convert karo, fir numerators compare karo.</p>
+    <div class="note"><b>Example:</b> −4/5 vs −2/3 → LCM(5,3)=15 → −4/5 = −12/15, −2/3 = −10/15. <span class="hl">−12/15 &lt; −10/15</span> (negative me chhota number = zyada negative), to −4/5 &lt; −2/3.</div>
+  </div>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg" aria-label="Negative fraction number line">
+      <g font-family="monospace" font-size="12">
+        <line x1="40" y1="70" x2="520" y2="70" stroke="#26345f" stroke-width="2"/>
+        <!-- ticks -->
+        <line x1="100" y1="60" x2="100" y2="80" stroke="#94a3c7"/><text x="100" y="100" fill="#94a3c7" text-anchor="middle">−1</text>
+        <line x1="520" y1="60" x2="520" y2="80" stroke="#94a3c7"/><text x="520" y="100" fill="#94a3c7" text-anchor="middle">0</text>
+        <!-- markers -->
+        <circle cx="436" cy="70" r="5" fill="#f5c542"/><text x="436" y="45" fill="#f5c542" text-anchor="middle">−4/5</text>
+        <circle cx="380" cy="70" r="5" fill="#5ee08a"/><text x="380" y="45" fill="#5ee08a" text-anchor="middle">−2/3</text>
+        <circle cx="408" cy="70" r="5" fill="#a78bfa"/><text x="408" y="100" fill="#a78bfa" text-anchor="middle">−7/9 ✓</text>
+        <text x="280" y="125" fill="#94a3c7" text-anchor="middle">Zero ke jitna paas, value badi (less negative)</text>
+      </g>
+    </svg>
+    <figcaption>−4/5 (zero se door) &lt; −7/9 (beech me) &lt; −2/3 (zero ke paas)</figcaption>
+  </figure>
+
+  <div class="card">
+    <h4>⭐ Quick trick — "kaunsa fraction beech me hai" type</h4>
+    <p>Agar options diye hain aur poocha jaye ki konsa <span class="mono">a/b aur c/d</span> ke beech aata hai:</p>
+    <ol>
+      <li>Sabko <span class="hl">decimal me convert</span> karo (jaldi check ke liye) — −4/5=−0.8, −2/3=−0.67.</li>
+      <li>Options me se jo decimal <span class="hl">−0.8 aur −0.67 ke beech</span> aaye wahi answer.</li>
+      <li><span class="mono">−7/9 = −0.778</span> → yeh beech me hai ✓</li>
+    </ol>
+    <div class="note trick"><b>Negative numbers ka golden rule:</b> Jaise-jaise number line pe RIGHT (zero ki taraf) jao, value BADHTI hai — chahe magnitude kam dikhe. −0.67 &gt; −0.8.</div>
+  </div>
+
+  <div class="quizblock" data-quiz="rational"></div>
+</section>
+
+<!-- ============ VENN DIAGRAM ============ -->
+<section id="venn">
+  <div class="sec-head"><span class="sec-num">10</span><h2>3-Set Venn Diagram</h2><span class="badge-new">New — PYQ Confirmed</span></div>
+  <p class="lead"><span class="hl star">2022 PYQ me aaya:</span> "120 students Maths/History/English padhte hain, koi 3 saath nahi padh sakta..." type set-overlap problems.</p>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" aria-label="3 set venn diagram">
+      <g font-family="monospace" font-size="13">
+        <circle cx="160" cy="130" r="90" fill="none" stroke="#34d4f1" stroke-width="2"/>
+        <circle cx="260" cy="130" r="90" fill="none" stroke="#5ee08a" stroke-width="2"/>
+        <circle cx="210" cy="210" r="90" fill="none" stroke="#f5c542" stroke-width="2"/>
+        <text x="110" y="80" fill="#34d4f1">Maths (A)</text>
+        <text x="290" y="80" fill="#5ee08a">History (B)</text>
+        <text x="210" y="295" fill="#f5c542" text-anchor="middle">English (C)</text>
+        <text x="135" y="110" fill="#e8eefc">Only A</text>
+        <text x="270" y="110" fill="#e8eefc">Only B</text>
+        <text x="200" y="245" fill="#e8eefc">Only C</text>
+        <text x="205" y="100" fill="#cbe7d4">A∩B</text>
+        <text x="155" y="190" fill="#cbe7d4">A∩C</text>
+        <text x="250" y="190" fill="#cbe7d4">B∩C</text>
+        <text x="200" y="155" fill="#fff" font-weight="bold">A∩B∩C</text>
+      </g>
+    </svg>
+    <figcaption>3 overlapping circles — "only" regions vs "intersection" regions alag hote hain</figcaption>
+  </figure>
+
+  <div class="card">
+    <h4>⭐ Master Formula (3-set Venn)</h4>
+    <p class="mono hl star">Total = Only-A + Only-B + Only-C + (A∩B only) + (B∩C only) + (A∩C only) + (A∩B∩C) + None</p>
+    <div class="note trick"><b>Common mistake:</b> "A read Maths and History" usually matlab <span class="hl">"Only Maths+History" (A∩B but NOT C)</span> hota hai, jab tak "all three" ka clue na diya ho — question carefully padho ki "only two" ya "at least two" bola gaya hai.</div>
+  </div>
+
+  <div class="card">
+    <h4>Worked Example (PYQ style)</h4>
+    <p>120 students Maths/History/English padhte hain. Koi student saare 3 subjects nahi padhta. 24 padhte Maths+History (only), 8 padhte only History+English, 21 padhte only Maths+English. 32 padhte only Maths, 13 padhte only History. Agar 9 students jo "only History" padhte the woh saare teen subjects padhna shuru kar de, toh History padhne walon ka % kya hoga?</p>
+    <div class="note">
+      <b>Step 1:</b> Initial History readers = Only History(13) + Maths∩History(24) + History∩English(8) = 45<br>
+      <b>Step 2:</b> 9 students "only History" se "all three" me shift ho gaye — woh phir bhi History padh rahe hain, to History count change nahi hota (still 45), bas unka category badal gaya.<br>
+      <b>Step 3:</b> % = 45/120 × 100 = <span class="hl">37.5%</span> ≈ closest option.
+    </div>
+  </div>
+
+  <div class="quizblock" data-quiz="venn"></div>
+</section>
+
+<!-- ============ QUADRATIC ============ -->
+<section id="quad">
+  <div class="sec-head"><span class="sec-num">11</span><h2>Quadratic Equations</h2><span class="badge-new">New Topic — Full Depth</span></div>
+  <p class="lead"><span class="hl star">Standard form: ax² + bx + c = 0</span> (a≠0). Roots = x ke woh values jo equation ko 0 banate hain.</p>
+
+  <div class="card">
+    <h4>Method 1 — Factorization (jab aasan se factor ho jaye)</h4>
+    <p>Middle term split karo aise ki <span class="hl">product = a×c</span> aur <span class="hl">sum = b</span>.</p>
+    <div class="note">Example: <span class="mono">x² − 5x + 6 = 0</span> → split −5 into −2,−3 (product=6, sum=−5) → <span class="mono">(x−2)(x−3)=0</span> → x = <span class="hl">2, 3</span>.</div>
+  </div>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" aria-label="Quadratic formula breakdown">
+      <g font-family="monospace" font-size="15">
+        <text x="280" y="40" fill="#f5c542" text-anchor="middle" font-size="20">x = ( −b ± √(b² − 4ac) ) / 2a</text>
+        <line x1="80" y1="55" x2="480" y2="55" stroke="#26345f"/>
+        <text x="130" y="80" fill="#34d4f1" text-anchor="middle">−b</text>
+        <text x="130" y="100" fill="#94a3c7" text-anchor="middle" font-size="11">middle coeff,</text>
+        <text x="130" y="115" fill="#94a3c7" text-anchor="middle" font-size="11">sign flipped</text>
+        <text x="280" y="80" fill="#5ee08a" text-anchor="middle">√(b²−4ac)</text>
+        <text x="280" y="100" fill="#94a3c7" text-anchor="middle" font-size="11">= √D</text>
+        <text x="280" y="115" fill="#94a3c7" text-anchor="middle" font-size="11">(discriminant)</text>
+        <text x="420" y="80" fill="#a78bfa" text-anchor="middle">2a</text>
+        <text x="420" y="100" fill="#94a3c7" text-anchor="middle" font-size="11">2 × leading</text>
+        <text x="420" y="115" fill="#94a3c7" text-anchor="middle" font-size="11">coeff</text>
+        <text x="280" y="155" fill="#ffc3c3" text-anchor="middle" font-size="13">± gives TWO roots: x₁ (with +) and x₂ (with −)</text>
+        <text x="280" y="190" fill="#bdf5cf" text-anchor="middle" font-size="13">D = b² − 4ac decides kitne/kaise roots hain ↓</text>
+      </g>
+    </svg>
+    <figcaption>Quadratic formula — hamesha kaam karta hai, factorization mushkil ho to ye use karo</figcaption>
+  </figure>
+
+  <div class="card">
+    <h4>Method 2 — Quadratic Formula (universal, hamesha chalta hai)</h4>
+    <p class="mono hl star">x = [ −b ± √(b² − 4ac) ] / 2a</p>
+    <div class="note">Example: <span class="mono">2x² + 3x − 2 = 0</span> → a=2,b=3,c=−2 → D=9−(4×2×−2)=9+16=25 → x = (−3±5)/4 → x = <span class="hl">1/2, −2</span>.</div>
+  </div>
+
+  <figure class="svgwrap">
+    <svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" aria-label="Discriminant nature of roots">
+      <g font-family="monospace" font-size="12">
+        <!-- D>0 -->
+        <text x="90" y="20" fill="#5ee08a" text-anchor="middle">D &gt; 0</text>
+        <path d="M30,140 Q90,40 150,140" fill="none" stroke="#5ee08a" stroke-width="2.5"/>
+        <line x1="20" y1="140" x2="160" y2="140" stroke="#26345f"/>
+        <circle cx="55" cy="140" r="4" fill="#5ee08a"/><circle cx="125" cy="140" r="4" fill="#5ee08a"/>
+        <text x="90" y="165" fill="#94a3c7" text-anchor="middle" font-size="11">2 real distinct roots</text>
+        <text x="90" y="180" fill="#94a3c7" text-anchor="middle" font-size="11">(2 axis crossings)</text>
+        <!-- D=0 -->
+        <text x="280" y="20" fill="#f5c542" text-anchor="middle">D = 0</text>
+        <path d="M220,140 Q280,55 340,140" fill="none" stroke="#f5c542" stroke-width="2.5"/>
+        <line x1="210" y1="140" x2="350" y2="140" stroke="#26345f"/>
+        <circle cx="280" cy="140" r="4" fill="#f5c542"/>
+        <text x="280" y="165" fill="#94a3c7" text-anchor="middle" font-size="11">2 real equal roots</text>
+        <text x="280" y="180" fill="#94a3c7" text-anchor="middle" font-size="11">(touches axis, 1 point)</text>
+        <!-- D<0 -->
+        <text x="470" y="20" fill="#ff6b6b" text-anchor="middle">D &lt; 0</text>
+        <path d="M410,75 Q470,140 530,75" fill="none" stroke="#ff6b6b" stroke-width="2.5"/>
+        <line x1="400" y1="140" x2="540" y2="140" stroke="#26345f"/>
+        <text x="470" y="165" fill="#94a3c7" text-anchor="middle" font-size="11">no real roots</text>
+        <text x="470" y="180" fill="#94a3c7" text-anchor="middle" font-size="11">(imaginary, no crossing)</text>
+      </g>
+    </svg>
+    <figcaption>Parabola axis ko kitni baar cross karta hai — discriminant decide karta hai</figcaption>
+  </figure>
+
+  <div class="card">
+    <h4>⭐ Discriminant — Nature of Roots (bina solve kiye pata karo)</h4>
+    <p class="mono hl star">D = b² − 4ac</p>
+    <table>
+      <tr><th>Condition</th><th>Roots</th></tr>
+      <tr><td><span class="hl">D &gt; 0</span></td><td>2 real, distinct roots</td></tr>
+      <tr><td><span class="hl">D = 0</span></td><td>2 real, equal roots (repeated)</td></tr>
+      <tr><td><span class="hl">D &lt; 0</span></td><td>No real roots (imaginary/complex)</td></tr>
+      <tr><td>D = perfect square (&gt;0)</td><td>Roots rational</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h4>Sum &amp; Product of Roots — ⭐ bina roots nikale answer</h4>
+    <p>Agar roots α, β hain (ax²+bx+c=0):</p>
+    <table>
+      <tr><td>Sum of roots</td><td class="mono hl star">α + β = −b/a</td></tr>
+      <tr><td>Product of roots</td><td class="mono hl star">α × β = c/a</td></tr>
+    </table>
+    <div class="note"><b>Equation banana from roots:</b> agar sum=S aur product=P diya ho → <span class="mono hl">x² − Sx + P = 0</span>.</div>
+    <div class="note trick"><b>Example:</b> Roots ka sum=5, product=6 wali equation? → <span class="mono">x² − 5x + 6 = 0</span>. (Check: factor karke roots 2,3 — sum=5 ✓ product=6 ✓)</div>
+  </div>
+
+  <div class="quizblock" data-quiz="quad"></div>
+</section>
+
+<!-- ============ MARATHON ============ -->
+<section id="marathon">
+  <div class="sec-head"><span class="sec-num">12</span><h2>🎯 Final PYQ Marathon — Mixed</h2></div>
+  <p class="lead">Sab topics mix karke — exam jaisa real feel. Yahi last test hai.</p>
+  <div class="quizblock" data-quiz="marathon"></div>
+</section>
+
+</main>
+
+<div id="floatScore">
+  <div><span class="num" id="num">0</span><span style="color:var(--muted)"> / <span id="tot">20</span></span></div>
+  <div class="lbl" id="lbl">0 attempted</div>
+  <button onclick="resetAll()">↻ Reset</button>
+</div>
+
+<footer>
+  Numeracy Full Revision · Paper 1 · ~20 marks &nbsp;|&nbsp; 🖍️ Marker = exam me direct aata hai · ⭐ = most repeated — All the best Himanshu 💪
+  <br><a class="topbtn" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Back to top</a>
+</footer>
+
+<script>
+const QUIZ = {
+ series:[
+  {q:"2, 5, 10, 17, 26, ? — next term?",o:["35","36","37","38"],a:2,e:"Differences: 3,5,7,9 (odd numbers) → next diff=11 → 26+11=37."},
+  {q:"3, 9, 27, 81, ? — pattern kya hai?",o:["×2","×3","+6","+27"],a:1,e:"Har term ×3 ho rahi hai (GP). Next = 243."}
+ ],
+ avg:[
+  {q:"5 numbers ka average 20 hai. Ek number 30 add hone se naya average kya?",o:["20.5","21.67","22","23"],a:1,e:"New sum=100+30=130, new count=6 → 130/6=21.67."},
+  {q:"Average formula kya hai?",o:["Sum × n","Sum / n","n / Sum","Sum + n"],a:1,e:"Average = Total Sum ÷ Number of items."}
+ ],
+ age:[
+  {q:"Father:Son age ratio 5:2 abhi hai. 5 saal baad ratio 2:1 ho jayega. Son ki abhi age?",o:["8","10","12","15"],a:1,e:"5x,2x → (5x+5)/(2x+5)=2/1 → 5x+5=4x+10 → x=5 → son=2×5=10."},
+  {q:"Age problems me ratio wale case me kya kare?",o:["Bada number x maano","Chhota number x maano","Average x maano","Sum x maano"],a:1,e:"Chhoti quantity ko x maan lo, fraction nahi aayega, algebra clean rahega."}
+ ],
+ tsd:[
+  {q:"60 km/h ko m/s me convert karo.",o:["16.67 m/s","18 m/s","10.8 m/s","20 m/s"],a:0,e:"km/h→m/s: ×5/18 → 60×5/18 = 16.67 m/s."},
+  {q:"Ek vyakti jaane me 20 km/h, aane me 30 km/h se jaata hai (equal distance). Average speed?",o:["25 km/h","24 km/h","26 km/h","23 km/h"],a:1,e:"Avg = 2xy/(x+y) = 2×20×30/50 = 1200/50 = 24 km/h (simple average 25 NAHI)."}
+ ],
+ pct:[
+  {q:"30% of a number = 45. Number kya hai?",o:["120","135","150","160"],a:2,e:"1% = 45/30 = 1.5 → number = 1.5×100 = 150."},
+  {q:"Kisi cheez ka price 20% badha, fir 10% ghata. Net % change?",o:["8% increase","10% increase","12% increase","8% decrease"],a:0,e:"Net% = 20+(−10)+(20×−10)/100 = 20−10−2 = 8% increase."}
+ ],
+ pl:[
+  {q:"CP=400, SP=460. Profit % kya hai?",o:["10%","12%","15%","20%"],a:2,e:"Profit% = (SP−CP)/CP × 100 = (60/400)×100 = 15%."},
+  {q:"Discount kis price pe lagta hai?",o:["Cost Price (CP)","Marked Price (MP)","Selling Price (SP)","Average Price"],a:1,e:"Discount hamesha Marked Price (MP) pe lagta hai, profit/loss CP pe calculate hota hai."}
+ ],
+ div:[
+  {q:"Kaunsa number 11 se divisible hai?",o:["121","122","123","124"],a:0,e:"121 ÷ 11 = 11 exactly. Rule check: odd-position digits sum(1+1=2) − even-position digit(2) = 0, jo 11 se divisible hai (0 bhi count hota hai)."}
+ ],
+ surds:[
+  {q:"Agar x = √(2+√(2+√(2+...))) (infinite), x ka value kya hai?",o:["1","2","3","4"],a:1,e:"x=√(2+x) → x²=2+x → x²−x−2=0 → (x−2)(x+1)=0 → x=2 (positive root, kyunki surd ≥0)."},
+  {q:"Nested surd ko solve karne ka core trick kya hai?",o:["Direct calculate karo","Pure expression ko x maan ke equation banao","Approximate karo","Ignore karo"],a:1,e:"Infinite/repeated nested surd ko x maan lo — pura nested part bhi x ke barabar hai, isse quadratic equation banta hai."}
+ ],
+ rational:[
+  {q:"−4/5 aur −2/3 ke beech kaunsi fraction aati hai?",o:["−9/10","−7/9","−1/2","−5/6"],a:1,e:"−4/5=−0.8, −2/3≈−0.67. −7/9≈−0.778 yeh dono ke beech aata hai."},
+  {q:"Negative numbers me, zero ke jitna paas number ho, uski value kaisi hoti hai?",o:["Choti (more negative)","Badi (less negative)","Same rehti hai","Pata nahi chal sakta"],a:1,e:"Number line pe zero ki taraf (right) jaane se value badhti hai. −0.67 > −0.8."}
+ ],
+ venn:[
+  {q:"3-set Venn diagram ka total formula kya hai?",o:["Only-A+Only-B+Only-C","Sum of all 7 regions (3 only + 3 pairwise + 1 triple) + None","A+B+C only","A∩B∩C only"],a:1,e:"Total = Only-A+Only-B+Only-C+(A∩B only)+(B∩C only)+(A∩C only)+(A∩B∩C)+None."},
+  {q:"120 students me se 45 History padhte hain (overlaps included). History padhne walon ka %?",o:["35%","37.5%","40%","45%"],a:1,e:"45/120 × 100 = 37.5%."}
+ ],
+ quad:[
+  {q:"Quadratic equation ka standard form?",o:["ax+b=0","ax²+bx+c=0","ax³+bx²+c=0","ax²+b=0"],a:1,e:"Standard form: ax² + bx + c = 0, jaha a≠0."},
+  {q:"Quadratic formula kya hai?",o:["x=(-b±√(b²-4ac))/2a","x=(-b±√(b²+4ac))/2a","x=(b±√(b²-4ac))/2a","x=(-b±√(b²-4ac))/a"],a:0,e:"x = [−b ± √(b²−4ac)] / 2a — universal formula, hamesha kaam karta hai."},
+  {q:"D=b²−4ac < 0 ho to roots kaise honge?",o:["2 real distinct","2 real equal","No real roots (imaginary)","Infinite roots"],a:2,e:"D<0 → parabola x-axis ko touch nahi karta → no real roots."},
+  {q:"Roots ka sum aur product formula (ax²+bx+c=0)?",o:["Sum=b/a, Product=-c/a","Sum=-b/a, Product=c/a","Sum=-c/a, Product=b/a","Sum=c/a, Product=-b/a"],a:1,e:"Sum of roots = −b/a, Product of roots = c/a."}
+ ],
+ marathon:[
+  {q:"x²−7x+12=0 ke roots?",o:["3,4","2,6","1,12","2,5"],a:0,e:"Factor: −7 split into −3,−4 (product=12,sum=−7) → (x−3)(x−4)=0 → x=3,4."},
+  {q:"Train (length 150m) pole cross karne me 10 sec leti hai. Speed?",o:["10 m/s","15 m/s","20 m/s","54 m/s"],a:1,e:"Speed=Distance/Time=150/10=15 m/s."},
+  {q:"45 ka 60% kitna hai?",o:["27","25","30","24"],a:0,e:"45×60/100 = 27."}
+ ]
+};
+
+let total = 0, correct = 0, attempted = 0;
+Object.values(QUIZ).forEach(arr=> total += arr.length);
+document.getElementById('tot').textContent = total;
+
+document.querySelectorAll('.quizblock').forEach(block=>{
+  const key = block.dataset.quiz;
+  const arr = QUIZ[key]; if(!arr) return;
+  let html = `<div class="qhead">Quick check · ${arr.length} MCQ${arr.length>1?'s':''}</div>`;
+  arr.forEach((item,i)=>{
+    const opts = item.o.map((o,oi)=>`<button class="opt" data-k="${key}" data-i="${i}" data-o="${oi}">${String.fromCharCode(65+oi)}. ${o}</button>`).join('');
+    html += `<div class="q"><div class="qno">${key.toUpperCase()} · Q${i+1}</div>
+      <div class="qtext">${item.q}</div>${opts}
+      <div class="expl" id="ex-${key}-${i}"><b>Answer: ${String.fromCharCode(65+item.a)}.</b> ${item.e}</div></div>`;
+  });
+  block.innerHTML = html;
+});
+
+const answered = {};
+document.querySelectorAll('.opt').forEach(b=> b.addEventListener('click', pick));
+
+function pick(e){
+  const t=e.currentTarget, key=t.dataset.k, i=+t.dataset.i, oi=+t.dataset.o, id=key+'-'+i;
+  if(answered[id]) return;
+  answered[id]=true;
+  const item=QUIZ[key][i];
+  document.querySelectorAll(`.opt[data-k="${key}"][data-i="${i}"]`).forEach(btn=>{
+    btn.disabled=true;
+    const bo=+btn.dataset.o;
+    if(bo===item.a) btn.classList.add('correct');
+    if(bo===oi && oi!==item.a) btn.classList.add('wrong');
+  });
+  if(oi===item.a) correct++;
+  attempted++;
+  document.getElementById('ex-'+id).classList.add('show');
+  update();
+}
+function update(){
+  document.getElementById('num').textContent=correct;
+  document.getElementById('lbl').textContent=attempted+' attempted';
+}
+document.getElementById('lbl').textContent='0 attempted';
+function resetAll(){
+  for(const k in answered) delete answered[k];
+  correct=0; attempted=0;
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong')});
+  document.querySelectorAll('.expl').forEach(x=>x.classList.remove('show'));
+  update();
+}
+</script>
+</body>
+</html>

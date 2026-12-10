@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python + Cybersecurity — RSSB Computer Anudeshak 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e17;
+  --bg2:#0f1524;
+  --panel:#121a2b;
+  --cyan:#22d3ee;
+  --gold:#fbbf24;
+  --violet:#a78bfa;
+  --text:#dbe4f0;
+  --muted:#7d8aa3;
+  --green:#34d399;
+  --red:#f87171;
+  --border:#22304a;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:radial-gradient(circle at 20% 0%, #101a2e 0%, var(--bg) 45%);
+  color:var(--text);
+  font-family:'JetBrains Mono', monospace;
+  line-height:1.65;
+  padding-bottom:120px;
+}
+::selection{background:var(--violet); color:#0a0e17;}
+a{color:var(--cyan);}
+
+/* ===== HEADER ===== */
+.hero{
+  padding:40px 20px 30px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg, #0d1424, transparent);
+}
+.hero .eyebrow{
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:12px;
+  text-transform:uppercase;
+  font-weight:700;
+}
+.hero h1{
+  font-size:clamp(24px,5vw,42px);
+  margin:10px 0 6px;
+  background:linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p.sub{color:var(--muted); font-size:14px; max-width:640px; margin:0 auto;}
+
+.weightage-wrap{
+  max-width:820px;
+  margin:26px auto 0;
+  padding:0 16px;
+}
+.weightage-title{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:2px; margin-bottom:10px;}
+.wbar{
+  display:flex; height:34px; border-radius:8px; overflow:hidden; border:1px solid var(--border);
+}
+.wseg{display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#0a0e17;}
+.wseg.python{background:var(--cyan); width:55%;}
+.wseg.cyber{background:var(--gold); width:45%;}
+.wlegend{display:flex; gap:22px; margin-top:10px; font-size:12px; color:var(--muted); flex-wrap:wrap;}
+.wlegend span::before{content:"■ "; }
+.wlegend .lp::before{color:var(--cyan);}
+.wlegend .lc::before{color:var(--gold);}
+.wnote{font-size:11px; color:var(--muted); margin-top:8px;}
+
+/* ===== NAV ===== */
+.tabs{
+  display:flex; justify-content:center; gap:10px; flex-wrap:wrap;
+  margin:24px auto; max-width:900px; padding:0 16px;
+}
+.tab-btn{
+  background:var(--panel); border:1px solid var(--border); color:var(--text);
+  padding:8px 16px; border-radius:20px; font-family:inherit; font-size:12px; cursor:pointer;
+  transition:.2s;
+}
+.tab-btn:hover{border-color:var(--cyan); color:var(--cyan);}
+
+/* ===== CONTAINER ===== */
+.wrap{max-width:900px; margin:0 auto; padding:0 18px;}
+
+.part-title{
+  font-size:22px; margin:50px 0 6px; color:var(--gold);
+  border-bottom:2px solid var(--border); padding-bottom:10px;
+}
+.part-title span.tag{
+  font-size:11px; background:var(--gold); color:#0a0e17; padding:3px 8px; border-radius:6px; margin-left:10px; vertical-align:middle;
+}
+.part-title.py{color:var(--cyan);}
+.part-title.py span.tag{background:var(--cyan);}
+
+.topic{
+  background:var(--panel); border:1px solid var(--border); border-radius:12px;
+  padding:22px 22px 10px; margin:22px 0;
+}
+.topic h3{
+  margin-top:0; font-size:17px; color:var(--violet);
+  display:flex; align-items:center; gap:10px;
+}
+.topic h3 .num{
+  background:var(--violet); color:#0a0e17; width:26px; height:26px; border-radius:6px;
+  display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800;
+}
+.topic p{font-size:14px; color:var(--text);}
+.topic ul{font-size:14px; padding-left:20px;}
+.topic li{margin-bottom:6px;}
+.topic code, .topic .code-block code{color:var(--gold);}
+.code-block{
+  background:#080c14; border:1px solid var(--border); border-radius:8px;
+  padding:12px 14px; font-size:13px; overflow-x:auto; margin:10px 0; color:#c9d6e8;
+}
+.note-box{
+  border-left:3px solid var(--gold); background:#1a1608; padding:10px 14px; font-size:13px;
+  border-radius:0 6px 6px 0; margin:12px 0; color:#f0e0a8;
+}
+.compare-table{width:100%; border-collapse:collapse; font-size:13px; margin:12px 0;}
+.compare-table th, .compare-table td{border:1px solid var(--border); padding:8px 10px; text-align:left;}
+.compare-table th{background:#161f34; color:var(--cyan);}
+
+svg{max-width:100%; height:auto; display:block; margin:16px auto;}
+
+/* ===== MCQ ===== */
+.mcq{
+  background:#0d1220; border:1px solid var(--border); border-radius:10px;
+  padding:14px 16px; margin:14px 0;
+}
+.mcq-q{font-size:14px; margin-bottom:10px; font-weight:600;}
+.mcq-tag{
+  font-size:10px; padding:2px 8px; border-radius:10px; margin-left:8px; font-weight:700;
+  vertical-align:middle;
+}
+.mcq-tag.pyq{background:#3a1f1f; color:#ff9e9e; border:1px solid #7a3939;}
+.mcq-tag.new{background:#132a24; color:#7ff0c9; border:1px solid #2f6e5a;}
+.opts{display:grid; gap:8px;}
+.opt{
+  background:#131b2c; border:1px solid var(--border); border-radius:6px; padding:8px 12px;
+  font-size:13px; cursor:pointer; transition:.15s;
+}
+.opt:hover{border-color:var(--violet);}
+.opt.correct{background:#0f2a20; border-color:var(--green); color:var(--green);}
+.opt.wrong{background:#2a1414; border-color:var(--red); color:var(--red);}
+.explain{
+  font-size:12px; color:var(--muted); margin-top:8px; display:none; padding-top:8px; border-top:1px dashed var(--border);
+}
+
+/* ===== FLOATING SCORE ===== */
+.score-tracker{
+  position:fixed; bottom:18px; right:18px; background:var(--panel);
+  border:1px solid var(--cyan); border-radius:12px; padding:12px 18px;
+  font-size:13px; box-shadow:0 4px 20px rgba(0,0,0,.5); z-index:999;
+}
+.score-tracker b{color:var(--cyan); font-size:16px;}
+
+.dl-btn{
+  position:fixed; bottom:18px; left:18px; background:var(--gold); color:#0a0e17;
+  border:none; padding:12px 18px; border-radius:12px; font-family:inherit; font-weight:800;
+  font-size:13px; cursor:pointer; box-shadow:0 4px 20px rgba(0,0,0,.5); z-index:999;
+}
+.dl-btn:hover{background:#ffd75e;}
+
+footer{text-align:center; color:var(--muted); font-size:12px; margin-top:60px; padding:20px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">RSSB Computer Anudeshak 2026 · Paper II</div>
+  <h1>Python + Cybersecurity</h1>
+  <p class="sub">Complete Hinglish notes — syntax se leke class/__init__ tak, aur Hacktivism se leke Encryption tak. Exam-fighting level pe banaya gaya hai.</p>
+
+  <div class="weightage-wrap">
+    <div class="weightage-title">Topic Weightage (PYQ analysis ke basis pe, approx.)</div>
+    <div class="wbar">
+      <div class="wseg python">Python ~55%</div>
+      <div class="wseg cyber">Cybersecurity ~45%</div>
+    </div>
+    <div class="wlegend">
+      <span class="lp">Python Fundamentals — syntax, data types, loops, functions, OOP (naye 2026 syllabus me Programming Fundamentals ka core hissa)</span>
+      <span class="lc">Cybersecurity — malware types, hacking techniques, encoding, encryption (2026 syllabus me "Cyber Security & IT Ethics" naya confirmed section)</span>
+    </div>
+    <div class="wnote">Note: 2022 ke Basic/Senior papers me is combo se 8-10 direct questions aaye the (booklet 118B/119B). 2026 me naya "Cyber Security & IT Ethics" section add hone se weightage aur badhne ki possibility hai.</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn" onclick="document.getElementById('part-python').scrollIntoView({behavior:'smooth'})">🐍 Python Fundamentals</button>
+  <button class="tab-btn" onclick="document.getElementById('part-cyber').scrollIntoView({behavior:'smooth'})">🛡️ Cybersecurity</button>
+  <button class="tab-btn" onclick="document.getElementById('part-gapfill').scrollIntoView({behavior:'smooth'})">🆕 GAP-FILL Crypto</button>
+</div>
+
+<div class="wrap">
+
+<!-- ================= PART 1: PYTHON ================= -->
+<h2 class="part-title py" id="part-python">Part 1 · Python Fundamentals <span class="tag">Programming</span></h2>
+
+<!-- 1.1 -->
+<div class="topic">
+  <h3><span class="num">1</span> Syntax &amp; Indentation</h3>
+  <p>Python ek <b>whitespace-sensitive</b> language hai — matlab code blocks (if body, loop body, function body) ko define karne ke liye <code>{ }</code> braces nahi, balki <b>indentation</b> (whitespace ke andar aana) use hota hai. Ye Python ki sabse unique aur exam-favourite property hai.</p>
+  <ul>
+    <li>Har block-starting statement (<code>if</code>, <code>for</code>, <code>while</code>, <code>def</code>, <code>class</code>, <code>try</code>) ke end me <b>colon ( : )</b> lagta hai.</li>
+    <li>Uske neeche wali lines <b>consistently indented</b> honi chahiye — standard 4 spaces (ya 1 tab, dono mix mat karo).</li>
+    <li>Agar indentation mismatch ho jaye toh <code>IndentationError</code> aata hai — ye compile-time hi pakda jata hai.</li>
+    <li>Python <b>case-sensitive</b> hai (<code>Var</code> aur <code>var</code> alag hain).</li>
+    <li>Statement ke end me semicolon <code>;</code> <b>optional</b> hai (ek line me multiple statements ke liye use hota hai).</li>
+    <li>Comment ke liye <code>#</code> use hota hai (single line); multi-line ke liye triple quotes <code>''' ... '''</code>.</li>
+  </ul>
+  <div class="code-block">if x &gt; 5:
+    print("x bada hai")   # 4 spaces indent
+    print("dusri line")
+else:
+    print("x chota hai")</div>
+
+  <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="10" width="680" height="200" rx="10" fill="#0d1220" stroke="#22304a"/>
+    <text x="30" y="40" fill="#a78bfa" font-family="JetBrains Mono" font-size="15" font-weight="700">if x &gt; 5:</text>
+    <rect x="60" y="52" width="4" height="60" fill="#22d3ee"/>
+    <text x="80" y="72" fill="#dbe4f0" font-family="JetBrains Mono" font-size="14">print("x bada hai")</text>
+    <text x="80" y="98" fill="#dbe4f0" font-family="JetBrains Mono" font-size="14">print("dusri line")</text>
+    <text x="30" y="140" fill="#a78bfa" font-family="JetBrains Mono" font-size="15" font-weight="700">else:</text>
+    <rect x="60" y="152" width="4" height="30" fill="#fbbf24"/>
+    <text x="80" y="172" fill="#dbe4f0" font-family="JetBrains Mono" font-size="14">print("x chota hai")</text>
+    <text x="380" y="72" fill="#7d8aa3" font-family="JetBrains Mono" font-size="12">← same indent level = same block</text>
+  </svg>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q1. Python me code block define karne ke liye kya use hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Curly braces { }</div>
+      <div class="opt" data-c="1">Indentation (whitespace)</div>
+      <div class="opt" data-c="0">Round brackets ( )</div>
+      <div class="opt" data-c="0">BEGIN...END keywords</div>
+    </div>
+    <div class="explain">C/C++/Java braces use karte hain, Python indentation use karta hai — ye sabse important conceptual difference hai.</div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q2. Agar indentation levels match nahi karte, toh Python kaunsa error deta hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">SyntaxError only</div>
+      <div class="opt" data-c="1">IndentationError</div>
+      <div class="opt" data-c="0">RuntimeError</div>
+      <div class="opt" data-c="0">TypeError</div>
+    </div>
+    <div class="explain">IndentationError, SyntaxError ka hi ek subclass hai jo specifically indentation mismatch ke liye aata hai.</div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q3. Statement ke end me semicolon (;) lagana Python me kaisa hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Mandatory hai</div>
+      <div class="opt" data-c="1">Optional hai</div>
+      <div class="opt" data-c="0">Sirf loops me chahiye</div>
+      <div class="opt" data-c="0">Python me semicolon allowed nahi</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1.2 -->
+<div class="topic">
+  <h3><span class="num">2</span> Data Types</h3>
+  <p>Python <b>dynamically typed</b> language hai — variable ka type declare nahi karna padta, value assign karte hi type automatically decide ho jata hai. Type check karne ke liye <code>type()</code> function use hota hai.</p>
+  <table class="compare-table">
+    <tr><th>Category</th><th>Types</th><th>Mutable?</th></tr>
+    <tr><td>Numeric</td><td><code>int</code>, <code>float</code>, <code>complex</code></td><td>Immutable</td></tr>
+    <tr><td>Text</td><td><code>str</code></td><td>Immutable</td></tr>
+    <tr><td>Boolean</td><td><code>bool</code> (True / False)</td><td>Immutable</td></tr>
+    <tr><td>Sequence</td><td><code>list</code>, <code>tuple</code>, <code>range</code></td><td>list=Mutable, tuple=Immutable</td></tr>
+    <tr><td>Set</td><td><code>set</code>, <code>frozenset</code></td><td>set=Mutable, frozenset=Immutable</td></tr>
+    <tr><td>Mapping</td><td><code>dict</code></td><td>Mutable</td></tr>
+    <tr><td>None</td><td><code>NoneType</code></td><td>—</td></tr>
+  </table>
+  <div class="note-box">🔥 High-yield: <b>list</b> mutable hai (values change ho sakti hain) but <b>tuple</b> immutable hai (ek baar bana toh change nahi hoga). Ye difference bahut common MCQ trap hai.</div>
+
+  <svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg">
+    <rect x="290" y="10" width="120" height="34" rx="6" fill="#a78bfa" opacity="0.2" stroke="#a78bfa"/>
+    <text x="350" y="32" text-anchor="middle" fill="#a78bfa" font-family="JetBrains Mono" font-size="13" font-weight="700">Python Data Types</text>
+    <!-- branches -->
+    <line x1="350" y1="44" x2="80" y2="90" stroke="#22304a"/>
+    <line x1="350" y1="44" x2="260" y2="90" stroke="#22304a"/>
+    <line x1="350" y1="44" x2="440" y2="90" stroke="#22304a"/>
+    <line x1="350" y1="44" x2="620" y2="90" stroke="#22304a"/>
+    <g font-family="JetBrains Mono" font-size="12">
+      <rect x="20" y="90" width="120" height="30" rx="5" fill="#0d1220" stroke="#22d3ee"/>
+      <text x="80" y="109" text-anchor="middle" fill="#22d3ee">Numeric</text>
+      <rect x="200" y="90" width="120" height="30" rx="5" fill="#0d1220" stroke="#fbbf24"/>
+      <text x="260" y="109" text-anchor="middle" fill="#fbbf24">Sequence</text>
+      <rect x="380" y="90" width="120" height="30" rx="5" fill="#0d1220" stroke="#34d399"/>
+      <text x="440" y="109" text-anchor="middle" fill="#34d399">Set</text>
+      <rect x="560" y="90" width="120" height="30" rx="5" fill="#0d1220" stroke="#f87171"/>
+      <text x="620" y="109" text-anchor="middle" fill="#f87171">Mapping</text>
+
+      <text x="80" y="140" text-anchor="middle" fill="#dbe4f0">int, float,</text>
+      <text x="80" y="155" text-anchor="middle" fill="#dbe4f0">complex, bool</text>
+
+      <text x="260" y="140" text-anchor="middle" fill="#dbe4f0">list (mutable)</text>
+      <text x="260" y="155" text-anchor="middle" fill="#dbe4f0">tuple (immutable)</text>
+      <text x="260" y="170" text-anchor="middle" fill="#dbe4f0">str, range</text>
+
+      <text x="440" y="140" text-anchor="middle" fill="#dbe4f0">set (mutable)</text>
+      <text x="440" y="155" text-anchor="middle" fill="#dbe4f0">frozenset</text>
+
+      <text x="620" y="140" text-anchor="middle" fill="#dbe4f0">dict</text>
+      <text x="620" y="155" text-anchor="middle" fill="#dbe4f0">(key : value)</text>
+    </g>
+  </svg>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q4. In-built kaunsa data type Python me <b>immutable</b> hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="1">tuple</div>
+      <div class="opt" data-c="0">list</div>
+      <div class="opt" data-c="0">dict</div>
+      <div class="opt" data-c="0">set</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q5. Variable ka data type check karne ke liye kaunsa function use hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">datatype()</div>
+      <div class="opt" data-c="1">type()</div>
+      <div class="opt" data-c="0">check()</div>
+      <div class="opt" data-c="0">class()</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q6. <code>dict</code> data type me elements kis form me store hote hain?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Sirf index ke basis pe</div>
+      <div class="opt" data-c="1">Key : Value pairs</div>
+      <div class="opt" data-c="0">Sorted sequence</div>
+      <div class="opt" data-c="0">Binary tree</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1.3 -->
+<div class="topic">
+  <h3><span class="num">3</span> Control Flow — if / for / while</h3>
+  <p><b>if-elif-else</b>: condition ke basis pe decision lene ke liye. Python me switch-case nahi hota (nayi versions me <code>match-case</code> aaya hai, but syllabus level pe if-elif-else hi standard hai).</p>
+  <p><b>for loop</b>: Python ka for loop C jaisa <code>for(;;)</code> nahi hota — ye ek <b>for-each</b> style loop hai jo kisi bhi iterable (list, string, range()) pe directly iterate karta hai.</p>
+  <p><b>while loop</b>: jab tak condition True rahe tab tak chalta hai — condition-controlled loop.</p>
+  <ul>
+    <li><code>break</code> — loop ko turant terminate kar deta hai</li>
+    <li><code>continue</code> — current iteration skip karke agli iteration pe jata hai</li>
+    <li><code>pass</code> — kuch nahi karta, sirf placeholder (empty block error avoid karne ke liye)</li>
+  </ul>
+  <div class="code-block">for i in range(5):
+    if i == 3:
+        break
+    print(i)
+
+n = 5
+while n &gt; 0:
+    print(n)
+    n -= 1</div>
+
+  <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+    <rect x="290" y="10" width="120" height="40" rx="20" fill="#0d1220" stroke="#a78bfa"/>
+    <text x="350" y="34" text-anchor="middle" fill="#a78bfa" font-family="JetBrains Mono" font-size="13">Start</text>
+    <line x1="350" y1="50" x2="350" y2="80" stroke="#22304a"/>
+    <polygon points="350,80 420,120 350,160 280,120" fill="#0d1220" stroke="#22d3ee"/>
+    <text x="350" y="125" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="12">condition?</text>
+    <line x1="420" y1="120" x2="520" y2="120" stroke="#34d399"/>
+    <text x="470" y="112" fill="#34d399" font-family="JetBrains Mono" font-size="11">True</text>
+    <rect x="520" y="100" width="140" height="40" rx="6" fill="#0d1220" stroke="#34d399"/>
+    <text x="590" y="124" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono" font-size="12">Run loop body</text>
+    <path d="M 590 140 Q 590 200 350 200 Q 250 200 250 160" fill="none" stroke="#34d399" stroke-dasharray="4"/>
+    <line x1="350" y1="160" x2="350" y2="200" stroke="#22304a"/>
+    <line x1="350" y1="160" x2="350" y2="220" stroke="#f87171"/>
+    <text x="360" y="200" fill="#f87171" font-family="JetBrains Mono" font-size="11">False</text>
+    <rect x="290" y="220" width="120" height="34" rx="17" fill="#0d1220" stroke="#f87171"/>
+    <text x="350" y="242" text-anchor="middle" fill="#f87171" font-family="JetBrains Mono" font-size="12">Exit loop</text>
+  </svg>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q7. Python ka <code>for</code> loop kis style ka hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">C-style counter loop for(;;)</div>
+      <div class="opt" data-c="1">For-each / iterable-based loop</div>
+      <div class="opt" data-c="0">Sirf numbers pe kaam karta hai</div>
+      <div class="opt" data-c="0">Infinite loop hota hai default me</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q8. Loop me current iteration skip karke agli iteration pe jaane ke liye kaunsa keyword use hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">break</div>
+      <div class="opt" data-c="1">continue</div>
+      <div class="opt" data-c="0">pass</div>
+      <div class="opt" data-c="0">skip</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q9. Empty block (jaha syntactically statement chahiye but kuch execute nahi karna) ke liye kaunsa keyword use hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">continue</div>
+      <div class="opt" data-c="0">break</div>
+      <div class="opt" data-c="1">pass</div>
+      <div class="opt" data-c="0">none</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1.4 -->
+<div class="topic">
+  <h3><span class="num">4</span> Functions — def</h3>
+  <p>Function ek reusable block of code hota hai jo <code>def</code> keyword se define hota hai. Python me functions <b>first-class objects</b> hote hain — inhe variable me store kar sakte ho, argument ke roop me pass kar sakte ho.</p>
+  <ul>
+    <li><b>Default parameters</b> — parameter ki default value dena, agar caller value na de.</li>
+    <li><b><code>*args</code></b> — variable number of positional arguments accept karta hai (tuple ke form me).</li>
+    <li><b><code>**kwargs</code></b> — variable number of keyword arguments accept karta hai (dict ke form me).</li>
+    <li><code>return</code> statement se function value wapas bhejta hai; agar return na ho toh function <code>None</code> return karta hai.</li>
+  </ul>
+  <div class="code-block">def greet(name="Student"):
+    return "Hello " + name
+
+def add_all(*args):
+    return sum(args)</div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q10. Python me function define karne ke liye kaunsa keyword use hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">function</div>
+      <div class="opt" data-c="1">def</div>
+      <div class="opt" data-c="0">func</div>
+      <div class="opt" data-c="0">method</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q11. Agar function me explicit <code>return</code> statement na ho, toh wo kya return karta hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">0</div>
+      <div class="opt" data-c="0">Empty string</div>
+      <div class="opt" data-c="1">None</div>
+      <div class="opt" data-c="0">Error throw karta hai</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1.5 -->
+<div class="topic">
+  <h3><span class="num">5</span> class &amp; __init__ (OOP)</h3>
+  <p><code>class</code> keyword se ek blueprint/template banta hai jisse objects (instances) create hote hain. <code>__init__</code> ek special method hai jise <b>constructor</b> kehte hain — jab bhi naya object banta hai, ye automatically call ho jata hai, aur object ki initial attributes set karta hai.</p>
+  <ul>
+    <li><code>self</code> — class ke har method ka pehla parameter, current object (instance) ko refer karta hai.</li>
+    <li>Attributes <code>self.attr = value</code> se set hote hain.</li>
+    <li>Object create karte waqt <code>__init__</code> automatically trigger hota hai — explicitly call karne ki zarurat nahi.</li>
+  </ul>
+  <div class="code-block">class Student:
+    def __init__(self, name, marks):
+        self.name = name
+        self.marks = marks
+
+    def display(self):
+        print(self.name, self.marks)
+
+s1 = Student("Himanshu", 95)   # __init__ auto-call
+s1.display()</div>
+
+  <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+    <rect x="30" y="20" width="220" height="160" rx="10" fill="#0d1220" stroke="#22d3ee"/>
+    <text x="140" y="45" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="14" font-weight="700">class Student</text>
+    <line x1="30" y1="55" x2="250" y2="55" stroke="#22304a"/>
+    <text x="45" y="78" fill="#fbbf24" font-family="JetBrains Mono" font-size="12">__init__(self, name, marks)</text>
+    <text x="45" y="100" fill="#dbe4f0" font-family="JetBrains Mono" font-size="12">self.name = name</text>
+    <text x="45" y="120" fill="#dbe4f0" font-family="JetBrains Mono" font-size="12">self.marks = marks</text>
+    <text x="45" y="150" fill="#a78bfa" font-family="JetBrains Mono" font-size="12">display(self)</text>
+
+    <line x1="250" y1="100" x2="380" y2="100" stroke="#34d399" stroke-width="2" marker-end="url(#arrow)"/>
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+        <path d="M0,0 L0,6 L9,3 z" fill="#34d399"/>
+      </marker>
+    </defs>
+    <text x="270" y="90" fill="#34d399" font-family="JetBrains Mono" font-size="11">s1 = Student(...)</text>
+
+    <rect x="390" y="60" width="260" height="90" rx="10" fill="#0d1220" stroke="#34d399"/>
+    <text x="520" y="85" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono" font-size="13" font-weight="700">Object: s1</text>
+    <text x="410" y="110" fill="#dbe4f0" font-family="JetBrains Mono" font-size="12">name = "Himanshu"</text>
+    <text x="410" y="132" fill="#dbe4f0" font-family="JetBrains Mono" font-size="12">marks = 95</text>
+  </svg>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q12. <code>__init__</code> method ko kya kaha jata hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Destructor</div>
+      <div class="opt" data-c="1">Constructor</div>
+      <div class="opt" data-c="0">Accessor</div>
+      <div class="opt" data-c="0">Iterator</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q13. Class ke method ka pehla parameter kaunsa hota hai jo current object ko refer karta hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">this</div>
+      <div class="opt" data-c="1">self</div>
+      <div class="opt" data-c="0">obj</div>
+      <div class="opt" data-c="0">cls</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q14. <code>__init__</code> method kab call hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Manually call karna padta hai</div>
+      <div class="opt" data-c="1">Object create hote hi automatically</div>
+      <div class="opt" data-c="0">Program end hone par</div>
+      <div class="opt" data-c="0">Sirf inheritance me</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= PART 2: CYBERSECURITY ================= -->
+<h2 class="part-title" id="part-cyber">Part 2 · Cybersecurity <span class="tag">IT Ethics</span></h2>
+
+<!-- 2.1 -->
+<div class="topic">
+  <h3><span class="num">6</span> Hacktivism</h3>
+  <p><b>Hacktivism</b> = Hacking + Activism. Ye hacking techniques ka use hai <b>political ya social cause</b> ko promote karne ke liye — jaise website defacement, DDoS attack kisi organization ke against protest ke roop me. Isme financial gain intention nahi hota, motive <b>ideological/activism</b> based hota hai.</p>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q15. <b>Hacktivism</b> hai — <span class="mcq-tag pyq">PYQ 2022 (Q72)</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Systems me break hokar info dig out karna aur public karna</div>
+      <div class="opt" data-c="0">Identified weaknesses fix karne ki intention se access lena</div>
+      <div class="opt" data-c="0">Infrastructure test karne ki technique</div>
+      <div class="opt" data-c="1">Political ya socially motivated purpose ke liye computer system hack karna</div>
+    </div>
+    <div class="explain">Original paper me answer D hai (political/social motivated hacking). Option B ethical hacking ko describe karta hai, C penetration testing ko — dono hacktivism nahi hain.</div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q16. Hacktivism ka primary motive kya hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Personal financial gain</div>
+      <div class="opt" data-c="1">Political / social message ya protest</div>
+      <div class="opt" data-c="0">Company ki security test karna (authorized)</div>
+      <div class="opt" data-c="0">Software bug fix karna</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2.2 -->
+<div class="topic">
+  <h3><span class="num">7</span> Phreaking</h3>
+  <p><b>Phreaking</b> computer hacking se bhi purani technique hai — telephone systems ko manipulate karke <b>free calls</b> karna. "Blue box" jaisa device use karke telephone tones replicate ki jaati thi. Isse jude famous naam: John Draper (Captain Crunch).</p>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q17. Free calls karne ke liye use ki jaane wali <b>sabse purani</b> phone hacking technique kaunsi hai? <span class="mcq-tag pyq">PYQ 2022 (Q73)</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Spamming</div>
+      <div class="opt" data-c="1">Phreaking</div>
+      <div class="opt" data-c="0">Cracking</div>
+      <div class="opt" data-c="0">Phishing</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q18. Phreaking primarily kis system ko target karti hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Email servers</div>
+      <div class="opt" data-c="1">Telephone systems</div>
+      <div class="opt" data-c="0">Databases</div>
+      <div class="opt" data-c="0">Web browsers</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2.3 -->
+<div class="topic">
+  <h3><span class="num">8</span> Malware: Virus vs Trojan vs Spyware vs Rootkit</h3>
+  <table class="compare-table">
+    <tr><th>Type</th><th>Kya karta hai</th></tr>
+    <tr><td><b>Virus</b></td><td>Legitimate file/program se attach hota hai, execute hone par khud ko replicate karta hai; host file zaruri hai spread hone ke liye.</td></tr>
+    <tr><td><b>Trojan Horse</b></td><td>Legitimate software jaisa dikhta hai lekin disguise me malicious code hota hai; self-replicate nahi karta, backdoor khol deta hai.</td></tr>
+    <tr><td><b>Spyware</b></td><td>User ki knowledge/consent ke bina uski activity secretly monitor/collect karta hai (keystrokes, browsing data).</td></tr>
+    <tr><td><b>Rootkit</b></td><td>OS ki normal functionality alter karta hai, system par <b>full/admin-level control</b> le leta hai aur khud ko hide kar leta hai.</td></tr>
+  </table>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q19. ................. malicious software hai jo OS ki regular functionality ko alter karta hai, targeted system par full control leta hai aur victim ke system par ekdum system administrator ki tarah kaam karta hai. <span class="mcq-tag pyq">PYQ 2022 (Q71)</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Spyware</div>
+      <div class="opt" data-c="0">Virus</div>
+      <div class="opt" data-c="1">Rootkit</div>
+      <div class="opt" data-c="0">Trojan horse</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q20. Kaunsa malware self-replicate hone ke liye <b>host file</b> ki zarurat rakhta hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="1">Virus</div>
+      <div class="opt" data-c="0">Rootkit</div>
+      <div class="opt" data-c="0">Spyware</div>
+      <div class="opt" data-c="0">Trojan horse</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q21. User ki activity ko bina consent ke secretly monitor/track karne wala malware kya kehlata hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Rootkit</div>
+      <div class="opt" data-c="1">Spyware</div>
+      <div class="opt" data-c="0">Worm</div>
+      <div class="opt" data-c="0">Adware only</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2.4 -->
+<div class="topic">
+  <h3><span class="num">9</span> Wi-Fi Hacking Tools</h3>
+  <p><b>Aircrack-ng</b> — network security suite hai jo WEP/WPA keys crack karne, packets capture aur analyze karne ke liye use hoti hai. <b>Wireshark</b> — network protocol analyzer hai, packets ko sniff/inspect karta hai (security testing me bhi use hota hai). Inke against, <b>antivirus software</b> (jaise Norton) defensive tool hai, hacking tool nahi.</p>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q22. Nimnlikhit me se kaunsa Wi-Fi hacking ki prakriya me use hota hai? <span class="mcq-tag pyq">PYQ 2022 (Q76)</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Aircrack-ng</div>
+      <div class="opt" data-c="0">Wireshark</div>
+      <div class="opt" data-c="0">Norton</div>
+      <div class="opt" data-c="1">In sabhi (All of the above)</div>
+    </div>
+    <div class="explain">Official paper me answer D — "In sabhi" (Aircrack-ng, Wireshark, Norton) diya gaya hai, lekin technically Norton ek antivirus/defensive software hai, hacking tool nahi. Exam me safe side ke liye official key (D) hi select karna, but OMR key se ek baar zaroor cross-verify kar lena — is specific paper me discrepancy possible hai.</div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q23. Wireshark basically kya hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="1">Network protocol / packet analyzer</div>
+      <div class="opt" data-c="0">Antivirus software</div>
+      <div class="opt" data-c="0">Firewall</div>
+      <div class="opt" data-c="0">Encryption algorithm</div>
+    </div>
+  </div>
+</div>
+
+<!-- 2.5 -->
+<div class="topic">
+  <h3><span class="num">10</span> Base64 Encoding</h3>
+  <p><b>Base64</b> ek <b>encoding scheme</b> hai (encryption nahi!) jo binary data ko printable ASCII text me convert karta hai. Ye 64 characters use karta hai: A-Z, a-z, 0-9, +, / (aur padding ke liye =). Har <b>3 bytes (24 bits)</b> input ko <b>4 characters (6-bit chunks)</b> me convert kiya jata hai. Commonly email attachments (MIME), data URIs me use hota hai.</p>
+
+  <svg viewBox="0 0 700 150" xmlns="http://www.w3.org/2000/svg">
+    <rect x="30" y="20" width="180" height="40" rx="6" fill="#0d1220" stroke="#22d3ee"/>
+    <text x="120" y="45" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="13">3 bytes = 24 bits</text>
+    <line x1="210" y1="40" x2="280" y2="40" stroke="#a78bfa" stroke-width="2" marker-end="url(#arrow2)"/>
+    <defs>
+      <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L9,3 z" fill="#a78bfa"/>
+      </marker>
+    </defs>
+    <text x="245" y="30" fill="#a78bfa" font-family="JetBrains Mono" font-size="11">Base64</text>
+    <g font-family="JetBrains Mono" font-size="12" fill="#0a0e17">
+      <rect x="290" y="20" width="80" height="40" rx="6" fill="#fbbf24"/>
+      <text x="330" y="45" text-anchor="middle">6-bit</text>
+      <rect x="380" y="20" width="80" height="40" rx="6" fill="#fbbf24"/>
+      <text x="420" y="45" text-anchor="middle">6-bit</text>
+      <rect x="470" y="20" width="80" height="40" rx="6" fill="#fbbf24"/>
+      <text x="510" y="45" text-anchor="middle">6-bit</text>
+      <rect x="560" y="20" width="80" height="40" rx="6" fill="#fbbf24"/>
+      <text x="600" y="45" text-anchor="middle">6-bit</text>
+    </g>
+    <text x="350" y="90" fill="#7d8aa3" font-family="JetBrains Mono" font-size="12">= 4 ASCII characters (each represents 6 bits, values 0-63)</text>
+  </svg>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q24. ................. encoding scheme me, har 24 bits, chaar 6-bit chunks me todi jaati hain. <span class="mcq-tag pyq">PYQ 2022 (Q77)</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">8 bit</div>
+      <div class="opt" data-c="0">Binary</div>
+      <div class="opt" data-c="1">Base64</div>
+      <div class="opt" data-c="0">Quoted-printable</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q25. Base64 ka use kis liye hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Data ko secure/encrypt karne ke liye</div>
+      <div class="opt" data-c="1">Binary data ko text (ASCII) me represent karne ke liye</div>
+      <div class="opt" data-c="0">Password hash karne ke liye</div>
+      <div class="opt" data-c="0">Network traffic block karne ke liye</div>
+    </div>
+    <div class="explain">Important: Base64 ENCODING hai, ENCRYPTION nahi — koi secret key involved nahi, koi bhi decode kar sakta hai. Ye exam ka common confusion point hai.</div>
+  </div>
+</div>
+
+<!-- 2.6 -->
+<div class="topic">
+  <h3><span class="num">11</span> Encryption — Symmetric vs Asymmetric</h3>
+  <p><b>Symmetric Encryption</b>: Encryption aur decryption dono ke liye <b>ek hi (shared) key</b> use hoti hai. Fast hoti hai, but key ko securely share karna problem hai. Examples: <b>AES, DES, Blowfish, RC4</b>.</p>
+  <p><b>Asymmetric Encryption</b>: <b>Key pair</b> use hota hai — Public key (encrypt karne ke liye, sabko pata) aur Private key (decrypt karne ke liye, sirf owner ke pass). Key distribution problem solve karta hai, but slower hota hai. Example: <b>RSA</b>. Digital signatures/certificates isi pe based hote hain.</p>
+  <div class="note-box">🔥 High-yield: <b>Diffie-Hellman</b> symmetric algorithm nahi hai — ye ek <b>key-exchange protocol</b> hai (asymmetric/public-key concepts pe based) jo do parties ko insecure channel pe securely shared secret key banane deta hai. RC4, Blowfish, DES — sab symmetric algorithms hain.</div>
+
+  <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+    <text x="175" y="25" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="14" font-weight="700">Symmetric</text>
+    <rect x="30" y="45" width="90" height="50" rx="6" fill="#0d1220" stroke="#22d3ee"/>
+    <text x="75" y="75" text-anchor="middle" fill="#dbe4f0" font-family="JetBrains Mono" font-size="12">Sender</text>
+    <rect x="230" y="45" width="90" height="50" rx="6" fill="#0d1220" stroke="#22d3ee"/>
+    <text x="275" y="75" text-anchor="middle" fill="#dbe4f0" font-family="JetBrains Mono" font-size="12">Receiver</text>
+    <line x1="120" y1="70" x2="230" y2="70" stroke="#fbbf24" stroke-width="2" marker-end="url(#a3)"/>
+    <defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#fbbf24"/></marker></defs>
+    <text x="175" y="60" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono" font-size="11">🔑 Same Key</text>
+    <text x="175" y="120" text-anchor="middle" fill="#7d8aa3" font-family="JetBrains Mono" font-size="11">AES, DES, RC4, Blowfish</text>
+
+    <line x1="360" y1="10" x2="360" y2="210" stroke="#22304a"/>
+
+    <text x="525" y="25" text-anchor="middle" fill="#a78bfa" font-family="JetBrains Mono" font-size="14" font-weight="700">Asymmetric</text>
+    <rect x="390" y="45" width="90" height="50" rx="6" fill="#0d1220" stroke="#a78bfa"/>
+    <text x="435" y="75" text-anchor="middle" fill="#dbe4f0" font-family="JetBrains Mono" font-size="12">Sender</text>
+    <rect x="590" y="45" width="90" height="50" rx="6" fill="#0d1220" stroke="#a78bfa"/>
+    <text x="635" y="75" text-anchor="middle" fill="#dbe4f0" font-family="JetBrains Mono" font-size="12">Receiver</text>
+    <line x1="480" y1="65" x2="590" y2="65" stroke="#34d399" stroke-width="2" marker-end="url(#a4)"/>
+    <defs><marker id="a4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#34d399"/></marker></defs>
+    <text x="535" y="55" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono" font-size="10">🔓 Public Key (encrypt)</text>
+    <text x="535" y="90" text-anchor="middle" fill="#f87171" font-family="JetBrains Mono" font-size="10">🔒 Private Key (decrypt)</text>
+    <text x="535" y="120" text-anchor="middle" fill="#7d8aa3" font-family="JetBrains Mono" font-size="11">RSA</text>
+  </svg>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q26. Symmetric encryption me encryption aur decryption ke liye kya use hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="1">Ek hi shared key</div>
+      <div class="opt" data-c="0">Do alag-alag keys (public/private)</div>
+      <div class="opt" data-c="0">Koi key nahi chahiye</div>
+      <div class="opt" data-c="0">Hash function only</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q27. RSA algorithm kis type ki encryption technique hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Symmetric</div>
+      <div class="opt" data-c="1">Asymmetric</div>
+      <div class="opt" data-c="0">Hashing</div>
+      <div class="opt" data-c="0">Encoding</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q28. Password cracking ki forms kaunsi hain? <span class="mcq-tag pyq">PYQ 2022 (Q82)</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">AttackSyllable</div>
+      <div class="opt" data-c="0">AttackBruteForcing</div>
+      <div class="opt" data-c="0">AttackHybrid</div>
+      <div class="opt" data-c="1">In sabhi (All of the above)</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q29. Nimnlikhit me se kaunsa <b>symmetric key cryptography algorithm nahi</b> hai? <span class="mcq-tag pyq">PYQ Senior 2022 (119B, Q81)</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">RC4</div>
+      <div class="opt" data-c="0">Blowfish</div>
+      <div class="opt" data-c="1">Diffie-Hellman</div>
+      <div class="opt" data-c="0">DES</div>
+    </div>
+    <div class="explain">RC4, Blowfish, DES — teeno symmetric key algorithms hain (ek hi shared key use karte hain). Diffie-Hellman symmetric algorithm nahi hai — ye ek <b>key-exchange protocol</b> hai jo asymmetric (public-key) cryptography ke concepts pe based hai, do parties ko insecure channel pe safely shared secret key generate karne deta hai.</div>
+  </div>
+</div>
+
+<!-- 2.7 -->
+<div class="topic">
+  <h3><span class="num">12</span> Ethical Hacking</h3>
+  <p><b>Ethical Hacking</b> ek <b>authorized aur legal</b> process hai jisme organization ki permission se system/network ki security weaknesses dhundhi jaati hain — <i>bilkul waise hi jaise ek malicious hacker karta</i>, lekin fix karne ke intention se, damage karne ke liye nahi.</p>
+  <table class="compare-table">
+    <tr><th>Hacker Type</th><th>Kya karta hai</th></tr>
+    <tr><td><b>White Hat</b></td><td>Authorized/ethical hacker — permission ke saath vulnerabilities dhundhta hai</td></tr>
+    <tr><td><b>Black Hat</b></td><td>Malicious hacker — bina permission, harmful intention se hack karta hai</td></tr>
+    <tr><td><b>Grey Hat</b></td><td>Bina permission access leta hai but harmful intention nahi hota, kabhi report kar deta hai</td></tr>
+  </table>
+  <p>Typical phases: <b>Reconnaissance → Scanning → Gaining Access → Maintaining Access → Covering Tracks → Reporting</b> (last step ethical hacking ko black-hat se differentiate karta hai — findings client ko report ki jaati hain).</p>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q30. Ethical hacking aur malicious hacking me sabse bada difference kya hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Tools alag hote hain</div>
+      <div class="opt" data-c="1">Authorization/permission aur intention (fix karna, damage nahi)</div>
+      <div class="opt" data-c="0">Ethical hacking sirf college me hoti hai</div>
+      <div class="opt" data-c="0">Koi difference nahi hota</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q31. Bina permission system access karne wala, lekin harmful intention na rakhne wala hacker kya kehlata hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">White hat</div>
+      <div class="opt" data-c="0">Black hat</div>
+      <div class="opt" data-c="1">Grey hat</div>
+      <div class="opt" data-c="0">Red hat</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q32. Ethical hacking process ka aakhri (final) step kya hota hai jo ise black-hat hacking se differentiate karta hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Covering tracks</div>
+      <div class="opt" data-c="0">Gaining access</div>
+      <div class="opt" data-c="1">Reporting findings to the client</div>
+      <div class="opt" data-c="0">Scanning</div>
+    </div>
+  </div>
+</div>
+
+<h2 class="part-title" id="part-gapfill">🆕 Part 3 · GAP-FILL Crypto &amp; Security Deep-Dive <span class="tag">High-Yield</span></h2>
+
+<!-- 3.1 -->
+<div class="topic">
+  <h3><span class="num">13</span> Symmetric Encryption Algorithms — DES, AES, IDEA</h3>
+  <table class="compare-table">
+    <tr><th>Algorithm</th><th>Block Size</th><th>Key Size</th><th>Structure / Notes</th></tr>
+    <tr><td><b>DES</b> (Data Encryption Standard)</td><td>64 bits</td><td>56 bits effective (64-bit key with 8 parity bits)</td><td>Feistel structure, 16 rounds. Chhoti key length ki wajah se ab <b>insecure</b> mana jata hai (brute-force se crack ho sakta hai).</td></tr>
+    <tr><td><b>AES</b> (Advanced Encryption Standard)</td><td>128 bits</td><td>128 / 192 / 256 bits</td><td>Substitution-Permutation Network (SPN). Rijndael algorithm par based. DES ka modern replacement, current global standard hai.</td></tr>
+    <tr><td><b>IDEA</b> (International Data Encryption Algorithm)</td><td>64 bits</td><td>128 bits</td><td>Purane PGP versions me email encryption ke liye use hota tha.</td></tr>
+  </table>
+  <div class="note-box">🔥 High-yield: DES ki effective key size <b>56 bits</b> hai (na ki 64, kyunki 8 bits parity check ke liye hote hain). AES ke <b>teen</b> key sizes possible hain: 128/192/256.</div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q33. DES (Data Encryption Standard) ki effective key size kitni hoti hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">64 bits</div>
+      <div class="opt" data-c="1">56 bits</div>
+      <div class="opt" data-c="0">128 bits</div>
+      <div class="opt" data-c="0">32 bits</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q34. AES me kaunse key sizes support kiye jate hain?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Sirf 128 bits</div>
+      <div class="opt" data-c="1">128, 192, aur 256 bits</div>
+      <div class="opt" data-c="0">56 bits</div>
+      <div class="opt" data-c="0">1024 bits</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q35. IDEA algorithm ki key size kitni hoti hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">56 bits</div>
+      <div class="opt" data-c="0">64 bits</div>
+      <div class="opt" data-c="1">128 bits</div>
+      <div class="opt" data-c="0">256 bits</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3.2 -->
+<div class="topic">
+  <h3><span class="num">14</span> Asymmetric Encryption — RSA (Basic Working)</h3>
+  <p><b>RSA</b> sabse popular asymmetric algorithm hai. Iski security is baat par depend karti hai ki <b>bade prime numbers ko factorize karna computationally bahut mushkil</b> hai.</p>
+  <ul>
+    <li>Do bade prime numbers <b>p</b> aur <b>q</b> choose karo, aur <b>n = p × q</b> compute karo.</li>
+    <li><b>φ(n) = (p-1)(q-1)</b> compute karo.</li>
+    <li>Ek <b>e</b> choose karo jo φ(n) ke saath coprime ho → ye <b>public key</b> ka part banta hai: (e, n).</li>
+    <li><b>d</b> compute karo jo e ka modular inverse ho φ(n) ke respect me → ye <b>private key</b>: (d, n).</li>
+    <li><b>Encryption:</b> C = M<sup>e</sup> mod n &nbsp;|&nbsp; <b>Decryption:</b> M = C<sup>d</sup> mod n</li>
+  </ul>
+
+  <svg viewBox="0 0 700 170" xmlns="http://www.w3.org/2000/svg">
+    <rect x="20" y="20" width="150" height="50" rx="6" fill="#0d1220" stroke="#22d3ee"/>
+    <text x="95" y="50" text-anchor="middle" fill="#22d3ee" font-family="JetBrains Mono" font-size="13">Message (M)</text>
+    <line x1="170" y1="45" x2="260" y2="45" stroke="#fbbf24" stroke-width="2" marker-end="url(#a5)"/>
+    <defs><marker id="a5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#fbbf24"/></marker></defs>
+    <text x="215" y="35" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono" font-size="10">Encrypt: Cᵉ mod n</text>
+    <rect x="260" y="20" width="150" height="50" rx="6" fill="#0d1220" stroke="#fbbf24"/>
+    <text x="335" y="50" text-anchor="middle" fill="#fbbf24" font-family="JetBrains Mono" font-size="13">Ciphertext (C)</text>
+    <line x1="410" y1="45" x2="500" y2="45" stroke="#34d399" stroke-width="2" marker-end="url(#a6)"/>
+    <defs><marker id="a6" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#34d399"/></marker></defs>
+    <text x="455" y="35" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono" font-size="10">Decrypt: Mᵈ mod n</text>
+    <rect x="500" y="20" width="180" height="50" rx="6" fill="#0d1220" stroke="#34d399"/>
+    <text x="590" y="50" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono" font-size="13">Original Message</text>
+
+    <text x="215" y="110" text-anchor="middle" fill="#a78bfa" font-family="JetBrains Mono" font-size="11">Public key (e, n) — sabko pata</text>
+    <text x="455" y="110" text-anchor="middle" fill="#f87171" font-family="JetBrains Mono" font-size="11">Private key (d, n) — sirf receiver ke pass</text>
+    <text x="350" y="145" text-anchor="middle" fill="#7d8aa3" font-family="JetBrains Mono" font-size="11">Security = difficulty of factoring n (= p × q) into its prime factors</text>
+  </svg>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q36. RSA algorithm ki security kis cheez par based hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Fast key generation</div>
+      <div class="opt" data-c="1">Bade prime numbers ko factorize karne ki difficulty</div>
+      <div class="opt" data-c="0">Password length</div>
+      <div class="opt" data-c="0">Network speed</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q37. RSA ki public key kis pair se milkar banti hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">(d, n)</div>
+      <div class="opt" data-c="1">(e, n)</div>
+      <div class="opt" data-c="0">(p, q)</div>
+      <div class="opt" data-c="0">(M, C)</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q38. RSA me decryption ke liye kaunsa formula use hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">C = M<sup>e</sup> mod n</div>
+      <div class="opt" data-c="1">M = C<sup>d</sup> mod n</div>
+      <div class="opt" data-c="0">n = p + q</div>
+      <div class="opt" data-c="0">M = C + n</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3.3 -->
+<div class="topic">
+  <h3><span class="num">15</span> Key Management — Symmetric vs Asymmetric</h3>
+  <p><b>Symmetric encryption</b> me sabse bada challenge <b>key distribution</b> hai — sender aur receiver dono ko ek hi secret key pehle se securely share karni padti hai. Agar n users aapas me communicate karna chahte hain, toh total <b>n(n-1)/2</b> unique keys chahiye — jo bahut jaldi impractical ho jata hai.</p>
+  <p><b>Asymmetric encryption</b> is problem ko solve karta hai — public key ko openly share kiya ja sakta hai, sirf private key secret rakhni hoti hai. Isko manage karne ke liye <b>PKI (Public Key Infrastructure)</b> use hoti hai, jisme ek <b>Certificate Authority (CA)</b> digital certificates issue karke public key ko identity se bind karti hai.</p>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q39. Agar n users symmetric encryption se aapas me securely communicate karna chahte hain, toh total kitni unique keys chahiye?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">n</div>
+      <div class="opt" data-c="0">2n</div>
+      <div class="opt" data-c="1">n(n-1)/2</div>
+      <div class="opt" data-c="0">n²</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q40. Asymmetric encryption, symmetric encryption ki kaunsi major problem solve karta hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Speed problem</div>
+      <div class="opt" data-c="1">Key distribution problem</div>
+      <div class="opt" data-c="0">Storage problem</div>
+      <div class="opt" data-c="0">Compression problem</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q41. Public key ko kisi identity se bind karne ke liye digital certificate kaun issue karta hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Sender khud</div>
+      <div class="opt" data-c="1">Certificate Authority (CA)</div>
+      <div class="opt" data-c="0">Receiver khud</div>
+      <div class="opt" data-c="0">ISP</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3.4 -->
+<div class="topic">
+  <h3><span class="num">16</span> Message Authentication &amp; Hashing</h3>
+  <p><b>Hash function</b> ek one-way function hai jo kisi bhi size ke input ko ek <b>fixed-size output</b> (digest/hash) me convert karta hai. Ye data <b>integrity</b> check karne ke kaam aata hai (data change hua ya nahi).</p>
+  <ul>
+    <li>Common hash algorithms: <b>MD5</b> (128-bit, ab insecure), <b>SHA-1</b> (160-bit, deprecated), <b>SHA-256</b> (256-bit, secure/current standard).</li>
+    <li>Plain hash sirf <b>integrity</b> verify karta hai — <b>authenticity</b> nahi (koi bhi hash generate kar sakta hai).</li>
+    <li><b>MAC (Message Authentication Code)</b>: hash + secret key combine karke banta hai, isse <b>integrity aur authenticity dono</b> verify hoti hai.</li>
+    <li><b>HMAC</b> = Hash-based MAC, sabse commonly used MAC construction.</li>
+  </ul>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q42. SHA-1 algorithm ka message digest size kitna hota hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="1">160 bits</div>
+      <div class="opt" data-c="0">128 bits</div>
+      <div class="opt" data-c="0">256 bits</div>
+      <div class="opt" data-c="0">512 bits</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q43. Plain hash function (bina secret key ke) kya guarantee karta hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="1">Sirf data integrity</div>
+      <div class="opt" data-c="0">Integrity aur authenticity dono</div>
+      <div class="opt" data-c="0">Sirf confidentiality</div>
+      <div class="opt" data-c="0">Kuch bhi nahi</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q44. MAC (Message Authentication Code), plain hashing se kaise alag hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">MAC me koi key nahi hoti</div>
+      <div class="opt" data-c="1">MAC ek secret key use karta hai, isliye authenticity bhi verify hoti hai</div>
+      <div class="opt" data-c="0">MAC sirf images ke liye use hota hai</div>
+      <div class="opt" data-c="0">Dono bilkul same hain</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3.5 -->
+<div class="topic">
+  <h3><span class="num">17</span> Email Security</h3>
+  <ul>
+    <li><b>PGP (Pretty Good Privacy)</b>: email encryption ke liye symmetric aur asymmetric dono ka combination use karta hai — actual message symmetric key se encrypt hota hai (fast), aur wo symmetric (session) key RSA/asymmetric se encrypt karke bheji jaati hai.</li>
+    <li><b>S/MIME (Secure/Multipurpose Internet Mail Extensions)</b>: public-key cryptography use karke email ko encrypt aur digitally sign karta hai.</li>
+    <li><b>SPF / DKIM / DMARC</b>: email spoofing rokne ke liye domain-level authentication protocols — sender ke domain ko verify karte hain.</li>
+  </ul>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q45. PGP email encryption me kis type ki cryptography ka combination use karta hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="1">Symmetric aur Asymmetric dono</div>
+      <div class="opt" data-c="0">Sirf Symmetric</div>
+      <div class="opt" data-c="0">Sirf Asymmetric</div>
+      <div class="opt" data-c="0">Sirf Hashing</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q46. Email spoofing rokne ke liye kaunsa protocol sender domain ko authenticate karta hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">FTP</div>
+      <div class="opt" data-c="1">SPF / DKIM</div>
+      <div class="opt" data-c="0">HTTP</div>
+      <div class="opt" data-c="0">Base64</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q47. S/MIME email ko encrypt aur digitally sign karne ke liye kis type ki cryptography use karta hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="1">Public-key (asymmetric) cryptography</div>
+      <div class="opt" data-c="0">Base64 encoding only</div>
+      <div class="opt" data-c="0">Sirf password protection</div>
+      <div class="opt" data-c="0">Firewall rules</div>
+    </div>
+  </div>
+</div>
+
+<!-- 3.6 -->
+<div class="topic">
+  <h3><span class="num">18</span> Viruses &amp; Trusted Systems</h3>
+  <p><b>Virus Life Cycle</b> ke 4 standard phases hote hain:</p>
+  <svg viewBox="0 0 700 110" xmlns="http://www.w3.org/2000/svg">
+    <g font-family="JetBrains Mono" font-size="12">
+      <rect x="10" y="30" width="150" height="50" rx="6" fill="#0d1220" stroke="#22d3ee"/>
+      <text x="85" y="60" text-anchor="middle" fill="#22d3ee">Dormant</text>
+      <line x1="160" y1="55" x2="190" y2="55" stroke="#7d8aa3" marker-end="url(#a7)"/>
+      <defs><marker id="a7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#7d8aa3"/></marker></defs>
+      <rect x="190" y="30" width="150" height="50" rx="6" fill="#0d1220" stroke="#fbbf24"/>
+      <text x="265" y="60" text-anchor="middle" fill="#fbbf24">Propagation</text>
+      <line x1="340" y1="55" x2="370" y2="55" stroke="#7d8aa3" marker-end="url(#a7)"/>
+      <rect x="370" y="30" width="150" height="50" rx="6" fill="#0d1220" stroke="#a78bfa"/>
+      <text x="445" y="60" text-anchor="middle" fill="#a78bfa">Triggering</text>
+      <line x1="520" y1="55" x2="550" y2="55" stroke="#7d8aa3" marker-end="url(#a7)"/>
+      <rect x="550" y="30" width="150" height="50" rx="6" fill="#0d1220" stroke="#f87171"/>
+      <text x="625" y="60" text-anchor="middle" fill="#f87171">Execution</text>
+    </g>
+  </svg>
+  <p>Note: <b>"Start"</b> koi standard phase nahi hai — ye phase hota hi nahi, isliye exam me common trap option hai.</p>
+
+  <p><b>Trusted System</b> ek aisa computer system hai jo ek defined <b>security policy</b> ko enforce karne ke liye reliable maana jata hai. Iska core concept <b>Trusted Computing Base (TCB)</b> hai — hardware/software/firmware ka wo combination jo security policy enforce karta hai (jaise Reference Monitor concept, access control models).</p>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q48. Virus Life Cycle me kaunsi phase <b>shamil nahi</b> hai? <span class="mcq-tag pyq">PYQ 2022 (Q96)</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Dormant</div>
+      <div class="opt" data-c="0">Execution</div>
+      <div class="opt" data-c="1">Start</div>
+      <div class="opt" data-c="0">Triggering</div>
+    </div>
+    <div class="explain">Standard Virus Life Cycle 4 phases: Dormant → Propagation → Triggering → Execution. "Start" in me se nahi hai — common trap option hai.</div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q49. Virus Life Cycle ka correct sequence kya hai?<span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="1">Dormant → Propagation → Triggering → Execution</div>
+      <div class="opt" data-c="0">Execution → Dormant → Propagation → Triggering</div>
+      <div class="opt" data-c="0">Propagation → Dormant → Execution → Triggering</div>
+      <div class="opt" data-c="0">Triggering → Execution → Dormant → Propagation</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-mcq>
+    <div class="mcq-q">Q50. "Trusted System" kya hota hai?</br><span class="mcq-tag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-c="0">Ek system jo kabhi hack nahi ho sakta</div>
+      <div class="opt" data-c="1">Ek system jo ek defined security policy ko enforce karne ke liye reliable maana jaata hai</div>
+      <div class="opt" data-c="0">Ek system jisme antivirus install ho</div>
+      <div class="opt" data-c="0">Ek system jo offline chalta ho</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+
+<footer>
+  RSSB Computer Anudeshak 2026 · Exam: 22-23 August 2026 · Made for full exam-fighting prep. Har PYQ officially verify karte rehna — booklet 118B (18/6/2022) based.
+</footer>
+
+<div class="score-tracker">Score: <b><span id="sc">0</span> / <span id="tot">0</span></b></div>
+<button class="dl-btn" onclick="downloadPage()">⬇ Download Notes</button>
+
+<script>
+document.querySelectorAll('.mcq').forEach(function(mcq){
+  var opts = mcq.querySelectorAll('.opt');
+  var explain = mcq.querySelector('.explain');
+  var answered = false;
+  opts.forEach(function(opt){
+    opt.addEventListener('click', function(){
+      if(answered) return;
+      answered = true;
+      var isCorrect = opt.getAttribute('data-c') === '1';
+      opts.forEach(function(o){
+        if(o.getAttribute('data-c') === '1'){ o.classList.add('correct'); }
+      });
+      if(!isCorrect){ opt.classList.add('wrong'); }
+      if(explain) explain.style.display = 'block';
+      document.getElementById('tot').textContent = parseInt(document.getElementById('tot').textContent) + 1;
+      if(isCorrect){ document.getElementById('sc').textContent = parseInt(document.getElementById('sc').textContent) + 1; }
+    });
+  });
+});
+
+function downloadPage(){
+  var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  var blob = new Blob([html], {type: 'text/html'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = 'python-cybersecurity-notes.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>

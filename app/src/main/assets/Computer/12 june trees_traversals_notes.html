@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trees + Traversals | Computer Anudeshak 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060A14;--surface:#0C1120;--card:#111827;--card2:#131D30;
+  --border:#1C2A42;--border2:#263650;
+  --violet:#7C3AED;--violet-l:#A78BFA;--violet-d:#2D1B69;
+  --cyan:#22D3EE;--cyan-d:#0A3544;
+  --amber:#F59E0B;--amber-d:#451A03;
+  --green:#10B981;--green-d:#0A2015;
+  --red:#EF4444;--red-d:#2D0A0A;
+  --blue:#3B82F6;--blue-d:#0C1D40;
+  --text:#E2E8F0;--muted:#94A3B8;--dim:#4B5563;
+  --mono:'JetBrains Mono',Consolas,monospace;
+  --sans:'Inter',system-ui,sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh;line-height:1.6;font-size:15px}
+a{color:var(--violet-l);text-decoration:none}
+
+/* === HEADER === */
+.header{background:linear-gradient(135deg,#0C0E20 0%,#12102A 50%,#0A1520 100%);border-bottom:1px solid var(--border);padding:20px 24px 16px;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-60px;right:-40px;width:250px;height:250px;background:radial-gradient(circle,rgba(124,58,237,.15) 0%,transparent 70%);pointer-events:none}
+.header-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tree-badge{background:var(--violet-d);border:1px solid var(--violet);border-radius:12px;padding:8px 14px;font-size:24px;line-height:1}
+.header-title h1{font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.3px}
+.header-title h1 span{color:var(--violet-l)}
+.header-title p{color:var(--muted);font-size:12px;margin-top:2px}
+.header-meta{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.badge{padding:4px 12px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.badge-v{background:var(--violet-d);color:var(--violet-l);border:1px solid var(--violet)}
+.badge-a{background:rgba(245,158,11,.1);color:var(--amber);border:1px solid rgba(245,158,11,.3)}
+.badge-g{background:var(--green-d);color:var(--green);border:1px solid rgba(16,185,129,.3)}
+
+/* === TABS === */
+.tabs{display:flex;gap:2px;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 16px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{height:3px}
+.tabs::-webkit-scrollbar-track{background:transparent}
+.tabs::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+.tab{padding:8px 16px;border:none;background:transparent;color:var(--muted);font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;white-space:nowrap;border-radius:6px 6px 0 0;display:flex;align-items:center;gap:6px}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.tab.active{color:var(--violet-l);border-bottom-color:var(--violet);background:rgba(124,58,237,.08)}
+.tab-count{background:var(--violet-d);color:var(--violet-l);padding:1px 6px;border-radius:99px;font-size:10px;font-weight:700}
+
+/* === MAIN LAYOUT === */
+.main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+.section{display:none}
+.section.active{display:block}
+
+/* === CARDS === */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px}
+.card-title{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card-title::before{content:'';display:block;width:3px;height:14px;background:var(--violet);border-radius:2px}
+.card h3{font-size:16px;font-weight:700;color:var(--text);margin-bottom:10px}
+.card p{color:var(--muted);line-height:1.7;margin-bottom:8px;font-size:14px}
+.card p:last-child{margin-bottom:0}
+
+/* === QUICK REFERENCE CARD === */
+.qr-card{background:linear-gradient(135deg,var(--violet-d) 0%,#1A1A35 100%);border:1px solid var(--violet);border-radius:14px;padding:20px;margin-bottom:20px}
+.qr-card h2{color:var(--violet-l);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.qr-item{background:rgba(0,0,0,.3);border:1px solid rgba(124,58,237,.3);border-radius:8px;padding:10px 12px}
+.qr-item .label{font-size:11px;color:var(--violet-l);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.qr-item .formula{font-family:var(--mono);font-size:13px;color:#fff;font-weight:600}
+.qr-item .note{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* === FORMULA TABLE === */
+.ftable{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.ftable th{background:rgba(124,58,237,.2);color:var(--violet-l);font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:8px 12px;text-align:left;border-bottom:1px solid var(--border2)}
+.ftable td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top}
+.ftable td:first-child{color:var(--text);font-weight:500}
+.ftable td code{font-family:var(--mono);font-size:12px;color:var(--amber);background:rgba(245,158,11,.1);padding:1px 6px;border-radius:4px}
+.ftable tr:last-child td{border-bottom:none}
+.ftable tr:hover td{background:rgba(255,255,255,.02)}
+
+/* === TWO COLUMN === */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.two-col,.three-col{grid-template-columns:1fr}}
+
+/* === HIGHLIGHT BOXES === */
+.hbox{border-radius:8px;padding:12px 14px;margin:10px 0;font-size:13.5px;display:flex;gap:10px;align-items:flex-start}
+.hbox-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.hbox-v{background:var(--violet-d);border:1px solid rgba(124,58,237,.4);color:var(--violet-l)}
+.hbox-a{background:var(--amber-d);border:1px solid rgba(245,158,11,.3);color:#FCD34D}
+.hbox-g{background:var(--green-d);border:1px solid rgba(16,185,129,.3);color:#6EE7B7}
+.hbox-c{background:var(--cyan-d);border:1px solid rgba(34,211,238,.3);color:#67E8F9}
+.hbox-r{background:var(--red-d);border:1px solid rgba(239,68,68,.3);color:#FCA5A5}
+
+/* === CODE BLOCKS === */
+pre,code{font-family:var(--mono)}
+.code-block{background:#0A0F1E;border:1px solid var(--border2);border-radius:8px;padding:14px;overflow-x:auto;margin:10px 0}
+.code-block code{font-size:12.5px;color:#CBD5E1;line-height:1.8}
+.code-block .kw{color:var(--violet-l)}
+.code-block .fn{color:var(--cyan)}
+.code-block .cm{color:var(--dim)}
+.code-block .num{color:var(--amber)}
+.code-block .str{color:var(--green)}
+
+/* === TRAVERSAL SECTION === */
+.traversal-container{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+.trav-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.trav-btn{padding:8px 18px;border:1px solid var(--border2);border-radius:8px;background:var(--card2);color:var(--muted);font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.trav-btn:hover{border-color:var(--violet);color:var(--violet-l);background:var(--violet-d)}
+.trav-btn.active{background:var(--violet);color:#fff;border-color:var(--violet);box-shadow:0 0 12px rgba(124,58,237,.4)}
+.trav-btn.pre{--tc:var(--amber)}
+.trav-btn.ino{--tc:var(--cyan)}
+.trav-btn.post{--tc:var(--green)}
+.trav-btn.level{--tc:var(--violet-l)}
+.svg-tree{width:100%;max-width:500px;display:block;margin:0 auto}
+.t-edge{stroke:#263650;stroke-width:2;fill:none;transition:stroke .3s}
+.t-node circle{fill:#0D1526;stroke:#263650;stroke-width:2;transition:all .4s;r:22}
+.t-node text{fill:var(--muted);font-family:var(--mono);font-size:13px;font-weight:600;text-anchor:middle;dominant-baseline:central;transition:fill .3s}
+.t-node.visited circle{fill:var(--violet-d);stroke:var(--violet);stroke-width:2.5;filter:drop-shadow(0 0 6px rgba(124,58,237,.6))}
+.t-node.visited text{fill:var(--violet-l)}
+.t-node.current circle{fill:var(--violet);stroke:var(--violet-l);stroke-width:3;filter:drop-shadow(0 0 10px rgba(124,58,237,.8));animation:pulse .6s ease-in-out infinite alternate}
+.t-node.current text{fill:#fff}
+@keyframes pulse{from{filter:drop-shadow(0 0 6px rgba(124,58,237,.6))}to{filter:drop-shadow(0 0 14px rgba(124,58,237,1))}}
+.trav-result{margin-top:16px;background:#0A0F1E;border:1px solid var(--border2);border-radius:8px;padding:14px}
+.trav-result .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.trav-seq{display:flex;flex-wrap:wrap;gap:6px}
+.seq-node{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;border:1px solid var(--border2);color:var(--dim);background:#0D1526;transition:all .3s}
+.seq-node.done{background:var(--violet-d);border-color:var(--violet);color:var(--violet-l)}
+.seq-node.now{background:var(--violet);border-color:var(--violet-l);color:#fff;transform:scale(1.2);box-shadow:0 0 10px rgba(124,58,237,.6)}
+.trav-info{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:12px;font-size:13px}
+.trav-info .step{color:var(--text);font-weight:500}
+.trav-info .desc{color:var(--muted);margin-top:3px;font-size:12px}
+
+/* === MCQ SECTION === */
+.mcq-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.score-box{background:var(--violet-d);border:1px solid var(--violet);border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.score-num{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--violet-l)}
+.score-label{font-size:11px;color:var(--muted);line-height:1.3}
+.mcq-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.filter-btn{padding:5px 12px;border:1px solid var(--border2);border-radius:99px;background:transparent;color:var(--muted);font-size:12px;cursor:pointer;transition:all .2s}
+.filter-btn:hover,.filter-btn.active{border-color:var(--violet);color:var(--violet-l);background:var(--violet-d)}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:12px;transition:border-color .2s}
+.q-card:hover{border-color:var(--border2)}
+.q-meta{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.q-num{background:var(--violet-d);color:var(--violet-l);border:1px solid var(--violet);padding:2px 8px;border-radius:6px;font-family:var(--mono);font-size:11px;font-weight:700}
+.q-tag{padding:2px 8px;border-radius:99px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.tag-traversal{background:rgba(34,211,238,.1);color:var(--cyan);border:1px solid rgba(34,211,238,.3)}
+.tag-bst{background:rgba(16,185,129,.1);color:var(--green);border:1px solid rgba(16,185,129,.3)}
+.tag-avl{background:rgba(245,158,11,.1);color:var(--amber);border:1px solid rgba(245,158,11,.3)}
+.tag-heap{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.3)}
+.tag-prop{background:var(--violet-d);color:var(--violet-l);border:1px solid rgba(124,58,237,.4)}
+.tag-pyq{background:rgba(251,191,36,.15);color:#FCD34D;border:1px solid rgba(251,191,36,.4)}
+.q-text{font-size:14px;color:var(--text);line-height:1.6;margin-bottom:14px}
+.q-tree{background:#0A0F1E;border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-family:var(--mono);font-size:13px;color:#67E8F9;line-height:1.8;margin-bottom:12px;white-space:pre}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:500px){.options{grid-template-columns:1fr}}
+.option{padding:9px 13px;border:1px solid var(--border2);border-radius:8px;cursor:pointer;transition:all .2s;font-size:13px;color:var(--muted);background:var(--card2);display:flex;align-items:center;gap:8px;text-align:left}
+.option:hover{border-color:var(--violet);color:var(--text);background:rgba(124,58,237,.08)}
+.option .opt-label{background:var(--border);border-radius:4px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:700;flex-shrink:0}
+.option.correct{border-color:var(--green)!important;background:var(--green-d)!important;color:#6EE7B7!important}
+.option.correct .opt-label{background:var(--green);color:#000}
+.option.wrong{border-color:var(--red)!important;background:var(--red-d)!important;color:#FCA5A5!important}
+.option.wrong .opt-label{background:var(--red);color:#fff}
+.option.disabled{pointer-events:none;opacity:.5}
+.option.correct.disabled,.option.wrong.disabled{opacity:1}
+.explanation{margin-top:12px;padding:10px 14px;background:var(--green-d);border:1px solid rgba(16,185,129,.3);border-radius:8px;font-size:13px;color:#A7F3D0;display:none}
+.explanation.show{display:block}
+.explanation strong{color:var(--green)}
+
+/* === PYQ SECTION === */
+.pyq-card{background:var(--card);border:1px solid rgba(251,191,36,.3);border-radius:12px;padding:16px;margin-bottom:12px}
+.pyq-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px}
+.pyq-year{background:rgba(251,191,36,.1);color:#FCD34D;border:1px solid rgba(251,191,36,.4);padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;font-family:var(--mono)}
+.pyq-topic{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.pyq-q{font-size:14px;color:var(--text);margin-bottom:10px;line-height:1.6}
+.pyq-ans{background:#0A0F1E;border:1px solid var(--border2);border-radius:6px;padding:10px;font-size:13px}
+.pyq-ans .ans-label{color:#FCD34D;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.pyq-ans .ans-text{color:var(--green);font-weight:600}
+.pyq-ans .ans-why{color:var(--muted);font-size:12px;margin-top:4px}
+.topic-weight{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:20px}
+.tw-bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.tw-label{width:160px;font-size:13px;color:var(--text);flex-shrink:0}
+.tw-track{flex:1;background:var(--border);border-radius:99px;height:8px;overflow:hidden}
+.tw-fill{height:100%;border-radius:99px;transition:width 1s ease}
+.tw-count{font-family:var(--mono);font-size:12px;color:var(--muted);width:60px;text-align:right;flex-shrink:0}
+
+/* === SECTION HEADERS === */
+.section-header{margin-bottom:20px}
+.section-header h2{font-size:20px;font-weight:800;color:#fff;margin-bottom:4px}
+.section-header p{color:var(--muted);font-size:13px}
+
+/* === TREE TYPE CARDS === */
+.tree-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
+.tree-type-card{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.tree-type-card svg{display:block;margin:0 auto 8px}
+.tree-type-card h4{font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px}
+.tree-type-card p{font-size:11px;color:var(--muted);line-height:1.4}
+
+/* === MISC === */
+.divider{border:none;border-top:1px solid var(--border);margin:20px 0}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600}
+.chip-v{background:var(--violet-d);color:var(--violet-l)}
+ul.note-list{list-style:none;padding:0;margin:8px 0}
+ul.note-list li{padding:4px 0 4px 20px;position:relative;color:var(--muted);font-size:13.5px}
+ul.note-list li::before{content:'▸';position:absolute;left:0;color:var(--violet);font-size:11px}
+.complexity-table{width:100%;border-collapse:collapse;font-size:13px}
+.complexity-table th{background:rgba(34,211,238,.08);color:var(--cyan);padding:8px 12px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid var(--border2)}
+.complexity-table td{padding:7px 12px;border-bottom:1px solid var(--border);color:var(--muted)}
+.complexity-table td:first-child{color:var(--text);font-weight:500}
+.complexity-table td code{font-family:var(--mono);font-size:12px}
+.best{color:var(--green)!important}.avg{color:var(--amber)!important}.worst{color:var(--red)!important}
+.reset-btn{padding:7px 16px;border:1px solid var(--border2);border-radius:8px;background:var(--card2);color:var(--muted);font-size:12px;cursor:pointer;transition:all .2s}
+.reset-btn:hover{border-color:var(--red);color:var(--red)}
+/* === DEFINITION BOX === */
+.def-box{background:rgba(34,211,238,.05);border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;padding:11px 14px;margin-bottom:14px}
+.def-box .def-label{font-size:10px;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;display:flex;align-items:center;gap:5px}
+.def-box .def-text{color:var(--text);font-size:13.5px;line-height:1.7}
+.def-box .def-text strong{color:#67E8F9}
+
+/* === PRIORITY SYSTEM === */
+.must-know-banner{background:linear-gradient(135deg,#1A0A00 0%,#2A1000 50%,#1A0500 100%);border:2px solid var(--amber);border-radius:14px;padding:18px 20px;margin-bottom:20px;position:relative;overflow:hidden}
+.must-know-banner::before{content:'';position:absolute;top:-30px;right:-30px;width:150px;height:150px;background:radial-gradient(circle,rgba(245,158,11,.2) 0%,transparent 70%)}
+.must-know-banner h2{color:var(--amber);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.must-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.must-item{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.25);border-radius:10px;padding:11px 14px;display:flex;gap:10px;align-items:flex-start}
+.must-item .rank{background:var(--amber);color:#000;font-size:11px;font-weight:800;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.must-item .content strong{color:#FCD34D;font-size:13px;display:block;margin-bottom:2px}
+.must-item .content span{color:var(--muted);font-size:11.5px}
+.pri-high{display:inline-flex;align-items:center;gap:3px;background:rgba(239,68,68,.15);color:#FCA5A5;border:1px solid rgba(239,68,68,.35);padding:1px 7px;border-radius:99px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+.pri-med{display:inline-flex;align-items:center;gap:3px;background:rgba(245,158,11,.12);color:var(--amber);border:1px solid rgba(245,158,11,.3);padding:1px 7px;border-radius:99px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+.pri-low{display:inline-flex;align-items:center;gap:3px;background:rgba(100,116,139,.1);color:var(--dim);border:1px solid rgba(100,116,139,.2);padding:1px 7px;border-radius:99px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+.qr-item.high{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.05)}
+.qr-item.med{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.04)}
+.qr-item.low{border-color:rgba(100,116,139,.2);background:rgba(0,0,0,.15);opacity:.7}
+/* === DIAGRAM STYLES === */
+.rot-btns{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.rot-btn{padding:7px 14px;border:1px solid var(--border2);border-radius:8px;background:var(--card2);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--sans)}
+.rot-btn:hover{border-color:var(--violet);color:var(--violet-l)}
+.rot-btn.active{background:var(--violet-d);border-color:var(--violet);color:var(--violet-l)}
+.diag-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.diag-arrow{font-size:28px;color:var(--muted);flex-shrink:0;text-align:center;line-height:1}
+.diag-arrow span{display:block;font-size:10px;color:var(--dim);font-family:var(--mono);margin-top:2px}
+.diag-svg-box{background:#080C14;border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center}
+.diag-svg-box .dlabel{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.diag-svg-box .dlabel.before{color:var(--red)}
+.diag-svg-box .dlabel.after{color:var(--green)}
+.diag-svg-box .dlabel.step{color:var(--amber)}
+.trav-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.trav-diag{background:#080C14;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.trav-diag .t-title{font-size:12px;font-weight:700;margin-bottom:4px}
+.trav-diag .t-seq{font-family:var(--mono);font-size:11px;margin-top:6px;padding:4px 8px;background:rgba(0,0,0,.3);border-radius:6px}
+.del-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.del-card{background:#080C14;border:1px solid var(--border);border-radius:10px;padding:14px}
+.del-card h4{font-size:13px;font-weight:700;margin-bottom:4px}
+.del-case{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.heap-section{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;margin-top:12px}
+@media(max-width:480px){.diag-arrow{font-size:20px}.diag-row{gap:6px}}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<div class="header">
+  <div class="header-top">
+    <div class="tree-badge">🌳</div>
+    <div class="header-title">
+      <h1>DSA: Trees + <span>Traversals</span></h1>
+      <p>Computer Anudeshak 2026 · Paper 2 · RSSB Exam · Aug 23, 2026</p>
+    </div>
+  </div>
+  <div class="header-meta">
+    <span class="badge badge-v">📚 Full Notes</span>
+    <span class="badge badge-a">🎯 Target: 20 MCQ</span>
+    <span class="badge badge-g">🔁 Traversal Visualizer</span>
+    <span class="badge badge-v">📋 35 MCQs + PYQ</span>
+  </div>
+</div>
+
+<!-- ============ TAB BAR ============ -->
+<div class="tabs">
+  <button class="tab active" onclick="showTab('notes')">📚 Notes</button>
+  <button class="tab" onclick="showTab('traversal')">🔄 Traversal Demo</button>
+  <button class="tab" onclick="showTab('diagrams')">📊 Visual Diagrams</button>
+  <button class="tab" onclick="showTab('mcq')">❓ MCQ Practice <span class="tab-count">35</span></button>
+  <button class="tab" onclick="showTab('pyq')">🏆 PYQ Analysis</button>
+</div>
+
+<div class="main">
+
+<!-- ================================================================
+     SECTION 1: NOTES
+================================================================ -->
+<div id="notes" class="section active">
+
+  <!-- TREE + BINARY TREE DEFINITIONS -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+    <div class="def-box" style="margin-bottom:0">
+      <div class="def-label">📌 Definition — Tree</div>
+      <div class="def-text"><strong>Tree</strong> ek non-linear data structure hai jisme <strong>nodes parent-child relationship</strong> mein organize hote hain. Ek <strong>Root</strong> hota hai (koi parent nahi), aur baaki sab nodes edges se connected hote hain. Koi cycle nahi hoti. n nodes wale tree mein exactly <strong>n−1 edges</strong> hote hain.</div>
+    </div>
+    <div class="def-box" style="margin-bottom:0">
+      <div class="def-label">📌 Definition — Binary Tree</div>
+      <div class="def-text"><strong>Binary Tree</strong> wo tree hai jisme <strong>har node ke maximum 2 children</strong> ho sakte hain — ek <strong>Left child</strong> aur ek <strong>Right child</strong>. Kisi node ke 0, 1, ya 2 children ho sakte hain. Empty tree bhi ek valid binary tree hai.</div>
+    </div>
+  </div>
+
+  <!-- MUST KNOW FIRST BANNER -->
+  <div class="must-know-banner">
+    <h2>🔥 Exam Mein Sabse Zyada Ye 5 Aate Hain — Pehle Ye Pakka Karo</h2>
+    <div class="must-items">
+      <div class="must-item">
+        <div class="rank">1</div>
+        <div class="content">
+          <strong>BST Inorder = Sorted ↑</strong>
+          <span>Har exam mein guaranteed. "BST ka in-order traversal kya deta hai?" → Sorted ascending.</span>
+        </div>
+      </div>
+      <div class="must-item">
+        <div class="rank">2</div>
+        <div class="content">
+          <strong>Traversal Output Trace</strong>
+          <span>Tree deke puchha jaata hai Pre/In/Post-order kya hoga. Demo tab mein practice karo.</span>
+        </div>
+      </div>
+      <div class="must-item">
+        <div class="rank">3</div>
+        <div class="content">
+          <strong>Level-order = Queue</strong>
+          <span>"Level-order mein kaun sa data structure use hota hai?" → Queue (FIFO). DFS = Stack.</span>
+        </div>
+      </div>
+      <div class="must-item">
+        <div class="rank">4</div>
+        <div class="content">
+          <strong>AVL: BF = −1, 0, +1</strong>
+          <span>Balance Factor = h(Left) − h(Right). If |BF| = 2 → rotation needed. LL→Right rotation.</span>
+        </div>
+      </div>
+      <div class="must-item">
+        <div class="rank">5</div>
+        <div class="content">
+          <strong>Max nodes = 2^(h+1) − 1</strong>
+          <span>Height h ke binary tree mein maximum nodes kitne? + Min height = ⌊log₂n⌋</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Reference -->
+  <div class="qr-card">
+    <h2>⚡ Quick Reference — Formulas at a Glance</h2>
+    <div class="qr-grid">
+      <div class="qr-item high">
+        <div class="pri-high">🔴 HIGH</div>
+        <div class="label">Level L pe max nodes</div>
+        <div class="formula">2<sup>L</sup></div>
+        <div class="note">Root = Level 0 hota hai</div>
+      </div>
+      <div class="qr-item high">
+        <div class="pri-high">🔴 HIGH</div>
+        <div class="label">Height h mein max nodes</div>
+        <div class="formula">2<sup>(h+1)</sup> − 1</div>
+        <div class="note">Perfect Binary Tree mein</div>
+      </div>
+      <div class="qr-item high">
+        <div class="pri-high">🔴 HIGH</div>
+        <div class="label">n nodes ke liye min height</div>
+        <div class="formula">⌊log₂(n)⌋</div>
+        <div class="note">Balanced tree ka best case</div>
+      </div>
+      <div class="qr-item high">
+        <div class="pri-high">🔴 HIGH</div>
+        <div class="label">BST ka Inorder = ?</div>
+        <div class="formula">Sorted ↑</div>
+        <div class="note">Hamesha ascending order deta hai</div>
+      </div>
+      <div class="qr-item high">
+        <div class="pri-high">🔴 HIGH</div>
+        <div class="label">AVL Balance Factor</div>
+        <div class="formula">h(L) − h(R)</div>
+        <div class="note">Sirf −1, 0, ya +1 allowed hai</div>
+      </div>
+      <div class="qr-item med">
+        <div class="pri-med">🟡 MEDIUM</div>
+        <div class="label">Full BT: Leaves (L) vs Internal (I)</div>
+        <div class="formula">L = I + 1</div>
+        <div class="note">Har internal node ke exactly 2 children hote hain</div>
+      </div>
+      <div class="qr-item med">
+        <div class="pri-med">🟡 MEDIUM</div>
+        <div class="label">Array: node i ka Left child</div>
+        <div class="formula">2i</div>
+        <div class="note">1-indexed array mein</div>
+      </div>
+      <div class="qr-item med">
+        <div class="pri-med">🟡 MEDIUM</div>
+        <div class="label">Array: node i ka Right child</div>
+        <div class="formula">2i + 1</div>
+        <div class="note">1-indexed array mein</div>
+      </div>
+      <div class="qr-item med">
+        <div class="pri-med">🟡 MEDIUM</div>
+        <div class="label">Array: node i ka Parent</div>
+        <div class="formula">⌊i / 2⌋</div>
+        <div class="note">1-indexed array mein</div>
+      </div>
+      <div class="qr-item low">
+        <div class="pri-low">⚪ LOW</div>
+        <div class="label">Height h mein min nodes</div>
+        <div class="formula">h + 1</div>
+        <div class="note">Skewed (tedhe) tree mein</div>
+      </div>
+      <div class="qr-item low">
+        <div class="pri-low">⚪ LOW</div>
+        <div class="label">BT mein Null links (n nodes)</div>
+        <div class="formula">n + 1</div>
+        <div class="note">Total = 2n links, use hue = n−1</div>
+      </div>
+      <div class="qr-item low">
+        <div class="pri-low">⚪ LOW</div>
+        <div class="label">Tree mein total nodes</div>
+        <div class="formula">Edges + 1</div>
+        <div class="note">n nodes wale tree mein n−1 edges hote hain</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAVERSAL ORDER QUICK CARD -->
+  <div class="card" style="border-color:var(--cyan-d)">
+    <div class="card-title">🔄 Traversal Orders — Ye Yaad Karo!</div>
+    <div class="two-col">
+      <div>
+        <table class="ftable">
+          <thead><tr><th>Traversal</th><th>Order</th><th>Short</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--amber)">Pre-order</td><td><code>Root → Left → Right</code></td><td>NLR</td></tr>
+            <tr><td style="color:var(--cyan)">In-order</td><td><code>Left → Root → Right</code></td><td>LNR</td></tr>
+            <tr><td style="color:var(--green)">Post-order</td><td><code>Left → Right → Root</code></td><td>LRN</td></tr>
+            <tr><td style="color:var(--violet-l)">Level-order</td><td><code>Level by Level (BFS)</code></td><td>BFS</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="hbox hbox-a"><span class="hbox-icon">💡</span><div><strong>Trick:</strong> "Pre" = Root Pehle aata hai. "Post" = Root Sabse Last. "In" = Root Beech mein. Level-order mein Queue use hoti hai!</div></div>
+        <div class="hbox hbox-c"><span class="hbox-icon">📌</span><div><strong>Expression Tree mein:</strong> Pre-order = Prefix, In-order = Infix (normal math), Post-order = Postfix notation.</div></div>
+        <div class="hbox hbox-g"><span class="hbox-icon">✅</span><div><strong>BST ka Inorder</strong> hamesha <strong>sorted ascending</strong> sequence deta hai — exam mein guarantee se aayega!</div></div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 1. TERMINOLOGY -->
+  <div class="card">
+    <div class="card-title">📖 1. Tree Terminology — Zaroori Shabdaavali</div>
+    <div class="two-col">
+      <div>
+        <table class="ftable">
+          <thead><tr><th>Term</th><th>Matlab (Definition)</th></tr></thead>
+          <tbody>
+            <tr><td>Root</td><td>Sabse upar wala node — koi parent nahi hota</td></tr>
+            <tr><td>Leaf / External</td><td>Koi child nahi hota — akela neeche wala node (degree = 0)</td></tr>
+            <tr><td>Internal Node</td><td>Kam se kam ek child wala node</td></tr>
+            <tr><td>Degree of Node</td><td>Us node ke kitne children hain</td></tr>
+            <tr><td>Degree of Tree</td><td>Poore tree mein kisi bhi node ka maximum degree</td></tr>
+            <tr><td>Edge</td><td>Parent aur child ke beech ka connection (line)</td></tr>
+            <tr><td>Path</td><td>Ek node se doosre tak jaane ka raasta (edges ka sequence)</td></tr>
+            <tr><td>Level</td><td>Root = Level 0, root ke children = Level 1, aur aage...</td></tr>
+            <tr><td>Height of Node</td><td>Us node se kisi leaf tak ka sabse lamba raasta</td></tr>
+            <tr><td>Depth of Node</td><td>Root se us node tak kitne edges hain</td></tr>
+            <tr><td>Height of Tree</td><td>Root ki height = poore tree ki maximum depth</td></tr>
+            <tr><td>Subtree</td><td>Ek node aur uske saare neeche wale nodes</td></tr>
+            <tr><td>Forest</td><td>Alag-alag trees ka group (root hata do → forest ban jaata hai)</td></tr>
+            <tr><td>Ancestor</td><td>Root se us node tak jo bhi nodes aate hain</td></tr>
+            <tr><td>Sibling</td><td>Jo nodes ek hi parent share karte hain</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="hbox hbox-v"><span class="hbox-icon">🌳</span><div><strong>Dhyaan do:</strong> Ek akele node wale tree ki height = 0. Khaali tree ki height = −1. Kuch books height 1 se shuru karti hain — context dekho!</div></div>
+        <div style="margin-top:12px">
+          <svg viewBox="0 0 220 200" width="100%" style="max-width:220px;display:block;margin:0 auto">
+            <!-- Edges -->
+            <line x1="110" y1="30" x2="60" y2="80" stroke="#263650" stroke-width="2"/>
+            <line x1="110" y1="30" x2="160" y2="80" stroke="#263650" stroke-width="2"/>
+            <line x1="60" y1="80" x2="30" y2="140" stroke="#263650" stroke-width="2"/>
+            <line x1="60" y1="80" x2="90" y2="140" stroke="#263650" stroke-width="2"/>
+            <line x1="160" y1="80" x2="190" y2="140" stroke="#263650" stroke-width="2"/>
+            <!-- Nodes -->
+            <circle cx="110" cy="30" r="18" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+            <text x="110" y="30" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="11" font-family="monospace" font-weight="bold">Root</text>
+            <circle cx="60" cy="80" r="16" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="60" y="80" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="10" font-family="monospace">A</text>
+            <circle cx="160" cy="80" r="16" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="160" y="80" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="10" font-family="monospace">B</text>
+            <circle cx="30" cy="140" r="14" fill="#0A1510" stroke="#10B981" stroke-width="1.5"/>
+            <text x="30" y="148" text-anchor="middle" fill="#10B981" font-size="9" font-family="monospace">Leaf</text>
+            <circle cx="90" cy="140" r="14" fill="#0A1510" stroke="#10B981" stroke-width="1.5"/>
+            <text x="90" y="148" text-anchor="middle" fill="#10B981" font-size="9" font-family="monospace">Leaf</text>
+            <circle cx="190" cy="140" r="14" fill="#0A1510" stroke="#10B981" stroke-width="1.5"/>
+            <text x="190" y="148" text-anchor="middle" fill="#10B981" font-size="9" font-family="monospace">Leaf</text>
+            <!-- Labels -->
+            <text x="115" y="56" fill="#F59E0B" font-size="9" font-family="monospace">Level 0</text>
+            <text x="115" y="88" fill="#94A3B8" font-size="9" font-family="monospace">Level 1</text>
+            <text x="105" y="158" fill="#94A3B8" font-size="9" font-family="monospace">Level 2</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. TYPES OF BINARY TREES -->
+  <div class="card">
+    <div class="card-title">🌲 2. Types of Binary Trees</div>
+    <div class="tree-types">
+      <!-- Full/Strict -->
+      <div class="tree-type-card">
+        <svg viewBox="0 0 120 120" width="100" height="90">
+          <line x1="60" y1="18" x2="30" y2="52" stroke="#7C3AED" stroke-width="1.5"/>
+          <line x1="60" y1="18" x2="90" y2="52" stroke="#7C3AED" stroke-width="1.5"/>
+          <line x1="30" y1="52" x2="14" y2="88" stroke="#7C3AED" stroke-width="1.5"/>
+          <line x1="30" y1="52" x2="46" y2="88" stroke="#7C3AED" stroke-width="1.5"/>
+          <line x1="90" y1="52" x2="74" y2="88" stroke="#7C3AED" stroke-width="1.5"/>
+          <line x1="90" y1="52" x2="106" y2="88" stroke="#7C3AED" stroke-width="1.5"/>
+          <circle cx="60" cy="18" r="12" fill="#2D1B69" stroke="#7C3AED" stroke-width="1.5"/><text x="60" y="18" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="9" font-family="monospace">1</text>
+          <circle cx="30" cy="52" r="11" fill="#131D30" stroke="#263650" stroke-width="1"/><text x="30" y="52" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="9" font-family="monospace">2</text>
+          <circle cx="90" cy="52" r="11" fill="#131D30" stroke="#263650" stroke-width="1"/><text x="90" y="52" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="9" font-family="monospace">3</text>
+          <circle cx="14" cy="88" r="10" fill="#0A1510" stroke="#10B981" stroke-width="1"/><text x="14" y="88" text-anchor="middle" dominant-baseline="central" fill="#10B981" font-size="8" font-family="monospace">4</text>
+          <circle cx="46" cy="88" r="10" fill="#0A1510" stroke="#10B981" stroke-width="1"/><text x="46" y="88" text-anchor="middle" dominant-baseline="central" fill="#10B981" font-size="8" font-family="monospace">5</text>
+          <circle cx="74" cy="88" r="10" fill="#0A1510" stroke="#10B981" stroke-width="1"/><text x="74" y="88" text-anchor="middle" dominant-baseline="central" fill="#10B981" font-size="8" font-family="monospace">6</text>
+          <circle cx="106" cy="88" r="10" fill="#0A1510" stroke="#10B981" stroke-width="1"/><text x="106" y="88" text-anchor="middle" dominant-baseline="central" fill="#10B981" font-size="8" font-family="monospace">7</text>
+        </svg>
+        <h4>Full / Strict BT</h4>
+        <p>Har node ke ya toh 0 ya 2 children hote hain. Kabhi sirf 1 child nahi hoga.</p>
+      </div>
+      <!-- Complete -->
+      <div class="tree-type-card">
+        <svg viewBox="0 0 120 120" width="100" height="90">
+          <line x1="60" y1="18" x2="30" y2="52" stroke="#22D3EE" stroke-width="1.5"/>
+          <line x1="60" y1="18" x2="90" y2="52" stroke="#22D3EE" stroke-width="1.5"/>
+          <line x1="30" y1="52" x2="14" y2="88" stroke="#22D3EE" stroke-width="1.5"/>
+          <line x1="30" y1="52" x2="46" y2="88" stroke="#22D3EE" stroke-width="1.5"/>
+          <line x1="90" y1="52" x2="74" y2="88" stroke="#22D3EE" stroke-width="1.5"/>
+          <circle cx="60" cy="18" r="12" fill="#0A3544" stroke="#22D3EE" stroke-width="1.5"/><text x="60" y="18" text-anchor="middle" dominant-baseline="central" fill="#67E8F9" font-size="9" font-family="monospace">1</text>
+          <circle cx="30" cy="52" r="11" fill="#131D30" stroke="#263650" stroke-width="1"/><text x="30" y="52" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="9" font-family="monospace">2</text>
+          <circle cx="90" cy="52" r="11" fill="#131D30" stroke="#263650" stroke-width="1"/><text x="90" y="52" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="9" font-family="monospace">3</text>
+          <circle cx="14" cy="88" r="10" fill="#0A1510" stroke="#10B981" stroke-width="1"/><text x="14" y="88" text-anchor="middle" dominant-baseline="central" fill="#10B981" font-size="8" font-family="monospace">4</text>
+          <circle cx="46" cy="88" r="10" fill="#0A1510" stroke="#10B981" stroke-width="1"/><text x="46" y="88" text-anchor="middle" dominant-baseline="central" fill="#10B981" font-size="8" font-family="monospace">5</text>
+          <circle cx="74" cy="88" r="10" fill="#0A1510" stroke="#10B981" stroke-width="1"/><text x="74" y="88" text-anchor="middle" dominant-baseline="central" fill="#10B981" font-size="8" font-family="monospace">6</text>
+          <circle cx="106" cy="88" r="10" fill="#131D30" stroke="#1C2A42" stroke-width="1" stroke-dasharray="4,3"/><text x="106" y="88" text-anchor="middle" dominant-baseline="central" fill="#4B5563" font-size="8" font-family="monospace">∅</text>
+        </svg>
+        <h4>Complete BT</h4>
+        <p>Last level chhodkar sab levels poore. Last level left se right bharta hai.</p>
+      </div>
+      <!-- Perfect -->
+      <div class="tree-type-card">
+        <svg viewBox="0 0 120 120" width="100" height="90">
+          <line x1="60" y1="18" x2="30" y2="52" stroke="#F59E0B" stroke-width="1.5"/>
+          <line x1="60" y1="18" x2="90" y2="52" stroke="#F59E0B" stroke-width="1.5"/>
+          <line x1="30" y1="52" x2="14" y2="88" stroke="#F59E0B" stroke-width="1.5"/>
+          <line x1="30" y1="52" x2="46" y2="88" stroke="#F59E0B" stroke-width="1.5"/>
+          <line x1="90" y1="52" x2="74" y2="88" stroke="#F59E0B" stroke-width="1.5"/>
+          <line x1="90" y1="52" x2="106" y2="88" stroke="#F59E0B" stroke-width="1.5"/>
+          <circle cx="60" cy="18" r="12" fill="#451A03" stroke="#F59E0B" stroke-width="1.5"/><text x="60" y="18" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="9" font-family="monospace">1</text>
+          <circle cx="30" cy="52" r="11" fill="#131D30" stroke="#F59E0B" stroke-width="1"/><text x="30" y="52" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="9" font-family="monospace">2</text>
+          <circle cx="90" cy="52" r="11" fill="#131D30" stroke="#F59E0B" stroke-width="1"/><text x="90" y="52" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="9" font-family="monospace">3</text>
+          <circle cx="14" cy="88" r="10" fill="#0A1510" stroke="#F59E0B" stroke-width="1"/><text x="14" y="88" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="8" font-family="monospace">4</text>
+          <circle cx="46" cy="88" r="10" fill="#0A1510" stroke="#F59E0B" stroke-width="1"/><text x="46" y="88" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="8" font-family="monospace">5</text>
+          <circle cx="74" cy="88" r="10" fill="#0A1510" stroke="#F59E0B" stroke-width="1"/><text x="74" y="88" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="8" font-family="monospace">6</text>
+          <circle cx="106" cy="88" r="10" fill="#0A1510" stroke="#F59E0B" stroke-width="1"/><text x="106" y="88" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="8" font-family="monospace">7</text>
+        </svg>
+        <h4>Perfect BT</h4>
+        <p>Har internal node ke 2 children, saari leaves ek hi level pe. Total = 2<sup>h+1</sup>−1 nodes.</p>
+      </div>
+      <!-- Balanced -->
+      <div class="tree-type-card">
+        <svg viewBox="0 0 120 120" width="100" height="90">
+          <line x1="60" y1="18" x2="35" y2="55" stroke="#10B981" stroke-width="1.5"/>
+          <line x1="60" y1="18" x2="90" y2="55" stroke="#10B981" stroke-width="1.5"/>
+          <line x1="35" y1="55" x2="20" y2="88" stroke="#10B981" stroke-width="1.5"/>
+          <line x1="35" y1="55" x2="52" y2="88" stroke="#10B981" stroke-width="1.5"/>
+          <line x1="90" y1="55" x2="80" y2="88" stroke="#10B981" stroke-width="1.5"/>
+          <circle cx="60" cy="18" r="12" fill="#0A2015" stroke="#10B981" stroke-width="1.5"/><text x="60" y="18" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="9" font-family="monospace">8</text>
+          <circle cx="35" cy="55" r="11" fill="#131D30" stroke="#263650" stroke-width="1"/><text x="35" y="55" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="9" font-family="monospace">4</text>
+          <circle cx="90" cy="55" r="11" fill="#131D30" stroke="#263650" stroke-width="1"/><text x="90" y="55" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="9" font-family="monospace">12</text>
+          <circle cx="20" cy="88" r="10" fill="#0A1510" stroke="#10B981" stroke-width="1"/><text x="20" y="88" text-anchor="middle" dominant-baseline="central" fill="#10B981" font-size="8" font-family="monospace">2</text>
+          <circle cx="52" cy="88" r="10" fill="#0A1510" stroke="#10B981" stroke-width="1"/><text x="52" y="88" text-anchor="middle" dominant-baseline="central" fill="#10B981" font-size="8" font-family="monospace">6</text>
+          <circle cx="80" cy="88" r="10" fill="#0A1510" stroke="#10B981" stroke-width="1"/><text x="80" y="88" text-anchor="middle" dominant-baseline="central" fill="#10B981" font-size="8" font-family="monospace">10</text>
+          <text x="60" y="108" text-anchor="middle" fill="#F59E0B" font-size="8" font-family="monospace">BF = -1 (height diff ≤ 1)</text>
+        </svg>
+        <h4>Balanced BT</h4>
+        <p>Har node ke left aur right subtree ka height difference ≤ 1 hona chahiye.</p>
+      </div>
+      <!-- Skewed -->
+      <div class="tree-type-card">
+        <svg viewBox="0 0 120 120" width="100" height="90">
+          <line x1="20" y1="18" x2="45" y2="50" stroke="#EF4444" stroke-width="1.5"/>
+          <line x1="45" y1="50" x2="70" y2="82" stroke="#EF4444" stroke-width="1.5"/>
+          <line x1="70" y1="82" x2="95" y2="114" stroke="#EF4444" stroke-width="1.2"/>
+          <circle cx="20" cy="18" r="12" fill="#2D0A0A" stroke="#EF4444" stroke-width="1.5"/><text x="20" y="18" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="9" font-family="monospace">1</text>
+          <circle cx="45" cy="50" r="11" fill="#131D30" stroke="#EF4444" stroke-width="1"/><text x="45" y="50" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="9" font-family="monospace">2</text>
+          <circle cx="70" cy="82" r="11" fill="#131D30" stroke="#EF4444" stroke-width="1"/><text x="70" y="82" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="9" font-family="monospace">3</text>
+          <circle cx="95" cy="114" r="10" fill="#0A1510" stroke="#EF4444" stroke-width="1"/><text x="95" y="114" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="8" font-family="monospace">4</text>
+          <text x="65" y="20" fill="#94A3B8" font-size="9" font-family="monospace">Right Skewed</text>
+          <text x="65" y="32" fill="#EF4444" font-size="8" font-family="monospace">(worst case!)</text>
+        </svg>
+        <h4>Degenerate/Skewed</h4>
+        <p>Har node ke sirf 1 child hota hai. Linked List jaisa ban jaata hai. Height = n−1.</p>
+      </div>
+    </div>
+    <div class="hbox hbox-a" style="margin-top:14px"><span class="hbox-icon">⚠️</span><div><strong>Dhyaan do — Confusion mat karo:</strong> Full BT ≠ Complete BT ≠ Perfect BT. Full = har node 0 ya 2 children. Complete = last level left se bhara hoga. Perfect = saare levels completely filled.</div></div>
+  </div>
+
+  <!-- 3. TRAVERSALS IN DETAIL -->
+  <div class="card">
+    <div class="card-title">🔄 3. Traversal Algorithms — Trace on Paper</div>
+    <div class="def-box">
+      <div class="def-label">📌 Definition — Tree Traversal</div>
+      <div class="def-text"><strong>Tree Traversal</strong> ka matlab hai — tree ke <strong>har ek node ko exactly ek baar visit karna</strong>, ek particular order follow karke. Traversal se hum tree ka data process ya print karte hain. 4 main types hain: <strong>Pre-order, In-order, Post-order</strong> (teeno DFS-based hain aur Stack use karte hain) aur <strong>Level-order</strong> (BFS-based, Queue use karta hai).</div>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:16px">Poore section mein ek hi example tree use hoga — isse yaad karo:</p>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+
+      <!-- SVG TREE DIAGRAM -->
+      <div style="background:#080C14;border:1px solid var(--border);border-radius:12px;padding:14px;flex-shrink:0;text-align:center">
+        <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Example Tree</div>
+        <svg viewBox="0 0 240 200" width="200" height="170">
+          <!-- Edges -->
+          <line x1="120" y1="44" x2="68" y2="88" stroke="#2D3F61" stroke-width="2"/>
+          <line x1="120" y1="44" x2="172" y2="88" stroke="#2D3F61" stroke-width="2"/>
+          <line x1="68" y1="112" x2="36" y2="156" stroke="#2D3F61" stroke-width="2"/>
+          <line x1="68" y1="112" x2="100" y2="156" stroke="#2D3F61" stroke-width="2"/>
+          <line x1="172" y1="112" x2="196" y2="156" stroke="#2D3F61" stroke-width="2"/>
+          <!-- Root Node 1 -->
+          <circle cx="120" cy="26" r="22" fill="#1E1040" stroke="#7C3AED" stroke-width="2.5"/>
+          <text x="120" y="26" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="15" font-family="monospace" font-weight="bold">1</text>
+          <text x="120" y="52" text-anchor="middle" fill="#7C3AED" font-size="9" font-family="monospace">ROOT</text>
+          <!-- Node 2 -->
+          <circle cx="68" cy="100" r="20" fill="#0D1526" stroke="#263650" stroke-width="2"/>
+          <text x="68" y="100" text-anchor="middle" dominant-baseline="central" fill="#94A3B8" font-size="14" font-family="monospace" font-weight="bold">2</text>
+          <!-- Node 3 -->
+          <circle cx="172" cy="100" r="20" fill="#0D1526" stroke="#263650" stroke-width="2"/>
+          <text x="172" y="100" text-anchor="middle" dominant-baseline="central" fill="#94A3B8" font-size="14" font-family="monospace" font-weight="bold">3</text>
+          <!-- Node 4 (leaf) -->
+          <circle cx="36" cy="172" r="18" fill="#0A1510" stroke="#10B981" stroke-width="2"/>
+          <text x="36" y="172" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="13" font-family="monospace" font-weight="bold">4</text>
+          <!-- Node 5 (leaf) -->
+          <circle cx="100" cy="172" r="18" fill="#0A1510" stroke="#10B981" stroke-width="2"/>
+          <text x="100" y="172" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="13" font-family="monospace" font-weight="bold">5</text>
+          <!-- Node 6 (leaf) -->
+          <circle cx="196" cy="172" r="18" fill="#0A1510" stroke="#10B981" stroke-width="2"/>
+          <text x="196" y="172" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="13" font-family="monospace" font-weight="bold">6</text>
+          <!-- Level labels -->
+          <text x="8" y="29" fill="#4B5563" font-size="9" font-family="monospace">L0</text>
+          <text x="8" y="103" fill="#4B5563" font-size="9" font-family="monospace">L1</text>
+          <text x="8" y="175" fill="#4B5563" font-size="9" font-family="monospace">L2</text>
+          <!-- Leaf label -->
+          <text x="36" y="193" text-anchor="middle" fill="#10B981" font-size="8" font-family="monospace">leaf</text>
+          <text x="100" y="193" text-anchor="middle" fill="#10B981" font-size="8" font-family="monospace">leaf</text>
+          <text x="196" y="193" text-anchor="middle" fill="#10B981" font-size="8" font-family="monospace">leaf</text>
+          <!-- No left child of 3 indicator -->
+          <line x1="153" y1="116" x2="144" y2="150" stroke="#1C2A42" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="136" y="158" fill="#2D3F61" font-size="8" font-family="monospace">NULL</text>
+        </svg>
+      </div>
+
+      <div style="flex:1;min-width:200px">
+        <table class="ftable">
+          <thead><tr><th>Traversal</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--amber)">Pre-order (NLR)</td><td><code>1, 2, 4, 5, 3, 6</code></td></tr>
+            <tr><td style="color:var(--cyan)">In-order (LNR)</td><td><code>4, 2, 5, 1, 3, 6</code></td></tr>
+            <tr><td style="color:var(--green)">Post-order (LRN)</td><td><code>4, 5, 2, 6, 3, 1</code></td></tr>
+            <tr><td style="color:var(--violet-l)">Level-order (BFS)</td><td><code>1, 2, 3, 4, 5, 6</code></td></tr>
+          </tbody>
+        </table>
+        <div class="hbox hbox-v" style="margin-top:10px"><span class="hbox-icon">💡</span><div>Purple = Root | Grey = Internal nodes | Green = Leaf nodes. Node 3 ka left child NULL hai — sirf right child 6 hai.</div></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- Pre-order -->
+    <div style="margin-bottom:18px">
+      <h3 style="color:var(--amber);font-size:15px;margin-bottom:8px">① Pre-order Traversal (NLR) — Root → Left → Right</h3>
+      <div class="def-box" style="border-left-color:var(--amber);background:rgba(245,158,11,.05)">
+        <div class="def-label" style="color:var(--amber)">📌 Definition</div>
+        <div class="def-text"><strong>Pre-order traversal</strong> mein <strong>Root ko sabse pehle visit</strong> kiya jaata hai, uske baad Left subtree poora process hota hai, phir Right subtree. Short form: <strong>NLR (Node → Left → Right)</strong>. "Pre" isliye kyunki root PRE yaani pehle aata hai.</div>
+      </div>
+      <div class="hbox hbox-a"><span class="hbox-icon">🪜</span><div><strong>Trace kaise karein:</strong> Pehle ROOT visit karo → phir Left subtree mein jao (recursively) → phir Right subtree</div></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-top:8px">
+        <div class="code-block" style="flex:1;min-width:200px">
+          <code><span class="kw">void</span> <span class="fn">preorder</span>(Node* root) {
+    <span class="kw">if</span>(root == NULL) <span class="kw">return</span>;
+    cout &lt;&lt; root-&gt;data;  <span class="cm">// 1. Visit ROOT</span>
+    <span class="fn">preorder</span>(root-&gt;left);   <span class="cm">// 2. Left subtree</span>
+    <span class="fn">preorder</span>(root-&gt;right);  <span class="cm">// 3. Right subtree</span>
+}</code>
+        </div>
+        <div style="background:#080C14;border:1px solid rgba(245,158,11,.3);border-radius:10px;padding:10px;flex-shrink:0;text-align:center">
+          <div style="font-size:10px;font-weight:700;color:#F59E0B;margin-bottom:6px;text-transform:uppercase">Visit Order (amber badge)</div>
+          <div id="ptrace-pre"></div>
+          <div style="font-size:11px;font-family:monospace;color:#F59E0B;margin-top:5px">① 1 → ② 2 → ③ 4 → ④ 5 → ⑤ 3 → ⑥ 6</div>
+        </div>
+      </div>
+      <div style="margin-top:8px;font-size:12.5px;color:var(--muted)">
+        <strong style="color:var(--text)">Paper pe trace karo:</strong> 1 se shuru, visit 1 | left jao→2, visit 2 | aur left→4, visit 4 | 4 ke koi children nahi→wapas aao | 2 ka right→5, visit 5 | root 1 pe wapas | right jao→3, visit 3 | 3 ka left nahi | 3 ka right→6, visit 6<br>
+        <strong style="color:var(--amber)">Result: 1, 2, 4, 5, 3, 6</strong>
+      </div>
+      <div class="hbox hbox-v" style="margin-top:6px"><span class="hbox-icon">📌</span><div><strong>Kaam aata hai:</strong> Tree copy karne mein, Prefix expression mein, Directory structure print karne mein</div></div>
+    </div>
+
+    <!-- In-order -->
+    <div style="margin-bottom:18px">
+      <h3 style="color:var(--cyan);font-size:15px;margin-bottom:8px">② In-order Traversal (LNR) — Left → Root → Right</h3>
+      <div class="def-box" style="border-left-color:var(--cyan);background:rgba(34,211,238,.05)">
+        <div class="def-label" style="color:var(--cyan)">📌 Definition</div>
+        <div class="def-text"><strong>In-order traversal</strong> mein pehle <strong>Left subtree</strong> poora process hota hai, phir <strong>Root visit</strong> hota hai, phir <strong>Right subtree</strong>. Short form: <strong>LNR (Left → Node → Right)</strong>. BST mein ye hamesha <strong>sorted ascending order</strong> deta hai — exam ka sabse important point!</div>
+      </div>
+      <div class="hbox hbox-c"><span class="hbox-icon">🪜</span><div><strong>Trace kaise karein:</strong> Pehle Left subtree mein jao (recursively) → phir ROOT visit karo → phir Right subtree</div></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-top:8px">
+        <div class="code-block" style="flex:1;min-width:200px">
+          <code><span class="kw">void</span> <span class="fn">inorder</span>(Node* root) {
+    <span class="kw">if</span>(root == NULL) <span class="kw">return</span>;
+    <span class="fn">inorder</span>(root-&gt;left);    <span class="cm">// 1. Left subtree</span>
+    cout &lt;&lt; root-&gt;data;   <span class="cm">// 2. Visit ROOT</span>
+    <span class="fn">inorder</span>(root-&gt;right);   <span class="cm">// 3. Right subtree</span>
+}</code>
+        </div>
+        <div style="background:#080C14;border:1px solid rgba(34,211,238,.3);border-radius:10px;padding:10px;flex-shrink:0;text-align:center">
+          <div style="font-size:10px;font-weight:700;color:#22D3EE;margin-bottom:6px;text-transform:uppercase">Visit Order (cyan badge)</div>
+          <div id="ptrace-in"></div>
+          <div style="font-size:11px;font-family:monospace;color:#22D3EE;margin-top:5px">① 4 → ② 2 → ③ 5 → ④ 1 → ⑤ 3 → ⑥ 6</div>
+        </div>
+      </div>
+      <div class="hbox hbox-g" style="margin-top:6px"><span class="hbox-icon">⭐</span><div><strong>SABSE ZAROORI FACT:</strong> BST ka In-order traversal hamesha <strong>sorted ascending order</strong> deta hai. Ye exam mein guaranteed aata hai!</div></div>
+      <div class="hbox hbox-v" style="margin-top:4px"><span class="hbox-icon">📌</span><div><strong>Kaam aata hai:</strong> BST se sorted data nikalne mein, Expression tree se Infix expression mein</div></div>
+    </div>
+
+    <!-- Post-order -->
+    <div style="margin-bottom:18px">
+      <h3 style="color:var(--green);font-size:15px;margin-bottom:8px">③ Post-order Traversal (LRN) — Left → Right → Root</h3>
+      <div class="def-box" style="border-left-color:var(--green);background:rgba(16,185,129,.05)">
+        <div class="def-label" style="color:var(--green)">📌 Definition</div>
+        <div class="def-text"><strong>Post-order traversal</strong> mein pehle <strong>Left subtree</strong>, phir <strong>Right subtree</strong>, aur <strong>Root sabse aakhir mein</strong> visit hota hai. Short form: <strong>LRN (Left → Right → Node)</strong>. "Post" isliye kyunki root POST yaani baad mein aata hai. Tree delete karne ke liye best hai — pehle children, phir parent.</div>
+      </div>
+      <div class="hbox hbox-g"><span class="hbox-icon">🪜</span><div><strong>Trace kaise karein:</strong> Pehle Left subtree → phir Right subtree → aur aakhir mein ROOT (sabse last)</div></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-top:8px">
+        <div class="code-block" style="flex:1;min-width:200px">
+          <code><span class="kw">void</span> <span class="fn">postorder</span>(Node* root) {
+    <span class="kw">if</span>(root == NULL) <span class="kw">return</span>;
+    <span class="fn">postorder</span>(root-&gt;left);   <span class="cm">// 1. Left subtree</span>
+    <span class="fn">postorder</span>(root-&gt;right);  <span class="cm">// 2. Right subtree</span>
+    cout &lt;&lt; root-&gt;data;     <span class="cm">// 3. Visit ROOT last</span>
+}</code>
+        </div>
+        <div style="background:#080C14;border:1px solid rgba(16,185,129,.3);border-radius:10px;padding:10px;flex-shrink:0;text-align:center">
+          <div style="font-size:10px;font-weight:700;color:#10B981;margin-bottom:6px;text-transform:uppercase">Visit Order (green badge)</div>
+          <div id="ptrace-post"></div>
+          <div style="font-size:11px;font-family:monospace;color:#10B981;margin-top:5px">① 4 → ② 5 → ③ 2 → ④ 6 → ⑤ 3 → ⑥ 1</div>
+        </div>
+      </div>
+      <div class="hbox hbox-v" style="margin-top:6px"><span class="hbox-icon">📌</span><div><strong>Kaam aata hai:</strong> Tree delete karne mein (pehle children, phir parent), Postfix expression mein, Directory sizes calculate karne mein</div></div>
+    </div>
+
+    <!-- Level-order -->
+    <div>
+      <h3 style="color:var(--violet-l);font-size:15px;margin-bottom:8px">④ Level-order Traversal (BFS) — Level by Level</h3>
+      <div class="def-box" style="border-left-color:var(--violet-l);background:rgba(124,58,237,.05)">
+        <div class="def-label" style="color:var(--violet-l)">📌 Definition</div>
+        <div class="def-text"><strong>Level-order traversal</strong> mein tree ko <strong>level by level (ek puri row ek saath)</strong> visit kiya jaata hai — pehle Level 0 (root), phir Level 1, phir Level 2... ye <strong>BFS (Breadth-First Search)</strong> ka tree version hai. Isme <strong>Queue data structure</strong> use hoti hai. DFS wale teeno (Pre/In/Post) Stack use karte hain.</div>
+      </div>
+      <div class="hbox hbox-v"><span class="hbox-icon">🪜</span><div><strong>Queue use hoti hai!</strong> Root enqueue karo → Jab tak queue khaali na ho: dequeue karo, visit karo, left aur right child enqueue karo</div></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-top:8px">
+        <div class="code-block" style="flex:1;min-width:200px">
+          <code><span class="kw">void</span> <span class="fn">levelOrder</span>(Node* root) {
+    queue&lt;Node*&gt; q;
+    q.push(root);           <span class="cm">// Enqueue root</span>
+    <span class="kw">while</span>(!q.empty()) {
+        Node* curr = q.front(); q.pop();
+        cout &lt;&lt; curr-&gt;data;  <span class="cm">// Visit</span>
+        <span class="kw">if</span>(curr-&gt;left)  q.push(curr-&gt;left);
+        <span class="kw">if</span>(curr-&gt;right) q.push(curr-&gt;right);
+    }
+}</code>
+        </div>
+        <div style="background:#080C14;border:1px solid rgba(124,58,237,.3);border-radius:10px;padding:10px;flex-shrink:0">
+          <div style="font-size:10px;font-weight:700;color:#A78BFA;margin-bottom:8px;text-transform:uppercase">Queue State — Step by Step</div>
+          <svg viewBox="0 0 240 185" width="220">
+            <!-- Step 1 -->
+            <text x="4" y="14" fill="#7C3AED" font-size="9" font-family="monospace" font-weight="bold">Step 1:</text>
+            <rect x="40" y="4" width="28" height="18" rx="4" fill="#2D1B69" stroke="#7C3AED" stroke-width="1.5"/>
+            <text x="54" y="16" text-anchor="middle" fill="#A78BFA" font-size="10" font-family="monospace" font-weight="bold">1</text>
+            <text x="74" y="14" fill="#4B5563" font-size="8" font-family="monospace">Queue:[1] → Dequeue 1, Visit 1, Enqueue 2,3</text>
+            <!-- Step 2 -->
+            <text x="4" y="36" fill="#7C3AED" font-size="9" font-family="monospace" font-weight="bold">Step 2:</text>
+            <rect x="40" y="26" width="28" height="18" rx="4" fill="#1A2030" stroke="#263650" stroke-width="1"/>
+            <text x="54" y="38" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace" font-weight="bold">2</text>
+            <rect x="72" y="26" width="28" height="18" rx="4" fill="#1A2030" stroke="#263650" stroke-width="1"/>
+            <text x="86" y="38" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace" font-weight="bold">3</text>
+            <text x="106" y="36" fill="#4B5563" font-size="8" font-family="monospace">Queue:[2,3] → Dequeue 2, Visit 2, Enqueue 4,5</text>
+            <!-- Step 3 -->
+            <text x="4" y="58" fill="#7C3AED" font-size="9" font-family="monospace" font-weight="bold">Step 3:</text>
+            <rect x="40" y="48" width="28" height="18" rx="4" fill="#1A2030" stroke="#263650" stroke-width="1"/>
+            <text x="54" y="60" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace" font-weight="bold">3</text>
+            <rect x="72" y="48" width="28" height="18" rx="4" fill="#1A2030" stroke="#263650" stroke-width="1"/>
+            <text x="86" y="60" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace" font-weight="bold">4</text>
+            <rect x="104" y="48" width="28" height="18" rx="4" fill="#1A2030" stroke="#263650" stroke-width="1"/>
+            <text x="118" y="60" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace" font-weight="bold">5</text>
+            <text x="138" y="58" fill="#4B5563" font-size="8" font-family="monospace">Queue:[3,4,5] → Dequeue 3, Visit 3</text>
+            <!-- Step 4 -->
+            <text x="4" y="80" fill="#7C3AED" font-size="9" font-family="monospace" font-weight="bold">Step 4:</text>
+            <rect x="40" y="70" width="28" height="18" rx="4" fill="#1A2030" stroke="#263650" stroke-width="1"/>
+            <text x="54" y="82" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace" font-weight="bold">4</text>
+            <rect x="72" y="70" width="28" height="18" rx="4" fill="#1A2030" stroke="#263650" stroke-width="1"/>
+            <text x="86" y="82" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace" font-weight="bold">5</text>
+            <rect x="104" y="70" width="28" height="18" rx="4" fill="#1A2030" stroke="#263650" stroke-width="1"/>
+            <text x="118" y="82" text-anchor="middle" fill="#64748B" font-size="10" font-family="monospace" font-weight="bold">6</text>
+            <text x="138" y="80" fill="#4B5563" font-size="8" font-family="monospace">Enqueue 6 → [4,5,6]</text>
+            <!-- Steps 5,6 -->
+            <text x="4" y="100" fill="#7C3AED" font-size="9" font-family="monospace" font-weight="bold">Step 5:</text>
+            <text x="40" y="100" fill="#4B5563" font-size="8" font-family="monospace">Dequeue 4 → Visit 4 (leaf, no children)</text>
+            <text x="4" y="116" fill="#7C3AED" font-size="9" font-family="monospace" font-weight="bold">Step 6:</text>
+            <text x="40" y="116" fill="#4B5563" font-size="8" font-family="monospace">Dequeue 5 → Visit 5 (leaf, no children)</text>
+            <text x="4" y="132" fill="#7C3AED" font-size="9" font-family="monospace" font-weight="bold">Step 7:</text>
+            <text x="40" y="132" fill="#4B5563" font-size="8" font-family="monospace">Dequeue 6 → Visit 6 (leaf, no children)</text>
+            <rect x="4" y="143" width="232" height="22" rx="5" fill="#1A1040" stroke="#7C3AED" stroke-width="1.5"/>
+            <text x="120" y="158" text-anchor="middle" fill="#A78BFA" font-size="10" font-family="monospace" font-weight="bold">Final: 1 → 2 → 3 → 4 → 5 → 6 ✓</text>
+            <!-- Level markers -->
+            <text x="4" y="180" fill="#4B5563" font-size="8" font-family="monospace">Level 0: {1}   Level 1: {2,3}   Level 2: {4,5,6}</text>
+          </svg>
+        </div>
+      </div>
+      <div class="hbox hbox-a" style="margin-top:6px"><span class="hbox-icon">💡</span><div><strong>Yaad karne ka trick:</strong> Level-order = BFS = Queue. DFS wale traversals (Pre/In/Post) Stack use karte hain (recursion ka call stack)</div></div>
+    </div>
+  </div>
+
+  <!-- 4. BST -->
+  <div class="card">
+    <div class="card-title">🔍 4. Binary Search Tree (BST)</div>
+    <div class="def-box">
+      <div class="def-label">📌 Definition — Binary Search Tree</div>
+      <div class="def-text"><strong>BST ek special Binary Tree hai</strong> jisme ek strict rule hota hai: har node <strong>N</strong> ke liye —<br>
+      • <strong>Left subtree</strong> ke <strong>saare nodes ki value &lt; N</strong><br>
+      • <strong>Right subtree</strong> ke <strong>saare nodes ki value &gt; N</strong><br>
+      • Dono subtrees bhi apne aap mein BST honge<br>
+      Isi rule ki wajah se BST mein search, insert, delete sab efficiently ho sakta hai — O(log n) average case mein.</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="hbox hbox-g"><span class="hbox-icon">📋</span><div><strong>BST ki Property:</strong> Har node N ke liye:<br>• Left subtree ke saare nodes &lt; N<br>• Right subtree ke saare nodes &gt; N<br>• Dono subtrees bhi BST honge</div></div>
+        <!-- BST DIAGRAM -->
+        <div style="background:#080C14;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:10px;text-align:center">
+          <svg viewBox="0 0 310 272" width="100%">
+            <!-- Property labels -->
+            <text x="46" y="58" fill="#22D3EE" font-size="9" font-family="monospace">← All &lt; 8</text>
+            <text x="195" y="58" fill="#F59E0B" font-size="9" font-family="monospace">All &gt; 8 →</text>
+            <!-- Edges -->
+            <line x1="155" y1="46" x2="85" y2="72" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="155" y1="46" x2="225" y2="72" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="85" y1="108" x2="48" y2="138" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="85" y1="108" x2="122" y2="138" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="225" y1="108" x2="258" y2="138" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="122" y1="173" x2="104" y2="202" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="122" y1="173" x2="140" y2="202" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="258" y1="173" x2="244" y2="202" stroke="#2D3F61" stroke-width="1.5"/>
+            <!-- Root -->
+            <circle cx="155" cy="28" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2.5"/>
+            <text x="155" y="28" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="14" font-family="monospace" font-weight="bold">8</text>
+            <!-- Level 1 - left cyan, right amber -->
+            <circle cx="85" cy="90" r="18" fill="#0A3544" stroke="#22D3EE" stroke-width="2"/>
+            <text x="85" y="90" text-anchor="middle" dominant-baseline="central" fill="#67E8F9" font-size="13" font-family="monospace" font-weight="bold">3</text>
+            <circle cx="225" cy="90" r="18" fill="#451A03" stroke="#F59E0B" stroke-width="2"/>
+            <text x="225" y="90" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="13" font-family="monospace" font-weight="bold">10</text>
+            <!-- Level 2 -->
+            <circle cx="47" cy="155" r="16" fill="#0A3544" stroke="#22D3EE" stroke-width="1.5"/>
+            <text x="47" y="155" text-anchor="middle" dominant-baseline="central" fill="#67E8F9" font-size="12" font-family="monospace" font-weight="bold">1</text>
+            <circle cx="122" cy="155" r="16" fill="#0A3544" stroke="#22D3EE" stroke-width="1.5"/>
+            <text x="122" y="155" text-anchor="middle" dominant-baseline="central" fill="#67E8F9" font-size="12" font-family="monospace" font-weight="bold">6</text>
+            <circle cx="258" cy="155" r="16" fill="#451A03" stroke="#F59E0B" stroke-width="1.5"/>
+            <text x="258" y="155" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="12" font-family="monospace" font-weight="bold">14</text>
+            <!-- Level 3 -->
+            <circle cx="104" cy="218" r="15" fill="#0A3544" stroke="#22D3EE" stroke-width="1.5"/>
+            <text x="104" y="218" text-anchor="middle" dominant-baseline="central" fill="#67E8F9" font-size="11" font-family="monospace" font-weight="bold">4</text>
+            <circle cx="140" cy="218" r="15" fill="#0A3544" stroke="#22D3EE" stroke-width="1.5"/>
+            <text x="140" y="218" text-anchor="middle" dominant-baseline="central" fill="#67E8F9" font-size="11" font-family="monospace" font-weight="bold">7</text>
+            <circle cx="244" cy="218" r="15" fill="#451A03" stroke="#F59E0B" stroke-width="1.5"/>
+            <text x="244" y="218" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="11" font-family="monospace" font-weight="bold">13</text>
+            <!-- Legend -->
+            <circle cx="14" cy="248" r="6" fill="#0A3544" stroke="#22D3EE" stroke-width="1.5"/>
+            <text x="24" y="252" fill="#22D3EE" font-size="8" font-family="monospace">= Left subtree (all &lt; 8)</text>
+            <circle cx="168" cy="248" r="6" fill="#451A03" stroke="#F59E0B" stroke-width="1.5"/>
+            <text x="178" y="252" fill="#F59E0B" font-size="8" font-family="monospace">= Right subtree (all &gt; 8)</text>
+            <!-- Inorder result -->
+            <rect x="4" y="257" width="302" height="14" rx="4" fill="#0A2015" stroke="#10B981" stroke-width="1"/>
+            <text x="155" y="267" text-anchor="middle" fill="#10B981" font-size="9" font-family="monospace" font-weight="bold">Inorder: 1,3,4,6,7,8,10,13,14 → Sorted! ✓</text>
+          </svg>
+        </div>
+      </div>
+      <div>
+        <table class="complexity-table">
+          <thead><tr><th>Operation</th><th>Best/Avg</th><th>Worst</th></tr></thead>
+          <tbody>
+            <tr><td>Search</td><td class="best"><code>O(log n)</code></td><td class="worst"><code>O(n)</code></td></tr>
+            <tr><td>Insert</td><td class="best"><code>O(log n)</code></td><td class="worst"><code>O(n)</code></td></tr>
+            <tr><td>Delete</td><td class="best"><code>O(log n)</code></td><td class="worst"><code>O(n)</code></td></tr>
+          </tbody>
+        </table>
+        <div class="hbox hbox-r" style="margin-top:10px"><span class="hbox-icon">⚠️</span><div><strong>Worst case O(n)</strong> tab hota hai jab BST skewed ho jaaye — jaise sorted order mein insert karo 1,2,3,4... toh seedhi line ban jaati hai!</div></div>
+      </div>
+    </div>
+    <hr class="divider">
+    <h3 style="font-size:14px;color:var(--text);margin-bottom:10px">BST Delete — 3 Cases:</h3>
+    <div class="three-col">
+      <div class="hbox hbox-v"><span class="hbox-icon">1️⃣</span><div><strong>Leaf Node:</strong> Seedha hata do — parent ka pointer NULL kar do</div></div>
+      <div class="hbox hbox-a"><span class="hbox-icon">2️⃣</span><div><strong>Ek Child:</strong> Node ki jagah uska child aa jaata hai (node ko bypass karo)</div></div>
+      <div class="hbox hbox-g"><span class="hbox-icon">3️⃣</span><div><strong>Do Children:</strong> <em>In-order Successor</em> se replace karo — right subtree ka sabse chhota node</div></div>
+    </div>
+  </div>
+
+  <!-- 5. AVL TREE -->
+  <div class="card">
+    <div class="card-title">⚖️ 5. AVL Tree (Self-Balancing BST)</div>
+    <div class="def-box">
+      <div class="def-label">📌 Definition — AVL Tree</div>
+      <div class="def-text"><strong>AVL Tree ek self-balancing Binary Search Tree hai</strong> — 1962 mein Adelson-Velsky aur Landis ne banaya (isliye AVL naam). Isme guarantee hoti hai ki tree hamesha balanced rahega. Har node ka <strong>Balance Factor (BF) = h(Left subtree) − h(Right subtree)</strong> hota hai, aur ye hamesha <strong>−1, 0, ya +1</strong> hona chahiye. Agar BF ±2 ho jaaye toh <strong>rotation</strong> se balance restore hota hai. AVL tree mein search, insert, delete sab <strong>O(log n) guaranteed</strong> hain — worst case mein bhi.</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <p>AVL tree har node ka Balance Factor (BF) = <strong style="color:var(--amber)">h(Left) − h(Right)</strong> maintain karta hai. BF hamesha <strong style="color:var(--green)">−1, 0, ya +1</strong> hona chahiye.</p>
+        <div class="hbox hbox-a" style="margin-top:8px"><span class="hbox-icon">🔄</span><div>Insert/delete ke baad agar |BF| > 1 ho jaaye, toh <strong>rotation</strong> lagaake balance karo.</div></div>
+        <!-- AVL BF DIAGRAM -->
+        <div style="background:#080C14;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:10px;text-align:center">
+          <div style="font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Valid AVL Tree — Balance Factors</div>
+          <svg viewBox="0 0 265 210" width="100%">
+            <!-- Edges -->
+            <line x1="132" y1="46" x2="68" y2="90" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="132" y1="46" x2="196" y2="90" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="68" y1="110" x2="32" y2="158" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="68" y1="110" x2="104" y2="158" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="196" y1="110" x2="218" y2="158" stroke="#2D3F61" stroke-width="1.5"/>
+            <!-- Root 8: BF=0 (green) -->
+            <circle cx="132" cy="28" r="20" fill="#0A2015" stroke="#10B981" stroke-width="2.5"/>
+            <text x="132" y="28" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="14" font-family="monospace" font-weight="bold">8</text>
+            <rect x="155" y="18" width="36" height="16" rx="4" fill="#0A2015" stroke="#10B981" stroke-width="1"/>
+            <text x="173" y="29" text-anchor="middle" fill="#10B981" font-size="9" font-family="monospace" font-weight="bold">BF=0</text>
+            <!-- Node 4: BF=0 -->
+            <circle cx="68" cy="92" r="18" fill="#0A2015" stroke="#10B981" stroke-width="2"/>
+            <text x="68" y="92" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="13" font-family="monospace" font-weight="bold">4</text>
+            <rect x="90" y="82" width="36" height="16" rx="4" fill="#0A2015" stroke="#10B981" stroke-width="1"/>
+            <text x="108" y="93" text-anchor="middle" fill="#10B981" font-size="9" font-family="monospace" font-weight="bold">BF=0</text>
+            <!-- Node 12: BF=-1 (amber, slight right-lean) -->
+            <circle cx="196" cy="92" r="18" fill="#3D2A00" stroke="#F59E0B" stroke-width="2"/>
+            <text x="196" y="92" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="13" font-family="monospace" font-weight="bold">12</text>
+            <rect x="217" y="82" width="40" height="16" rx="4" fill="#3D2A00" stroke="#F59E0B" stroke-width="1"/>
+            <text x="237" y="93" text-anchor="middle" fill="#F59E0B" font-size="9" font-family="monospace" font-weight="bold">BF=-1</text>
+            <!-- Leaf nodes: BF=0 -->
+            <circle cx="32" cy="174" r="16" fill="#0A2015" stroke="#10B981" stroke-width="1.5"/>
+            <text x="32" y="174" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="12" font-family="monospace" font-weight="bold">2</text>
+            <text x="32" y="194" text-anchor="middle" fill="#10B981" font-size="8" font-family="monospace">BF=0</text>
+            <circle cx="104" cy="174" r="16" fill="#0A2015" stroke="#10B981" stroke-width="1.5"/>
+            <text x="104" y="174" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="12" font-family="monospace" font-weight="bold">6</text>
+            <text x="104" y="194" text-anchor="middle" fill="#10B981" font-size="8" font-family="monospace">BF=0</text>
+            <circle cx="218" cy="174" r="16" fill="#0A2015" stroke="#10B981" stroke-width="1.5"/>
+            <text x="218" y="174" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="12" font-family="monospace" font-weight="bold">14</text>
+            <text x="218" y="194" text-anchor="middle" fill="#10B981" font-size="8" font-family="monospace">BF=0</text>
+            <!-- BF legend -->
+            <rect x="4" y="198" width="80" height="12" rx="3" fill="#0A2015" stroke="#10B981" stroke-width="1"/>
+            <text x="44" y="207" text-anchor="middle" fill="#10B981" font-size="8" font-family="monospace">BF=0 ✓ balanced</text>
+            <rect x="90" y="198" width="80" height="12" rx="3" fill="#3D2A00" stroke="#F59E0B" stroke-width="1"/>
+            <text x="130" y="207" text-anchor="middle" fill="#F59E0B" font-size="8" font-family="monospace">BF=-1 ✓ valid</text>
+            <rect x="176" y="198" width="80" height="12" rx="3" fill="#3D0B0B" stroke="#EF4444" stroke-width="1"/>
+            <text x="216" y="207" text-anchor="middle" fill="#EF4444" font-size="8" font-family="monospace">BF=±2 ✗ rotate!</text>
+          </svg>
+        </div>
+        <table class="ftable" style="margin-top:10px">
+          <thead><tr><th>Imbalance Type</th><th>Rotation (Kaunsi lagegi)</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--red)">LL (Left-Left)</td><td>Single Right Rotation</td></tr>
+            <tr><td style="color:var(--amber)">RR (Right-Right)</td><td>Single Left Rotation</td></tr>
+            <tr><td style="color:var(--cyan)">LR (Left-Right)</td><td>Pehle Left, phir Right Rotation</td></tr>
+            <tr><td style="color:var(--green)">RL (Right-Left)</td><td>Pehle Right, phir Left Rotation</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="hbox hbox-c"><span class="hbox-icon">💡</span><div><strong>LL Trick:</strong> New node Left subtree ke Left child mein gaya → Single Right Rotation se theek ho jaata hai.<br><strong>RR Trick:</strong> Right subtree ke Right child mein gaya → Single Left Rotation.</div></div>
+        <table class="complexity-table" style="margin-top:10px">
+          <thead><tr><th>Operation</th><th>Time Complexity</th></tr></thead>
+          <tbody>
+            <tr><td>Search</td><td class="best"><code>O(log n)</code></td></tr>
+            <tr><td>Insert</td><td class="best"><code>O(log n)</code></td></tr>
+            <tr><td>Delete</td><td class="best"><code>O(log n)</code></td></tr>
+          </tbody>
+        </table>
+        <div class="hbox hbox-g" style="margin-top:8px"><span class="hbox-icon">✅</span><div>AVL tree hamesha O(log n) guarantee karta hai — normal BST ki tarah kabhi O(n) nahi hoga.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. HEAP -->
+  <div class="card">
+    <div class="card-title">📦 6. Heap</div>
+    <div class="def-box">
+      <div class="def-label">📌 Definition — Heap</div>
+      <div class="def-text"><strong>Heap ek Complete Binary Tree hai</strong> jisme ek special <strong>Heap Order Property</strong> hoti hai:<br>
+      • <strong>Max Heap:</strong> Har parent node apne <strong>dono children se bada ya barabar (≥)</strong> hota hai. Root = Maximum element.<br>
+      • <strong>Min Heap:</strong> Har parent node apne <strong>dono children se chhota ya barabar (≤)</strong> hota hai. Root = Minimum element.<br>
+      Heap ko array mein efficiently store kiya jaata hai (index 1 se). <strong>Priority Queue</strong> implement karne ka sabse common way hai.</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:14px;color:var(--text);margin-bottom:8px">Max Heap vs Min Heap</h3>
+        <div class="hbox hbox-v" style="margin-bottom:8px"><span class="hbox-icon">🔺</span><div><strong>Max Heap:</strong> Har parent ≥ apne children. Root = Maximum element hoga.</div></div>
+        <div class="hbox hbox-c"><span class="hbox-icon">🔻</span><div><strong>Min Heap:</strong> Har parent ≤ apne children. Root = Minimum element hoga.</div></div>
+        <div class="hbox hbox-a" style="margin-top:8px"><span class="hbox-icon">📌</span><div>Heap hamesha ek <strong>Complete Binary Tree</strong> hota hai — array mein efficiently store hota hai.</div></div>
+        <!-- MAX + MIN HEAP DIAGRAMS -->
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <div style="background:#080C14;border:1px solid rgba(245,158,11,.3);border-radius:10px;padding:10px;flex:1;min-width:140px;text-align:center">
+            <div style="font-size:10px;font-weight:700;color:#F59E0B;text-transform:uppercase;margin-bottom:6px">🔺 Max Heap</div>
+            <svg viewBox="0 0 180 185" width="100%">
+              <line x1="90" y1="40" x2="48" y2="84" stroke="#2D3F61" stroke-width="1.5"/>
+              <line x1="90" y1="40" x2="132" y2="84" stroke="#2D3F61" stroke-width="1.5"/>
+              <line x1="48" y1="102" x2="24" y2="148" stroke="#2D3F61" stroke-width="1.5"/>
+              <line x1="48" y1="102" x2="72" y2="148" stroke="#2D3F61" stroke-width="1.5"/>
+              <line x1="132" y1="102" x2="108" y2="148" stroke="#2D3F61" stroke-width="1.5"/>
+              <!-- Root 90 (max) -->
+              <circle cx="90" cy="22" r="20" fill="#451A03" stroke="#F59E0B" stroke-width="2.5"/>
+              <text x="90" y="22" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="13" font-family="monospace" font-weight="bold">90</text>
+              <text x="90" y="46" text-anchor="middle" fill="#F59E0B" font-size="8" font-family="monospace">MAX</text>
+              <circle cx="48" cy="92" r="18" fill="#3D2A00" stroke="#F59E0B" stroke-width="1.5"/>
+              <text x="48" y="92" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="12" font-family="monospace" font-weight="bold">75</text>
+              <circle cx="132" cy="92" r="18" fill="#3D2A00" stroke="#F59E0B" stroke-width="1.5"/>
+              <text x="132" y="92" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="12" font-family="monospace" font-weight="bold">65</text>
+              <circle cx="24" cy="162" r="16" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+              <text x="24" y="162" text-anchor="middle" dominant-baseline="central" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold">50</text>
+              <circle cx="72" cy="162" r="16" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+              <text x="72" y="162" text-anchor="middle" dominant-baseline="central" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold">35</text>
+              <circle cx="108" cy="162" r="16" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+              <text x="108" y="162" text-anchor="middle" dominant-baseline="central" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold">20</text>
+              <text x="90" y="182" text-anchor="middle" fill="#4B5563" font-size="8" font-family="monospace">Parent ≥ Children always</text>
+            </svg>
+          </div>
+          <div style="background:#080C14;border:1px solid rgba(34,211,238,.3);border-radius:10px;padding:10px;flex:1;min-width:140px;text-align:center">
+            <div style="font-size:10px;font-weight:700;color:#22D3EE;text-transform:uppercase;margin-bottom:6px">🔻 Min Heap</div>
+            <svg viewBox="0 0 180 185" width="100%">
+              <line x1="90" y1="40" x2="48" y2="84" stroke="#2D3F61" stroke-width="1.5"/>
+              <line x1="90" y1="40" x2="132" y2="84" stroke="#2D3F61" stroke-width="1.5"/>
+              <line x1="48" y1="102" x2="24" y2="148" stroke="#2D3F61" stroke-width="1.5"/>
+              <line x1="48" y1="102" x2="72" y2="148" stroke="#2D3F61" stroke-width="1.5"/>
+              <line x1="132" y1="102" x2="108" y2="148" stroke="#2D3F61" stroke-width="1.5"/>
+              <!-- Root 10 (min) -->
+              <circle cx="90" cy="22" r="20" fill="#0A3544" stroke="#22D3EE" stroke-width="2.5"/>
+              <text x="90" y="22" text-anchor="middle" dominant-baseline="central" fill="#67E8F9" font-size="13" font-family="monospace" font-weight="bold">10</text>
+              <text x="90" y="46" text-anchor="middle" fill="#22D3EE" font-size="8" font-family="monospace">MIN</text>
+              <circle cx="48" cy="92" r="18" fill="#0A3544" stroke="#22D3EE" stroke-width="1.5"/>
+              <text x="48" y="92" text-anchor="middle" dominant-baseline="central" fill="#67E8F9" font-size="12" font-family="monospace" font-weight="bold">20</text>
+              <circle cx="132" cy="92" r="18" fill="#0A3544" stroke="#22D3EE" stroke-width="1.5"/>
+              <text x="132" y="92" text-anchor="middle" dominant-baseline="central" fill="#67E8F9" font-size="12" font-family="monospace" font-weight="bold">30</text>
+              <circle cx="24" cy="162" r="16" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+              <text x="24" y="162" text-anchor="middle" dominant-baseline="central" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold">40</text>
+              <circle cx="72" cy="162" r="16" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+              <text x="72" y="162" text-anchor="middle" dominant-baseline="central" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold">50</text>
+              <circle cx="108" cy="162" r="16" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+              <text x="108" y="162" text-anchor="middle" dominant-baseline="central" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold">35</text>
+              <text x="90" y="182" text-anchor="middle" fill="#4B5563" font-size="8" font-family="monospace">Parent ≤ Children always</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <table class="complexity-table">
+          <thead><tr><th>Operation</th><th>Time Complexity</th></tr></thead>
+          <tbody>
+            <tr><td>Insert (Heapify Up)</td><td class="avg"><code>O(log n)</code></td></tr>
+            <tr><td>Delete Max/Min</td><td class="avg"><code>O(log n)</code></td></tr>
+            <tr><td>Peek Max/Min dekhna</td><td class="best"><code>O(1)</code></td></tr>
+            <tr><td>Heap banana (n elements se)</td><td class="best"><code>O(n)</code></td></tr>
+            <tr><td>Heap Sort</td><td class="avg"><code>O(n log n)</code></td></tr>
+          </tbody>
+        </table>
+        <div class="hbox hbox-g" style="margin-top:10px"><span class="hbox-icon">⭐</span><div><strong>Key fact:</strong> Heap banana = O(n) (O(n log n) nahi!). Heap Sort ka overall = O(n log n).</div></div>
+        <div class="hbox hbox-a" style="margin-top:6px"><span class="hbox-icon">📌</span><div><strong>Kahan use hota hai:</strong> Priority Queue, Dijkstra's algorithm, Heap Sort, median nikalne mein.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. TREE REPRESENTATIONS -->
+  <div class="card">
+    <div class="card-title">💾 7. Binary Tree Representation — Kaise Store Karen</div>
+    <div class="def-box">
+      <div class="def-label">📌 Definition — Tree Representation</div>
+      <div class="def-text">Binary Tree ko memory mein store karne ke <strong>2 main tarike</strong> hain:<br>
+      • <strong>Array Representation:</strong> Complete/Perfect BT ke liye — nodes ko 1-indexed array mein level-by-level store karo. Koi extra pointer nahi chahiye.<br>
+      • <strong>Linked Representation:</strong> Har node ek struct hota hai jisme left pointer, data, aur right pointer hota hai. BST, AVL jaisi sabhi operations ke liye yahi use hota hai.</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:14px;color:var(--text);margin-bottom:8px">① Array Representation</h3>
+        <ul class="note-list">
+          <li>Root index <strong>1</strong> pe hota hai (1-indexed)</li>
+          <li>Node i ke liye: Left child = <strong>2i</strong> &nbsp;|&nbsp; Right child = <strong>2i+1</strong></li>
+          <li>Node i ka Parent = <strong>⌊i/2⌋</strong></li>
+          <li><strong>Complete/Perfect BT</strong> ke liye best — koi space waste nahi</li>
+          <li>Heap internally isi method ko use karta hai</li>
+        </ul>
+        <!-- ARRAY-TREE MAPPING DIAGRAM -->
+        <div style="background:#080C14;border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:10px;text-align:center">
+          <div style="font-size:10px;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Tree → Array Mapping</div>
+          <svg viewBox="0 0 270 220" width="100%">
+            <!-- TREE portion (top) -->
+            <text x="135" y="12" text-anchor="middle" fill="#4B5563" font-size="8" font-family="monospace">TREE</text>
+            <line x1="135" y1="38" x2="78" y2="74" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="135" y1="38" x2="192" y2="74" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="78" y1="92" x2="50" y2="130" stroke="#2D3F61" stroke-width="1.5"/>
+            <line x1="78" y1="92" x2="106" y2="130" stroke="#2D3F61" stroke-width="1.5"/>
+            <!-- nodes with index labels -->
+            <circle cx="135" cy="22" r="16" fill="#2D1B69" stroke="#7C3AED" stroke-width="2"/>
+            <text x="135" y="22" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="11" font-family="monospace" font-weight="bold">A</text>
+            <rect x="152" y="14" width="20" height="14" rx="3" fill="#131D30" stroke="#7C3AED" stroke-width="1"/>
+            <text x="162" y="24" text-anchor="middle" fill="#7C3AED" font-size="9" font-family="monospace">[1]</text>
+            <circle cx="78" cy="82" r="16" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="78" y="82" text-anchor="middle" dominant-baseline="central" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold">B</text>
+            <rect x="96" y="74" width="20" height="14" rx="3" fill="#131D30" stroke="#263650" stroke-width="1"/>
+            <text x="106" y="84" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">[2]</text>
+            <circle cx="192" cy="82" r="16" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="192" y="82" text-anchor="middle" dominant-baseline="central" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold">C</text>
+            <rect x="210" y="74" width="20" height="14" rx="3" fill="#131D30" stroke="#263650" stroke-width="1"/>
+            <text x="220" y="84" text-anchor="middle" fill="#64748B" font-size="9" font-family="monospace">[3]</text>
+            <circle cx="50" cy="144" r="14" fill="#0A1510" stroke="#10B981" stroke-width="1.5"/>
+            <text x="50" y="144" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="11" font-family="monospace" font-weight="bold">D</text>
+            <rect x="66" y="136" width="20" height="14" rx="3" fill="#0A1510" stroke="#10B981" stroke-width="1"/>
+            <text x="76" y="146" text-anchor="middle" fill="#10B981" font-size="9" font-family="monospace">[4]</text>
+            <circle cx="106" cy="144" r="14" fill="#0A1510" stroke="#10B981" stroke-width="1.5"/>
+            <text x="106" y="144" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="11" font-family="monospace" font-weight="bold">E</text>
+            <rect x="122" y="136" width="20" height="14" rx="3" fill="#0A1510" stroke="#10B981" stroke-width="1"/>
+            <text x="132" y="146" text-anchor="middle" fill="#10B981" font-size="9" font-family="monospace">[5]</text>
+            <!-- Divider -->
+            <line x1="10" y1="167" x2="260" y2="167" stroke="#1C2A42" stroke-width="1" stroke-dasharray="4,3"/>
+            <!-- ARRAY portion (bottom) -->
+            <text x="135" y="179" text-anchor="middle" fill="#4B5563" font-size="8" font-family="monospace">ARRAY (1-indexed)</text>
+            <!-- Array cells -->
+            <rect x="8" y="184" width="32" height="28" rx="4" fill="#0C0E14" stroke="#1C2A42" stroke-width="1"/>
+            <text x="24" y="196" text-anchor="middle" fill="#2D3F61" font-size="8" font-family="monospace">idx</text>
+            <text x="24" y="207" text-anchor="middle" fill="#2D3F61" font-size="9" font-family="monospace" font-weight="bold">0</text>
+            <!-- idx 1 = A -->
+            <rect x="44" y="184" width="38" height="28" rx="4" fill="#2D1B69" stroke="#7C3AED" stroke-width="2"/>
+            <text x="63" y="196" text-anchor="middle" fill="#7C3AED" font-size="8" font-family="monospace">idx=1</text>
+            <text x="63" y="207" text-anchor="middle" fill="#A78BFA" font-size="11" font-family="monospace" font-weight="bold">A</text>
+            <!-- idx 2 = B -->
+            <rect x="86" y="184" width="38" height="28" rx="4" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+            <text x="105" y="196" text-anchor="middle" fill="#4B5563" font-size="8" font-family="monospace">idx=2</text>
+            <text x="105" y="207" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold">B</text>
+            <!-- idx 3 = C -->
+            <rect x="128" y="184" width="38" height="28" rx="4" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+            <text x="147" y="196" text-anchor="middle" fill="#4B5563" font-size="8" font-family="monospace">idx=3</text>
+            <text x="147" y="207" text-anchor="middle" fill="#94A3B8" font-size="11" font-family="monospace" font-weight="bold">C</text>
+            <!-- idx 4 = D -->
+            <rect x="170" y="184" width="38" height="28" rx="4" fill="#0A1510" stroke="#10B981" stroke-width="1.5"/>
+            <text x="189" y="196" text-anchor="middle" fill="#10B981" font-size="8" font-family="monospace">idx=4</text>
+            <text x="189" y="207" text-anchor="middle" fill="#6EE7B7" font-size="11" font-family="monospace" font-weight="bold">D</text>
+            <!-- idx 5 = E -->
+            <rect x="212" y="184" width="38" height="28" rx="4" fill="#0A1510" stroke="#10B981" stroke-width="1.5"/>
+            <text x="231" y="196" text-anchor="middle" fill="#10B981" font-size="8" font-family="monospace">idx=5</text>
+            <text x="231" y="207" text-anchor="middle" fill="#6EE7B7" font-size="11" font-family="monospace" font-weight="bold">E</text>
+          </svg>
+          <div style="font-size:10px;color:var(--muted);margin-top:4px">Left child of B(idx=2) = D at 2×2=4 ✓ &nbsp;|&nbsp; Right child = E at 2×2+1=5 ✓</div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:14px;color:var(--text);margin-bottom:8px">② Linked Representation</h3>
+        <ul class="note-list">
+          <li>Har node mein: left pointer + data + right pointer hota hai</li>
+          <li>Dynamic allocation — koi space waste nahi hota</li>
+          <li>BST, AVL jaise tree operations ke liye yahi use hota hai</li>
+        </ul>
+        <div class="code-block" style="margin-top:8px">
+          <code><span class="kw">struct</span> Node {
+    <span class="kw">int</span> data;
+    Node* left;   <span class="cm">// left child ka pointer</span>
+    Node* right;  <span class="cm">// right child ka pointer</span>
+};</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end notes -->
+
+<!-- ================================================================
+     SECTION 2: TRAVERSAL DEMO
+================================================================ -->
+<div id="traversal" class="section">
+  <div class="section-header">
+    <h2>🔄 Interactive Traversal Demo</h2>
+    <p>Koi bhi traversal button click karo — nodes step-by-step highlight honge. Khud practice karo!</p>
+  </div>
+
+  <div class="traversal-container">
+    <div class="trav-buttons">
+      <button class="trav-btn pre" onclick="startTraversal('pre')">▶ Pre-order (NLR)</button>
+      <button class="trav-btn ino" onclick="startTraversal('in')">▶ In-order (LNR)</button>
+      <button class="trav-btn post" onclick="startTraversal('post')">▶ Post-order (LRN)</button>
+      <button class="trav-btn level" onclick="startTraversal('level')">▶ Level-order</button>
+      <button class="reset-btn" onclick="resetTraversal()">↺ Reset</button>
+    </div>
+
+    <!-- Tree SVG -->
+    <svg class="svg-tree" viewBox="0 0 500 240">
+      <!-- Edges -->
+      <line class="t-edge" x1="250" y1="45" x2="150" y2="115"/>
+      <line class="t-edge" x1="250" y1="45" x2="350" y2="115"/>
+      <line class="t-edge" x1="150" y1="115" x2="90" y2="190"/>
+      <line class="t-edge" x1="150" y1="115" x2="210" y2="190"/>
+      <line class="t-edge" x1="350" y1="115" x2="410" y2="190"/>
+      <!-- Nodes -->
+      <g class="t-node" id="tn1"><circle cx="250" cy="45"/><text x="250" y="45">1</text></g>
+      <g class="t-node" id="tn2"><circle cx="150" cy="115"/><text x="150" y="115">2</text></g>
+      <g class="t-node" id="tn3"><circle cx="350" cy="115"/><text x="350" y="115">3</text></g>
+      <g class="t-node" id="tn4"><circle cx="90" cy="190"/><text x="90" y="190">4</text></g>
+      <g class="t-node" id="tn5"><circle cx="210" cy="190"/><text x="210" y="190">5</text></g>
+      <g class="t-node" id="tn6"><circle cx="410" cy="190"/><text x="410" y="190">6</text></g>
+      <!-- Labels -->
+      <text x="250" y="18" text-anchor="middle" fill="#4B5563" font-size="11" font-family="monospace">Level 0</text>
+      <text x="10" y="120" fill="#4B5563" font-size="11" font-family="monospace">Level 1</text>
+      <text x="10" y="195" fill="#4B5563" font-size="11" font-family="monospace">Level 2</text>
+    </svg>
+
+    <!-- Step info -->
+    <div class="trav-info" id="travInfo">
+      <div class="step">👆 Upar koi bhi traversal button click karo shuru karne ke liye</div>
+      <div class="desc">Nodes ek-ek karke highlight honge — visit order dikhega</div>
+    </div>
+
+    <!-- Result sequence -->
+    <div class="trav-result">
+      <div class="label">Visit Order</div>
+      <div class="trav-seq" id="travSeq">
+        <div class="seq-node">1</div>
+        <div class="seq-node">2</div>
+        <div class="seq-node">3</div>
+        <div class="seq-node">4</div>
+        <div class="seq-node">5</div>
+        <div class="seq-node">6</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step by step trace table -->
+  <div class="card" style="margin-top:16px">
+    <div class="card-title">📝 Ek Hi Tree Pe Charon Traversals — Full Trace</div>
+    <div class="code-block">
+      <code>Tree:          1              Pre-order  (NLR): 1 → 2 → 4 → 5 → 3 → 6
+             / \             In-order   (LNR): 4 → 2 → 5 → 1 → 3 → 6
+            2   3            Post-order (LRN): 4 → 5 → 2 → 6 → 3 → 1
+           / \   \           Level-order(BFS): 1 → 2 → 3 → 4 → 5 → 6
+          4   5   6</code>
+    </div>
+    <div class="hbox hbox-a" style="margin-top:12px"><span class="hbox-icon">✍️</span><div><strong>Paper pe trick:</strong> In-order ke liye tree ko mentally "flatten" karo left-to-right: 4, 2, 5, 1, 3, 6 milega. Leaves ko bottom-left se padho, phir parent, phir right.</div></div>
+    <div class="hbox hbox-v" style="margin-top:6px"><span class="hbox-icon">🧠</span><div><strong>Tree reconstruct karna (Pre+In se):</strong> Pre-order batata hai har subtree ka ROOT kaun hai. Phir In-order mein us root ko dhundho → left aur right subtrees ka pata chal jaata hai.</div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-title">🧮 Expression Trees — Special Use Case</div>
+    <div class="two-col">
+      <div>
+        <div class="code-block">
+          <code>   Expression: (A + B) * (C - D)
+
+        *
+       / \
+      +   -
+     / \ / \
+    A  B C  D
+
+Pre-order  → * + A B - C D  (Prefix)
+In-order   → A + B * C - D  (Infix)
+Post-order → A B + C D - *  (Postfix)</code>
+        </div>
+      </div>
+      <div>
+        <div class="hbox hbox-c"><span class="hbox-icon">💡</span><div><strong>Expression tree evaluate karne ke liye:</strong> Post-order use karo. Pehle operands process hote hain, phir operator apply hota hai.</div></div>
+        <table class="ftable" style="margin-top:10px">
+          <thead><tr><th>Traversal</th><th>Expression Type</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--amber)">Pre-order</td><td>Prefix (operator pehle)</td></tr>
+            <tr><td style="color:var(--cyan)">In-order</td><td>Infix (normal math notation)</td></tr>
+            <tr><td style="color:var(--green)">Post-order</td><td>Postfix (operator baad mein)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     SECTION 3: MCQ PRACTICE
+================================================================ -->
+<div id="mcq" class="section">
+  <div class="mcq-header">
+    <div>
+      <h2 style="font-size:20px;font-weight:800;color:#fff">MCQ Practice</h2>
+      <p style="color:var(--muted);font-size:13px">35 Questions · Computer Anudeshak 2026 Pattern</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="score-box">
+        <div><div class="score-num" id="scoreNum">0</div></div>
+        <div class="score-label">Correct<br>out of <span id="totalAnswered">0</span></div>
+      </div>
+      <button class="reset-btn" onclick="resetMCQ()">↺ Reset All</button>
+    </div>
+  </div>
+
+  <div class="mcq-filter">
+    <button class="filter-btn active" onclick="filterMCQ('all',this)">All (35)</button>
+    <button class="filter-btn" onclick="filterMCQ('prop',this)">Properties</button>
+    <button class="filter-btn" onclick="filterMCQ('traversal',this)">Traversals</button>
+    <button class="filter-btn" onclick="filterMCQ('bst',this)">BST</button>
+    <button class="filter-btn" onclick="filterMCQ('avl',this)">AVL Tree</button>
+    <button class="filter-btn" onclick="filterMCQ('heap',this)">Heap</button>
+  </div>
+
+  <div id="mcqContainer"></div>
+</div>
+
+<!-- ================================================================
+     SECTION 4: PYQ ANALYSIS
+================================================================ -->
+<div id="pyq" class="section">
+  <div class="section-header">
+    <h2>🏆 PYQ Analysis — Trees Topic</h2>
+    <p>Previous Year Questions from Computer Anudeshak & similar state-level Computer Science exams</p>
+  </div>
+
+  <!-- Topic Weight -->
+  <div class="topic-weight">
+    <div class="card-title">📊 Expected Topic Distribution — Trees Chapter</div>
+    <div class="tw-bar"><div class="tw-label">Tree Traversals</div><div class="tw-track"><div class="tw-fill" style="width:70%;background:var(--amber)"></div></div><div class="tw-count">~5-7 Q</div></div>
+    <div class="tw-bar"><div class="tw-label">BST Operations</div><div class="tw-track"><div class="tw-fill" style="width:50%;background:var(--cyan)"></div></div><div class="tw-count">~4-5 Q</div></div>
+    <div class="tw-bar"><div class="tw-label">Binary Tree Properties</div><div class="tw-track"><div class="tw-fill" style="width:45%;background:var(--violet-l)"></div></div><div class="tw-count">~3-4 Q</div></div>
+    <div class="tw-bar"><div class="tw-label">AVL / Balanced Trees</div><div class="tw-track"><div class="tw-fill" style="width:35%;background:var(--green)"></div></div><div class="tw-count">~2-3 Q</div></div>
+    <div class="tw-bar"><div class="tw-label">Heap & Heap Sort</div><div class="tw-track"><div class="tw-fill" style="width:30%;background:var(--red)"></div></div><div class="tw-count">~2-3 Q</div></div>
+    <div class="tw-bar"><div class="tw-label">Expression Trees</div><div class="tw-track"><div class="tw-fill" style="width:20%;background:#60A5FA)"></div></div><div class="tw-count">~1-2 Q</div></div>
+  </div>
+
+  <div class="hbox hbox-a" style="margin-bottom:16px"><span class="hbox-icon">⚠️</span><div>These PYQs are from Computer Anudeshak 2022, RSMSSB, RPSC Computer Science, and similar Rajasthan state exam papers. Pattern is consistent across papers.</div></div>
+
+  <!-- PYQ Cards -->
+  <div class="pyq-card">
+    <div class="pyq-header"><span class="pyq-year">Computer Anudeshak 2022</span><span class="pyq-topic">Tree Traversal</span></div>
+    <div class="pyq-q">Q. In-order traversal of a Binary Search Tree (BST) always produces which type of output?</div>
+    <div class="pyq-ans"><div class="ans-label">Answer</div><div class="ans-text">Sorted Ascending (Increasing) Order</div><div class="ans-why">In-order traversal visits Left → Root → Right. In BST, all left nodes are smaller and all right nodes are larger, so in-order gives data in sorted ascending order.</div></div>
+  </div>
+
+  <div class="pyq-card">
+    <div class="pyq-header"><span class="pyq-year">Anudeshak Pattern</span><span class="pyq-topic">Traversal</span></div>
+    <div class="pyq-q">Q. For the tree shown, what is the post-order traversal?<br>
+    <span style="font-family:monospace;color:#67E8F9;font-size:13px;display:block;margin-top:6px">Pre-order: A B D E C F G<br>In-order: D B E A F C G</span></div>
+    <div class="pyq-ans"><div class="ans-label">Answer</div><div class="ans-text">D E B F G C A</div><div class="ans-why">From Pre-order root = A. In In-order, split at A: Left = {D,B,E}, Right = {F,C,G}. Build tree: A(root), B(left child with D,E), C(right child with F,G). Post-order: D,E,B → F,G,C → A.</div></div>
+  </div>
+
+  <div class="pyq-card">
+    <div class="pyq-header"><span class="pyq-year">RSMSSB Pattern</span><span class="pyq-topic">BST</span></div>
+    <div class="pyq-q">Q. Elements are inserted in order: 50, 30, 70, 20, 40, 60, 80. What is the height of the resulting BST?</div>
+    <div class="pyq-ans"><div class="ans-label">Answer</div><div class="ans-text">Height = 2 (3 levels, root at level 0)</div><div class="ans-why">50 is root. 30 goes left, 70 right. 20 and 40 go under 30. 60 and 80 go under 70. All leaves are at level 2. So height = 2. This forms a nearly perfect BST.</div></div>
+  </div>
+
+  <div class="pyq-card">
+    <div class="pyq-header"><span class="pyq-year">RPSC CS Pattern</span><span class="pyq-topic">Tree Properties</span></div>
+    <div class="pyq-q">Q. A binary tree has 8 leaf nodes. If it is a Full Binary Tree (every node has 0 or 2 children), how many total nodes does it have?</div>
+    <div class="pyq-ans"><div class="ans-label">Answer</div><div class="ans-text">15 nodes</div><div class="ans-why">In a Full Binary Tree: Leaf nodes (L) = Internal nodes (I) + 1 → 8 = I + 1 → I = 7. Total = L + I = 8 + 7 = 15 nodes.</div></div>
+  </div>
+
+  <div class="pyq-card">
+    <div class="pyq-header"><span class="pyq-year">Anudeshak Pattern</span><span class="pyq-topic">AVL Tree</span></div>
+    <div class="pyq-q">Q. After inserting 10, 20, 30 into an AVL tree, which rotation is performed?</div>
+    <div class="pyq-ans"><div class="ans-label">Answer</div><div class="ans-text">Single Left Rotation (RR Rotation)</div><div class="ans-why">10→insert 20 (right child of 10)→insert 30 (right child of 20). This creates RR imbalance at node 10 (BF = 0−2 = −2). A single left rotation on 10 gives: 20 becomes root, 10 becomes left child, 30 becomes right child.</div></div>
+  </div>
+
+  <div class="pyq-card">
+    <div class="pyq-header"><span class="pyq-year">RSSB Pattern</span><span class="pyq-topic">Level-order / Queue</span></div>
+    <div class="pyq-q">Q. Which data structure is used in Level-order (Breadth-First) traversal of a Binary Tree?</div>
+    <div class="pyq-ans"><div class="ans-label">Answer</div><div class="ans-text">Queue</div><div class="ans-why">Level-order uses a Queue (FIFO). Process current node, enqueue its left and right children. This ensures we process nodes level by level.</div></div>
+  </div>
+
+  <div class="pyq-card">
+    <div class="pyq-header"><span class="pyq-year">RPSC CS 2019</span><span class="pyq-topic">Heap</span></div>
+    <div class="pyq-q">Q. Time complexity of building a Max Heap from n elements is:</div>
+    <div class="pyq-ans"><div class="ans-label">Answer</div><div class="ans-text">O(n)</div><div class="ans-why">While inserting each element one by one is O(n log n), the Floyd's Heapify algorithm builds a heap from an unsorted array in O(n) time by starting from the last internal node.</div></div>
+  </div>
+
+  <div class="pyq-card">
+    <div class="pyq-header"><span class="pyq-year">Anudeshak 2022 Pattern</span><span class="pyq-topic">BST Delete</span></div>
+    <div class="pyq-q">Q. When deleting a node with TWO children from a BST, which node replaces it?</div>
+    <div class="pyq-ans"><div class="ans-label">Answer</div><div class="ans-text">In-order Successor (or In-order Predecessor)</div><div class="ans-why">The in-order successor is the smallest node in the right subtree (go right once, then all the way left). It maintains the BST property when it replaces the deleted node.</div></div>
+  </div>
+
+  <div class="pyq-card">
+    <div class="pyq-header"><span class="pyq-year">RSMSSB Pattern</span><span class="pyq-topic">Tree Properties</span></div>
+    <div class="pyq-q">Q. Maximum number of nodes in a binary tree of height h is:</div>
+    <div class="pyq-ans"><div class="ans-label">Answer</div><div class="ans-text">2<sup>(h+1)</sup> − 1</div><div class="ans-why">This is a Perfect Binary Tree. At each level l, there are 2^l nodes. Sum from l=0 to h: 2^0 + 2^1 + ... + 2^h = 2^(h+1) − 1 (geometric series).</div></div>
+  </div>
+
+  <div class="pyq-card">
+    <div class="pyq-header"><span class="pyq-year">RPSC Pattern</span><span class="pyq-topic">Expression Tree</span></div>
+    <div class="pyq-q">Q. Post-order traversal of an expression tree gives which notation?</div>
+    <div class="pyq-ans"><div class="ans-label">Answer</div><div class="ans-text">Postfix Notation (Reverse Polish Notation)</div><div class="ans-why">Pre-order → Prefix (operators before operands). In-order → Infix (operators between operands, normal math). Post-order → Postfix (operators after operands, used in stack evaluation).</div></div>
+  </div>
+
+  <!-- Key Topics Summary -->
+  <div class="card" style="margin-top:20px;border-color:var(--violet)">
+    <div class="card-title">📌 Most Repeated Topics — Exam Focus Areas</div>
+    <div class="three-col">
+      <div class="hbox hbox-v"><span>1</span><div><strong>In-order of BST = Sorted</strong><br>Asked in almost every exam</div></div>
+      <div class="hbox hbox-a"><span>2</span><div><strong>Traversal output for given tree</strong><br>Draw tree, apply NLR/LNR/LRN</div></div>
+      <div class="hbox hbox-c"><span>3</span><div><strong>Level-order uses Queue</strong><br>DFS uses Stack (implicit)</div></div>
+      <div class="hbox hbox-g"><span>4</span><div><strong>Max nodes = 2^(h+1)−1</strong><br>Min height = ⌊log₂n⌋</div></div>
+      <div class="hbox hbox-r"><span>5</span><div><strong>AVL BF = −1, 0, +1</strong><br>LL→Right rotation, RR→Left</div></div>
+      <div class="hbox hbox-v"><span>6</span><div><strong>Build heap = O(n)</strong><br>Heap sort = O(n log n)</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     SECTION 5: VISUAL DIAGRAMS
+================================================================ -->
+<div id="diagrams" class="section">
+<div class="section-header">
+  <h2>📊 Visual Diagrams</h2>
+  <p>Har concept ko diagram se samjho — sirf text nahi, picture bhi</p>
+</div>
+
+<!-- ====== 1. TRAVERSAL NUMBERED ====== -->
+<div class="card">
+  <div class="card-title">🔢 Traversal — Numbered Visit Order</div>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:14px">Badge = us node ko kitwe step pe visit kiya. Ek hi tree, charon traversals ka alag result.</p>
+  <div class="trav-grid">
+    <div class="trav-diag"><div class="t-title" style="color:#F59E0B">① Pre-order (NLR)</div><div id="tsvg-pre"></div><div class="t-seq" style="color:#F59E0B">1 → 2 → 4 → 5 → 3 → 6</div></div>
+    <div class="trav-diag"><div class="t-title" style="color:#22D3EE">② In-order (LNR)</div><div id="tsvg-in"></div><div class="t-seq" style="color:#22D3EE">4 → 2 → 5 → 1 → 3 → 6</div></div>
+    <div class="trav-diag"><div class="t-title" style="color:#10B981">③ Post-order (LRN)</div><div id="tsvg-post"></div><div class="t-seq" style="color:#10B981">4 → 5 → 2 → 6 → 3 → 1</div></div>
+    <div class="trav-diag"><div class="t-title" style="color:#A78BFA">④ Level-order</div><div id="tsvg-level"></div><div class="t-seq" style="color:#A78BFA">1 → 2 → 3 → 4 → 5 → 6</div></div>
+  </div>
+  <div class="hbox hbox-a" style="margin-top:12px"><span class="hbox-icon">💡</span><div><strong>Badge = Visit Order.</strong> Node ka value same hai (1–6), sirf badge number batata hai ki kaunsa pehle visit hua. Pre-order mein root(1) pehle → badge ①. In-order mein 4 pehle → badge ①.</div></div>
+</div>
+
+<!-- ====== 2. AVL ROTATIONS ====== -->
+<div class="card">
+  <div class="card-title">⚖️ AVL Rotations — 4 Types (Before vs After)</div>
+  <div class="hbox hbox-r" style="margin-bottom:14px"><span class="hbox-icon">🧠</span><div><strong>Trick yaad karo:</strong> Jis taraf imbalance hai, usi taraf ke OPPOSITE direction mein rotate karo.<br>LL = Left mein imbalance → RIGHT rotate. &nbsp; RR = Right mein → LEFT rotate.<br>LR = Pehle LEFT rotate (inner subtree), phir RIGHT rotate. &nbsp; RL = Pehle RIGHT, phir LEFT.</div></div>
+  <div class="rot-btns" id="rotBtns">
+    <button class="rot-btn active" onclick="showRot('ll',this)">LL Rotation</button>
+    <button class="rot-btn" onclick="showRot('rr',this)">RR Rotation</button>
+    <button class="rot-btn" onclick="showRot('lr',this)">LR Rotation</button>
+    <button class="rot-btn" onclick="showRot('rl',this)">RL Rotation</button>
+  </div>
+
+  <!-- LL -->
+  <div id="rot-ll">
+    <div class="hbox hbox-r" style="margin-bottom:10px"><span class="hbox-icon">📌</span><div>Insert order: <strong>30 → 20 → 10</strong> (teenon left se left mein gaye). Imbalance 30 pe. Fix: Single <strong>Right Rotation</strong> at 30.</div></div>
+    <div class="diag-row">
+      <div class="diag-svg-box">
+        <div class="dlabel before">⚠ Before (Unbalanced)</div>
+        <svg viewBox="0 0 170 230" width="140">
+          <line x1="105" y1="53" x2="58" y2="87" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <line x1="55" y1="123" x2="28" y2="157" stroke="#263650" stroke-width="1.5"/>
+          <circle cx="105" cy="35" r="20" fill="#3D0B0B" stroke="#EF4444" stroke-width="2.5"/>
+          <text x="105" y="35" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="13" font-family="monospace" font-weight="bold">30</text>
+          <text x="130" y="30" fill="#EF4444" font-size="10" font-family="monospace" font-weight="bold">BF=-2</text>
+          <circle cx="55" cy="105" r="20" fill="#3D2A00" stroke="#F59E0B" stroke-width="2"/>
+          <text x="55" y="105" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="13" font-family="monospace" font-weight="bold">20</text>
+          <text x="80" y="100" fill="#F59E0B" font-size="10" font-family="monospace">BF=-1</text>
+          <circle cx="25" cy="175" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="25" y="175" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">10</text>
+          <text x="48" y="210" fill="#94A3B8" font-size="9" font-family="monospace">NEW NODE</text>
+        </svg>
+      </div>
+      <div class="diag-arrow">→<span>Right<br>Rotate<br>at 30</span></div>
+      <div class="diag-svg-box">
+        <div class="dlabel after">✅ After (Balanced)</div>
+        <svg viewBox="0 0 200 160" width="160">
+          <line x1="100" y1="53" x2="48" y2="87" stroke="#10B981" stroke-width="1.5"/>
+          <line x1="100" y1="53" x2="152" y2="87" stroke="#10B981" stroke-width="1.5"/>
+          <circle cx="100" cy="35" r="20" fill="#0A2015" stroke="#10B981" stroke-width="2.5"/>
+          <text x="100" y="35" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="13" font-family="monospace" font-weight="bold">20</text>
+          <text x="124" y="30" fill="#10B981" font-size="10" font-family="monospace">BF=0</text>
+          <text x="86" y="56" fill="#22D3EE" font-size="8" font-family="monospace">New Root</text>
+          <circle cx="45" cy="107" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="45" y="107" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">10</text>
+          <circle cx="155" cy="107" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="155" y="107" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">30</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- RR -->
+  <div id="rot-rr" style="display:none">
+    <div class="hbox hbox-a" style="margin-bottom:10px"><span class="hbox-icon">📌</span><div>Insert order: <strong>10 → 20 → 30</strong> (teenon right se right mein gaye). Imbalance 10 pe. Fix: Single <strong>Left Rotation</strong> at 10.</div></div>
+    <div class="diag-row">
+      <div class="diag-svg-box">
+        <div class="dlabel before">⚠ Before (Unbalanced)</div>
+        <svg viewBox="0 0 170 230" width="140">
+          <line x1="52" y1="53" x2="98" y2="87" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <line x1="108" y1="123" x2="135" y2="157" stroke="#263650" stroke-width="1.5"/>
+          <circle cx="50" cy="35" r="20" fill="#3D0B0B" stroke="#EF4444" stroke-width="2.5"/>
+          <text x="50" y="35" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="13" font-family="monospace" font-weight="bold">10</text>
+          <text x="73" y="30" fill="#EF4444" font-size="10" font-family="monospace" font-weight="bold">BF=+2</text>
+          <circle cx="108" cy="105" r="20" fill="#3D2A00" stroke="#F59E0B" stroke-width="2"/>
+          <text x="108" y="105" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="13" font-family="monospace" font-weight="bold">20</text>
+          <text x="132" y="100" fill="#F59E0B" font-size="10" font-family="monospace">BF=+1</text>
+          <circle cx="145" cy="175" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="145" y="175" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">30</text>
+          <text x="102" y="210" fill="#94A3B8" font-size="9" font-family="monospace">NEW NODE</text>
+        </svg>
+      </div>
+      <div class="diag-arrow">→<span>Left<br>Rotate<br>at 10</span></div>
+      <div class="diag-svg-box">
+        <div class="dlabel after">✅ After (Balanced)</div>
+        <svg viewBox="0 0 200 160" width="160">
+          <line x1="100" y1="53" x2="48" y2="87" stroke="#10B981" stroke-width="1.5"/>
+          <line x1="100" y1="53" x2="152" y2="87" stroke="#10B981" stroke-width="1.5"/>
+          <circle cx="100" cy="35" r="20" fill="#0A2015" stroke="#10B981" stroke-width="2.5"/>
+          <text x="100" y="35" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="13" font-family="monospace" font-weight="bold">20</text>
+          <text x="124" y="30" fill="#10B981" font-size="10" font-family="monospace">BF=0</text>
+          <text x="86" y="56" fill="#22D3EE" font-size="8" font-family="monospace">New Root</text>
+          <circle cx="45" cy="107" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="45" y="107" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">10</text>
+          <circle cx="155" cy="107" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="155" y="107" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">30</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- LR -->
+  <div id="rot-lr" style="display:none">
+    <div class="hbox hbox-c" style="margin-bottom:10px"><span class="hbox-icon">📌</span><div>Insert order: <strong>30 → 10 → 20</strong> (30 root, 10 left child, 20 right of 10 = "Left-Right"). Fix: <strong>Left Rotate at 10</strong>, then <strong>Right Rotate at 30</strong>.</div></div>
+    <div class="diag-row">
+      <div class="diag-svg-box">
+        <div class="dlabel before">⚠ Before (BF=-2 at 30)</div>
+        <svg viewBox="0 0 170 230" width="130">
+          <line x1="105" y1="53" x2="60" y2="87" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <line x1="65" y1="123" x2="105" y2="157" stroke="#263650" stroke-width="1.5"/>
+          <circle cx="105" cy="35" r="20" fill="#3D0B0B" stroke="#EF4444" stroke-width="2.5"/>
+          <text x="105" y="35" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="13" font-family="monospace" font-weight="bold">30</text>
+          <text x="128" y="30" fill="#EF4444" font-size="10" font-family="monospace">BF=-2</text>
+          <circle cx="60" cy="105" r="20" fill="#3D2A00" stroke="#F59E0B" stroke-width="2"/>
+          <text x="60" y="105" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="13" font-family="monospace" font-weight="bold">10</text>
+          <text x="83" y="100" fill="#F59E0B" font-size="10" font-family="monospace">BF=+1</text>
+          <circle cx="110" cy="175" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="110" y="175" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">20</text>
+          <text x="64" y="210" fill="#94A3B8" font-size="9" font-family="monospace">NEW NODE ↗</text>
+        </svg>
+      </div>
+      <div class="diag-arrow">→<span>Step 1:<br>Left<br>at 10</span></div>
+      <div class="diag-svg-box">
+        <div class="dlabel step">⟳ Intermediate</div>
+        <svg viewBox="0 0 170 230" width="130">
+          <line x1="105" y1="53" x2="60" y2="87" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <line x1="55" y1="123" x2="28" y2="157" stroke="#263650" stroke-width="1.5"/>
+          <circle cx="105" cy="35" r="20" fill="#3D0B0B" stroke="#EF4444" stroke-width="2.5"/>
+          <text x="105" y="35" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="13" font-family="monospace" font-weight="bold">30</text>
+          <text x="128" y="30" fill="#EF4444" font-size="10" font-family="monospace">BF=-2</text>
+          <circle cx="55" cy="105" r="20" fill="#3D2A00" stroke="#F59E0B" stroke-width="2"/>
+          <text x="55" y="105" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="13" font-family="monospace" font-weight="bold">20</text>
+          <text x="78" y="100" fill="#F59E0B" font-size="10" font-family="monospace">BF=-1</text>
+          <circle cx="25" cy="175" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="25" y="175" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">10</text>
+        </svg>
+      </div>
+      <div class="diag-arrow">→<span>Step 2:<br>Right<br>at 30</span></div>
+      <div class="diag-svg-box">
+        <div class="dlabel after">✅ After Balanced</div>
+        <svg viewBox="0 0 200 160" width="150">
+          <line x1="100" y1="53" x2="48" y2="87" stroke="#10B981" stroke-width="1.5"/>
+          <line x1="100" y1="53" x2="152" y2="87" stroke="#10B981" stroke-width="1.5"/>
+          <circle cx="100" cy="35" r="20" fill="#0A2015" stroke="#10B981" stroke-width="2.5"/>
+          <text x="100" y="35" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="13" font-family="monospace" font-weight="bold">20</text>
+          <text x="124" y="30" fill="#10B981" font-size="10" font-family="monospace">BF=0</text>
+          <circle cx="45" cy="107" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="45" y="107" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">10</text>
+          <circle cx="155" cy="107" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="155" y="107" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">30</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- RL -->
+  <div id="rot-rl" style="display:none">
+    <div class="hbox hbox-v" style="margin-bottom:10px"><span class="hbox-icon">📌</span><div>Insert order: <strong>10 → 30 → 20</strong> (10 root, 30 right child, 20 left of 30 = "Right-Left"). Fix: <strong>Right Rotate at 30</strong>, then <strong>Left Rotate at 10</strong>.</div></div>
+    <div class="diag-row">
+      <div class="diag-svg-box">
+        <div class="dlabel before">⚠ Before (BF=+2 at 10)</div>
+        <svg viewBox="0 0 170 230" width="130">
+          <line x1="52" y1="53" x2="100" y2="87" stroke="#EF4444" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <line x1="105" y1="123" x2="68" y2="157" stroke="#263650" stroke-width="1.5"/>
+          <circle cx="50" cy="35" r="20" fill="#3D0B0B" stroke="#EF4444" stroke-width="2.5"/>
+          <text x="50" y="35" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="13" font-family="monospace" font-weight="bold">10</text>
+          <text x="73" y="30" fill="#EF4444" font-size="10" font-family="monospace">BF=+2</text>
+          <circle cx="108" cy="105" r="20" fill="#3D2A00" stroke="#F59E0B" stroke-width="2"/>
+          <text x="108" y="105" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="13" font-family="monospace" font-weight="bold">30</text>
+          <text x="132" y="100" fill="#F59E0B" font-size="10" font-family="monospace">BF=-1</text>
+          <circle cx="65" cy="175" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="65" y="175" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">20</text>
+          <text x="18" y="210" fill="#94A3B8" font-size="9" font-family="monospace">NEW NODE ↙</text>
+        </svg>
+      </div>
+      <div class="diag-arrow">→<span>Step 1:<br>Right<br>at 30</span></div>
+      <div class="diag-svg-box">
+        <div class="dlabel step">⟳ Intermediate</div>
+        <svg viewBox="0 0 170 230" width="130">
+          <line x1="52" y1="53" x2="100" y2="87" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4,2"/>
+          <line x1="112" y1="123" x2="140" y2="157" stroke="#263650" stroke-width="1.5"/>
+          <circle cx="50" cy="35" r="20" fill="#3D0B0B" stroke="#EF4444" stroke-width="2.5"/>
+          <text x="50" y="35" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="13" font-family="monospace" font-weight="bold">10</text>
+          <text x="73" y="30" fill="#EF4444" font-size="10" font-family="monospace">BF=+2</text>
+          <circle cx="108" cy="105" r="20" fill="#3D2A00" stroke="#F59E0B" stroke-width="2"/>
+          <text x="108" y="105" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="13" font-family="monospace" font-weight="bold">20</text>
+          <text x="132" y="100" fill="#F59E0B" font-size="10" font-family="monospace">BF=+1</text>
+          <circle cx="145" cy="175" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="145" y="175" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">30</text>
+        </svg>
+      </div>
+      <div class="diag-arrow">→<span>Step 2:<br>Left<br>at 10</span></div>
+      <div class="diag-svg-box">
+        <div class="dlabel after">✅ After Balanced</div>
+        <svg viewBox="0 0 200 160" width="150">
+          <line x1="100" y1="53" x2="48" y2="87" stroke="#10B981" stroke-width="1.5"/>
+          <line x1="100" y1="53" x2="152" y2="87" stroke="#10B981" stroke-width="1.5"/>
+          <circle cx="100" cy="35" r="20" fill="#0A2015" stroke="#10B981" stroke-width="2.5"/>
+          <text x="100" y="35" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="13" font-family="monospace" font-weight="bold">20</text>
+          <text x="124" y="30" fill="#10B981" font-size="10" font-family="monospace">BF=0</text>
+          <circle cx="45" cy="107" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="45" y="107" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">10</text>
+          <circle cx="155" cy="107" r="20" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+          <text x="155" y="107" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="13" font-family="monospace" font-weight="bold">30</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="hbox hbox-g" style="margin-top:8px"><span class="hbox-icon">⭐</span><div><strong>Common result:</strong> Charon rotations ke baad ek hi result! Middle value (20) root ban jaata hai, chhota (10) left pe, bada (30) right pe. Har rotation ke baad <strong>BF=0</strong>.</div></div>
+</div>
+
+<!-- ====== 3. BST DELETE 3 CASES ====== -->
+<div class="card">
+  <div class="card-title">🗑️ BST Delete — 3 Cases Visually</div>
+  <div class="del-grid">
+
+    <!-- Case 1: Leaf -->
+    <div class="del-card">
+      <h4 style="color:var(--green)">Case 1: Leaf Node Delete</h4>
+      <p style="font-size:12px;color:var(--muted)">Node ki koi children nahi → Simply remove karo</p>
+      <div class="del-case">
+        <div style="text-align:center">
+          <div style="font-size:10px;color:var(--red);font-weight:700;margin-bottom:4px">BEFORE (Delete 4)</div>
+          <svg viewBox="0 0 140 175" width="120">
+            <line x1="70" y1="38" x2="35" y2="72" stroke="#263650" stroke-width="1.5"/>
+            <line x1="70" y1="38" x2="105" y2="72" stroke="#263650" stroke-width="1.5"/>
+            <line x1="35" y1="90" x2="18" y2="132" stroke="#263650" stroke-width="1.5"/>
+            <circle cx="70" cy="20" r="18" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+            <text x="70" y="20" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="11" font-family="monospace" font-weight="bold">20</text>
+            <circle cx="33" cy="88" r="18" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="33" y="88" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="11" font-family="monospace" font-weight="bold">10</text>
+            <circle cx="107" cy="88" r="18" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="107" y="88" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="11" font-family="monospace" font-weight="bold">30</text>
+            <circle cx="17" cy="150" r="18" fill="#3D0B0B" stroke="#EF4444" stroke-width="2"/>
+            <text x="17" y="150" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="11" font-family="monospace" font-weight="bold">4</text>
+            <text x="17" y="168" text-anchor="middle" fill="#EF4444" font-size="8" font-family="monospace">DELETE</text>
+          </svg>
+        </div>
+        <div style="font-size:20px;color:var(--muted)">→</div>
+        <div style="text-align:center">
+          <div style="font-size:10px;color:var(--green);font-weight:700;margin-bottom:4px">AFTER ✅</div>
+          <svg viewBox="0 0 140 120" width="120">
+            <line x1="70" y1="38" x2="35" y2="72" stroke="#263650" stroke-width="1.5"/>
+            <line x1="70" y1="38" x2="105" y2="72" stroke="#263650" stroke-width="1.5"/>
+            <circle cx="70" cy="20" r="18" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+            <text x="70" y="20" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="11" font-family="monospace" font-weight="bold">20</text>
+            <circle cx="33" cy="88" r="18" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="33" y="88" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="11" font-family="monospace" font-weight="bold">10</text>
+            <circle cx="107" cy="88" r="18" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="107" y="88" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="11" font-family="monospace" font-weight="bold">30</text>
+            <text x="33" y="108" text-anchor="middle" fill="#10B981" font-size="8" font-family="monospace">no child now</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 2: 1 Child -->
+    <div class="del-card">
+      <h4 style="color:var(--amber)">Case 2: Node with 1 Child</h4>
+      <p style="font-size:12px;color:var(--muted)">Node ke sirf ek child hai → Child se replace karo (bypass the node)</p>
+      <div class="del-case">
+        <div style="text-align:center">
+          <div style="font-size:10px;color:var(--red);font-weight:700;margin-bottom:4px">BEFORE (Delete 10)</div>
+          <svg viewBox="0 0 140 175" width="120">
+            <line x1="70" y1="38" x2="35" y2="72" stroke="#263650" stroke-width="1.5"/>
+            <line x1="70" y1="38" x2="105" y2="72" stroke="#263650" stroke-width="1.5"/>
+            <line x1="35" y1="106" x2="18" y2="140" stroke="#263650" stroke-width="1.5"/>
+            <circle cx="70" cy="20" r="18" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+            <text x="70" y="20" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="11" font-family="monospace" font-weight="bold">20</text>
+            <circle cx="33" cy="88" r="18" fill="#3D0B0B" stroke="#EF4444" stroke-width="2"/>
+            <text x="33" y="88" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="11" font-family="monospace" font-weight="bold">10</text>
+            <text x="55" y="84" fill="#EF4444" font-size="8" font-family="monospace">DELETE</text>
+            <circle cx="107" cy="88" r="18" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="107" y="88" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="11" font-family="monospace" font-weight="bold">30</text>
+            <circle cx="17" cy="155" r="18" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="17" y="155" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="11" font-family="monospace" font-weight="bold">4</text>
+          </svg>
+        </div>
+        <div style="font-size:20px;color:var(--muted)">→</div>
+        <div style="text-align:center">
+          <div style="font-size:10px;color:var(--green);font-weight:700;margin-bottom:4px">AFTER ✅</div>
+          <svg viewBox="0 0 140 120" width="120">
+            <line x1="70" y1="38" x2="33" y2="72" stroke="#10B981" stroke-width="1.5"/>
+            <line x1="70" y1="38" x2="107" y2="72" stroke="#263650" stroke-width="1.5"/>
+            <circle cx="70" cy="20" r="18" fill="#1E1040" stroke="#7C3AED" stroke-width="2"/>
+            <text x="70" y="20" text-anchor="middle" dominant-baseline="central" fill="#A78BFA" font-size="11" font-family="monospace" font-weight="bold">20</text>
+            <circle cx="33" cy="88" r="18" fill="#0A2015" stroke="#10B981" stroke-width="2"/>
+            <text x="33" y="88" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="11" font-family="monospace" font-weight="bold">4</text>
+            <text x="33" y="108" text-anchor="middle" fill="#10B981" font-size="8" font-family="monospace">replaced ↑</text>
+            <circle cx="107" cy="88" r="18" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="107" y="88" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="11" font-family="monospace" font-weight="bold">30</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case 3: 2 Children -->
+    <div class="del-card">
+      <h4 style="color:var(--cyan)">Case 3: Node with 2 Children</h4>
+      <p style="font-size:12px;color:var(--muted)">In-order Successor se replace karo (right subtree ka sabse chhota node)</p>
+      <div class="del-case">
+        <div style="text-align:center">
+          <div style="font-size:10px;color:var(--red);font-weight:700;margin-bottom:4px">BEFORE (Delete 20)</div>
+          <svg viewBox="0 0 155 175" width="130">
+            <line x1="78" y1="38" x2="35" y2="72" stroke="#263650" stroke-width="1.5"/>
+            <line x1="78" y1="38" x2="118" y2="72" stroke="#263650" stroke-width="1.5"/>
+            <line x1="118" y1="106" x2="98" y2="140" stroke="#22D3EE" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <circle cx="78" cy="20" r="18" fill="#3D0B0B" stroke="#EF4444" stroke-width="2"/>
+            <text x="78" y="20" text-anchor="middle" dominant-baseline="central" fill="#FCA5A5" font-size="11" font-family="monospace" font-weight="bold">20</text>
+            <text x="99" y="16" fill="#EF4444" font-size="8" font-family="monospace">DELETE</text>
+            <circle cx="33" cy="88" r="18" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="33" y="88" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="11" font-family="monospace" font-weight="bold">10</text>
+            <circle cx="120" cy="88" r="18" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="120" y="88" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="11" font-family="monospace" font-weight="bold">30</text>
+            <circle cx="98" cy="155" r="18" fill="#0A3544" stroke="#22D3EE" stroke-width="2"/>
+            <text x="98" y="155" text-anchor="middle" dominant-baseline="central" fill="#67E8F9" font-size="11" font-family="monospace" font-weight="bold">25</text>
+            <text x="98" y="172" text-anchor="middle" fill="#22D3EE" font-size="8" font-family="monospace">successor</text>
+          </svg>
+        </div>
+        <div style="font-size:20px;color:var(--muted)">→</div>
+        <div style="text-align:center">
+          <div style="font-size:10px;color:var(--green);font-weight:700;margin-bottom:4px">AFTER ✅</div>
+          <svg viewBox="0 0 155 130" width="130">
+            <line x1="78" y1="38" x2="35" y2="72" stroke="#263650" stroke-width="1.5"/>
+            <line x1="78" y1="38" x2="118" y2="72" stroke="#263650" stroke-width="1.5"/>
+            <circle cx="78" cy="20" r="18" fill="#0A2015" stroke="#10B981" stroke-width="2"/>
+            <text x="78" y="20" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="11" font-family="monospace" font-weight="bold">25</text>
+            <text x="99" y="16" fill="#10B981" font-size="8" font-family="monospace">new root</text>
+            <circle cx="33" cy="88" r="18" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="33" y="88" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="11" font-family="monospace" font-weight="bold">10</text>
+            <circle cx="120" cy="88" r="18" fill="#0D1526" stroke="#263650" stroke-width="1.5"/>
+            <text x="120" y="88" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="11" font-family="monospace" font-weight="bold">30</text>
+            <text x="78" y="108" text-anchor="middle" fill="#22D3EE" font-size="8" font-family="monospace">25 replaced 20</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hbox hbox-c" style="margin-top:10px"><span class="hbox-icon">💡</span><div><strong>In-order Successor kaise dhundhte hain?</strong> Delete hone wale node ke right subtree mein jao, phir wahan se bilkul left jaao → wo sabse chhota node = in-order successor.</div></div>
+</div>
+
+<!-- ====== 4. HEAP ARRAY-TREE ====== -->
+<div class="card">
+  <div class="card-title">📦 Heap — Array ↔ Tree Connection</div>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:14px">Same data ko array mein aur tree mein dono taraf se dekho. Index 1-based hai.</p>
+  <div class="heap-section">
+    <div style="flex:1;min-width:260px">
+      <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Max Heap Array</div>
+      <svg viewBox="0 0 420 80" width="100%">
+        <rect x="4" y="15" width="56" height="40" rx="6" fill="#451A03" stroke="#F59E0B" stroke-width="2"/>
+        <text x="32" y="32" text-anchor="middle" fill="#F59E0B" font-size="9" font-family="monospace">Index 1</text>
+        <text x="32" y="46" text-anchor="middle" fill="#FCD34D" font-size="14" font-family="monospace" font-weight="bold">90</text>
+        <rect x="64" y="15" width="56" height="40" rx="6" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+        <text x="92" y="32" text-anchor="middle" fill="#4B5563" font-size="9" font-family="monospace">Index 2</text>
+        <text x="92" y="46" text-anchor="middle" fill="#94A3B8" font-size="14" font-family="monospace" font-weight="bold">75</text>
+        <rect x="124" y="15" width="56" height="40" rx="6" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+        <text x="152" y="32" text-anchor="middle" fill="#4B5563" font-size="9" font-family="monospace">Index 3</text>
+        <text x="152" y="46" text-anchor="middle" fill="#94A3B8" font-size="14" font-family="monospace" font-weight="bold">65</text>
+        <rect x="184" y="15" width="56" height="40" rx="6" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+        <text x="212" y="32" text-anchor="middle" fill="#4B5563" font-size="9" font-family="monospace">Index 4</text>
+        <text x="212" y="46" text-anchor="middle" fill="#94A3B8" font-size="14" font-family="monospace" font-weight="bold">50</text>
+        <rect x="244" y="15" width="56" height="40" rx="6" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+        <text x="272" y="32" text-anchor="middle" fill="#4B5563" font-size="9" font-family="monospace">Index 5</text>
+        <text x="272" y="46" text-anchor="middle" fill="#94A3B8" font-size="14" font-family="monospace" font-weight="bold">35</text>
+        <rect x="304" y="15" width="56" height="40" rx="6" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+        <text x="332" y="32" text-anchor="middle" fill="#4B5563" font-size="9" font-family="monospace">Index 6</text>
+        <text x="332" y="46" text-anchor="middle" fill="#94A3B8" font-size="14" font-family="monospace" font-weight="bold">20</text>
+        <rect x="364" y="15" width="56" height="40" rx="6" fill="#131D30" stroke="#263650" stroke-width="1.5"/>
+        <text x="392" y="32" text-anchor="middle" fill="#4B5563" font-size="9" font-family="monospace">Index 7</text>
+        <text x="392" y="46" text-anchor="middle" fill="#94A3B8" font-size="14" font-family="monospace" font-weight="bold">15</text>
+        <!-- Formula labels -->
+        <text x="32" y="72" text-anchor="middle" fill="#F59E0B" font-size="8" font-family="monospace">ROOT</text>
+        <text x="92" y="72" text-anchor="middle" fill="#4B5563" font-size="8" font-family="monospace">L=2×1</text>
+        <text x="152" y="72" text-anchor="middle" fill="#4B5563" font-size="8" font-family="monospace">R=2×1+1</text>
+        <text x="212" y="72" text-anchor="middle" fill="#4B5563" font-size="8" font-family="monospace">L=2×2</text>
+        <text x="272" y="72" text-anchor="middle" fill="#4B5563" font-size="8" font-family="monospace">R=2×2+1</text>
+        <text x="332" y="72" text-anchor="middle" fill="#4B5563" font-size="8" font-family="monospace">L=2×3</text>
+        <text x="392" y="72" text-anchor="middle" fill="#4B5563" font-size="8" font-family="monospace">R=2×3+1</text>
+      </svg>
+      <div class="hbox hbox-a" style="margin-top:8px"><span class="hbox-icon">📐</span><div>Parent of index i = <strong>⌊i/2⌋</strong>. Parent of 4 = ⌊4/2⌋ = 2 (which is 75 ✓).</div></div>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <div style="font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Same Heap as Tree</div>
+      <svg viewBox="0 0 320 220" width="100%">
+        <line x1="160" y1="42" x2="88" y2="88" stroke="#263650" stroke-width="1.5"/>
+        <line x1="160" y1="42" x2="232" y2="88" stroke="#263650" stroke-width="1.5"/>
+        <line x1="88" y1="106" x2="52" y2="158" stroke="#263650" stroke-width="1.5"/>
+        <line x1="88" y1="106" x2="124" y2="158" stroke="#263650" stroke-width="1.5"/>
+        <line x1="232" y1="106" x2="196" y2="158" stroke="#263650" stroke-width="1.5"/>
+        <line x1="232" y1="106" x2="268" y2="158" stroke="#263650" stroke-width="1.5"/>
+        <circle cx="160" cy="24" r="22" fill="#451A03" stroke="#F59E0B" stroke-width="2.5"/>
+        <text x="160" y="21" text-anchor="middle" dominant-baseline="central" fill="#FCD34D" font-size="13" font-family="monospace" font-weight="bold">90</text>
+        <text x="160" y="34" text-anchor="middle" fill="#F59E0B" font-size="7" font-family="monospace">[1]</text>
+        <circle cx="88" cy="88" r="20" fill="#0D1526" stroke="#7C3AED" stroke-width="1.5"/>
+        <text x="88" y="85" text-anchor="middle" dominant-baseline="central" fill="#94A3B8" font-size="12" font-family="monospace" font-weight="bold">75</text>
+        <text x="88" y="97" text-anchor="middle" fill="#7C3AED" font-size="7" font-family="monospace">[2]</text>
+        <circle cx="232" cy="88" r="20" fill="#0D1526" stroke="#7C3AED" stroke-width="1.5"/>
+        <text x="232" y="85" text-anchor="middle" dominant-baseline="central" fill="#94A3B8" font-size="12" font-family="monospace" font-weight="bold">65</text>
+        <text x="232" y="97" text-anchor="middle" fill="#7C3AED" font-size="7" font-family="monospace">[3]</text>
+        <circle cx="52" cy="176" r="18" fill="#0A1510" stroke="#10B981" stroke-width="1.5"/>
+        <text x="52" y="173" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="11" font-family="monospace" font-weight="bold">50</text>
+        <text x="52" y="184" text-anchor="middle" fill="#10B981" font-size="7" font-family="monospace">[4]</text>
+        <circle cx="124" cy="176" r="18" fill="#0A1510" stroke="#10B981" stroke-width="1.5"/>
+        <text x="124" y="173" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="11" font-family="monospace" font-weight="bold">35</text>
+        <text x="124" y="184" text-anchor="middle" fill="#10B981" font-size="7" font-family="monospace">[5]</text>
+        <circle cx="196" cy="176" r="18" fill="#0A1510" stroke="#10B981" stroke-width="1.5"/>
+        <text x="196" y="173" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="11" font-family="monospace" font-weight="bold">20</text>
+        <text x="196" y="184" text-anchor="middle" fill="#10B981" font-size="7" font-family="monospace">[6]</text>
+        <circle cx="268" cy="176" r="18" fill="#0A1510" stroke="#10B981" stroke-width="1.5"/>
+        <text x="268" y="173" text-anchor="middle" dominant-baseline="central" fill="#6EE7B7" font-size="11" font-family="monospace" font-weight="bold">15</text>
+        <text x="268" y="184" text-anchor="middle" fill="#10B981" font-size="7" font-family="monospace">[7]</text>
+        <text x="160" y="210" text-anchor="middle" fill="#4B5563" font-size="10" font-family="monospace">Har parent ≥ apne dono children (Max Heap)</text>
+      </svg>
+    </div>
+  </div>
+  <div class="hbox hbox-g" style="margin-top:6px"><span class="hbox-icon">⭐</span><div><strong>Key:</strong> Root (index 1) = 90 = Maximum element. Heap ek <strong>Complete Binary Tree</strong> hota hai. Array representation efficient hai kyunki koi NULL pointer nahi lagta.</div></div>
+</div>
+
+</div><!-- end diagrams section -->
+
+</div><!-- end main -->
+
+<script>
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ============================================================
+// TRAVERSAL DEMO
+// ============================================================
+const traversalOrders = {
+  pre:   ['tn1','tn2','tn4','tn5','tn3','tn6'],
+  in:    ['tn4','tn2','tn5','tn1','tn3','tn6'],
+  post:  ['tn4','tn5','tn2','tn6','tn3','tn1'],
+  level: ['tn1','tn2','tn3','tn4','tn5','tn6']
+};
+const traversalNames = {
+  pre: 'Pre-order (NLR): Root → Left → Right',
+  in:  'In-order (LNR): Left → Root → Right',
+  post: 'Post-order (LRN): Left → Right → Root',
+  level: 'Level-order (BFS): Level by Level'
+};
+const traversalSteps = {
+  pre:   ['Visit ROOT (1)','Visit 2 (left subtree root)','Visit 4 (leftmost)','Visit 5 (right of 2)','Visit 3 (right subtree root)','Visit 6 (right of 3)'],
+  in:    ['Visit 4 (leftmost leaf)','Backtrack to 2 (parent)','Visit 5 (right of 2)','Backtrack to ROOT 1','Visit 3 (right subtree)','Visit 6 (right of 3)'],
+  post:  ['Visit 4 (left leaf of 2)','Visit 5 (right leaf of 2)','Visit 2 (now process parent)','Visit 6 (right leaf of 3)','Visit 3 (now process parent)','Visit 1 (ROOT last)'],
+  level: ['Level 0: Visit 1 (root)','Level 1: Visit 2 (left)','Level 1: Visit 3 (right)','Level 2: Visit 4','Level 2: Visit 5','Level 2: Visit 6']
+};
+
+let travTimer = null;
+
+function resetTraversal() {
+  if (travTimer) { clearTimeout(travTimer); travTimer = null; }
+  document.querySelectorAll('.t-node').forEach(n => { n.classList.remove('visited','current'); });
+  document.querySelectorAll('.seq-node').forEach(n => { n.classList.remove('done','now'); });
+  document.getElementById('travInfo').innerHTML = '<div class="step">👆 Click a traversal button above to start</div><div class="desc">Nodes will be highlighted in the order they are visited</div>';
+  document.querySelectorAll('.trav-btn').forEach(b => b.classList.remove('active'));
+}
+
+function startTraversal(type) {
+  resetTraversal();
+  document.querySelectorAll('.trav-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+
+  const order = traversalOrders[type];
+  const steps = traversalSteps[type];
+  const nodeValues = { tn1:'1', tn2:'2', tn3:'3', tn4:'4', tn5:'5', tn6:'6' };
+
+  document.getElementById('travInfo').innerHTML = `<div class="step">${traversalNames[type]}</div><div class="desc">Starting traversal...</div>`;
+
+  // Update seq labels to match order
+  const seq = document.getElementById('travSeq');
+  seq.innerHTML = order.map(id => `<div class="seq-node" id="seq-${id}">${nodeValues[id]}</div>`).join('');
+
+  order.forEach((nodeId, i) => {
+    const t1 = setTimeout(() => {
+      // Mark previous as visited
+      if (i > 0) {
+        const prev = order[i-1];
+        document.getElementById(prev).classList.remove('current');
+        document.getElementById(prev).classList.add('visited');
+        document.getElementById(`seq-${prev}`).classList.remove('now');
+        document.getElementById(`seq-${prev}`).classList.add('done');
+      }
+      // Mark current
+      document.getElementById(nodeId).classList.add('current');
+      document.getElementById(`seq-${nodeId}`).classList.add('now');
+      document.getElementById('travInfo').innerHTML = `<div class="step">Step ${i+1}/${order.length}: Visit node ${nodeValues[nodeId]}</div><div class="desc">${steps[i]}</div>`;
+      
+      // Last node cleanup
+      if (i === order.length - 1) {
+        const t2 = setTimeout(() => {
+          document.getElementById(nodeId).classList.remove('current');
+          document.getElementById(nodeId).classList.add('visited');
+          document.getElementById(`seq-${nodeId}`).classList.remove('now');
+          document.getElementById(`seq-${nodeId}`).classList.add('done');
+          document.getElementById('travInfo').innerHTML = `<div class="step">✅ Traversal Complete!</div><div class="desc">${traversalNames[type]}</div>`;
+        }, 800);
+        travTimer = t2;
+      }
+    }, i * 900);
+    travTimer = t1;
+  });
+}
+
+// ============================================================
+// MCQ DATA
+// ============================================================
+const questions = [
+  // ===== 🔴 HIGH PRIORITY =====
+  { id:1,  pri:'high', tag:'traversal', text:'In-order traversal of a Binary Search Tree (BST) always produces:', opts:['Random sequence','Sorted descending','Sorted ascending','Level order'], ans:2, exp:'In-order (LNR) visits Left→Root→Right. In BST left < root < right, so in-order always gives SORTED ASCENDING output. Most asked fact!' },
+  { id:2,  pri:'high', tag:'traversal', text:'For the tree below, what is the Pre-order traversal?\n\n        1\n       / \\\n      2   3\n     / \\   \\\n    4   5   6', opts:['1,2,4,5,3,6','4,2,5,1,3,6','4,5,2,6,3,1','1,2,3,4,5,6'], ans:0, exp:'Pre-order (NLR): Root=1 first → Left subtree 2→4→5 → Right subtree 3→6. Result: 1,2,4,5,3,6.' },
+  { id:3,  pri:'high', tag:'traversal', text:'For the same tree (root=1), what is the In-order traversal?', opts:['1,2,4,5,3,6','4,2,5,1,3,6','4,5,2,6,3,1','1,2,3,4,5,6'], ans:1, exp:'In-order (LNR): Leftmost=4 first → backtrack to 2 → 5 → root 1 → 3 → 6. Result: 4,2,5,1,3,6.' },
+  { id:4,  pri:'high', tag:'traversal', text:'For the same tree (root=1), what is the Post-order traversal?', opts:['1,2,4,5,3,6','4,2,5,1,3,6','4,5,2,6,3,1','6,3,4,5,2,1'], ans:2, exp:'Post-order (LRN): Left subtree (4,5,2) → Right subtree (6,3) → Root 1. Result: 4,5,2,6,3,1.' },
+  { id:5,  pri:'high', tag:'traversal', text:'Which data structure is used in Level-order traversal of a binary tree?', opts:['Stack','Queue','Array','Linked List'], ans:1, exp:'Level-order = BFS = Queue (FIFO). Enqueue root, dequeue and enqueue children. DFS traversals (Pre/In/Post) use Stack (recursion).' },
+  { id:6,  pri:'high', tag:'traversal', text:'Given Pre-order: A,B,D,E,C,F,G and In-order: D,B,E,A,F,C,G. Find Post-order:', opts:['D,E,B,F,G,C,A','A,B,C,D,E,F,G','G,F,C,E,D,B,A','D,B,E,A,C,F,G'], ans:0, exp:'Root=A (first in preorder). In-order split: Left={D,B,E}, Right={F,C,G}. Left: root=B, left=D, right=E. Right: root=C, left=F, right=G. Post: D,E,B,F,G,C,A.' },
+  { id:7,  pri:'high', tag:'avl', text:'Balance Factor of a node in AVL tree = ?', opts:['height(left) + height(right)','height(left) − height(right)','height(right) − height(left)','height(left) × height(right)'], ans:1, exp:'BF = height(left subtree) − height(right subtree). For valid AVL tree, BF must be −1, 0, or +1 for EVERY node.' },
+  { id:8,  pri:'high', tag:'avl', text:'AVL tree requires rotation when Balance Factor becomes:', opts:['0','1 or −1','2 or −2','3 or higher'], ans:2, exp:'When |BF| = 2 (BF = +2 or −2), tree is imbalanced → rotation needed. |BF| ≤ 1 is valid for AVL.' },
+  { id:9,  pri:'high', tag:'prop', text:'Maximum number of nodes in a binary tree of height h is:', opts:['2h','2h+1','2^(h+1) − 1','2^h − 1'], ans:2, exp:'Perfect binary tree: 2⁰+2¹+...+2ʰ = 2^(h+1)−1. At height 2: max = 7 nodes. At height 3: max = 15 nodes.' },
+  { id:10, pri:'high', tag:'prop', text:'Maximum number of nodes at level L in a binary tree is: (Root is at Level 0)', opts:['2^L','2^(L-1)','2L','L²'], ans:0, exp:'At level 0 (root) = 2⁰=1. Level 1 = 2¹=2. Level 2 = 2²=4. Pattern: max nodes at level L = 2^L.' },
+  { id:11, pri:'high', tag:'bst', text:'After inserting 5, 3, 7, 1, 4 into an empty BST, the root is:', opts:['1','3','5','7'], ans:2, exp:'First inserted element = root in BST. Root = 5. Then 3 (left of 5), 7 (right of 5), 1 (left of 3), 4 (right of 3).' },
+  { id:12, pri:'high', tag:'bst', text:'In a BST, for any node N, which is ALWAYS true?', opts:['Left child > N','All left subtree < N, all right subtree > N','All left subtree > N, all right subtree < N','No relationship'], ans:1, exp:'BST property: all nodes in left subtree < N, all in right subtree > N. Applies recursively to every subtree.' },
+  { id:13, pri:'high', tag:'traversal', text:'Which traversal visits the ROOT node LAST?', opts:['Pre-order','In-order','Post-order','Level-order'], ans:2, exp:'Post-order (LRN) = Left, Right, then Root last. Used to delete a tree (children before parent).' },
+  { id:14, pri:'high', tag:'traversal', text:'Pre-order traversal of an expression tree gives which notation?', opts:['Infix','Prefix (Polish)','Postfix','None of above'], ans:1, exp:'Pre-order → Prefix. In-order → Infix (normal math). Post-order → Postfix (used in stack evaluation).' },
+
+  // ===== 🟡 MEDIUM PRIORITY =====
+  { id:15, pri:'med', tag:'prop', text:'In a Full Binary Tree with I internal nodes, the number of leaf nodes L is:', opts:['L = I','L = I + 1','L = I − 1','L = 2I'], ans:1, exp:'Full BT property: L = I + 1. With 7 internal nodes → 8 leaves → 15 total nodes.' },
+  { id:16, pri:'med', tag:'bst', text:'When deleting a node with TWO children from a BST, it is replaced by:', opts:['Root node','In-order successor','Level-order successor','Post-order predecessor'], ans:1, exp:'In-order successor = smallest node in right subtree (go right once, then all the way left). Maintains BST property.' },
+  { id:17, pri:'med', tag:'bst', text:'Worst case time complexity of BST search is:', opts:['O(1)','O(log n)','O(n)','O(n²)'], ans:2, exp:'Worst case = O(n) when BST is skewed (inserting sorted data 1,2,3...). Degenerates into linked list.' },
+  { id:18, pri:'med', tag:'avl', text:'For LL imbalance (new node in left subtree of left child), which rotation is used?', opts:['Single Left Rotation','Single Right Rotation','Left-Right Double Rotation','Right-Left Double Rotation'], ans:1, exp:'LL imbalance → Single Right Rotation. RR imbalance → Single Left Rotation. LR → Left then Right. RL → Right then Left.' },
+  { id:19, pri:'med', tag:'avl', text:'Inserting 30, 20, 10 into an AVL tree causes which type of imbalance at node 30?', opts:['RR','LL','LR','RL'], ans:1, exp:'30 root → 20 left child → 10 left child of 20. LL imbalance at node 30. Fix: Single Right Rotation. Result: 20 becomes root.' },
+  { id:20, pri:'med', tag:'heap', text:'In a Max Heap, the root always contains:', opts:['Minimum element','Maximum element','Median element','Any random element'], ans:1, exp:'Max Heap: every parent ≥ children. Root = maximum. Min Heap: every parent ≤ children. Root = minimum.' },
+  { id:21, pri:'med', tag:'heap', text:'Time complexity of inserting ONE element into a heap of n elements is:', opts:['O(1)','O(log n)','O(n)','O(n log n)'], ans:1, exp:'Insert at last position → heapify up. At most travels height = O(log n) levels. So insert = O(log n).' },
+  { id:22, pri:'med', tag:'heap', text:'Heap Sort has time complexity:', opts:['O(n)','O(n log n)','O(n²)','O(log n)'], ans:1, exp:'Build heap O(n) + n×deleteMax O(log n) = O(n log n). Worst, avg, and best all O(n log n).' },
+  { id:23, pri:'med', tag:'traversal', text:'Which traversal is used to make a COPY of a binary tree?', opts:['In-order','Pre-order','Post-order','Level-order'], ans:1, exp:'Pre-order: process parent before children — must create parent first, then attach children.' },
+  { id:24, pri:'med', tag:'bst', text:'BST with elements: 10, 6, 17, 3, 8. In-order traversal gives:', opts:['10,6,17,3,8','3,6,8,10,17','10,17,6,8,3','17,10,8,6,3'], ans:1, exp:'In-order of any BST = sorted ascending. No need to trace: just sort the numbers → 3,6,8,10,17.' },
+  { id:25, pri:'med', tag:'prop', text:'A tree with n nodes has how many edges?', opts:['n','n − 1','n + 1','2n'], ans:1, exp:'Fundamental tree property: edges = nodes − 1. So n nodes → n−1 edges.' },
+  { id:26, pri:'med', tag:'avl', text:'Time complexity of ALL operations in AVL tree is:', opts:['O(1)','O(log n)','O(n)','O(n log n)'], ans:1, exp:'AVL is always balanced (height = O(log n)), all operations guaranteed O(log n) — even worst case, unlike plain BST.' },
+  { id:27, pri:'med', tag:'heap', text:'Time complexity of BUILDING a heap from n elements (Floyd\'s algorithm) is:', opts:['O(n²)','O(n log n)','O(n)','O(log n)'], ans:2, exp:'Floyd\'s heapify builds heap in O(n) starting from last internal node. Inserting one-by-one would be O(n log n).' },
+  { id:28, pri:'med', tag:'heap', text:'Which type of tree is used to implement a Heap?', opts:['Binary Search Tree','AVL Tree','Complete Binary Tree','Full Binary Tree'], ans:2, exp:'Heap is always a Complete Binary Tree — enables efficient array representation with 2i/2i+1 indexing.' },
+
+  // ===== ⚪ LOW PRIORITY =====
+  { id:29, pri:'low', tag:'prop', text:'The minimum number of nodes in a binary tree of height h is:', opts:['2^h','2h','h + 1','h'], ans:2, exp:'Minimum = skewed tree: each node has exactly 1 child → h+1 nodes total.' },
+  { id:30, pri:'low', tag:'prop', text:'A binary tree with n nodes has how many null/empty pointers?', opts:['n','n − 1','n + 1','2n − 1'], ans:2, exp:'Total pointers = 2n. Used = n−1 (edges). Null = 2n−(n−1) = n+1.' },
+  { id:31, pri:'low', tag:'prop', text:'In 1-indexed array, right child of node at index i is at:', opts:['i+1','2i','2i+1','⌊i/2⌋'], ans:2, exp:'Left child = 2i, Right child = 2i+1, Parent = ⌊i/2⌋. Used in heap array representation.' },
+  { id:32, pri:'low', tag:'traversal', text:'To DELETE a binary tree (free memory), which traversal is most appropriate?', opts:['Pre-order','In-order','Post-order','Level-order'], ans:2, exp:'Post-order: delete children first, then parent. Ensures no orphaned nodes.' },
+  { id:33, pri:'low', tag:'bst', text:'Which sequence causes maximum height (worst case) BST?', opts:['5,3,7,1,9','1,2,3,4,5','5,2,8,1,3','4,2,6,1,3'], ans:1, exp:'Inserting in sorted order (1,2,3,4,5) creates right-skewed BST of height 4 — worst case degeneration.' },
+  { id:34, pri:'low', tag:'bst', text:'Average case time complexity for BST search is:', opts:['O(1)','O(log n)','O(n)','O(n log n)'], ans:1, exp:'In balanced BST, height = log₂n → search O(log n) on average. Worst case (skewed) = O(n).' },
+  { id:35, pri:'low', tag:'heap', text:'In 1-indexed array, parent of node at index i is at:', opts:['i+1','⌊i/2⌋','2i','2i+1'], ans:1, exp:'Parent = ⌊i/2⌋. This is for 1-indexed. For 0-indexed: parent = ⌊(i-1)/2⌋.' },
+];
+
+// Score tracking
+let score = 0;
+let answered = 0;
+const userAnswers = {};
+
+function buildMCQ(filter) {
+  const container = document.getElementById('mcqContainer');
+  const filtered = filter === 'all' ? questions : questions.filter(q => q.tag === filter);
+
+  let html = '';
+  let lastPri = '';
+  filtered.forEach(q => {
+    // Priority section divider (only when showing all)
+    if (filter === 'all' && q.pri !== lastPri) {
+      lastPri = q.pri;
+      const labels = { high:'🔴 HIGH PRIORITY — Exam Mein Zyada Aate Hain', med:'🟡 MEDIUM PRIORITY — Kabhi Kabhi Aate Hain', low:'⚪ LOW PRIORITY — Kum Zyada' };
+      const colors = { high:'rgba(239,68,68,.15)','med':'rgba(245,158,11,.1)','low':'rgba(100,116,139,.08)' };
+      const borders = { high:'rgba(239,68,68,.4)','med':'rgba(245,158,11,.3)','low':'rgba(100,116,139,.2)' };
+      html += `<div style="background:${colors[q.pri]};border:1px solid ${borders[q.pri]};border-radius:10px;padding:10px 14px;margin:18px 0 10px;font-size:13px;font-weight:700;letter-spacing:.3px">${labels[q.pri]}</div>`;
+    }
+
+    const isTree = q.text.includes('\n');
+    const mainText = isTree ? q.text.split('\n')[0] : q.text;
+    const treeText = isTree ? q.text.substring(q.text.indexOf('\n')+1) : '';
+    const priLabel = q.pri === 'high' ? '<span class="pri-high" style="margin-bottom:0">🔴 HIGH</span>' : q.pri === 'med' ? '<span class="pri-med" style="margin-bottom:0">🟡 MEDIUM</span>' : '<span class="pri-low" style="margin-bottom:0">⚪ LOW</span>';
+
+    html += `<div class="q-card" id="qcard-${q.id}" data-tag="${q.tag}">
+      <div class="q-meta">
+        <span class="q-num">Q${q.id}</span>
+        <span class="q-tag tag-${q.tag}">${q.tag.toUpperCase()}</span>
+        ${priLabel}
+        ${q.pri === 'high' ? '<span class="q-tag tag-pyq">⭐ MUST DO</span>' : ''}
+      </div>
+      <div class="q-text">${mainText}</div>
+      ${treeText ? `<div class="q-tree">${treeText}</div>` : ''}
+      <div class="options">
+        ${q.opts.map((opt,i) => `<button class="option" onclick="checkAnswer(${q.id},${i},${q.ans})" id="opt-${q.id}-${i}">
+          <span class="opt-label">${String.fromCharCode(65+i)}</span>${opt}
+        </button>`).join('')}
+      </div>
+      <div class="explanation" id="exp-${q.id}">
+        <strong>✅ Explanation:</strong> ${q.exp}
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function checkAnswer(qId, selected, correct) {
+  if (userAnswers[qId] !== undefined) return;
+  userAnswers[qId] = selected;
+  answered++;
+  if (selected === correct) score++;
+  
+  // Update display
+  for (let i = 0; i < 4; i++) {
+    const btn = document.getElementById(`opt-${qId}-${i}`);
+    if (!btn) continue;
+    btn.classList.add('disabled');
+    if (i === correct) btn.classList.add('correct');
+    if (i === selected && selected !== correct) btn.classList.add('wrong');
+  }
+  
+  document.getElementById(`exp-${qId}`).classList.add('show');
+  document.getElementById('scoreNum').textContent = score;
+  document.getElementById('totalAnswered').textContent = answered;
+}
+
+function resetMCQ() {
+  Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+  score = 0;
+  answered = 0;
+  document.getElementById('scoreNum').textContent = '0';
+  document.getElementById('totalAnswered').textContent = '0';
+  buildMCQ('all');
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.filter-btn').classList.add('active');
+}
+
+function filterMCQ(tag, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildMCQ(tag);
+}
+
+// Initialize MCQ
+buildMCQ('all');
+
+// ============================================================
+// AVL ROTATION TAB SWITCHING
+// ============================================================
+function showRot(type, btn) {
+  ['ll','rr','lr','rl'].forEach(r => {
+    const el = document.getElementById('rot-'+r);
+    if(el) el.style.display = r === type ? 'block' : 'none';
+  });
+  document.querySelectorAll('.rot-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+
+// ============================================================
+// TRAVERSAL DIAGRAM RENDERER
+// ============================================================
+function renderTravSVG(containerId, visitOrder, badgeColor, badgeTextColor) {
+  const nodes = {1:{x:112,y:28},2:{x:58,y:90},3:{x:167,y:90},4:{x:28,y:158},5:{x:88,y:158},6:{x:190,y:158}};
+  const edges = [[1,2],[1,3],[2,4],[2,5],[3,6]];
+  let svg = `<svg viewBox="0 0 225 182" width="100%" style="max-width:210px;display:block;margin:0 auto">`;
+  edges.forEach(([f,t]) => {
+    const fn=nodes[f],tn=nodes[t];
+    svg+=`<line x1="${fn.x}" y1="${fn.y}" x2="${tn.x}" y2="${tn.y}" stroke="#1C2A42" stroke-width="1.5"/>`;
+  });
+  Object.entries(nodes).forEach(([id,pos]) => {
+    const orderNum = visitOrder.indexOf(parseInt(id))+1;
+    svg+=`<circle cx="${pos.x}" cy="${pos.y}" r="19" fill="#0D1526" stroke="#1C2A42" stroke-width="1.5"/>`;
+    svg+=`<text x="${pos.x}" y="${pos.y}" text-anchor="middle" dominant-baseline="central" fill="#64748B" font-size="13" font-family="monospace" font-weight="bold">${id}</text>`;
+    svg+=`<circle cx="${pos.x+12}" cy="${pos.y-12}" r="10" fill="${badgeColor}" stroke="#060A14" stroke-width="1.5"/>`;
+    svg+=`<text x="${pos.x+12}" y="${pos.y-12}" text-anchor="middle" dominant-baseline="central" fill="${badgeTextColor}" font-size="9" font-family="monospace" font-weight="bold">${orderNum}</text>`;
+  });
+  svg+='</svg>';
+  const el = document.getElementById(containerId);
+  if(el) el.innerHTML = svg;
+}
+
+// Render all 4 traversal diagrams (Diagrams tab)
+renderTravSVG('tsvg-pre',  [1,2,4,5,3,6], '#F59E0B', '#000');
+renderTravSVG('tsvg-in',   [4,2,5,1,3,6], '#22D3EE', '#000');
+renderTravSVG('tsvg-post', [4,5,2,6,3,1], '#10B981', '#000');
+renderTravSVG('tsvg-level',[1,2,3,4,5,6], '#7C3AED', '#fff');
+// Render inline traversal diagrams in Notes tab (smaller)
+function renderSmallTravSVG(id, visitOrder, color, textColor) {
+  const nodes = {1:{x:90,y:22},2:{x:46,y:70},3:{x:134,y:70},4:{x:22,y:118},5:{x:70,y:118},6:{x:152,y:118}};
+  const edges = [[1,2],[1,3],[2,4],[2,5],[3,6]];
+  let svg = `<svg viewBox="0 0 178 135" width="160" style="display:block;margin:0 auto">`;
+  edges.forEach(([f,t])=>{const fn=nodes[f],tn=nodes[t];svg+=`<line x1="${fn.x}" y1="${fn.y}" x2="${tn.x}" y2="${tn.y}" stroke="#1C2A42" stroke-width="1.2"/>`;});
+  Object.entries(nodes).forEach(([id,pos])=>{
+    const ord=visitOrder.indexOf(parseInt(id))+1;
+    svg+=`<circle cx="${pos.x}" cy="${pos.y}" r="15" fill="#0D1526" stroke="#1C2A42" stroke-width="1.2"/>`;
+    svg+=`<text x="${pos.x}" y="${pos.y}" text-anchor="middle" dominant-baseline="central" fill="#4B5563" font-size="11" font-family="monospace" font-weight="bold">${id}</text>`;
+    svg+=`<circle cx="${pos.x+10}" cy="${pos.y-10}" r="8" fill="${color}" stroke="#060A14" stroke-width="1"/>`;
+    svg+=`<text x="${pos.x+10}" y="${pos.y-10}" text-anchor="middle" dominant-baseline="central" fill="${textColor}" font-size="8" font-family="monospace" font-weight="bold">${ord}</text>`;
+  });
+  svg+='</svg>';
+  const el=document.getElementById(id);
+  if(el)el.innerHTML=svg;
+}
+renderSmallTravSVG('ptrace-pre',  [1,2,4,5,3,6], '#F59E0B', '#000');
+renderSmallTravSVG('ptrace-in',   [4,2,5,1,3,6], '#22D3EE', '#000');
+renderSmallTravSVG('ptrace-post', [4,5,2,6,3,1], '#10B981', '#000');
+</script>
+</body>
+</html>

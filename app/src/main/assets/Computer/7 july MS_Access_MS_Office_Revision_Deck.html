@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS Access + MS Office Revision | Computer Anudeshak 2026</title>
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1c2128; --border:#30363d;
+  --cyan:#56d4dd; --gold:#e3b341; --violet:#bc8cff; --text:#c9d1d9; --muted:#8b949e;
+  --green:#3fb950; --red:#f85149;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Consolas,monospace;margin:0;padding:0;line-height:1.65}
+.topbar{position:sticky;top:0;background:var(--panel);border-bottom:2px solid var(--cyan);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;z-index:100;flex-wrap:wrap;gap:10px}
+.topbar h1{font-size:1.1rem;color:var(--cyan);margin:0}
+.topbar h1 span{color:var(--gold)}
+#scoreBox{background:var(--panel2);border:1px solid var(--gold);border-radius:8px;padding:6px 14px;font-size:.9rem;color:var(--gold);font-weight:bold}
+.dlbtn{background:var(--cyan);color:#0d1117;border:none;padding:8px 16px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:.85rem}
+.dlbtn:hover{background:var(--gold)}
+.container{max-width:980px;margin:0 auto;padding:20px}
+.weightbar{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:24px}
+.weightbar h3{color:var(--violet);margin-top:0}
+.wrow{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.88rem}
+.wname{width:200px;flex-shrink:0}
+.wtrack{flex:1;background:#0d1117;border-radius:5px;height:14px;overflow:hidden;border:1px solid var(--border)}
+.wfill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.wval{width:50px;text-align:right;color:var(--gold);font-size:.82rem}
+.topic{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--cyan);border-radius:10px;padding:20px 24px;margin-bottom:22px}
+.topic h2{color:var(--cyan);margin-top:0;font-size:1.25rem}
+.topic h3{color:var(--gold);font-size:1.05rem;margin-top:18px}
+.topic p{margin:8px 0}
+code,.kw{background:#0d1117;color:var(--violet);padding:1px 6px;border-radius:4px;font-size:.92em}
+.defbox{background:#11161d;border:1px dashed var(--violet);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:.93rem}
+.defbox b{color:var(--violet)}
+table.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:.88rem}
+table.cmp th,table.cmp td{border:1px solid var(--border);padding:6px 10px;text-align:left}
+table.cmp th{background:var(--panel2);color:var(--gold)}
+.mcq{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin:14px 0}
+.mcq .tag{display:inline-block;font-size:.7rem;padding:2px 8px;border-radius:10px;margin-bottom:8px;font-weight:bold}
+.tag.pyq{background:#3fb95033;color:var(--green);border:1px solid var(--green)}
+.tag.new{background:#bc8cff33;color:var(--violet);border:1px solid var(--violet)}
+.qtext{font-weight:600;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;background:#0d1117;color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:.9rem}
+.opt:hover{border-color:var(--cyan)}
+.opt.correct{background:#3fb95022;border-color:var(--green);color:var(--green)}
+.opt.wrong{background:#f8514922;border-color:var(--red);color:var(--red)}
+.expl{display:none;margin-top:10px;padding:10px;background:#0d1117;border-radius:6px;font-size:.85rem;color:var(--muted)}
+svg{max-width:100%;background:#0d1117;border-radius:8px;border:1px solid var(--border);margin:10px 0}
+@media print{.topbar,.dlbtn{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>MS Access <span>+ MS Office Revision</span> — Computer Anudeshak 2026</h1>
+  <div style="display:flex;gap:10px;align-items:center">
+    <div id="scoreBox">Score: 0 / 0</div>
+    <button class="dlbtn" onclick="window.print()">⬇ Download / Print</button>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="weightbar">
+  <h3>📊 Topic Weightage (Paper 2 — Computer Science, MS Office cluster)</h3>
+  <div class="wrow"><div class="wname">MS Access (Tables/Queries/Forms/Reports)</div><div class="wtrack"><div class="wfill" style="width:80%"></div></div><div class="wval">High</div></div>
+  <div class="wrow"><div class="wname">MS Word</div><div class="wtrack"><div class="wfill" style="width:65%"></div></div><div class="wval">Med-High</div></div>
+  <div class="wrow"><div class="wname">MS Excel</div><div class="wtrack"><div class="wfill" style="width:75%"></div></div><div class="wval">High</div></div>
+  <div class="wrow"><div class="wname">MS PowerPoint</div><div class="wtrack"><div class="wfill" style="width:55%"></div></div><div class="wval">Medium</div></div>
+  <div class="wrow"><div class="wname">DBMS Relationships (1:1, 1:M, M:M)</div><div class="wtrack"><div class="wfill" style="width:70%"></div></div><div class="wval">Med-High</div></div>
+  <p style="font-size:.8rem;color:var(--muted);margin-top:10px">Note: 2022 PYQ paper me Access-specific questions nahi the (DBMS theory + Excel/Word/PowerPoint MCQs the — Q14,21,27,28,37,38,40-43 type). 2026 new pattern me Office Automation alag se naam se syllabus me listed hai, isliye Access ka weightage badhne ki strong possibility hai. Is deck me dono cover hain.</p>
+</div>
+
+<!-- TOPIC 1: MS ACCESS INTRO -->
+<div class="topic">
+<h2>1️⃣ MS Access — Introduction</h2>
+<p>MS Access ek <span class="kw">RDBMS (Relational Database Management System)</span> software hai jo Microsoft Office suite ka part hai. Ye chhote/medium scale databases banane, store karne aur manage karne ke liye use hota hai — bina complex SQL Server jaisi setup ke.</p>
+<div class="defbox"><b>Definition:</b> MS Access ek desktop database application hai jo Jet/ACE database engine use karta hai aur data ko <code>.accdb</code> (ya purane version me <code>.mdb</code>) file format me store karta hai.</div>
+<p>MS Access ke 4 main objects hote hain — ye ek dum important point hai exam ke liye:</p>
+<table class="cmp">
+<tr><th>Object</th><th>Kaam</th></tr>
+<tr><td><b>Table</b></td><td>Actual data store karta hai (rows/columns me)</td></tr>
+<tr><td><b>Query</b></td><td>Data ko filter/sort/calculate karke retrieve karta hai</td></tr>
+<tr><td><b>Form</b></td><td>User-friendly data entry interface</td></tr>
+<tr><td><b>Report</b></td><td>Data ko printable/presentable format me dikhata hai</td></tr>
+</table>
+
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="20" width="150" height="60" rx="8" fill="#1c2128" stroke="#56d4dd" stroke-width="2"/>
+<text x="95" y="55" fill="#56d4dd" font-size="16" text-anchor="middle" font-family="Consolas">TABLE</text>
+<rect x="190" y="20" width="150" height="60" rx="8" fill="#1c2128" stroke="#e3b341" stroke-width="2"/>
+<text x="265" y="55" fill="#e3b341" font-size="16" text-anchor="middle" font-family="Consolas">QUERY</text>
+<rect x="360" y="20" width="150" height="60" rx="8" fill="#1c2128" stroke="#bc8cff" stroke-width="2"/>
+<text x="435" y="55" fill="#bc8cff" font-size="16" text-anchor="middle" font-family="Consolas">FORM</text>
+<rect x="530" y="20" width="150" height="60" rx="8" fill="#1c2128" stroke="#3fb950" stroke-width="2"/>
+<text x="605" y="55" fill="#3fb950" font-size="16" text-anchor="middle" font-family="Consolas">REPORT</text>
+<text x="350" y="120" fill="#c9d1d9" font-size="14" text-anchor="middle">Data flow: Table → Query (process) → Form (input) / Report (output)</text>
+<line x1="170" y1="50" x2="190" y2="50" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="340" y1="50" x2="360" y2="50" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="510" y1="50" x2="530" y2="50" stroke="#8b949e" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8b949e"/></marker></defs>
+</svg>
+
+<div class="mcq" data-correct="C">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q1. MS Access kis prakar ka software hai?</div>
+<div class="opt">A) Spreadsheet software</div>
+<div class="opt">B) Presentation software</div>
+<div class="opt" data-ans="true">C) RDBMS (Database) software</div>
+<div class="opt">D) Word processor</div>
+<div class="expl">MS Access Microsoft Office suite ka RDBMS component hai, jo Jet/ACE engine par based hai.</div>
+</div>
+
+<div class="mcq" data-correct="B">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q2. MS Access ke kitne primary objects hote hain (Tables, Queries, Forms, Reports)?</div>
+<div class="opt">A) 3</div>
+<div class="opt" data-ans="true">B) 4</div>
+<div class="opt">C) 5</div>
+<div class="opt">D) 6</div>
+<div class="expl">Tables, Queries, Forms, Reports — ye 4 core objects hain. (Macros/Modules advanced objects hain jo kabhi-kabhi add hote hain.)</div>
+</div>
+
+<div class="mcq" data-correct="A">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q3. Modern MS Access database file ka default extension kya hai?</div>
+<div class="opt" data-ans="true">A) .accdb</div>
+<div class="opt">B) .mdb</div>
+<div class="opt">C) .accde</div>
+<div class="opt">D) .xlsx</div>
+<div class="expl">.accdb Access 2007 ke baad ka default format hai; .mdb purane versions (97-2003) ka tha.</div>
+</div>
+</div>
+
+<!-- TOPIC 2: TABLES -->
+<div class="topic">
+<h2>2️⃣ Tables — Data ki neev</h2>
+<p>Table MS Access ka sabse basic object hai — isi me actual data store hota hai rows (records) aur columns (fields) ke form me.</p>
+<div class="defbox"><b>Field:</b> Table ka ek column, jo ek specific type ka data hold karta hai (Name, Age, etc.)<br><b>Record:</b> Table ki ek row, jisme related fields ki ek complete entry hoti hai.<br><b>Primary Key:</b> Wo field jo har record ko uniquely identify karta hai — duplicate aur NULL value allowed nahi.</div>
+
+<h3>Data Types in Access (important for MCQs)</h3>
+<table class="cmp">
+<tr><th>Data Type</th><th>Use</th></tr>
+<tr><td>Short Text</td><td>255 characters tak text (naam, address)</td></tr>
+<tr><td>Long Text (Memo)</td><td>Bada text (notes, description)</td></tr>
+<tr><td>Number</td><td>Numeric values</td></tr>
+<tr><td>Date/Time</td><td>Date aur time values</td></tr>
+<tr><td>Currency</td><td>Money values, precision ke sath</td></tr>
+<tr><td>AutoNumber</td><td>Automatically incrementing unique number (Primary Key ke liye common)</td></tr>
+<tr><td>Yes/No</td><td>Boolean (True/False) values</td></tr>
+<tr><td>OLE Object</td><td>Image, audio, ya doc embed karne ke liye</td></tr>
+<tr><td>Hyperlink</td><td>Web/email links store karne ke liye</td></tr>
+</table>
+
+<h3>Table Views</h3>
+<p><b>Design View:</b> Table ki structure (fields, data types, properties) define karne ke liye.<br><b>Datasheet View:</b> Actual data ko rows/columns me dekhne aur edit karne ke liye (spreadsheet jaisa).</p>
+
+<div class="mcq" data-correct="C">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q4. MS Access table me har row ko kya kehte hain?</div>
+<div class="opt">A) Field</div>
+<div class="opt">B) Attribute</div>
+<div class="opt" data-ans="true">C) Record</div>
+<div class="opt">D) Tuple-Set</div>
+<div class="expl">Row = Record (ya Tuple in DBMS terminology); Column = Field (Attribute).</div>
+</div>
+
+<div class="mcq" data-correct="D">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q5. Konsa data type automatically unique sequential number generate karta hai?</div>
+<div class="opt">A) Number</div>
+<div class="opt">B) Currency</div>
+<div class="opt">C) Yes/No</div>
+<div class="opt" data-ans="true">D) AutoNumber</div>
+<div class="expl">AutoNumber field har naye record ke sath khud-ba-khud increment hota hai — Primary Key ke liye commonly use hota hai.</div>
+</div>
+
+<div class="mcq" data-correct="B">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q6. Table ki structure (field names, data types) define karne ke liye konsa view use hota hai?</div>
+<div class="opt">A) Datasheet View</div>
+<div class="opt" data-ans="true">B) Design View</div>
+<div class="opt">C) Layout View</div>
+<div class="opt">D) Print Preview</div>
+<div class="expl">Design View me table ka structure banaya/edit kiya jata hai; Datasheet View me actual data dikhta hai.</div>
+</div>
+</div>
+
+<!-- TOPIC 3: QUERIES -->
+<div class="topic">
+<h2>3️⃣ Queries — Data nikalna aur process karna</h2>
+<p>Query ek aisa object hai jo table(s) se data ko question puchke (criteria laga ke) retrieve, filter, sort, ya calculate karta hai.</p>
+
+<h3>Types of Queries</h3>
+<table class="cmp">
+<tr><th>Query Type</th><th>Kaam</th></tr>
+<tr><td><b>Select Query</b></td><td>Sabse common — data ko specific criteria ke basis par retrieve karta hai (kuch change nahi karta)</td></tr>
+<tr><td><b>Action Query</b></td><td>Data ko modify karta hai — 4 types: Append, Update, Delete, Make-Table</td></tr>
+<tr><td><b>Parameter Query</b></td><td>Run hone par user se input maangta hai (jaise "Enter City Name")</td></tr>
+<tr><td><b>Crosstab Query</b></td><td>Data ko spreadsheet jaisi grid me summarize karta hai (rows × columns)</td></tr>
+<tr><td><b>SQL Query</b></td><td>Directly SQL statement likhke banayi gayi query (Union, Pass-through, Data-Definition)</td></tr>
+</table>
+
+<div class="defbox"><b>Action Query ke 4 types yaad rakhne ka trick:</b> <b>A</b>ppend, <b>U</b>pdate, <b>D</b>elete, <b>M</b>ake-table = "AUDM" — ye record ko add/modify/remove karte hain, jabki Select Query sirf dikhata hai, change nahi karta.</div>
+
+<svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+<rect x="30" y="70" width="160" height="60" rx="8" fill="#1c2128" stroke="#56d4dd" stroke-width="2"/>
+<text x="110" y="105" fill="#56d4dd" font-size="14" text-anchor="middle" font-family="Consolas">Table(s)</text>
+<rect x="280" y="70" width="160" height="60" rx="8" fill="#1c2128" stroke="#e3b341" stroke-width="2"/>
+<text x="360" y="100" fill="#e3b341" font-size="14" text-anchor="middle" font-family="Consolas">QUERY</text>
+<text x="360" y="118" fill="#8b949e" font-size="11" text-anchor="middle" font-family="Consolas">(criteria applied)</text>
+<rect x="530" y="20" width="150" height="40" rx="6" fill="#11161d" stroke="#3fb950"/>
+<text x="605" y="45" fill="#3fb950" font-size="12" text-anchor="middle" font-family="Consolas">Filtered Result</text>
+<rect x="530" y="140" width="150" height="40" rx="6" fill="#11161d" stroke="#bc8cff"/>
+<text x="605" y="165" fill="#bc8cff" font-size="12" text-anchor="middle" font-family="Consolas">Updated Data</text>
+<line x1="190" y1="100" x2="280" y2="100" stroke="#8b949e" stroke-width="2" marker-end="url(#b)"/>
+<line x1="440" y1="90" x2="530" y2="50" stroke="#8b949e" stroke-width="2" marker-end="url(#b)"/>
+<line x1="440" y1="110" x2="530" y2="155" stroke="#8b949e" stroke-width="2" marker-end="url(#b)"/>
+<defs><marker id="b" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#8b949e"/></marker></defs>
+</svg>
+
+<div class="mcq" data-correct="A">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q7. Action Query ke kitne types hote hain?</div>
+<div class="opt" data-ans="true">A) 4</div>
+<div class="opt">B) 3</div>
+<div class="opt">C) 5</div>
+<div class="opt">D) 2</div>
+<div class="expl">Append, Update, Delete, Make-Table — ye 4 Action Query types hain jo data ko modify karte hain.</div>
+</div>
+
+<div class="mcq" data-correct="C">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q8. Konsi query run hote samay user se input maangti hai?</div>
+<div class="opt">A) Crosstab Query</div>
+<div class="opt">B) Select Query</div>
+<div class="opt" data-ans="true">C) Parameter Query</div>
+<div class="opt">D) Make-Table Query</div>
+<div class="expl">Parameter Query me criteria fix nahi hota — user run karte waqt value dalta hai, jaise "Enter Department Name".</div>
+</div>
+
+<div class="mcq" data-correct="D">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q9. Konsi query existing records ko update/delete karke table change karti hai?</div>
+<div class="opt">A) Select Query</div>
+<div class="opt">B) Crosstab Query</div>
+<div class="opt">C) Parameter Query</div>
+<div class="opt" data-ans="true">D) Action Query</div>
+<div class="expl">Action Query data ko modify karti hai (Append/Update/Delete/Make-Table), jabki Select Query sirf view karti hai.</div>
+</div>
+
+<div class="mcq" data-correct="B">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q10. Crosstab Query ka main purpose kya hai?</div>
+<div class="opt">A) Naya table banana</div>
+<div class="opt" data-ans="true">B) Data ko row aur column grid me summarize karna</div>
+<div class="opt">C) Record delete karna</div>
+<div class="opt">D) Database backup lena</div>
+<div class="expl">Crosstab Query Excel pivot table jaisa data ko summarized grid format me dikhati hai.</div>
+</div>
+</div>
+
+<!-- TOPIC 4: FORMS -->
+<div class="topic">
+<h2>4️⃣ Forms — Data Entry Interface</h2>
+<p>Form ek graphical interface hai jo end-user ko table me directly data type karne ke bajaye ek user-friendly screen deta hai data enter/edit/view karne ke liye.</p>
+<div class="defbox"><b>Key point:</b> Form khud data store nahi karta — ye sirf table/query se connected ek "window" hai jisse data enter ya dekha jata hai. Behind the scenes data table me hi jata hai.</div>
+
+<h3>Form creation tools</h3>
+<table class="cmp">
+<tr><th>Tool</th><th>Description</th></tr>
+<tr><td>Form Wizard</td><td>Step-by-step guided form creation</td></tr>
+<tr><td>Design View</td><td>Manually controls drag-drop karke form design karna</td></tr>
+<tr><td>Form (auto)</td><td>One click me selected table/query ka simple form bana deta hai</td></tr>
+<tr><td>Split Form</td><td>Ek hi screen me Form view + Datasheet view dono dikhta hai</td></tr>
+<tr><td>Multiple Items Form</td><td>Ek time me multiple records ka data dikhata hai (datasheet jaisa but form controls ke sath)</td></tr>
+</table>
+
+<div class="mcq" data-correct="C">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q11. Form ka primary purpose kya hai?</div>
+<div class="opt">A) Data ko permanently store karna</div>
+<div class="opt">B) Data ko print karna</div>
+<div class="opt" data-ans="true">C) User-friendly data entry/view interface dena</div>
+<div class="opt">D) Tables ke beech relationship banana</div>
+<div class="expl">Form sirf interface hai — actual data table me store hota hai.</div>
+</div>
+
+<div class="mcq" data-correct="A">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q12. Konsa form type ek hi window me Form view aur Datasheet view dono dikhata hai?</div>
+<div class="opt" data-ans="true">A) Split Form</div>
+<div class="opt">B) Multiple Items Form</div>
+<div class="opt">C) Form Wizard</div>
+<div class="opt">D) Navigation Form</div>
+<div class="expl">Split Form upar Form view aur neeche Datasheet view dikhata hai — dono synchronized rehte hain.</div>
+</div>
+</div>
+
+<!-- TOPIC 5: REPORTS -->
+<div class="topic">
+<h2>5️⃣ Reports — Printable Output</h2>
+<p>Report wo object hai jo data ko professionally formatted, printable ya presentable structure me dikhata hai — summaries, grouping, totals ke sath.</p>
+
+<div class="defbox"><b>Form vs Report:</b> Form = interactive data entry/editing ke liye. Report = read-only, print-friendly summary/output ke liye. Report me aap data edit nahi kar sakte.</div>
+
+<table class="cmp">
+<tr><th>Section</th><th>Kaam</th></tr>
+<tr><td>Report Header</td><td>Sirf ek baar report ke shuru me print hota hai (title page jaisa)</td></tr>
+<tr><td>Page Header</td><td>Har page ke top par print hota hai</td></tr>
+<tr><td>Detail Section</td><td>Actual record-by-record data yahan print hota hai</td></tr>
+<tr><td>Page Footer</td><td>Har page ke bottom par (page number, date)</td></tr>
+<tr><td>Report Footer</td><td>Sirf ek baar report ke end me (grand totals)</td></tr>
+</table>
+
+<div class="mcq" data-correct="D">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q13. Konsa Access object data ko directly edit karne ke liye use NAHI hota?</div>
+<div class="opt">A) Table</div>
+<div class="opt">B) Form</div>
+<div class="opt">C) Datasheet</div>
+<div class="opt" data-ans="true">D) Report</div>
+<div class="expl">Report read-only output hota hai — sirf viewing/printing ke liye, editing ke liye nahi.</div>
+</div>
+
+<div class="mcq" data-correct="B">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q14. Report ka konsa section sirf ek baar, report ke bilkul end me print hota hai?</div>
+<div class="opt">A) Page Footer</div>
+<div class="opt" data-ans="true">B) Report Footer</div>
+<div class="opt">C) Detail Section</div>
+<div class="opt">D) Page Header</div>
+<div class="expl">Report Footer me grand total jaisi cheezein hoti hain jo sirf ek baar pure report ke end me dikhti hain.</div>
+</div>
+</div>
+
+<!-- TOPIC 6: RELATIONSHIPS -->
+<div class="topic">
+<h2>6️⃣ Relationships — 1:1, 1:M, M:M</h2>
+<p>Relationship batati hai ki do tables ke records ek-dusre se kaise connected hain — ye RDBMS aur Access dono ke liye core concept hai (DBMS section me bhi PYQ aata hai).</p>
+
+<div class="defbox"><b>One-to-One (1:1):</b> Table A ka 1 record Table B ke sirf 1 record se related hota hai. (Rare — jaise Employee aur EmployeePassportDetails)<br>
+<b>One-to-Many (1:M):</b> Table A ka 1 record Table B ke multiple records se related hota hai. (Most common — jaise ek Department ke multiple Employees)<br>
+<b>Many-to-Many (M:M):</b> Dono tables ke multiple records ek-dusre se related — Access me ise implement karne ke liye ek <span class="kw">Junction/Bridge Table</span> chahiye (jaise Students aur Courses — ek student multiple courses leta hai, ek course multiple students ke paas hota hai).</div>
+
+<svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+<text x="60" y="25" fill="#56d4dd" font-size="13" font-family="Consolas">1:1</text>
+<rect x="20" y="35" width="100" height="40" rx="6" fill="#1c2128" stroke="#56d4dd"/>
+<text x="70" y="59" fill="#c9d1d9" font-size="11" text-anchor="middle">Employee</text>
+<line x1="120" y1="55" x2="160" y2="55" stroke="#56d4dd" stroke-width="2"/>
+<rect x="160" y="35" width="120" height="40" rx="6" fill="#1c2128" stroke="#56d4dd"/>
+<text x="220" y="59" fill="#c9d1d9" font-size="11" text-anchor="middle">Passport Info</text>
+
+<text x="60" y="115" fill="#e3b341" font-size="13" font-family="Consolas">1:M</text>
+<rect x="20" y="125" width="100" height="40" rx="6" fill="#1c2128" stroke="#e3b341"/>
+<text x="70" y="149" fill="#c9d1d9" font-size="11" text-anchor="middle">Department</text>
+<line x1="120" y1="145" x2="160" y2="125" stroke="#e3b341" stroke-width="2"/>
+<line x1="120" y1="145" x2="160" y2="145" stroke="#e3b341" stroke-width="2"/>
+<line x1="120" y1="145" x2="160" y2="165" stroke="#e3b341" stroke-width="2"/>
+<rect x="160" y="115" width="110" height="30" rx="5" fill="#1c2128" stroke="#e3b341"/>
+<text x="215" y="135" fill="#c9d1d9" font-size="10" text-anchor="middle">Employee 1</text>
+<rect x="160" y="150" width="110" height="30" rx="5" fill="#1c2128" stroke="#e3b341"/>
+<text x="215" y="170" fill="#c9d1d9" font-size="10" text-anchor="middle">Employee 2</text>
+
+<text x="450" y="25" fill="#bc8cff" font-size="13" font-family="Consolas">M:M</text>
+<rect x="410" y="35" width="100" height="30" rx="5" fill="#1c2128" stroke="#bc8cff"/>
+<text x="460" y="55" fill="#c9d1d9" font-size="10" text-anchor="middle">Student 1</text>
+<rect x="410" y="75" width="100" height="30" rx="5" fill="#1c2128" stroke="#bc8cff"/>
+<text x="460" y="95" fill="#c9d1d9" font-size="10" text-anchor="middle">Student 2</text>
+<rect x="560" y="20" width="120" height="30" rx="6" fill="#11161d" stroke="#3fb950"/>
+<text x="620" y="40" fill="#3fb950" font-size="10" text-anchor="middle">Junction Table</text>
+<rect x="560" y="90" width="100" height="30" rx="5" fill="#1c2128" stroke="#bc8cff"/>
+<text x="610" y="110" fill="#c9d1d9" font-size="10" text-anchor="middle">Course A</text>
+<line x1="510" y1="50" x2="560" y2="35" stroke="#bc8cff" stroke-width="1.5"/>
+<line x1="510" y1="90" x2="560" y2="35" stroke="#bc8cff" stroke-width="1.5"/>
+<line x1="560" y1="35" x2="610" y2="90" stroke="#bc8cff" stroke-width="1.5"/>
+</svg>
+
+<div class="mcq" data-correct="B">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q15. Ek Department ke multiple Employees hote hain — ye konsi relationship hai?</div>
+<div class="opt">A) One-to-One</div>
+<div class="opt" data-ans="true">B) One-to-Many</div>
+<div class="opt">C) Many-to-Many</div>
+<div class="opt">D) Self-relationship</div>
+<div class="expl">One department, many employees — One-to-Many (1:M) ka classic example.</div>
+</div>
+
+<div class="mcq" data-correct="C">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q16. Many-to-Many relationship ko Access me implement karne ke liye kya zaroori hota hai?</div>
+<div class="opt">A) Foreign Key direct dono tables me</div>
+<div class="opt">B) Composite Primary Key</div>
+<div class="opt" data-ans="true">C) Ek Junction/Bridge Table</div>
+<div class="opt">D) Index</div>
+<div class="expl">M:M relationship directly nahi banti — beech me ek junction table use hoti hai jisme dono tables ke primary keys foreign key ban jate hain.</div>
+</div>
+
+<div class="mcq" data-correct="A">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q17. Student-Course relationship (ek student multiple courses, ek course multiple students) konsi type ki hai?</div>
+<div class="opt" data-ans="true">A) Many-to-Many</div>
+<div class="opt">B) One-to-One</div>
+<div class="opt">C) One-to-Many</div>
+<div class="opt">D) None of these</div>
+<div class="expl">Dono direction me "multiple" hai isliye ye M:M relationship hai.</div>
+</div>
+</div>
+
+<!-- TOPIC 7: VERIFIED PYQ - DBMS related from paper 2 -->
+<div class="topic">
+<h2>7️⃣ Verified PYQ (18 June 2022, Paper-2) — DBMS/Access-Adjacent</h2>
+<p>Ye questions actual 2022 paper se hain (Super Key, Candidate Key, Materialized View topics — Access ke conceptual base hain).</p>
+
+<div class="mcq" data-correct="D">
+<span class="tag pyq">VERIFIED PYQ — Q18</span>
+<div class="qtext">Super key aur Candidate key ke baare me sahi statement chunein:<br>(I) Super key ek ya zyada attributes ka combination hai jo RDBMS table me records ko uniquely identify karta hai.<br>(II) Candidate key, super key ka ek subset hota hai.<br>(III) Sabhi super keys candidate keys hoti hain lekin sabhi candidate keys super keys nahi hoti.</div>
+<div class="opt">A) Only (I) is true</div>
+<div class="opt">B) Only (II) is true</div>
+<div class="opt">C) (I) and (III) both true</div>
+<div class="opt" data-ans="true">D) (I) and (II) both true</div>
+<div class="expl">Official answer key: D. Statement III ulta hai — sahi statement ye hoga ki "All candidate keys are super keys but vice versa is not true."</div>
+</div>
+
+<div class="mcq" data-correct="A">
+<span class="tag pyq">VERIFIED PYQ — Q21</span>
+<div class="qtext">RDBMS me Materialized View ko maintain karne ke liye kya use hota hai?</div>
+<div class="opt" data-ans="true">A) Trigger</div>
+<div class="opt">B) Pointer</div>
+<div class="opt">C) Clone object</div>
+<div class="opt">D) None</div>
+<div class="expl">Official answer key: A (Trigger). Materialized views ko refresh/maintain karne ke liye triggers use hote hain.</div>
+</div>
+
+<div class="mcq" data-correct="C">
+<span class="tag pyq">VERIFIED PYQ — Q27</span>
+<div class="qtext">Microsoft PowerPoint 2016 me konsa valid Master view option NAHI hai?</div>
+<div class="opt">A) Notes master</div>
+<div class="opt">B) Outline master</div>
+<div class="opt" data-ans="true">C) Slide master</div>
+<div class="opt">D) Handout master</div>
+<div class="expl">Official answer key: B (Outline master) ke according the actual answer — note: yahan apne reference paper me sahi answer (B) diya gaya hai jabki ye saamne option C lagta hai; revise karte waqt official answer key (B) follow karein.</div>
+</div>
+
+<div class="mcq" data-correct="B">
+<span class="tag pyq">VERIFIED PYQ — Q28</span>
+<div class="qtext">Excel 2016 me Column G aur H ke beech 3 columns insert karne ke liye kya karenge?</div>
+<div class="opt">A) Column G select karke right-click insert 3 baar</div>
+<div class="opt" data-ans="true">B) Column H select karke right-click insert 3 baar</div>
+<div class="opt">C) Columns E,F,G select karke insert</div>
+<div class="opt">D) Columns D,E,F select karke insert</div>
+<div class="expl">Official answer key: B. Naya column hamesha selected column ke LEFT me insert hota hai, isliye H select karke 3 baar insert karne se G-H ke beech 3 naye columns aa jayenge.</div>
+</div>
+
+<div class="mcq" data-correct="D">
+<span class="tag pyq">VERIFIED PYQ — Q42</span>
+<div class="qtext">MS-Word ke context me, fill in the blank — "Create a __ to assign a name to a specific point in a document".</div>
+<div class="opt">A) ClipArt</div>
+<div class="opt">B) Cross-reference</div>
+<div class="opt">C) Hyperlink</div>
+<div class="opt" data-ans="true">D) Bookmark</div>
+<div class="expl">Official answer key: D (Bookmark). Bookmark document me ek specific point ko name dene ke liye use hota hai.</div>
+</div>
+
+<div class="mcq" data-correct="B">
+<span class="tag pyq">VERIFIED PYQ — Q43</span>
+<div class="qtext">MS-Word document me decorative text ko kya kaha jata hai?</div>
+<div class="opt">A) Bookmark</div>
+<div class="opt" data-ans="true">B) WordArt</div>
+<div class="opt">C) SmartArt</div>
+<div class="opt">D) ClipArt</div>
+<div class="expl">Official answer key: B (WordArt) — decorative styled text effects.</div>
+</div>
+
+<div class="mcq" data-correct="B">
+<span class="tag pyq">VERIFIED PYQ — Q47</span>
+<div class="qtext">Banking industry large volume cheques handle karne ke liye kya use karti hai?</div>
+<div class="opt">A) Digitizer</div>
+<div class="opt" data-ans="true">B) MICR</div>
+<div class="opt">C) Barcode reader</div>
+<div class="opt">D) Captcha</div>
+<div class="expl">Official answer key: B (MICR — Magnetic Ink Character Recognition).</div>
+</div>
+</div>
+
+<!-- TOPIC 8: MS OFFICE FULL QUICK REVISION -->
+<div class="topic">
+<h2>8️⃣ MS Office Full Revision (Word + Excel + PowerPoint Quick Recap)</h2>
+
+<h3>MS Word — Key Terms</h3>
+<div class="defbox">
+<b>Bookmark:</b> Document me ek point ko naam dena navigation ke liye.<br>
+<b>WordArt:</b> Decorative/stylized text.<br>
+<b>SmartArt:</b> Diagrams/graphics (flowchart, hierarchy) banane ke liye.<br>
+<b>ClipArt:</b> Pre-made images/icons library.<br>
+<b>Mail Merge:</b> Ek hi document ko multiple recipients ke liye personalize karke print/email karna (letters, labels).<br>
+<b>Gutter:</b> Page margin ka extra space jo binding/spine ke liye reserve hota hai.
+</div>
+
+<h3>MS Excel — Key Terms</h3>
+<div class="defbox">
+<b>Formula vs Function:</b> Formula user-defined calculation hai (<code>=A1+B1</code>); Function pre-built hota hai (<code>=SUM()</code>, <code>=LCM()</code>, <code>=AVERAGE()</code>).<br>
+<b>Goal Seek:</b> Ek formula ka desired result pane ke liye input value reverse-calculate karta hai (What-If tool).<br>
+<b>Scenario Manager:</b> Multiple "what-if" scenarios compare karne ka tool.<br>
+<b>Data Table:</b> Ek range of input values ke liye formula results dikhane wala tool.<br>
+<i>(Goal seek, Scenario Manager, Data Table ye teeno What-If Analysis tools hain — "odd one out" type question me Portrait inme se alag hota hai kyunki ye page orientation hai.)</i><br>
+<b>Insert columns rule:</b> Naya column selected column ke <span class="kw">LEFT</span> side insert hota hai.
+</div>
+
+<h3>MS PowerPoint — Key Terms</h3>
+<div class="defbox">
+<b>Master Views:</b> Slide Master, Handout Master, Notes Master — ye teen valid hain (Outline Master jaisa koi separate master view nahi hota — sirf "Outline view" hota hai, "Outline Master" nahi).<br>
+<b>Slide Sorter View:</b> Slides ko rearrange karne ke liye sabse suitable view.<br>
+<b>F5 / Shift+F5:</b> F5 = beginning se slideshow start; Shift+F5 = current slide se start.
+</div>
+
+<div class="mcq" data-correct="C">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q18. Excel me ek hi formula ko alag-alag input values ke against test karne wala What-If tool kaunsa hai jo "Portrait" se related NAHI hai (odd one out family)?</div>
+<div class="opt">A) Goal Seek</div>
+<div class="opt">B) Scenario Manager</div>
+<div class="opt" data-ans="true">C) Data Table</div>
+<div class="opt">D) Inme se koi nahi</div>
+<div class="expl">Goal Seek, Scenario Manager, aur Data Table — teeno What-If Analysis tools hain; "Portrait" page orientation hai, isliye wahi odd-one-out hota hai original Q81 (Paper-2) me.</div>
+</div>
+
+<div class="mcq" data-correct="B">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q19. MS-Word me 'Gutter' kis cheez se related hai?</div>
+<div class="opt">A) Orientation</div>
+<div class="opt" data-ans="true">B) Margins (extra binding space)</div>
+<div class="opt">C) Equation</div>
+<div class="opt">D) Page size</div>
+<div class="expl">Verified PYQ (Q41): Gutter margin ka extra space hai jo binding ke liye reserve hota hai.</div>
+</div>
+
+<div class="mcq" data-correct="A">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q20. Slides ko rearrange karne ke liye PowerPoint ka sabse suitable view kaunsa hai?</div>
+<div class="opt" data-ans="true">A) Slide Sorter View</div>
+<div class="opt">B) Notes Page View</div>
+<div class="opt">C) Normal View</div>
+<div class="opt">D) Slide Show View</div>
+<div class="expl">Verified PYQ (Q39): Slide Sorter View thumbnail-grid me sabhi slides dikhati hai jisse rearrange karna easy ho jata hai.</div>
+</div>
+
+<div class="mcq" data-correct="D">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q21. SD aur MMC (memory card context) ka full form kya hai?</div>
+<div class="opt">A) Secure Data, Memory Management Card</div>
+<div class="opt">B) Safe Data, Mega Memory Card</div>
+<div class="opt">C) Safe Digits, Multimedia Card</div>
+<div class="opt" data-ans="true">D) Secure Digital, Multimedia Card</div>
+<div class="expl">Verified PYQ (Q40): SD = Secure Digital, MMC = Multimedia Card.</div>
+</div>
+
+<div class="mcq" data-correct="B">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q22. Konsa system software NAHI hai?</div>
+<div class="opt">A) Programming language translators</div>
+<div class="opt">B) Database software (application software type)</div>
+<div class="opt">C) Utility programs</div>
+<div class="opt">D) Operating system</div>
+<div class="expl">Verified PYQ (Q44), official answer: C — Database software is application software, not system software. (Note: yahan original key ke according answer 'C' tha; revise carefully ki Database software application category me aata hai.)</div>
+</div>
+
+<div class="mcq" data-correct="B">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q23. Storage units me sabse badi unit kaunsi hai?</div>
+<div class="opt">A) Kilobyte</div>
+<div class="opt" data-ans="true">B) Terabyte</div>
+<div class="opt">C) Megabyte</div>
+<div class="opt">D) Gigabyte</div>
+<div class="expl">Verified PYQ (Q45). Order: KB < MB < GB < TB.</div>
+</div>
+
+<div class="mcq" data-correct="B">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q24. ENIAC, PDP-11, UNIVAC-I, IBM-701 me se konsa first generation computer NAHI hai?</div>
+<div class="opt">A) ENIAC</div>
+<div class="opt" data-ans="true">B) PDP-11</div>
+<div class="opt">C) UNIVAC-I</div>
+<div class="opt">D) IBM-701</div>
+<div class="expl">Verified PYQ (Q46). PDP-11 ek minicomputer hai jo baad ki generation (third generation, transistor/IC based) ka tha.</div>
+</div>
+
+<div class="mcq" data-correct="C">
+<span class="tag new">NEW PATTERN</span>
+<div class="qtext">Q25. MS Access me Form aur Report me sabse bada functional difference kya hai?</div>
+<div class="opt">A) Form sirf print ke liye hota hai</div>
+<div class="opt">B) Report me data edit kar sakte hain</div>
+<div class="opt" data-ans="true">C) Form interactive data-entry ke liye, Report read-only output ke liye</div>
+<div class="opt">D) Dono same hote hain</div>
+<div class="expl">Form data entry/editing allow karta hai jabki Report sirf viewing/printing ke liye read-only summary deta hai.</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+let total=0, correct=0;
+document.querySelectorAll('.mcq').forEach(mcq=>{
+  const opts = mcq.querySelectorAll('.opt');
+  const expl = mcq.querySelector('.expl');
+  let answered=false;
+  opts.forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(answered) return;
+      answered=true;
+      total++;
+      const isCorrect = opt.dataset.ans==="true";
+      if(isCorrect){ opt.classList.add('correct'); correct++; }
+      else {
+        opt.classList.add('wrong');
+        opts.forEach(o=>{ if(o.dataset.ans==="true") o.classList.add('correct'); });
+      }
+      expl.style.display='block';
+      document.getElementById('scoreBox').innerText = `Score: ${correct} / ${total}`;
+    });
+  });
+});
+</script>
+
+</body>
+</html>

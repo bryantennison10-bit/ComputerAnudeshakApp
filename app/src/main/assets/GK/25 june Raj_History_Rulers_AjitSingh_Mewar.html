@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj. History — Rulers | Computer Anudeshak 2026</title>
+<style>
+:root{
+  --bg:#0b0e14; --bg2:#11151f; --panel:#141925; --border:#1f2937;
+  --cyan:#22d3ee; --cyan-dim:#0e7490; --gold:#fbbf24; --violet:#a78bfa;
+  --text:#e2e8f0; --text-dim:#94a3b8; --green:#4ade80; --red:#f87171;
+  --mono: 'JetBrains Mono','Fira Code',Consolas,monospace;
+  --sans: 'Inter','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--text); font-family:var(--sans);
+  line-height:1.6; padding-bottom:80px;
+}
+::selection{background:var(--cyan-dim); color:#fff;}
+a{color:var(--cyan);}
+code,.mono{font-family:var(--mono);}
+
+/* HEADER */
+header{
+  background:linear-gradient(135deg,#0d1117 0%,#151b2e 100%);
+  border-bottom:1px solid var(--border);
+  padding:28px 20px 22px;
+  position:relative; overflow:hidden;
+}
+header::before{
+  content:''; position:absolute; top:-50%; right:-10%; width:400px; height:400px;
+  background:radial-gradient(circle,rgba(34,211,238,0.08),transparent 70%);
+}
+.tag{
+  font-family:var(--mono); font-size:11px; color:var(--cyan); letter-spacing:2px;
+  text-transform:uppercase; margin-bottom:6px;
+}
+h1{margin:0 0 6px; font-size:1.7rem; color:#fff; letter-spacing:-0.5px;}
+.subtitle{color:var(--text-dim); font-size:0.92rem; margin-bottom:16px;}
+.badge-row{display:flex; gap:10px; flex-wrap:wrap;}
+.badge{
+  font-family:var(--mono); font-size:12px; padding:5px 12px; border-radius:5px;
+  border:1px solid var(--border); background:rgba(255,255,255,0.03);
+}
+.badge.must{border-color:var(--red); color:var(--red);}
+.badge.target{border-color:var(--cyan); color:var(--cyan);}
+.badge.marks{border-color:var(--gold); color:var(--gold);}
+
+/* WEIGHTAGE PANEL */
+.weightage{
+  margin:18px 20px; padding:18px; background:var(--panel); border:1px solid var(--border);
+  border-radius:10px;
+}
+.weightage h3{margin:0 0 12px; font-size:0.95rem; color:var(--gold); display:flex; align-items:center; gap:8px;}
+.wbar-row{display:flex; align-items:center; gap:10px; margin:8px 0; font-size:0.84rem;}
+.wbar-label{width:190px; flex-shrink:0; color:var(--text-dim);}
+.wbar-track{flex:1; height:18px; background:#0a0d14; border-radius:4px; overflow:hidden; border:1px solid var(--border);}
+.wbar-fill{height:100%; border-radius:4px; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; font-size:11px; font-family:var(--mono); color:#0b0e14; font-weight:600;}
+.wbar-row.active .wbar-label{color:var(--cyan); font-weight:600;}
+
+/* NAV */
+nav{
+  position:sticky; top:0; z-index:50; background:rgba(11,14,20,0.95); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border); padding:10px 20px; display:flex; gap:8px;
+  overflow-x:auto; white-space:nowrap;
+}
+nav a{
+  font-family:var(--mono); font-size:12px; color:var(--text-dim); text-decoration:none;
+  padding:6px 12px; border-radius:6px; border:1px solid transparent;
+}
+nav a:hover{color:var(--cyan); border-color:var(--cyan-dim); background:rgba(34,211,238,0.06);}
+
+main{max-width:880px; margin:0 auto; padding:0 20px;}
+
+/* SECTION */
+section.topic{margin:34px 0;}
+.sec-head{display:flex; align-items:baseline; gap:10px; margin-bottom:4px;}
+.sec-num{font-family:var(--mono); color:var(--violet); font-size:0.85rem;}
+h2{font-size:1.3rem; color:#fff; margin:0;}
+.sec-meta{font-family:var(--mono); font-size:11px; color:var(--text-dim); margin-bottom:18px;}
+
+.card{
+  background:var(--panel); border:1px solid var(--border); border-radius:10px;
+  padding:18px 20px; margin:14px 0;
+}
+.card h4{margin:0 0 10px; color:var(--cyan); font-size:0.95rem; display:flex; gap:8px; align-items:center;}
+.card p{margin:6px 0; font-size:0.93rem;}
+.card ul{margin:8px 0; padding-left:20px; font-size:0.93rem;}
+.card li{margin:4px 0;}
+
+.def-box{
+  background:rgba(167,139,250,0.07); border-left:3px solid var(--violet);
+  padding:12px 16px; border-radius:6px; margin:14px 0; font-size:0.9rem;
+}
+.def-box .lbl{font-family:var(--mono); color:var(--violet); font-size:11px; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:4px;}
+
+.trap-box{
+  background:rgba(248,113,113,0.07); border-left:3px solid var(--red);
+  padding:12px 16px; border-radius:6px; margin:14px 0; font-size:0.9rem;
+}
+.trap-box .lbl{font-family:var(--mono); color:var(--red); font-size:11px; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:4px;}
+
+.gold-box{
+  background:rgba(251,191,36,0.08); border-left:3px solid var(--gold);
+  padding:12px 16px; border-radius:6px; margin:14px 0; font-size:0.9rem;
+}
+.gold-box .lbl{font-family:var(--mono); color:var(--gold); font-size:11px; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:4px;}
+
+.timeline-table{width:100%; border-collapse:collapse; font-size:0.85rem; margin:10px 0;}
+.timeline-table th,.timeline-table td{border:1px solid var(--border); padding:8px 10px; text-align:left;}
+.timeline-table th{background:#1a2030; color:var(--gold); font-family:var(--mono); font-size:0.78rem;}
+.timeline-table tr:nth-child(even){background:rgba(255,255,255,0.02);}
+
+svg{width:100%; max-width:100%; display:block; margin:16px 0;}
+.svg-wrap{background:#0a0d14; border:1px solid var(--border); border-radius:8px; padding:14px; overflow-x:auto;}
+
+/* PYQ tags */
+.pyq{
+  display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:700;
+  background:rgba(74,222,128,0.15); color:var(--green); border:1px solid rgba(74,222,128,0.4);
+  padding:2px 8px; border-radius:4px; margin-left:8px; vertical-align:middle;
+}
+.pattern-tag{
+  display:inline-block; font-family:var(--mono); font-size:10.5px; font-weight:700;
+  background:rgba(34,211,238,0.12); color:var(--cyan); border:1px solid rgba(34,211,238,0.35);
+  padding:2px 8px; border-radius:4px; margin-left:8px; vertical-align:middle;
+}
+
+/* MCQ */
+.quiz-block{margin:24px 0;}
+.quiz-head{
+  font-family:var(--mono); font-size:12px; color:var(--gold); text-transform:uppercase;
+  letter-spacing:1.5px; margin:24px 0 12px; padding-bottom:6px; border-bottom:1px dashed var(--border);
+}
+.q{
+  background:var(--bg2); border:1px solid var(--border); border-radius:10px;
+  padding:16px 18px; margin:14px 0;
+}
+.q-text{font-size:0.93rem; margin-bottom:12px; font-weight:500;}
+.q-type{font-family:var(--mono); font-size:10px; color:var(--text-dim); margin-bottom:8px; display:block;}
+.opts{display:flex; flex-direction:column; gap:8px;}
+.opt{
+  display:flex; align-items:flex-start; gap:10px; padding:9px 12px; border-radius:7px;
+  border:1px solid var(--border); cursor:pointer; font-size:0.88rem; background:rgba(255,255,255,0.015);
+  transition:border-color .15s, background .15s;
+}
+.opt:hover{border-color:var(--cyan-dim); background:rgba(34,211,238,0.05);}
+.opt.correct{border-color:var(--green); background:rgba(74,222,128,0.1); color:var(--green);}
+.opt.wrong{border-color:var(--red); background:rgba(248,113,113,0.1); color:var(--red);}
+.opt-letter{font-family:var(--mono); font-weight:700; color:var(--cyan); flex-shrink:0;}
+.explain{
+  display:none; margin-top:10px; padding:10px 12px; background:rgba(34,211,238,0.06);
+  border-left:3px solid var(--cyan); border-radius:6px; font-size:0.85rem; color:var(--text-dim);
+}
+.explain.show{display:block;}
+
+/* SCORE BADGE */
+#score-badge{
+  position:fixed; bottom:18px; right:18px; background:var(--panel); border:1px solid var(--cyan);
+  border-radius:50px; padding:10px 18px; font-family:var(--mono); font-size:13px; z-index:100;
+  box-shadow:0 4px 20px rgba(0,0,0,0.4); display:flex; align-items:center; gap:8px;
+}
+#score-badge .dot{width:8px; height:8px; border-radius:50%; background:var(--green);}
+
+/* DOWNLOAD BTN */
+#download-btn{
+  position:fixed; bottom:18px; left:18px; background:var(--cyan); color:#06121a; border:none;
+  border-radius:50px; padding:11px 20px; font-family:var(--mono); font-size:13px; font-weight:700;
+  cursor:pointer; z-index:100; box-shadow:0 4px 20px rgba(34,211,238,0.3); display:flex; align-items:center; gap:8px;
+}
+#download-btn:hover{background:#5eead4;}
+
+footer{text-align:center; padding:30px 20px; color:var(--text-dim); font-size:0.8rem; font-family:var(--mono);}
+
+@media (max-width:600px){
+  h1{font-size:1.3rem;}
+  .wbar-label{width:120px; font-size:0.75rem;}
+  #download-btn span.lbl-text{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">Paper 1 &middot; Rajasthan History &amp; GK</div>
+  <h1>राजस्थान इतिहास — शासक (Rulers)</h1>
+  <div class="subtitle">Maharaja Ajit Singh · Sisodia–Rathore Alliance · Important Rulers of Mewar</div>
+  <div class="badge-row">
+    <span class="badge must">🔴 MUST DO</span>
+    <span class="badge target">🎯 Target: 15 MCQs</span>
+    <span class="badge marks">📊 ~3 marks (PYQ trend)</span>
+  </div>
+</header>
+
+<div class="weightage">
+  <h3>📈 Topic ka weightage — Rajasthan History/GK section me</h3>
+  <div class="wbar-row active">
+    <div class="wbar-label">Rulers (Ajit Singh/Mewar)</div>
+    <div class="wbar-track"><div class="wbar-fill" style="width:78%; background:var(--cyan);">~3 marks</div></div>
+  </div>
+  <div class="wbar-row">
+    <div class="wbar-label">Battles (Tarain/Khanwa/Haldighati)</div>
+    <div class="wbar-track"><div class="wbar-fill" style="width:100%; background:var(--gold);">~4 marks</div></div>
+  </div>
+  <div class="wbar-row">
+    <div class="wbar-label">Folk Art / Culture</div>
+    <div class="wbar-track"><div class="wbar-fill" style="width:65%; background:var(--violet);">~2-3 marks</div></div>
+  </div>
+  <div class="wbar-row">
+    <div class="wbar-label">Historical Places (Aashram Pattan etc.)</div>
+    <div class="wbar-track"><div class="wbar-fill" style="width:50%; background:#64748b;">~2 marks</div></div>
+  </div>
+  <p style="font-size:0.8rem; color:var(--text-dim); margin-top:10px;">
+    📌 2022 PYQ Paper-1 me is exact topic se <b style="color:var(--green)">2 direct questions</b> aaye the — Q33 (Sisodia-Rathore Alliance ruler) aur Q48 (Forgotten Hero of Marwar). Dono is deck me ✅ verified tag ke saath maujood hain.
+  </p>
+</div>
+
+<nav>
+  <a href="#rulers">① Mewar Rulers</a>
+  <a href="#alliance">② Sisodia–Rathore Alliance</a>
+  <a href="#ajitsingh">③ Maharaja Ajit Singh</a>
+  <a href="#final">★ Final Mixed Set</a>
+</nav>
+
+<main>
+
+<!-- ================= SECTION 1: MEWAR RULERS ================= -->
+<section class="topic" id="rulers">
+  <div class="sec-head"><span class="sec-num">①</span><h2>Important Rulers of Mewar (Sisodia/Guhilot Dynasty)</h2></div>
+  <div class="sec-meta">Dynasty: Guhilot → Sisodia branch (from Rana Hammir) &middot; Capital: Chittorgarh → Udaipur (1559)</div>
+
+  <div class="def-box">
+    <span class="lbl">Definition</span>
+    Mewar ek Rajput riyasat thi jiski raajdhani pehle <b>Chittorgarh</b> thi, baad me <b>Udai Singh II</b> ne 1559 me <b>Udaipur</b> banayi. Mewar ke shasak <b>"Hindua Suraj"</b> ki padvi se jaane jaate the kyunki unhone kabhi bhi Mughal-suzerainty pura accept nahi ki (Maharana Pratap ke time tak).
+  </div>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="115" x2="720" y2="115" stroke="#334155" stroke-width="2"/>
+      <!-- nodes -->
+      <g font-family="monospace" font-size="11" fill="#e2e8f0">
+        <circle cx="60" cy="115" r="6" fill="#a78bfa"/>
+        <text x="60" y="95" text-anchor="middle" fill="#a78bfa">Bappa Rawal</text>
+        <text x="60" y="140" text-anchor="middle" fill="#94a3b8">~734 AD</text>
+
+        <circle cx="190" cy="115" r="6" fill="#22d3ee"/>
+        <text x="190" y="95" text-anchor="middle" fill="#22d3ee">Hammir Singh</text>
+        <text x="190" y="140" text-anchor="middle" fill="#94a3b8">1326-64</text>
+
+        <circle cx="320" cy="115" r="6" fill="#fbbf24"/>
+        <text x="320" y="95" text-anchor="middle" fill="#fbbf24">Rana Kumbha</text>
+        <text x="320" y="140" text-anchor="middle" fill="#94a3b8">1433-68</text>
+
+        <circle cx="420" cy="115" r="6" fill="#f87171"/>
+        <text x="420" y="95" text-anchor="middle" fill="#f87171">Rana Sanga</text>
+        <text x="420" y="140" text-anchor="middle" fill="#94a3b8">1509-28</text>
+
+        <circle cx="510" cy="115" r="6" fill="#22d3ee"/>
+        <text x="510" y="95" text-anchor="middle" fill="#22d3ee">Udai Singh II</text>
+        <text x="510" y="140" text-anchor="middle" fill="#94a3b8">1537-72</text>
+
+        <circle cx="610" cy="115" r="7" fill="#fbbf24"/>
+        <text x="610" y="95" text-anchor="middle" fill="#fbbf24" font-weight="bold">Maharana Pratap</text>
+        <text x="610" y="140" text-anchor="middle" fill="#94a3b8">1572-97</text>
+
+        <circle cx="700" cy="115" r="6" fill="#a78bfa"/>
+        <text x="700" y="95" text-anchor="middle" fill="#a78bfa">Raj Singh I</text>
+        <text x="700" y="140" text-anchor="middle" fill="#94a3b8">1652-80</text>
+      </g>
+      <text x="380" y="195" text-anchor="middle" fill="#64748b" font-family="monospace" font-size="11">Chittorgarh era ───────────────▶ Udaipur era (1559 se)</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h4>🏛️ Rana Kumbha (1433–1468)</h4>
+    <ul>
+      <li>Mewar ka sabse shaktishali aur sanskriti-premi shasak; <b>32 forts</b> banaye, jin me <b>Kumbhalgarh</b> sabse famous.</li>
+      <li>Malwa ke Sultan Mahmud Khilji ko haraya → <b>Vijay Stambh</b> (Chittorgarh) banaya iski yaad me.</li>
+      <li>Khud sangeet/grantho ke rachnakar the (Sangeet Raj jaisa grantha attributed).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>⚔️ Rana Sanga (Sangram Singh, 1509–1528)</h4>
+    <ul>
+      <li><b>Battle of Khanwa (1527 AD)</b> me Babur se haare — Rajput confederacy ki bahut badi haar.</li>
+      <li>Iske baad Mewar kamzor hua, jiska fayda baad me Mughal expansion ko mila.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>🏰 Udai Singh II (1537–1572)</h4>
+    <ul>
+      <li><b>1559 AD</b> me <b>Udaipur</b> shahar ki sthapna ki — naya capital, kyunki Chittor vulnerable lag raha tha.</li>
+      <li>1568 me Akbar ke saamne Chittor ka kuch hissa surrender hua (Udai Singh khud hills me chale gaye) — yeh teesra Saka of Chittor kehlata hai (Jaimal-Patta ki shaheedi).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>🛡️ Maharana Pratap (1572–1597)</h4>
+    <ul>
+      <li><b>Battle of Haldighati (1576 AD)</b> — Akbar ki fauj (Man Singh ke neetrutva me) se lada, haara par hosla nahi toda.</li>
+      <li>Mughal suzerainty kabhi accept nahi ki — poori zindagi sangharsh kiya, jungle/Bheelo ke saath rahe.</li>
+      <li><b>Chavand</b> ko apni nayi/last capital banaya (<span class="pyq">PYQ confirmed</span> — sahi salaal niche dekho).</li>
+    </ul>
+    <div class="gold-box">
+      <span class="lbl">⭐ Confirmed PYQ fact (2022 paper)</span>
+      Maharana Pratap ne apni nayi raajdhani <b>Chavand</b> me kab sthapit ki? → Answer: <b>1594 AD</b> (na ki 1576 — woh Haldighati ka saal hai, common trap!)
+    </div>
+  </div>
+
+  <div class="trap-box">
+    <span class="lbl">⚠️ Common Confusion / Trap</span>
+    <b>1576 AD</b> = Haldighati ka yudh. <b>1594 AD</b> = Chavand raajdhani sthapna. <b>1597 AD</b> = Maharana Pratap ki mrityu (Chavand me hi). Teeno saal alag-alag hain — exam me mix kar dete hain!
+  </div>
+
+  <table class="timeline-table">
+    <tr><th>Ruler</th><th>Reign</th><th>Key Fact (exam-relevant)</th></tr>
+    <tr><td>Bappa Rawal</td><td>~734 AD</td><td>Mewar/Chittor ke founder maane jaate hain</td></tr>
+    <tr><td>Rana Hammir Singh</td><td>1326–1364</td><td>Khilji ke baad Chittor wapas liya; Sisodia branch ke pravartak</td></tr>
+    <tr><td>Rana Kumbha</td><td>1433–1468</td><td>Kumbhalgarh + Vijay Stambh; 32 forts</td></tr>
+    <tr><td>Rana Sanga</td><td>1509–1528</td><td>Khanwa yudh (1527) — Babur se haare</td></tr>
+    <tr><td>Udai Singh II</td><td>1537–1572</td><td>Udaipur ki sthapna (1559)</td></tr>
+    <tr><td>Maharana Pratap</td><td>1572–1597</td><td>Haldighati (1576); last capital Chavand (1594)</td></tr>
+    <tr><td>Amar Singh I</td><td>1597–1620</td><td>Jahangir se 1615 me sandhi (samjhauta) ki — pehli baar Mughal suzerainty mani</td></tr>
+    <tr><td>Jagat Singh I</td><td>1628–1652</td><td>Chittor fort ke around deewar banayi</td></tr>
+    <tr><td>Raj Singh I</td><td>1652–1680</td><td>Rajsamand Lake, Shrinathji idol, Sisodia-Rathore Alliance</td></tr>
+    <tr><td>Jai Singh</td><td>1680–1698</td><td>Raj Singh ke baad gaddi pe baithe</td></tr>
+    <tr><td>Amar Singh II</td><td>1699–1711</td><td>Bahadur Shah I ki madad ki succession war me</td></tr>
+  </table>
+
+  <div class="quiz-block">
+    <div class="quiz-head">📝 Practice MCQs — Mewar Rulers (5 Qs)</div>
+
+    <div class="q" data-correct="C">
+      <span class="q-type">Standard MCQ</span>
+      <div class="q-text">Q1. Maharana Pratap ne apni nayi raajdhani "Chavand" kab sthapit ki?</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">1576 AD</div>
+        <div class="opt" data-letter="B">1582 AD</div>
+        <div class="opt" data-letter="C">1594 AD</div>
+        <div class="opt" data-letter="D">1585 AD</div>
+      </div>
+      <div class="explain">✅ Answer: 1594 AD — confirmed PYQ (RSSB 2022, Q15). 1576 Haldighati ka saal hai, isse mix mat karo.</div>
+    </div>
+
+    <div class="q" data-correct="B">
+      <span class="q-type">Standard MCQ</span>
+      <div class="q-text">Q2. Rana Kumbha ne Mandu ke kis Sultan ko haraya tha?</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Bahadur Shah</div>
+        <div class="opt" data-letter="B">Mahmud Khilji</div>
+        <div class="opt" data-letter="C">Sher Shah Suri</div>
+        <div class="opt" data-letter="D">Muzaffar Shah</div>
+      </div>
+      <div class="explain">✅ Mahmud Khilji of Malwa — uski yaad me Vijay Stambh banaya gaya.</div>
+    </div>
+
+    <div class="q" data-correct="D">
+      <span class="q-type">Standard MCQ</span>
+      <div class="q-text">Q3. Udaipur shahar ki sthapna kis Mewar shasak ne ki?</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Rana Sanga</div>
+        <div class="opt" data-letter="B">Maharana Pratap</div>
+        <div class="opt" data-letter="C">Rana Kumbha</div>
+        <div class="opt" data-letter="D">Udai Singh II</div>
+      </div>
+      <div class="explain">✅ 1559 AD me Udai Singh II ne Udaipur basaya, kyunki Chittor strategically weak lag raha tha.</div>
+    </div>
+
+    <div class="q" data-correct="A">
+      <span class="q-type">Statement-based</span>
+      <div class="q-text">Q4. Kaunsa statement sahi hai?<br>
+      (1) Battle of Khanwa 1527 AD me hua tha.<br>
+      (2) Rana Sanga ne is yudh me Babur ko haraya.<br>
+      Sahi code chuniye:</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Sirf (1) sahi hai</div>
+        <div class="opt" data-letter="B">Sirf (2) sahi hai</div>
+        <div class="opt" data-letter="C">Dono sahi hain</div>
+        <div class="opt" data-letter="D">Dono galat hain</div>
+      </div>
+      <div class="explain">✅ Statement (2) galat hai — Babur ne Rana Sanga ko haraya tha, ulta nahi.</div>
+    </div>
+
+    <div class="q" data-correct="B">
+      <span class="q-type">Match the Following</span>
+      <div class="q-text">Q5. Sumelit kijiye —<br>
+      Ruler: (A) Rana Kumbha (B) Udai Singh II (C) Maharana Pratap (D) Raj Singh I<br>
+      Fact: (1) Rajsamand Lake (2) Vijay Stambh (3) Udaipur sthapna (4) Haldighati</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">A-1, B-2, C-3, D-4</div>
+        <div class="opt" data-letter="B">A-2, B-3, C-4, D-1</div>
+        <div class="opt" data-letter="C">A-3, B-2, C-1, D-4</div>
+        <div class="opt" data-letter="D">A-4, B-1, C-2, D-3</div>
+      </div>
+      <div class="explain">✅ Kumbha→Vijay Stambh, Udai Singh II→Udaipur, Pratap→Haldighati, Raj Singh I→Rajsamand Lake.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 2: SISODIA-RATHORE ALLIANCE ================= -->
+<section class="topic" id="alliance">
+  <div class="sec-head"><span class="sec-num">②</span><h2>17th Century Sisodia–Rathore Alliance</h2></div>
+  <div class="sec-meta">Mewar (Sisodia: Raj Singh I) + Marwar (Rathore: Durgadas/Ajit Singh) vs Aurangzeb</div>
+
+  <div class="def-box">
+    <span class="lbl">Definition</span>
+    Jab Aurangzeb ne Marwar par seedha control (Khalsa land) thopne ki koshish ki aur infant Ajit Singh ko Musalman banakar paalne ki shart rakhi, tab Mewar ke shasak <b>Maharana Raj Singh I</b> ne Rajput parampara ke ulanghan (violation) ko dekhte hue Rathore family (Durgadas) ka saath diya — yahi <b>"Rathore-Sisodia Alliance"</b> kehlata hai.
+  </div>
+
+  <div class="gold-box">
+    <span class="lbl">⭐ Confirmed PYQ (2022 Paper-1, Q33)</span>
+    "In 17th century's Sisodia-Rathore Alliance, the ruler of Mewar was —" <b>Answer: Maharana Raj Singh - I</b>
+  </div>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 740 280" xmlns="http://www.w3.org/2000/svg">
+      <g font-family="monospace" font-size="11.5">
+        <rect x="20" y="20" width="220" height="50" rx="6" fill="#1a2030" stroke="#f87171"/>
+        <text x="130" y="40" text-anchor="middle" fill="#f87171">1678: Jaswant Singh dies</text>
+        <text x="130" y="56" text-anchor="middle" fill="#94a3b8">no living male heir at that time</text>
+
+        <rect x="280" y="20" width="220" height="50" rx="6" fill="#1a2030" stroke="#f87171"/>
+        <text x="390" y="40" text-anchor="middle" fill="#f87171">Aurangzeb: Marwar = Khalsa</text>
+        <text x="390" y="56" text-anchor="middle" fill="#94a3b8">direct Mughal control imposed</text>
+
+        <rect x="540" y="20" width="180" height="50" rx="6" fill="#1a2030" stroke="#fbbf24"/>
+        <text x="630" y="40" text-anchor="middle" fill="#fbbf24">1679: Ajit Singh born</text>
+        <text x="630" y="56" text-anchor="middle" fill="#94a3b8">posthumous heir</text>
+
+        <line x1="240" y1="45" x2="280" y2="45" stroke="#475569" stroke-width="2" marker-end="url(#a1)"/>
+        <line x1="500" y1="45" x2="540" y2="45" stroke="#475569" stroke-width="2" marker-end="url(#a1)"/>
+
+        <line x1="630" y1="70" x2="630" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#a1)"/>
+        <rect x="500" y="100" width="260" height="50" rx="6" fill="#1a2030" stroke="#22d3ee"/>
+        <text x="630" y="120" text-anchor="middle" fill="#22d3ee">Durgadas smuggles Ajit</text>
+        <text x="630" y="136" text-anchor="middle" fill="#94a3b8">out of Delhi (Bhuli Bhatiyari)</text>
+
+        <line x1="500" y1="125" x2="350" y2="125" stroke="#475569" stroke-width="2" marker-end="url(#a1)"/>
+        <rect x="120" y="100" width="230" height="50" rx="6" fill="#1a2030" stroke="#a78bfa"/>
+        <text x="235" y="120" text-anchor="middle" fill="#a78bfa">Raj Singh I shelters Ajit</text>
+        <text x="235" y="136" text-anchor="middle" fill="#94a3b8">grants Jagir of Kelwa (12 villages)</text>
+
+        <line x1="235" y1="150" x2="235" y2="180" stroke="#475569" stroke-width="2" marker-end="url(#a1)"/>
+        <rect x="60" y="180" width="350" height="50" rx="6" fill="#1a2030" stroke="#4ade80"/>
+        <text x="235" y="200" text-anchor="middle" fill="#4ade80" font-weight="bold">RATHORE–SISODIA ALLIANCE formed</text>
+        <text x="235" y="216" text-anchor="middle" fill="#94a3b8">+ 1679 Jaziya tax cements Hindu unity</text>
+
+        <line x1="410" y1="205" x2="450" y2="205" stroke="#475569" stroke-width="2" marker-end="url(#a1)"/>
+        <rect x="450" y="180" width="270" height="50" rx="6" fill="#1a2030" stroke="#f87171"/>
+        <text x="585" y="200" text-anchor="middle" fill="#f87171">1680: Raj Singh I dies</text>
+        <text x="585" y="216" text-anchor="middle" fill="#94a3b8">Alliance weakens, Mewar makes peace</text>
+
+        <line x1="585" y1="230" x2="585" y2="255" stroke="#475569" stroke-width="2" marker-end="url(#a1)"/>
+        <text x="585" y="270" text-anchor="middle" fill="#64748b" font-size="10.5">Durgadas alone continues struggle for ~30 yrs (1678-1708)</text>
+      </g>
+      <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker></defs>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h4>🔑 Alliance ki key chronology</h4>
+    <ul>
+      <li><b>1678:</b> Jaswant Singh Rathore (Marwar ruler) ka Jamrud me nidhan — koi jeevit putra nahi tha tab.</li>
+      <li>Aurangzeb ne Marwar ko <b>"Khalsa land"</b> bana diya — apne officers (faujdar/qiladar) bhej diye.</li>
+      <li><b>1679:</b> Ajit Singh ka janm hua (posthumous). Aurangzeb ne shart rakhi — Ajit ko Musalman banakar paale.</li>
+      <li>Durgadas Rathore ne shart thukrai, infant Ajit Singh ko Delhi se chhupakar nikala.</li>
+      <li><b>Raj Singh I</b> (Mewar) ne Ajit ko sharan diya, Kelwa ka jagir (12 villages) diya — yeh Rajput dharma/parampara ka palan tha.</li>
+      <li>Isi se <b>Rathore-Sisodia Alliance</b> banta hai, Aurangzeb ke khilaf.</li>
+      <li><b>1679:</b> Aurangzeb Jaziya tax lagata hai — sab Hindu samuday ek ho jaate hain.</li>
+      <li><b>1680:</b> Battle of Udaipur/Aravalli Hills — Durgadas + Raj Singh I ne Mughal princes Azam aur Muazzam ko haraya.</li>
+      <li><b>1680:</b> Raj Singh I ki mrityu → alliance kamzor → naye Rana ko Mughal se samjhauta karna pada (kuch zameen dena, Ajit Singh ki madad band karne ka vaada).</li>
+      <li>Durgadas tanha 30 saal tak (1678-1708) sangharsh jaari rakhte hain.</li>
+    </ul>
+  </div>
+
+  <div class="trap-box">
+    <span class="lbl">⚠️ Trap</span>
+    "Sisodia-Rathore Alliance" ka ruler <b>Raj Singh I</b> tha — uske beta <b>Jai Singh</b> ya baad ke <b>Amar Singh II</b> se confuse mat karo. Yeh alliance specifically 1679-1680 ke around bana tha, Raj Singh I ke jeevit rehte.
+  </div>
+
+  <div class="quiz-block">
+    <div class="quiz-head">📝 Practice MCQs — Sisodia-Rathore Alliance (5 Qs)</div>
+
+    <div class="q" data-correct="A">
+      <span class="q-type">Standard MCQ <span class="pyq">✅ Actual PYQ (2022, Q33)</span></span>
+      <div class="q-text">Q6. In 17th century's "Sisodia-Rathore Alliance", the ruler of Mewar was —</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Maharana Raj Singh - I</div>
+        <div class="opt" data-letter="B">Maharana Amar Singh - II</div>
+        <div class="opt" data-letter="C">Maharana Jagat Singh - I</div>
+        <div class="opt" data-letter="D">Maharana Sangram Singh - II</div>
+      </div>
+      <div class="explain">✅ Confirmed PYQ answer: Maharana Raj Singh - I (RSSB 2022, Q33, Paper-1).</div>
+    </div>
+
+    <div class="q" data-correct="C">
+      <span class="q-type">Standard MCQ</span>
+      <div class="q-text">Q7. Durgadas Rathore ne infant Ajit Singh ko Delhi se nikalte waqt jis jagah se shuruaat ki, woh kya kehlata tha?</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Mandore</div>
+        <div class="opt" data-letter="B">Sirohi</div>
+        <div class="opt" data-letter="C">Bhuli Bhatiyari (Jhandewalan ke paas)</div>
+        <div class="opt" data-letter="D">Kelwa</div>
+      </div>
+      <div class="explain">✅ Bhuli Bhatiyari, Delhi ke Jhandewalan area me — yahin se daring escape hua tha.</div>
+    </div>
+
+    <div class="q" data-correct="B">
+      <span class="q-type">Assertion-Reason</span>
+      <div class="q-text">Q8. <br><b>Assertion (A):</b> Maharana Raj Singh I ne Ajit Singh ko sharan diya.<br>
+      <b>Reason (R):</b> Aurangzeb ne infant Ajit Singh ko Musalman banane ki shart rakhi thi, jo Rajput parampara ke viruddh thi.<br>
+      Correct code chuniye:</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">A galat hai, R sahi hai</div>
+        <div class="opt" data-letter="B">A aur R dono sahi hain, aur R, A ki sahi explanation hai</div>
+        <div class="opt" data-letter="C">A sahi hai, R galat hai</div>
+        <div class="opt" data-letter="D">Dono galat hain</div>
+      </div>
+      <div class="explain">✅ Dono sahi hain — Raj Singh I ne isi violation ko dekhte hue Rathore ka saath diya.</div>
+    </div>
+
+    <div class="q" data-correct="D">
+      <span class="q-type">Multi-Statement</span>
+      <div class="q-text">Q9. Niche diye gaye statements me se kaunsa/se sahi hai/hain?<br>
+      (1) Alliance ke turant baad Raj Singh I ne Marwar par hamla kiya.<br>
+      (2) 1679 me Aurangzeb ne Jaziya tax lagaya, jisne Hindu unity badhayi.<br>
+      (3) Raj Singh I ki mrityu 1680 me hui, jiske baad alliance kamzor pad gaya.</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Sirf (1)</div>
+        <div class="opt" data-letter="B">Sirf (1) aur (2)</div>
+        <div class="opt" data-letter="C">Sirf (1) aur (3)</div>
+        <div class="opt" data-letter="D">Sirf (2) aur (3)</div>
+      </div>
+      <div class="explain">✅ (1) galat hai — Raj Singh ne Marwar par hamla nahi kiya, balki Ajit Singh ki madad ki. (2) aur (3) dono sahi hain.</div>
+    </div>
+
+    <div class="q" data-correct="C">
+      <span class="q-type">Standard MCQ</span>
+      <div class="q-text">Q10. Rathore-Sisodia Alliance ke against Aurangzeb ne apne kis beton ko bheja, jo baad me khud apne pita ke khilaf ho gaya?</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Azam</div>
+        <div class="opt" data-letter="B">Muazzam (Bahadur Shah I)</div>
+        <div class="opt" data-letter="C">Akbar (Mughal prince)</div>
+        <div class="opt" data-letter="D">Murad Baksh</div>
+      </div>
+      <div class="explain">✅ Prince Akbar ko alliance todne bheja gaya tha, par woh Durgadas ke saath mil kar Aurangzeb ke khilaf revolt kar gaya.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 3: MAHARAJA AJIT SINGH ================= -->
+<section class="topic" id="ajitsingh">
+  <div class="sec-head"><span class="sec-num">③</span><h2>Maharaja Ajit Singh — "The Forgotten Hero of Marwar"</h2></div>
+  <div class="sec-meta">Marwar (Rathore) &middot; b. 19 Feb 1679 — d. 24 June 1724</div>
+
+  <div class="def-box">
+    <span class="lbl">Definition</span>
+    <b>Ajit Singh Rathore</b>, Jaswant Singh ke posthumous putra, Marwar ke woh shasak the jinhone sabse pehle Mughal control ko poori tarah thukraya. (⚠️ Note: "The Forgotten Hero of Marwar" title inhe nahi, balki <b>Rao Chandrasen</b> ko di jaati hai — neeche gold-box dekhein.)
+  </div>
+
+  <div class="gold-box">
+    <span class="lbl">⭐ Confirmed PYQ (2022 Paper-1, Q48)</span>
+    "Who is called the 'forgotten Hero of Marwar'?" → <b>Answer: Rao Chandrasen</b> — Akbar-kaleen Rajasthan ka pehla swatantra shasak, jise itihaas mein samuchit mahatva na milne ke karan yeh upaadhi di jaati hai. (Inhe "Marwar ka Pratap" bhi kaha jaata hai kyunki ye Maharana Pratap ke path-pradarshak maane jaate hain.)
+  </div>
+
+  <div class="svg-wrap">
+    <svg viewBox="0 0 980 220" xmlns="http://www.w3.org/2000/svg">
+      <line x1="40" y1="110" x2="940" y2="110" stroke="#334155" stroke-width="2"/>
+      <g font-family="monospace" font-size="10.5" fill="#e2e8f0">
+        <circle cx="60" cy="110" r="6" fill="#fbbf24"/>
+        <text x="60" y="88" text-anchor="middle" fill="#fbbf24">1679: Born</text>
+        <text x="60" y="134" text-anchor="middle" fill="#94a3b8">posthumous heir</text>
+
+        <circle cx="230" cy="110" r="6" fill="#22d3ee"/>
+        <text x="230" y="88" text-anchor="middle" fill="#22d3ee">Smuggled from Delhi</text>
+        <text x="230" y="134" text-anchor="middle" fill="#94a3b8">by Durgadas</text>
+
+        <circle cx="400" cy="110" r="6" fill="#a78bfa"/>
+        <text x="400" y="65" text-anchor="middle" fill="#a78bfa">Hidden in Aravalli</text>
+        <text x="400" y="88" text-anchor="middle" fill="#94a3b8">near Abu/Sirohi</text>
+
+        <circle cx="570" cy="110" r="6" fill="#f87171"/>
+        <text x="570" y="134" text-anchor="middle" fill="#f87171">~20-30 yrs struggle</text>
+        <text x="570" y="156" text-anchor="middle" fill="#94a3b8">Durgadas leads resistance</text>
+
+        <circle cx="760" cy="110" r="7" fill="#4ade80"/>
+        <text x="760" y="65" text-anchor="middle" fill="#4ade80" font-weight="bold">1707: Jodhpur captured</text>
+        <text x="760" y="88" text-anchor="middle" fill="#94a3b8">12 March, after Aurangzeb's death</text>
+
+        <circle cx="920" cy="110" r="6" fill="#fbbf24"/>
+        <text x="920" y="134" text-anchor="middle" fill="#fbbf24">1709: Maharaja</text>
+        <text x="920" y="156" text-anchor="middle" fill="#94a3b8">Mughal recognition</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h4>📜 Life ki key events</h4>
+    <ul>
+      <li><b>19 Feb 1679:</b> Ajit Singh ka janm — Jaswant Singh Rathore ke posthumous putra (pita Jamrud, Afghanistan me mar gaye the).</li>
+      <li>Aurangzeb ne Ajit ko Musalman banakar apne harem me paalne ki koshish ki — shart manzoor nahi hui.</li>
+      <li><b>Durgadas Rathore</b> ne infant Ajit Singh ko chhupakar Delhi se nikala (Bhuli Bhatiyari se), Mughal sena se ladai karte hue.</li>
+      <li>Ajit Singh ko <b>Aravalli hills</b> (Abu/Sirohi ke paas) me chupakar rakha gaya — anonymity me bade hue.</li>
+      <li>~20 saal tak Marwar par seedha Mughal governor ka raj raha; Durgadas + Akheraj Singh Rajpurohit (Rajguru) ne sangharsh jaari rakha.</li>
+      <li><b>1707:</b> Aurangzeb ki mrityu → Durgadas/loyalists ne Jodhpur par kabza kiya (<b>12 March 1707</b>), Mughal officers ko nikala.</li>
+      <li>Ajit Singh ne Sawai Jai Singh II (Amber) ke saath alliance banaya, <b>Sambhar</b> (namak ka mahatvapurn sthal) jeeta.</li>
+      <li><b>1708:</b> Debari Agreement. <b>1709:</b> Farrukhsiyar ke daur me <b>"Maharaja"</b> ki padvi aur Marwar par maan-mil gayi.</li>
+      <li>Do baar Mughal <b>Subahdar of Gujarat</b> bane (1715–1717, 1719–1721).</li>
+      <li><b>1715:</b> Apni beti Indra Kunwari ki shaadi Mughal Badshah Farrukhsiyar se ki.</li>
+      <li><b>24 June 1724:</b> Mrityu. Cenotaph <b>Mandore Gardens, Jodhpur</b> me hai.</li>
+    </ul>
+  </div>
+
+  <div class="trap-box">
+    <span class="lbl">⚠️ Trap — Marwar ke andar mat ulajho</span>
+    <b>Rao Chandrasen</b> Marwar ka woh shasak tha jisne <b>sabse pehle</b> Mughal suzerainty accept nahi ki (Akbar ke daur me) — <b>"Forgotten Hero of Marwar" title inhi ka hai</b>. <b>Ajit Singh</b> alag period (Aurangzeb ke baad) ka shasak tha, jinhone Mughal control poori tarah thukraya tha, lekin exam me "Forgotten Hero" wali padvi sirf Chandrasen ke saath match karo — Ajit Singh ke saath nahi. PYQ me dono alag context me puche jaate hain — naam confuse mat karo!
+  </div>
+
+  <div class="quiz-block">
+    <div class="quiz-head">📝 Practice MCQs — Maharaja Ajit Singh (5 Qs)</div>
+
+    <div class="q" data-correct="C">
+      <span class="q-type">Standard MCQ <span class="pyq">✅ Actual PYQ (2022, Q48)</span></span>
+      <div class="q-text">Q11. "Marwar ka bhula-bisra nayak" (Forgotten Hero of Marwar) kise kaha jaata hai?</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Rao Gangdev</div>
+        <div class="opt" data-letter="B">Maharaja Ajit Singh</div>
+        <div class="opt" data-letter="C">Rao Chandrasen</div>
+        <div class="opt" data-letter="D">Sur Singh</div>
+      </div>
+      <div class="explain">✅ Confirmed PYQ answer: Rao Chandrasen (RSSB 2022, Q48, Paper-1) — Akbar-kaleen Rajasthan ka pehla swatantra prakriti ka shasak, itihaas mein samuchit mahatva na milne ke karan ye upaadhi milti hai.</div>
+    </div>
+
+    <div class="q" data-correct="C">
+      <span class="q-type">Standard MCQ</span>
+      <div class="q-text">Q12. Infant Ajit Singh ko Delhi se kaun smuggle karke laaya tha?</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Akheraj Singh Rajpurohit</div>
+        <div class="opt" data-letter="B">Jai Singh II</div>
+        <div class="opt" data-letter="C">Durgadas Rathore</div>
+        <div class="opt" data-letter="D">Raj Singh I</div>
+      </div>
+      <div class="explain">✅ Durgadas Rathore — Jaswant Singh ke senior officer, jinhone Ajit Singh ko bachaya aur 20-30 saal sangharsh kiya.</div>
+    </div>
+
+    <div class="q" data-correct="A">
+      <span class="q-type">Standard MCQ</span>
+      <div class="q-text">Q13. Ajit Singh ne Jodhpur par kab kabza kiya (Aurangzeb ki mrityu ke baad)?</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">12 March 1707</div>
+        <div class="opt" data-letter="B">12 March 1709</div>
+        <div class="opt" data-letter="C">1680</div>
+        <div class="opt" data-letter="D">1715</div>
+      </div>
+      <div class="explain">✅ 12 March 1707 — Aurangzeb ki mrityu (3 March 1707) ke turant baad Jodhpur capture hua.</div>
+    </div>
+
+    <div class="q" data-correct="A">
+      <span class="q-type">Pair NOT Correctly Matched</span>
+      <div class="q-text">Q14. Niche diye gaye pairs me se kaunsa sahi <u>nahi</u> sumelit hai?</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Ajit Singh — Forgotten Hero of Marwar</div>
+        <div class="opt" data-letter="B">Durgadas Rathore — Saviour of Marwar dynasty</div>
+        <div class="opt" data-letter="C">Raj Singh I — Sisodia-Rathore Alliance</div>
+        <div class="opt" data-letter="D">Rao Chandrasen — Sabse pehla shasak jisne Mughal suzerainty kabhi accept nahi ki</div>
+      </div>
+      <div class="explain">✅ (A) galat hai — "Forgotten Hero of Marwar" title Ajit Singh ka nahi, balki "Rao Chandrasen" ka hai. Ajit Singh ne 1709 me Maharaja ki padvi Mughal recognition se hi li thi.</div>
+    </div>
+
+    <div class="q" data-correct="C">
+      <span class="q-type">Standard MCQ</span>
+      <div class="q-text">Q15. Ajit Singh do baar kis Mughal prant ke Subahdar bane the?</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Punjab</div>
+        <div class="opt" data-letter="B">Malwa</div>
+        <div class="opt" data-letter="C">Gujarat</div>
+        <div class="opt" data-letter="D">Ajmer</div>
+      </div>
+      <div class="explain">✅ Gujarat ke Subahdar — do bar (1715–1717 aur 1719–1721).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL MIXED SET ================= -->
+<section class="topic" id="final">
+  <div class="sec-head"><span class="sec-num">★</span><h2>Final Mixed Practice — All 3 Topics Combined</h2></div>
+  <div class="sec-meta">Revision ke liye — combined recall, exam-format variety</div>
+
+  <div class="quiz-block">
+    <div class="quiz-head">📝 Mixed Recall Set (5 bonus Qs)</div>
+
+    <div class="q" data-correct="A">
+      <span class="q-type">Chronological Order</span>
+      <div class="q-text">Q16. Sahi kaalkram chuniye —<br>(1) Ajit Singh ka janm<br>(2) Battle of Khanwa<br>(3) Battle of Haldighati<br>(4) Jodhpur par Rathore kabza</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">2, 3, 1, 4</div>
+        <div class="opt" data-letter="B">1, 2, 3, 4</div>
+        <div class="opt" data-letter="C">3, 2, 1, 4</div>
+        <div class="opt" data-letter="D">2, 1, 3, 4</div>
+      </div>
+      <div class="explain">✅ Khanwa (1527) → Haldighati (1576) → Ajit Singh janm (1679) → Jodhpur kabza (1707).</div>
+    </div>
+
+    <div class="q" data-correct="B">
+      <span class="q-type">Match the Following</span>
+      <div class="q-text">Q17. Sumelit kijiye —<br>
+      (A) Maharana Raj Singh I (B) Rao Chandrasen (C) Durgadas Rathore (D) Udai Singh II<br>
+      (1) Forgotten Hero of Marwar (2) Sisodia-Rathore Alliance (3) Saviour of Marwar dynasty (4) Udaipur sthapna</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">A-1, B-2, C-3, D-4</div>
+        <div class="opt" data-letter="B">A-2, B-1, C-3, D-4</div>
+        <div class="opt" data-letter="C">A-3, B-4, C-1, D-2</div>
+        <div class="opt" data-letter="D">A-4, B-3, C-2, D-1</div>
+      </div>
+      <div class="explain">✅ Raj Singh I→Alliance, Rao Chandrasen→Forgotten Hero, Durgadas→Saviour, Udai Singh II→Udaipur.</div>
+    </div>
+
+    <div class="q" data-correct="C">
+      <span class="q-type">Assertion-Reason</span>
+      <div class="q-text">Q18.<br><b>A:</b> Sisodia-Rathore Alliance Aurangzeb ke khilaf bana tha.<br>
+      <b>R:</b> Mughal Emperor ne Ajit Singh ko Musalman banane ki koshish ki, jo Rajput dharma ke khilaf maana gaya.</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">A galat, R sahi</div>
+        <div class="opt" data-letter="B">A sahi, R galat</div>
+        <div class="opt" data-letter="C">A aur R dono sahi, R sahi explanation hai</div>
+        <div class="opt" data-letter="D">Dono galat</div>
+      </div>
+      <div class="explain">✅ Dono sahi hain aur R, A ki sahi reason batata hai.</div>
+    </div>
+
+    <div class="q" data-correct="D">
+      <span class="q-type">Multi-Statement</span>
+      <div class="q-text">Q19. Niche diye gaye statements me se kaunsa/se sahi hai/hain?<br>
+      (1) Raj Singh I ne Rajsamand Lake banwaya.<br>
+      (2) Maharana Pratap ki last capital Udaipur thi.<br>
+      (3) Durgadas ne ~30 saal tak Mughal ke khilaf sangharsh kiya.</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Sirf (1)</div>
+        <div class="opt" data-letter="B">(1) aur (2)</div>
+        <div class="opt" data-letter="C">(2) aur (3)</div>
+        <div class="opt" data-letter="D">(1) aur (3)</div>
+      </div>
+      <div class="explain">✅ (2) galat hai — Pratap ki last capital Chavand thi, Udaipur nahi. (1) aur (3) sahi hain.</div>
+    </div>
+
+    <div class="q" data-correct="A">
+      <span class="q-type">Pair NOT Correctly Matched</span>
+      <div class="q-text">Q20. Kaunsa pair sahi <u>nahi</u> hai?</div>
+      <div class="opts">
+        <div class="opt" data-letter="A">Rana Sanga — Battle of Haldighati</div>
+        <div class="opt" data-letter="B">Maharana Pratap — Battle of Haldighati</div>
+        <div class="opt" data-letter="C">Rana Kumbha — Vijay Stambh</div>
+        <div class="opt" data-letter="D">Raj Singh I — Shrinathji idol (Nathdwara)</div>
+      </div>
+      <div class="explain">✅ Rana Sanga ka yudh Khanwa (1527) tha, Haldighati Maharana Pratap ke time ka hai.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Computer Anudeshak 2026 &middot; Raj. History — Rulers Deck &middot; Built for focused revision
+</footer>
+
+<div id="score-badge"><span class="dot"></span><span id="score-text">Score: 0 / 20</span></div>
+<button id="download-btn" onclick="downloadPage()">⬇ <span class="lbl-text">Download</span></button>
+
+<script>
+let score = 0;
+let answered = 0;
+const total = document.querySelectorAll('.q').length;
+document.getElementById('score-text').textContent = `Score: 0 / ${total}`;
+
+document.querySelectorAll('.q').forEach(q=>{
+  const correctLetter = q.dataset.correct;
+  const opts = q.querySelectorAll('.opt');
+  let locked = false;
+  opts.forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      if(locked) return;
+      locked = true;
+      answered++;
+      opts.forEach(o=>{
+        if(o.dataset.letter === correctLetter) o.classList.add('correct');
+        else if(o === opt) o.classList.add('wrong');
+      });
+      if(opt.dataset.letter === correctLetter) score++;
+      document.getElementById('score-text').textContent = `Score: ${score} / ${total}`;
+      const exp = q.querySelector('.explain');
+      if(exp) exp.classList.add('show');
+    });
+  });
+});
+
+function downloadPage(){
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Raj_History_Rulers_AjitSingh_Mewar.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>

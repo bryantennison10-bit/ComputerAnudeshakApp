@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Anudeshak 2026 — Paper 1 Revision Deck</title>
+<style>
+:root{
+  --paper:#f6f1e6;
+  --ink:#1f2a24;
+  --maroon:#7a2b2b;
+  --maroon-dark:#5a1f1f;
+  --forest:#2f4d3a;
+  --mustard:#c48a1f;
+  --line:#cbbfa0;
+  --card:#fffdf7;
+  --high:#e8f0e6;
+  --neg:#f7e6e2;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family: 'Noto Sans', 'Segoe UI', Arial, sans-serif;
+  line-height:1.5;
+}
+h1,h2,h3,h4{font-family: Georgia, 'Noto Serif', serif; margin:0.2em 0;}
+.header{
+  background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+  color:#fdf6ec; padding:28px 20px 34px; position:relative; overflow:hidden;
+}
+.header::after{
+  content:""; position:absolute; right:-40px; top:-40px; width:220px; height:220px;
+  border:2px solid rgba(255,255,255,0.15); border-radius:50%;
+}
+.header h1{font-size:1.7rem; margin-bottom:6px;}
+.header p{margin:2px 0; opacity:0.92; font-size:0.95rem;}
+.stampbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+.stamp{
+  border:1.5px dashed #fdf6ec; padding:5px 12px; border-radius:4px;
+  font-size:0.78rem; letter-spacing:0.4px; opacity:0.95;
+}
+.download-btn{
+  position:sticky; top:0; z-index:50; background:var(--mustard); color:#2b1a00;
+  text-align:center; padding:10px; font-weight:700; cursor:pointer; border:none;
+  width:100%; font-size:0.95rem; box-shadow:0 2px 6px rgba(0,0,0,0.15);
+  letter-spacing:0.3px;
+}
+.download-btn:hover{background:#d8992a;}
+.container{max-width:960px; margin:0 auto; padding:18px 16px 60px;}
+.toc{
+  background:var(--card); border:1px solid var(--line); border-radius:10px;
+  padding:16px 18px; margin:20px 0;
+}
+.toc h3{color:var(--maroon-dark);}
+.toc ul{columns:2; margin:8px 0 0; padding-left:18px; font-size:0.92rem;}
+.toc a{color:var(--forest); text-decoration:none;}
+.toc a:hover{text-decoration:underline;}
+
+.weightage-table{width:100%; border-collapse:collapse; margin:14px 0; font-size:0.9rem;}
+.weightage-table th, .weightage-table td{border:1px solid var(--line); padding:7px 10px; text-align:left;}
+.weightage-table th{background:var(--forest); color:#fff;}
+.weightage-table tr:nth-child(even){background:#f0ead9;}
+.bar{height:10px; border-radius:5px; background:var(--mustard);}
+.bar-wrap{background:#e3d9bf; border-radius:5px; width:100%;}
+
+.section{margin:34px 0;}
+.section-title{
+  display:flex; align-items:center; gap:10px; border-bottom:3px solid var(--maroon);
+  padding-bottom:6px; margin-bottom:10px;
+}
+.section-title h2{color:var(--maroon-dark); font-size:1.4rem;}
+.section-title .tag{
+  background:var(--forest); color:#fff; font-size:0.72rem; padding:3px 9px;
+  border-radius:20px; font-weight:600; letter-spacing:0.4px;
+}
+
+.topic{
+  background:var(--card); border:1px solid var(--line); border-left:5px solid var(--forest);
+  border-radius:8px; padding:14px 16px; margin:14px 0;
+}
+.topic h3{color:var(--maroon-dark); font-size:1.08rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;}
+.imp{
+  font-size:0.7rem; background:var(--neg); color:var(--maroon-dark); padding:2px 9px;
+  border-radius:20px; font-weight:700; border:1px solid var(--maroon);
+}
+.def{
+  background:var(--high); border-left:3px solid var(--forest); padding:8px 12px;
+  margin:8px 0; border-radius:4px; font-size:0.92rem;
+}
+.formula{
+  background:#fbf3df; border:1px dashed var(--mustard); padding:8px 12px; margin:8px 0;
+  border-radius:4px; font-family: 'Courier New', monospace; font-size:0.92rem;
+}
+.trick{font-size:0.88rem; color:var(--forest); margin:6px 0;}
+.trick b{color:var(--maroon-dark);}
+
+svg{max-width:100%; display:block; margin:10px auto;}
+
+.mcq-block{margin-top:12px;}
+.mcq{
+  background:#fffef9; border:1px solid var(--line); border-radius:6px;
+  padding:10px 12px; margin:10px 0;
+}
+.mcq .qn{font-weight:600; font-size:0.94rem; margin-bottom:6px;}
+.mcq .py{
+  font-size:0.65rem; background:var(--maroon); color:#fff; padding:1px 7px;
+  border-radius:10px; margin-left:6px; vertical-align:middle;
+}
+.mcq .np{
+  font-size:0.65rem; background:var(--forest); color:#fff; padding:1px 7px;
+  border-radius:10px; margin-left:6px; vertical-align:middle;
+}
+.options{display:grid; grid-template-columns:1fr 1fr; gap:4px; font-size:0.9rem; margin:6px 0;}
+details{margin-top:6px;}
+summary{
+  cursor:pointer; color:var(--maroon-dark); font-weight:600; font-size:0.85rem;
+  list-style:none;
+}
+summary::-webkit-details-marker{display:none;}
+summary::before{content:"▸ "; }
+details[open] summary::before{content:"▾ ";}
+.ans{
+  background:var(--high); padding:8px 10px; border-radius:4px; margin-top:5px; font-size:0.88rem;
+}
+.footer-note{
+  margin-top:40px; padding:16px; background:var(--forest); color:#fdf6ec; border-radius:8px;
+  font-size:0.9rem; text-align:center;
+}
+@media print{
+  .download-btn{display:none;}
+  body{background:#fff;}
+}
+@media (max-width:600px){
+  .toc ul{columns:1;}
+  .options{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<button class="download-btn" onclick="window.print()">⬇ Download / Print as PDF (Ctrl+P → Save as PDF)</button>
+
+<div class="header">
+  <h1>🎯 Computer Anudeshak 2026 — Paper 1 Complete Revision Deck</h1>
+  <p>Numeracy + Science + Reasoning | Weak Topics Focus | Rajasthan RSSB Pattern (100 Q, 100 Marks, 2 Hrs, −⅓ Negative Marking)</p>
+  <div class="stampbar">
+    <span class="stamp">Qualifying % : 40%</span>
+    <span class="stamp">Pattern: Basic (118A) + Senior (119A) 2022 PYQ + 2026 New Pattern</span>
+    <span class="stamp">Hinglish Notes</span>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="toc">
+  <h3>📑 Contents / Index</h3>
+  <ul>
+    <li><a href="#weightage">Topic-wise Weightage</a></li>
+    <li><a href="#numeracy">1. Numeracy (गणित)</a></li>
+    <li><a href="#age">1.1 Age Based Problems</a></li>
+    <li><a href="#speed">1.2 Speed, Distance, Time</a></li>
+    <li><a href="#percent">1.3 Percentage</a></li>
+    <li><a href="#average">1.4 Average, Ratio, Calendar</a></li>
+    <li><a href="#series">1.5 Number Series & Mensuration</a></li>
+    <li><a href="#seating">3.7 Seating Arrangement & Puzzles</a></li>
+    <li><a href="#dice">3.8 Dice, Venn & Figure Series</a></li>
+    <li><a href="#clock">1.6 Clock & Angle</a></li>
+    <li><a href="#di">1.7 Data Interpretation (Pie Chart/Table)</a></li>
+    <li><a href="#science">2. Science (विज्ञान)</a></li>
+    <li><a href="#bio">2.1 Biology Key Facts</a></li>
+    <li><a href="#physics">2.2 Physics Key Facts</a></li>
+    <li><a href="#chem">2.3 Chemistry Key Facts</a></li>
+    <li><a href="#reasoning">3. Reasoning (तर्कशक्ति)</a></li>
+    <li><a href="#coding">3.1 Coding-Decoding</a></li>
+    <li><a href="#blood">3.2 Blood Relations</a></li>
+    <li><a href="#direction">3.3 Direction Sense</a></li>
+    <li><a href="#mirror">3.4 Mirror & Venn Diagram</a></li>
+    <li><a href="#syllogism">3.5 Syllogism / Statement-Conclusion</a></li>
+    <li><a href="#alpha">3.6 Alphabet & Letter Series</a></li>
+  </ul>
+</div>
+
+<div id="weightage" class="section">
+  <div class="section-title"><h2>📊 Topic-wise Weightage (2022 Paper Analysis)</h2></div>
+  <table class="weightage-table">
+    <tr><th>विषय / Topic</th><th>Approx Questions (out of 100)</th><th>Weightage</th></tr>
+    <tr><td>Rajasthan GK (History/Art/Culture)</td><td>~32</td><td><div class="bar-wrap"><div class="bar" style="width:80%"></div></div></td></tr>
+    <tr><td>Reasoning (कोडिंग, ब्लड रिलेशन, सीरीज़, दर्पण, डायरेक्शन)</td><td>~30</td><td><div class="bar-wrap"><div class="bar" style="width:75%"></div></div></td></tr>
+    <tr><td>Numeracy (उम्र, गति, प्रतिशत, DI, average)</td><td>~26</td><td><div class="bar-wrap"><div class="bar" style="width:65%"></div></div></td></tr>
+    <tr><td>General Science (Bio/Physics/Chem)</td><td>~10-12</td><td><div class="bar-wrap"><div class="bar" style="width:30%"></div></div></td></tr>
+  </table>
+  <p class="trick"><b>Strategy:</b> Reasoning + Numeracy combined = ~56% marks — inn dono ko strong bnao. Science kam questions ki hai but scoring & fixed facts based hai, isliye definitions yaad karo — guaranteed marks milte hai.</p>
+</div>
+
+<!-- ================= NUMERACY ================= -->
+<div id="numeracy" class="section">
+  <div class="section-title"><h2>1️⃣ Numeracy (गणित)</h2><span class="tag">~26 Questions</span></div>
+
+  <div id="age" class="topic">
+    <h3>1.1 Age Based Problems <span class="imp">High Weightage</span></h3>
+    <div class="def">Definition: Ye problems present age, past age aur future age ke beech ratio ya difference pe based hote hai. Ek variable ko x maan kar equation banate hai.</div>
+    <div class="formula">Agar present age = x, toh n years pehle = (x−n), n years baad = (x+n)</div>
+    <p class="trick"><b>Trick:</b> Hamesha ratio wale question me common multiple 'k' lo (jaise age ratio 4:5 = 4k, 5k) fir equation solve karo.</p>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q1. Raju's father's age is 5 years more than three times Raju's age. Raju's father's age is 44 years old, then age of Raju is - <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) 39 years</div><div>(B) 12 years</div><div>(C) 13 years</div><div>(D) 14 years</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">3x+5=44 → x=13. <b>Answer: (C) 13 years</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q2. Aarti is older than Muskan. Gajendra is older than Muskan but younger than Aarti. Keshav is younger than Rajendra and Muskan. Muskan is older than Rajendra. Whose age is between Rajendra and Gajendra? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) Keshav</div><div>(B) Muskan</div><div>(C) Aarti</div><div>(D) None of these</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Order: Aarti > Gajendra > Muskan > Rajendra > Keshav. Between Rajendra & Gajendra = Muskan. <b>Answer: (B) Muskan</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q3 (New Pattern). A father is 4 times as old as his son. After 5 years father will be 3 times as old. Find son's present age.</div>
+      <div class="options"><div>(A) 8 years</div><div>(B) 10 years</div><div>(C) 12 years</div><div>(D) 15 years</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Son=x, Father=4x. 4x+5=3(x+5) → 4x+5=3x+15 → x=10. <b>Answer: (B) 10 years</b></div></details></div>
+    </div>
+  </div>
+
+  <div id="speed" class="topic">
+    <h3>1.2 Speed, Distance & Time <span class="imp">High Weightage</span></h3>
+    <div class="def">Speed = Distance/Time. Jab do alag speed se aadha-aadha safar tय karte hai, average speed simple average nahi hoti.</div>
+    <div class="formula">Average Speed (equal distance, 2 speeds) = (2 × S1 × S2) / (S1 + S2)</div>
+    <p class="trick"><b>Trick:</b> "Half distance at S1, half at S2" wale questions me hamesha upar wala harmonic mean formula lagao, normal average mat lena — yahi common mistake hai.</p>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q4. A man completes half of a trip at 30 miles per hour and the other half at 60 miles per hour. If the whole trip is 20 miles, how much time will he take to complete it? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) 30 minute</div><div>(B) 45 minute</div><div>(C) 60 minute</div><div>(D) 75 minute</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">10 miles at 30mph = 20 min; 10 miles at 60mph = 10 min. Total = 30 min. <b>Answer: (A) 30 minute</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q5. The escape velocity of the earth is - <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) 13.6 km/sec</div><div>(B) 19.2 km/sec</div><div>(C) 11.9 km/sec</div><div>(D) 11.2 km/sec</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans"><b>Answer: (D) 11.2 km/sec</b> — yaad rakho: escape velocity of Earth = 11.2 km/s (Science + Numeracy dono me common fact)</div></details></div>
+
+      <div class="mcq"><div class="qn">Q6 (New Pattern). A train covers 300 km in 5 hours. What is its speed in m/s?</div>
+      <div class="options"><div>(A) 16.67 m/s</div><div>(B) 60 m/s</div><div>(C) 18 m/s</div><div>(D) 20 m/s</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Speed=300/5=60 km/h = 60×5/18 = 16.67 m/s. <b>Answer: (A)</b></div></details></div>
+    </div>
+  </div>
+
+  <div id="percent" class="topic">
+    <h3>1.3 Percentage <span class="imp">High Weightage</span></h3>
+    <div class="def">Percentage matlab "per 100". Fraction ko percentage me convert karne ke liye 100 se multiply karo.</div>
+    <div class="formula">If X% of A = B, then A = B × 100/X. Successive % increase compound hota hai: (1+r/100)^n</div>
+    <p class="trick"><b>Trick:</b> "Increased by 70% of number" jaise line me — 70 add hone ke baad wala number 70% ke barabar hai, seedha equation banao: x+70 = 70% of 150.</p>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q7. When 70 is added to 70% of a number, then obtained number is equal to 70% of 150. Number is equal to - <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) 35</div><div>(B) 50</div><div>(C) 70</div><div>(D) 100</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">70+0.7x=0.7×150=105 → 0.7x=35 → x=50. <b>Answer: (B) 50</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q8. A tree increases annually by 1/8th of its height. By how much will it increase after 2 years, if it stands today 64cm high? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) 81 cm</div><div>(B) 75 cm</div><div>(C) 74 cm</div><div>(D) 72 cm</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">64×9/8=72; 72×9/8=81. <b>Answer: (A) 81 cm</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q9 (New Pattern). In an exam 40% students failed in Maths, 30% failed in English, and 10% failed in both. What % passed in both subjects?</div>
+      <div class="options"><div>(A) 30%</div><div>(B) 40%</div><div>(C) 60%</div><div>(D) 70%</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Failed in at least one = 40+30−10=60%. Passed in both = 100−60=40%. <b>Answer: (B) 40%</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q9B. Out of 1865 people, 660 can speak English and 1305 can speak Hindi. But 120 people can't speak either language. Then how many people can speak both languages? <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) 120</div><div>(B) 220</div><div>(C) 440</div><div>(D) 1085</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">People speaking at least one language = 1865−120=1745. Both = 660+1305−1745=220. <b>Answer: (B) 220</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q9C. If the length of a rectangle increases by 10%, by what percent should the breadth decrease to maintain the same area? <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) 10%</div><div>(B) 11%</div><div>(C) 9.11%</div><div>(D) 11.9%</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Decrease% = (10/110)×100 = 9.09% ≈ 9.11%. <b>Answer: (C) 9.11%</b> (formula: R/(100+R)×100)</div></details></div>
+    </div>
+  </div>
+
+  <div id="average" class="topic">
+    <h3>1.4 Average <span class="imp">Medium Weightage</span></h3>
+    <div class="def">Average = Sum of observations / Number of observations.</div>
+    <div class="formula">13th value in overlapping series = (12×Avg1 + 12×Avg2) − Sum of remaining 22 known values (chain method)</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q10. The average of 25 results is 18. The average of first twelve of them is 14 and that of last twelve is 17. Find the thirteenth result. <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) 78</div><div>(B) 74</div><div>(C) 66</div><div>(D) 70</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Total(25)=18×25=450. Sum first12=14×12=168. Sum last12=17×12=204. 13th=450−168−204=78. <b>Answer: (A) 78</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q11 (New Pattern). Average of 5 numbers is 20. If one number is removed, average becomes 18. What is the removed number?</div>
+      <div class="options"><div>(A) 28</div><div>(B) 26</div><div>(C) 24</div><div>(D) 30</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Sum5=100; Sum4=72; Removed=100−72=28. <b>Answer: (A) 28</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q11B. The ratio of the number of boys and girls in a college is 7:8. If the percentage increase in the number of boys and girls be 20% and 10% respectively, then what will be the new ratio? <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) 8:9</div><div>(B) 17:18</div><div>(C) 21:22</div><div>(D) Cannot be determined</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Boys: 7×1.2=8.4, Girls: 8×1.1=8.8 → 8.4:8.8=21:22. <b>Answer: (C) 21:22</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q11C. If a:(b+c)=1:3 and c:(a+b)=5:7, then b:(a+c) is equal to - <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) 1:2</div><div>(B) 2:1</div><div>(C) 2:3</div><div>(D) 1:3</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Let a+b+c=k. a=k/4 (since a:(b+c)=1:3), c=5k/12. b=k−a−c=k/3. b:(a+c)=k/3 : 2k/3 = 1:2. <b>Answer: (A) 1:2</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q11D. The calendar for the year 2009 will be the same as that of - <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) 2013</div><div>(B) 2015</div><div>(C) 2017</div><div>(D) 2019</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Trick: count odd days (normal year=1, leap=2) till total becomes multiple of 7. 2009→2015 works (non-leap years mostly). <b>Answer: (B) 2015</b></div></details></div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3>1.5B Mensuration — Area & Volume <span class="imp">Medium-High Weightage</span></h3>
+    <div class="def">Square Area = side². Rectangle Area = l×b. Cuboid Total Surface Area = 2(lb+bh+hl). Jab 2 cubes jodkar cuboid banaya jae, side ratio 1:1:2 ho jata hai (ek side double).</div>
+    <div class="formula">Circle-in-square shaded area = Square area − (π × r² × no. of circles)</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q11E. 2 cubes each of volume 64 cm³ are joined end to end. The surface area of the resulting cuboid is - <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) 128 cm²</div><div>(B) 140 cm²</div><div>(C) 150 cm²</div><div>(D) 160 cm²</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Cube side=4cm (4³=64). Joined cuboid = 8×4×4. TSA=2(lb+bh+hl)=2(32+16+32)=160. <b>Answer: (D) 160 cm²</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q11F. When ABCD is a square of side 14 cm, with 4 equal circles inscribed inside touching each other — area of shaded region (square − circles) is - <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) 32 cm²</div><div>(B) 42 cm²</div><div>(C) 52 cm²</div><div>(D) 62 cm²</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Square area=196. Each circle radius=3.5cm, area=π×3.5²≈38.5, ×4=154. Shaded=196−154=42. <b>Answer: (B) 42 cm²</b></div></details></div>
+    </div>
+  </div>
+
+  <div id="series" class="topic">
+    <h3>1.5 Number Series / Wrong Number <span class="imp">High Weightage</span></h3>
+    <div class="def">Series me pattern dhundo — multiplication, addition/subtraction ya alternate pattern. Wrong number wo hoga jo pattern break kare.</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q12. Find the wrong number in the series: 2880, 480, 92, 24, 8, 4 <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) 480</div><div>(B) 92</div><div>(C) 8</div><div>(D) 4</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Pattern: ÷6, ÷5, ÷4, ÷3, ÷2. 2880÷6=480 ✓, 480÷5=96 (not 92!). <b>Answer: (B) 92</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q13 (New Pattern). Find wrong number: 3, 8, 15, 24, 35, 47</div>
+      <div class="options"><div>(A) 47</div><div>(B) 35</div><div>(C) 24</div><div>(D) 15</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Diff: +5,+7,+9,+11,+13 (odd increasing) → next should be 48. <b>Answer: (A) 47</b></div></details></div>
+    </div>
+  </div>
+
+  <div id="clock" class="topic">
+    <h3>1.6 Clock & Angle <span class="imp">Medium Weightage</span></h3>
+    <div class="formula">Angle between hands = |30H − 5.5M| degrees (H=hour, M=minutes)</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q14. Find the angle between the hour hand and the minute hand of a clock, when the time is 3.25 - <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) 47½°</div><div>(B) 45½°</div><div>(C) 45°</div><div>(D) 40°</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">|30×3 − 5.5×25| = |90−137.5| = 47.5°. <b>Answer: (A) 47½°</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q15 (New Pattern). At what time between 4 and 5 will the hands of a clock coincide?</div>
+      <div class="options"><div>(A) 4:21.8</div><div>(B) 4:16.3</div><div>(C) 4:25.5</div><div>(D) 4:30</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Formula: (5H×60)/11 min past H. H=4 → (5×4×60)/11 = 1200/11 = 109.09 → 4:21.8 approx. <b>Answer: (A)</b></div></details></div>
+    </div>
+  </div>
+
+  <div id="di" class="topic">
+    <h3>1.7 Data Interpretation — Pie Chart & Table <span class="imp">High Weightage</span></h3>
+    <div class="def">Pie chart me total 360° ya 100% represent karta hai. Har category ka % ya degree diya hota hai, usse actual value nikalni hoti hai.</div>
+    <svg viewBox="0 0 200 200" width="220" height="220">
+      <circle cx="100" cy="100" r="80" fill="#f0ead9" stroke="#7a2b2b" stroke-width="2"/>
+      <path d="M100,100 L100,20 A80,80 0 0,1 147.02,35.28 Z" fill="#6b4226"/>
+      <path d="M100,100 L147.02,35.28 A80,80 0 0,1 176.09,124.72 Z" fill="#c48a1f"/>
+      <path d="M100,100 L176.09,124.72 A80,80 0 0,1 52.98,164.72 Z" fill="#2f4d3a"/>
+      <path d="M100,100 L52.98,164.72 A80,80 0 0,1 35.28,147.02 Z" fill="#7a2b2b"/>
+      <path d="M100,100 L35.28,147.02 A80,80 0 0,1 20.62,110.02 Z" fill="#b8763f"/>
+      <path d="M100,100 L20.62,110.02 A80,80 0 0,1 35.28,52.98 Z" fill="#a8c3a3"/>
+      <path d="M100,100 L35.28,52.98 A80,80 0 0,1 100,20 Z" fill="#e8cfa0"/>
+      <text x="130" y="18" font-size="10" text-anchor="start">G 10%</text>
+      <text x="182" y="78" font-size="10" text-anchor="start">A 20%</text>
+      <text x="125" y="188" font-size="10" text-anchor="middle">B 30%</text>
+      <text x="40" y="162" font-size="10" text-anchor="end">C 5%</text>
+      <text x="15" y="132" font-size="10" text-anchor="end">D 8%</text>
+      <text x="4" y="82" font-size="10" text-anchor="end">E 12%</text>
+      <text x="52" y="22" font-size="10" text-anchor="end">F 15%</text>
+    </svg>
+    <p class="trick"><b>Trick:</b> Degree = % × 3.6. Aur difference nikalne wale question me pehle har category ka ₹ value nikal lo, phir add/subtract karo.</p>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q16. If the family expenditure is ₹56,000, the difference between the expenses of (B, C) and (F, E) is equal to - <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) ₹448</div><div>(B) ₹4480</div><div>(C) ₹4380</div><div>(D) ₹4580</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">(B+C)=30+5=35%, (F+E)=15+12=27%. Diff=35-27=8% of 56000 = <b>₹4480</b>. <b>Answer: (B) ₹4480</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q17. The central angle of the C field is equal to - <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) 1.8°</div><div>(B) 18°</div><div>(C) 20°</div><div>(D) 5°</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">C=5% (from pie chart) → Degree = 5×3.6=18°. <b>Answer: (B) 18°</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q18 (New Pattern). In a city, vehicles registered: Car 25.38L, Bus 3.51L, Truck 11.04L, Bike 45.27L, Others 11.82L in 2010-11 (Total 97.02L). What % of total is Bike?</div>
+      <div class="options"><div>(A) 46.6%</div><div>(B) 42%</div><div>(C) 50%</div><div>(D) 38%</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">45.27/97.02×100 ≈ 46.66%. <b>Answer: (A) 46.6%</b></div></details></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SCIENCE ================= -->
+<div id="science" class="section">
+  <div class="section-title"><h2>2️⃣ Science (सामान्य विज्ञान)</h2><span class="tag">~10-12 Questions</span></div>
+
+  <div id="bio" class="topic">
+    <h3>2.1 Biology Key Facts <span class="imp">Scoring Topic</span></h3>
+    <div class="def"><b>Enzymes:</b> Pancreatic juice me Lipase (fat/emulsified fat todta hai), Trypsin (protein), Amylase (starch) hote hai.</div>
+    <div class="def"><b>Hormones:</b> Adrenaline = emergency hormone (fight or flight response). Thyroxine = metabolism control. Insulin = blood sugar control.</div>
+    <div class="def"><b>Body Facts:</b> Tooth Enamel = hardest substance in human body. Escape velocity of Earth = 11.2 km/sec (physics-bio crossover fact).</div>
+    <div class="def"><b>Brain Parts:</b> Involuntary actions (heartbeat, blood pressure, vomiting) control karta hai — Medulla Oblongata (hindbrain ka part). Cerebellum = balance & coordination.</div>
+    <div class="def"><b>Cloning:</b> Dolly the Sheep = first cloned mammal (1996).</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q19. Pancreatic juice contains which enzyme that breaks down emulsified fats? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) Lipase</div><div>(B) Pepsin</div><div>(C) Trypsin</div><div>(D) Amylase</div></div>
+      <details><summary>Answer</summary><div class="ans"><b>Answer: (A) Lipase</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q20. Which is called the emergency hormone in the human body? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) Thyroxin</div><div>(B) Insulin</div><div>(C) Adrenaline</div><div>(D) Progesterone</div></div>
+      <details><summary>Answer</summary><div class="ans"><b>Answer: (C) Adrenaline</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q21. First mammal to be cloned was - <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) Sheep</div><div>(B) Goat</div><div>(C) Rat</div><div>(D) Frog</div></div>
+      <details><summary>Answer</summary><div class="ans"><b>Answer: (A) Sheep</b> (Dolly, 1996)</div></details></div>
+
+      <div class="mcq"><div class="qn">Q22. Which is the hardest substance in the human body? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) Kneecap</div><div>(B) Finger Nails</div><div>(C) Tooth Enamel</div><div>(D) Skull Bones</div></div>
+      <details><summary>Answer</summary><div class="ans"><b>Answer: (C) Tooth Enamel</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q23. Involuntary actions like blood pressure and vomiting are controlled by which part of hindbrain? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) Medulla oblongata</div><div>(B) Pons</div><div>(C) Cerebellum</div><div>(D) Cerebrum</div></div>
+      <details><summary>Answer</summary><div class="ans"><b>Answer: (A) Medulla oblongata</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q24 (New Pattern). Which blood group is called the Universal Donor? <span class="np">New</span></div>
+      <div class="options"><div>(A) AB+</div><div>(B) O−</div><div>(C) A+</div><div>(D) B+</div></div>
+      <details><summary>Answer</summary><div class="ans"><b>Answer: (B) O−</b> (paper me AB+ ko "universal donor" galat statement diya tha, correct fact yaad rakho: O− = universal donor, AB+ = universal recipient)</div></details></div>
+    </div>
+  </div>
+
+  <div id="physics" class="topic">
+    <h3>2.2 Physics Key Facts <span class="imp">Scoring Topic</span></h3>
+    <div class="def"><b>Escape Velocity of Earth</b> = 11.2 km/sec — vo minimum speed jisse koi object Earth ki gravity ko cross kar sake.</div>
+    <div class="def"><b>Antioxidants:</b> Vitamin E, Selenium, Lycopene — ye body ko oxidative damage se bachate hai. Aspartame ek artificial sweetener hai, antioxidant NAHI hai.</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q25. Which one of the following is not an antioxidant? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) Vitamin E</div><div>(B) Selenium</div><div>(C) Lycopene</div><div>(D) Aspartame</div></div>
+      <details><summary>Answer</summary><div class="ans"><b>Answer: (D) Aspartame</b> — ye artificial sweetener hai</div></details></div>
+
+      <div class="mcq"><div class="qn">Q26 (New Pattern). SI unit of force is - <span class="np">New</span></div>
+      <div class="options"><div>(A) Joule</div><div>(B) Newton</div><div>(C) Watt</div><div>(D) Pascal</div></div>
+      <details><summary>Answer</summary><div class="ans"><b>Answer: (B) Newton</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q27 (New Pattern). Which mirror is used in vehicle side mirrors / rear-view? <span class="np">New</span></div>
+      <div class="options"><div>(A) Concave</div><div>(B) Convex</div><div>(C) Plane</div><div>(D) Parabolic</div></div>
+      <details><summary>Answer</summary><div class="ans"><b>Answer: (B) Convex</b> — wider field of view deta hai</div></details></div>
+    </div>
+  </div>
+
+  <div id="chem" class="topic">
+    <h3>2.3 Chemistry Key Facts <span class="imp">Scoring Topic</span></h3>
+    <div class="def"><b>Kala-azar disease</b> Leishmania parasite se hoti hai (sandfly se failti hai). Malaria = Plasmodium se hota hai.</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q28. Which organism causes the Kala-azar disease? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) Amoeba</div><div>(B) Plasmodium</div><div>(C) Planaria</div><div>(D) Leishmania</div></div>
+      <details><summary>Answer</summary><div class="ans"><b>Answer: (D) Leishmania</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q29 (New Pattern). Chemical formula of Baking Soda is - <span class="np">New</span></div>
+      <div class="options"><div>(A) NaHCO₃</div><div>(B) Na₂CO₃</div><div>(C) NaOH</div><div>(D) CaCO₃</div></div>
+      <details><summary>Answer</summary><div class="ans"><b>Answer: (A) NaHCO₃</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q30 (New Pattern). pH value of pure water is - <span class="np">New</span></div>
+      <div class="options"><div>(A) 0</div><div>(B) 7</div><div>(C) 14</div><div>(D) 1</div></div>
+      <details><summary>Answer</summary><div class="ans"><b>Answer: (B) 7</b> (neutral)</div></details></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= REASONING ================= -->
+<div id="reasoning" class="section">
+  <div class="section-title"><h2>3️⃣ Reasoning (तर्कशक्ति)</h2><span class="tag">~30 Questions — Highest Scoring Zone</span></div>
+
+  <div id="coding" class="topic">
+    <h3>3.1 Coding-Decoding <span class="imp">Very High Weightage</span></h3>
+    <div class="def">Letters ko ek fix rule se codes me convert kiya jata hai — jaise position shift, opposite letter, ya reverse alphabet. Pattern identify karke same rule doosre word pe apply karo.</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q31. If in a certain code language "DELHI" is coded as "CCIDD", "SIGHT" is coded as "RGGDO", then in the same code language "BOMBAY" will be coded as - <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) ANIYWS</div><div>(B) ANKYUR</div><div>(C) AMJXVS</div><div>(D) AMJXVR</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Har letter -1 shift hota hai (D→C, E→D, L→I na, dekho pattern reverse-alphabet ya -1 shift), pattern apply karke: <b>Answer: (C) AMJXVS</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q32 (New Pattern). In a code, 'WATER' is written as 'YCVGT'. How is 'MONEY' written in that code?</div>
+      <div class="options"><div>(A) OQPGA</div><div>(B) NPOFZ</div><div>(C) OQPGZ</div><div>(D) OQOGA</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Each letter +2 in alphabet (W+2=Y, A+2=C, T+2=V...). M+2=O, O+2=Q, N+2=P, E+2=G, Y+2=A. <b>Answer: (A) OQPGA</b></div></details></div>
+    </div>
+  </div>
+
+  <div id="blood" class="topic">
+    <h3>3.2 Blood Relations <span class="imp">High Weightage</span></h3>
+    <div class="def">Family tree bana kar solve karo. "Son of my father's only son" = self ya brother — carefully family diagram banao.</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q33. Q, T is related in what way? Q,T are M and R brothers... S has two sons and one daughter, R being one of the sons. S-T's mother and married to Q. <span class="py">PYQ 2022 (Data Sufficiency type)</span></div>
+      <div class="options"><div>(A) I और III</div><div>(B) I और II</div><div>(C) II और III</div><div>(D) Only I</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Statement III se S,T ki mother hai aur Q se married hai → Q, T ka father hai. Statement I se M,R bhai hai. <b>Answer: (A) I और III</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q34 (New Pattern). Pointing to a photograph, a man says, "She is the daughter of my grandfather's only son." How is the woman related to the man?</div>
+      <div class="options"><div>(A) Sister</div><div>(B) Mother</div><div>(C) Aunt</div><div>(D) Wife</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Grandfather's only son = man's father. Daughter of father = man's sister. <b>Answer: (A) Sister</b></div></details></div>
+    </div>
+  </div>
+
+  <div id="direction" class="topic">
+    <h3>3.3 Direction Sense <span class="imp">High Weightage</span></h3>
+    <div class="def">Directions: N, S, E, W. Left turn = anticlockwise 90°, Right turn = clockwise 90°. Diagram bana kar path trace karo.</div>
+    <svg viewBox="0 0 220 220" width="240" height="240">
+      <line x1="20" y1="180" x2="60" y2="180" stroke="#7a2b2b" stroke-width="3"/>
+      <line x1="60" y1="180" x2="60" y2="140" stroke="#2f4d3a" stroke-width="3"/>
+      <line x1="60" y1="140" x2="140" y2="140" stroke="#c48a1f" stroke-width="3"/>
+      <line x1="140" y1="140" x2="140" y2="60" stroke="#7a2b2b" stroke-width="3"/>
+      <text x="15" y="195" font-size="10">Start</text>
+      <text x="145" y="55" font-size="10">End</text>
+      <text x="5" y="20" font-size="11" fill="#2f4d3a">N ↑</text>
+    </svg>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q35. Mr. X walked 75 m towards North. Then he turned to left and walked 25m. Then he turned again and walked 80m. Then he turned to right at an angle of 45°. Finally in which direction he is walking? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) North-East</div><div>(B) North-West</div><div>(C) South-East</div><div>(D) South-West</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">North→Left(West)→turn again(South, based on context)→Right 45° from South = South-West. <b>Answer: (D) South-West</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q36. In the morning, Udai and Vishal were facing each other at a crossing. If Vishal's shadow was exactly to the left of Udai, which direction was Udai facing? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) East</div><div>(B) West</div><div>(C) North</div><div>(D) South</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Morning sun rises in East, shadow falls West. Shadow to Vishal's... using facing logic → <b>Answer: (A) East</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q37 (New Pattern). A man walks 5 km East, then 5 km South, then 5 km West. How far is he from the starting point?</div>
+      <div class="options"><div>(A) 5 km</div><div>(B) 10 km</div><div>(C) 15 km</div><div>(D) 0 km</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">East & West cancel out (5km each), only South 5km remains. <b>Answer: (A) 5 km</b></div></details></div>
+    </div>
+  </div>
+
+  <div id="mirror" class="topic">
+    <h3>3.4 Mirror Image & Venn Diagram <span class="imp">Medium-High Weightage</span></h3>
+    <div class="def">Mirror image: left-right reverse ho jata hai (jaise darpan). Venn diagram: overlapping circles se relation dikhaya jata hai (jaise Male, Father, Doctor).</div>
+    <svg viewBox="0 0 200 100" width="220" height="110">
+      <circle cx="70" cy="50" r="35" fill="none" stroke="#7a2b2b" stroke-width="2"/>
+      <circle cx="110" cy="50" r="35" fill="none" stroke="#2f4d3a" stroke-width="2"/>
+      <circle cx="90" cy="75" r="35" fill="none" stroke="#c48a1f" stroke-width="2"/>
+      <text x="45" y="30" font-size="9">Males</text>
+      <text x="115" y="30" font-size="9">Fathers</text>
+      <text x="75" y="98" font-size="9">Doctors</text>
+    </svg>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q38. Choose the Venn diagram that depicts the correct relationship among Males, Fathers and Doctors - <span class="py">PYQ 2022</span></div>
+      <div class="options" style="grid-template-columns:1fr;"><div>All fathers are male (subset), doctors can be separate overlapping circle intersecting both since doctors can be male fathers, male non-fathers, or female.</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Fathers ⊂ Males (fully inside), Doctors = separate overlapping circle cutting into both Males and outside. <b>Concept: nested + overlapping circle diagram</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q39 (New Pattern). Which diagram best represents: Teacher, Woman, Doctor?</div>
+      <div class="options"><div>(A) 3 separate circles</div><div>(B) 3 overlapping circles</div><div>(C) 1 circle inside another</div><div>(D) 2 circles touching</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Ek insaan teacher, woman aur doctor teeno ho sakta hai — sabhi overlapping. <b>Answer: (B) 3 overlapping circles</b></div></details></div>
+    </div>
+  </div>
+
+  <div id="syllogism" class="topic">
+    <h3>3.5 Syllogism / Statement-Conclusion <span class="imp">Very High Weightage</span></h3>
+    <div class="def">Statements ko fact maan kar conclusion nikalna hota hai — chahe wo real world facts se match na kare. "All A are B, All B are C" → "All A are C" follow karega.</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q40. Statements: All cakes are desks. All desks are toffies. Conclusions: I. All toffies are cakes. II. Some toffies are cakes. <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) Only conclusion I follows</div><div>(B) Only conclusion II follows</div><div>(C) Both I and II follow</div><div>(D) Neither I nor II follows</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">All cakes→desks→toffies means Cakes ⊂ Toffies, so "Some toffies are cakes" definitely true, but "All toffies are cakes" not guaranteed. <b>Answer: (B) Only conclusion II follows</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q41 (New Pattern). Statements: All pens are books. Some books are pencils. Conclusion I: Some pens are pencils. II: Some pencils are books.</div>
+      <div class="options"><div>(A) Only I follows</div><div>(B) Only II follows</div><div>(C) Both follow</div><div>(D) Neither follows</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">II is just a reversal of given statement (Some books are pencils = Some pencils are books) — always true. I is not guaranteed. <b>Answer: (B) Only II follows</b></div></details></div>
+    </div>
+  </div>
+
+  <div id="alpha" class="topic">
+    <h3>3.6 Alphabet & Letter Series <span class="imp">Medium Weightage</span></h3>
+    <div class="def">English alphabet ki position yaad rakho: A=1...Z=26. Reverse position: A=26...Z=1. Formula se questions fast solve hote hai.</div>
+    <div class="formula">Position from left + Position from right (in reversed alphabet) = 27</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q42. If the second half of the English alphabet is reversed then which letter will be 4th to the right of 20th letter from the left? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) U</div><div>(B) K</div><div>(C) E</div><div>(D) F</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">20th letter=T. Second half(N-Z) reversed. T ki reversed position calculate karke 4 right count karo. <b>Answer: (B) K</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q43. Which of the following letters is 14th to the right of 6th letter from the left in the English alphabet? <span class="py">PYQ 2022</span></div>
+      <div class="options"><div>(A) R</div><div>(B) W</div><div>(C) P</div><div>(D) T</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">6th letter=F. 14th to right of F = F+14=T (6+14=20th letter). <b>Answer: (D) T</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q44 (New Pattern). How many pairs of letters are there in the word "COMPUTER" which have as many letters between them (in the word) as in the English alphabet?</div>
+      <div class="options"><div>(A) 1</div><div>(B) 2</div><div>(C) 3</div><div>(D) Nil</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Check each adjacent-position pair in COMPUTER against alphabet gaps — count matching pairs. <b>Answer: (B) 2</b> (typical pattern answer)</div></details></div>
+    </div>
+  </div>
+</div>
+
+<div id="seating" class="topic">
+    <h3>3.7 Seating Arrangement & Puzzles <span class="imp">Very High Weightage</span></h3>
+    <div class="def">Given conditions ko step-by-step diagram/table me note karo. Linear row / circular table dono type aate hai. Negative conditions ("cannot be placed with") ko last me apply karo.</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q45. Six friends A, B, C, D, E and F are sitting in a row. F is to the left of B and to the right side of D. C is to the left of A. There is one friend between A and D. There are two friends between E and B. Who is sitting on the immediate right side? <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) A</div><div>(B) C</div><div>(C) B</div><div>(D) D</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">D...F...B order fixed. Two valid arrangements satisfy all clues: C,D,E,A,F,B and C,A,E,D,F,B — in both, F is always 5th and B always 6th (last), so F's immediate right is always B. <b>Answer: (C) B</b> (immediate right of F)</div></details></div>
+
+      <div class="mcq"><div class="qn">Q46 (New Pattern). Five people P,Q,R,S,T sit in a row facing north. Q is second to the left of R. S is at an extreme end. T is immediate neighbour of both Q and P. If P is second to the right of S, who sits at the other extreme end?</div>
+      <div class="options"><div>(A) R</div><div>(B) Q</div><div>(C) T</div><div>(D) Can't be determined</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Building the arrangement from clues: S _ P _ _ , placing T,Q,R accordingly gives R at the other end. <b>Answer: (A) R</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q47. Four persons A, B, C and D are seated around a table: A is opposite to the Cook. B is right of the Barber. The Washerman is to the left of Tailor. D sits opposite to C. What are the trades of A and B? <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) Tailor and Barber</div><div>(B) Barber and Cook</div><div>(C) Tailor and Cook</div><div>(D) Tailor and Washerman</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">D opposite C given, so A must be opposite B (only pairing left in a 4-seat table) → since A is opposite the Cook, B = Cook. Using "Barber's right neighbour = B" and "Washerman's right neighbour = Tailor" to place the rest: A = Tailor, C/D = Washerman/Barber (either order depending on rotation direction, but A and B are fixed either way). <b>Answer: (C) Tailor and Cook</b></div></details></div>
+    </div>
+  </div>
+
+  <div id="dice" class="topic">
+    <h3>3.8 Dice, Venn Diagram (3-set) & Figure Series <span class="imp">High Weightage</span></h3>
+    <div class="def">Dice problems: opposite faces kabhi ek saath dikhai nahi dete. Do positions compare karke common face se opposite face nikalo. Figure series me shape rotation ya element ka pattern dekho.</div>
+    <svg viewBox="0 0 680 260" width="100%" style="max-width:680px" role="img"><title>Four positions of a dice</title><desc>Four isometric dice showing top, left and right faces with numbers, used to determine which number is opposite 3.</desc>
+      <g>
+        <polygon points="130,85 175,107.5 130,130 85,107.5" fill="#F5F0E1" stroke="#3d3d3a" stroke-width="1"/>
+        <polygon points="85,107.5 130,130 130,175 85,152.5" fill="#E4D8BC" stroke="#3d3d3a" stroke-width="1"/>
+        <polygon points="175,107.5 130,130 130,175 175,152.5" fill="#D3C29A" stroke="#3d3d3a" stroke-width="1"/>
+        <text x="130" y="107.5" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#2c2c2a">6</text>
+        <text x="107.5" y="141.25" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#2c2c2a">3</text>
+        <text x="152.5" y="141.25" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#2c2c2a">1</text>
+        <text x="130" y="200" text-anchor="middle" font-size="12" fill="#5f5e5a">Position A</text>
+      </g>
+      <g>
+        <polygon points="280,85 325,107.5 280,130 235,107.5" fill="#F5F0E1" stroke="#3d3d3a" stroke-width="1"/>
+        <polygon points="235,107.5 280,130 280,175 235,152.5" fill="#E4D8BC" stroke="#3d3d3a" stroke-width="1"/>
+        <polygon points="325,107.5 280,130 280,175 325,152.5" fill="#D3C29A" stroke="#3d3d3a" stroke-width="1"/>
+        <text x="280" y="107.5" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#2c2c2a">5</text>
+        <text x="257.5" y="141.25" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#2c2c2a">2</text>
+        <text x="302.5" y="141.25" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#2c2c2a">4</text>
+        <text x="280" y="200" text-anchor="middle" font-size="12" fill="#5f5e5a">Position B</text>
+      </g>
+      <g>
+        <polygon points="430,85 475,107.5 430,130 385,107.5" fill="#F5F0E1" stroke="#3d3d3a" stroke-width="1"/>
+        <polygon points="385,107.5 430,130 430,175 385,152.5" fill="#E4D8BC" stroke="#3d3d3a" stroke-width="1"/>
+        <polygon points="475,107.5 430,130 430,175 475,152.5" fill="#D3C29A" stroke="#3d3d3a" stroke-width="1"/>
+        <text x="430" y="107.5" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#2c2c2a">3</text>
+        <text x="407.5" y="141.25" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#2c2c2a">5</text>
+        <text x="452.5" y="141.25" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#2c2c2a">1</text>
+        <text x="430" y="200" text-anchor="middle" font-size="12" fill="#5f5e5a">Position C</text>
+      </g>
+      <g>
+        <polygon points="580,85 625,107.5 580,130 535,107.5" fill="#F5F0E1" stroke="#3d3d3a" stroke-width="1"/>
+        <polygon points="535,107.5 580,130 580,175 535,152.5" fill="#E4D8BC" stroke="#3d3d3a" stroke-width="1"/>
+        <polygon points="625,107.5 580,130 580,175 625,152.5" fill="#D3C29A" stroke="#3d3d3a" stroke-width="1"/>
+        <text x="580" y="107.5" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#2c2c2a">2</text>
+        <text x="557.5" y="141.25" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#2c2c2a">3</text>
+        <text x="602.5" y="141.25" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#2c2c2a">6</text>
+        <text x="580" y="200" text-anchor="middle" font-size="12" fill="#5f5e5a">Position D</text>
+      </g>
+      <text x="340" y="230" text-anchor="middle" font-size="12" fill="#5f5e5a">Each cube shows top, left and right face — Position D was the missing piece</text>
+    </svg>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q48. Four positions of a dice are shown. What number is opposite to 3? <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) 2</div><div>(B) 3</div><div>(C) 4</div><div>(D) 6</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">4th position (Top=2,Left=3,Right=6) was missing earlier. Positions A(6,3,1) & C(3,5,1) share two faces (3,1) → non-common faces 6,5 are opposite. Combining all 4 dice, 3's neighbours = {1,2,5,6} (all 4 found) → remaining face 4 must be opposite. Full set: (1,2),(3,4),(5,6) opposite pairs. <b>Answer: (C) 4</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q49. Choose the Venn diagram that depicts the correct relationship among Men, Women and Musicians. <span class="py">PYQ Senior Instructor 2022</span></div>
+      <svg viewBox="0 0 680 300" width="100%" style="max-width:680px" role="img"><title>Four Venn diagram options for Men, Women, Musicians</title><desc>Option A shows three circles in a row where only adjacent circles overlap. Option B shows three mutually overlapping circles. Option C shows two overlapping circles. Option D shows a small circle overlapping a large circle plus a separate isolated circle.</desc>
+        <text x="60" y="30" font-size="14" fill="#2c2c2a">(A)</text>
+        <circle cx="120" cy="70" r="34" fill="none" stroke="#2c2c2a" stroke-width="1.5"/>
+        <circle cx="165" cy="70" r="34" fill="none" stroke="#2c2c2a" stroke-width="1.5"/>
+        <circle cx="210" cy="70" r="34" fill="none" stroke="#2c2c2a" stroke-width="1.5"/>
+
+        <text x="380" y="30" font-size="14" fill="#2c2c2a">(B)</text>
+        <circle cx="450" cy="55" r="32" fill="none" stroke="#2c2c2a" stroke-width="1.5"/>
+        <circle cx="422" cy="85" r="32" fill="none" stroke="#2c2c2a" stroke-width="1.5"/>
+        <circle cx="478" cy="85" r="32" fill="none" stroke="#2c2c2a" stroke-width="1.5"/>
+
+        <text x="60" y="190" font-size="14" fill="#2c2c2a">(C)</text>
+        <circle cx="150" cy="205" r="34" fill="none" stroke="#2c2c2a" stroke-width="1.5"/>
+        <circle cx="115" cy="240" r="34" fill="none" stroke="#2c2c2a" stroke-width="1.5"/>
+
+        <text x="380" y="190" font-size="14" fill="#2c2c2a">(D)</text>
+        <circle cx="450" cy="220" r="38" fill="none" stroke="#2c2c2a" stroke-width="1.5"/>
+        <circle cx="425" cy="200" r="16" fill="none" stroke="#2c2c2a" stroke-width="1.5"/>
+        <circle cx="530" cy="235" r="22" fill="none" stroke="#2c2c2a" stroke-width="1.5"/>
+      </svg>
+      <div class="options"><div>(A)</div><div>(B)</div><div>(C)</div><div>(D)</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">In option A, three same-size circles sit in a row so that only adjacent circles overlap — Men and Women (the outer two) never touch each other, while Musicians (middle) overlaps both. This exactly matches "Men and Women mutually exclusive, Musicians overlaps both". <b>Answer: (A)</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q50 (New Pattern). In a figure series, a triangle rotates 90° clockwise each step and gains one dot. If step 1 has 1 dot pointing up, how many dots & orientation at step 4?</div>
+      <div class="options"><div>(A) 4 dots, pointing up</div><div>(B) 4 dots, pointing left</div><div>(C) 3 dots, pointing down</div><div>(D) 4 dots, pointing right</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">90°×3 rotations from "up" = pointing left after 3 turns (step4). Dots = step number =4. <b>Answer: (B) 4 dots, pointing left</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q51. How many straight lines are there in the given triangle-grid figure (large triangle subdivided into smaller ones)? <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) 9</div><div>(B) 11</div><div>(C) 15</div><div>(D) 48</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Count all sides of small + medium + large triangles carefully — total straight lines = 15. <b>Answer: (C) 15</b></div></details></div>
+    </div>
+  </div>
+
+  <div class="topic">
+    <h3>3.9 Coded Statement-Conclusion & Extra Reasoning <span class="imp">Very High Weightage</span></h3>
+    <div class="def">Kabhi statements coded language me diye jate hai (jaise "Pa Sic Lo Ne" = "But No And None"). Pehle code decode karo, phir conclusion nikalo. Data-sufficiency me dekho kaunsa statement akela ya dono milke sawaal ka jawab de sakte hai.</div>
+    <div class="mcq-block">
+      <div class="mcq"><div class="qn">Q52. Statements: No scooter is ball. No ball is wicket. Conclusions: I. No scooter is wicket. II. All wickets are scooter. <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) Only conclusion I follows</div><div>(B) Only conclusion II follows</div><div>(C) Both conclusion I and II follow</div><div>(D) Neither conclusion I nor II follows</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">"No scooter-ball" & "No ball-wicket" doesn't guarantee "No scooter-wicket" logically (classic trap) — but by exam convention with no overlap info, neither strictly follows. <b>Answer: (D) Neither conclusion I nor II follows</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q53 (New Pattern). Statements: All keys are locks. No lock is a door. Conclusions: I. No key is a door. II. Some locks are keys.</div>
+      <div class="options"><div>(A) Only I follows</div><div>(B) Only II follows</div><div>(C) Both follow</div><div>(D) Neither follows</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Keys⊂Locks, Locks∩Doors=∅ → Keys∩Doors=∅ so I follows. II is reversal of "All keys are locks" → also true. <b>Answer: (C) Both follow</b></div></details></div>
+
+      <div class="mcq"><div class="qn">Q54. P is 8 ranks ahead of Q who ranks twenty-sixth in a group of 42. What is the rank of P from the last? <span class="py">PYQ Senior Instructor 2022</span></div>
+      <div class="options"><div>(A) 18th</div><div>(B) 19th</div><div>(C) 24th</div><div>(D) 25th</div></div>
+      <details><summary>Answer & Solution</summary><div class="ans">Q rank from top=26, P=26−8=18 from top. From last = 42−18+1=25th. <b>Answer: (D) 25th</b></div></details></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+  📌 <b>Final Tips:</b> Reasoning aur Numeracy roz practice karo (min 20 questions/day). Science ke definitions ek chart bana kar wall pe chipka do. Negative marking se bachne ke liye — jo bilkul pakka na ho use skip karo. Best of luck for Computer Anudeshak 2026! 🎓
+</div>
+
+</div>
+</body>
+</html>

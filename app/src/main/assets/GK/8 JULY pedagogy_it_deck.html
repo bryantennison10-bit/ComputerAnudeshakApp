@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedagogy + IT Developments | Computer Anudeshak 2026</title>
+<style>
+:root{
+  --bg:#0a0e14; --panel:#111823; --cyan:#4dd8e6; --gold:#e6b84d; --violet:#b084e6;
+  --text:#dbe4ee; --muted:#7d8ba0; --green:#5ee6a0; --red:#e65d5d;
+}
+*{box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;margin:0;padding:0 0 100px;}
+h1{color:var(--cyan);text-align:center;padding:24px 10px 4px;font-size:1.4em;}
+.subtitle{text-align:center;color:var(--muted);margin-bottom:20px;font-size:.85em;}
+.container{max-width:880px;margin:0 auto;padding:0 16px;}
+.section{background:var(--panel);border:1px solid #1e2836;border-radius:10px;margin-bottom:22px;padding:18px;}
+.section h2{color:var(--gold);border-bottom:1px solid #263140;padding-bottom:8px;font-size:1.15em;}
+.section h3{color:var(--cyan);font-size:1em;margin-top:18px;}
+.weightage{display:inline-block;background:#1c2530;color:var(--gold);padding:3px 10px;border-radius:6px;font-size:.75em;margin-left:8px;border:1px solid var(--gold);}
+p,li{line-height:1.6;font-size:.92em;}
+.def{background:#0e1520;border-left:3px solid var(--cyan);padding:8px 12px;margin:10px 0;border-radius:4px;}
+.def b{color:var(--cyan);}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.85em;}
+td,th{border:1px solid #263140;padding:6px 8px;text-align:left;}
+th{color:var(--gold);background:#0e1520;}
+svg{display:block;margin:14px auto;background:#0e1520;border-radius:8px;max-width:100%;}
+.mcq{background:#0d1420;border:1px solid #1e2836;border-radius:8px;padding:14px;margin:14px 0;}
+.mcq .q{margin-bottom:8px;}
+.tag{font-size:.68em;padding:2px 8px;border-radius:10px;margin-left:6px;}
+.pyq{background:#1a3a2a;color:var(--green);border:1px solid var(--green);}
+.new{background:#2a1a3a;color:var(--violet);border:1px solid var(--violet);}
+.opt{display:block;background:#141c28;border:1px solid #263140;border-radius:5px;padding:7px 10px;margin:5px 0;cursor:pointer;font-size:.88em;}
+.opt:hover{border-color:var(--cyan);}
+.opt.correct{background:#16351f;border-color:var(--green);color:var(--green);}
+.opt.wrong{background:#351616;border-color:var(--red);color:var(--red);}
+.explain{display:none;margin-top:8px;padding:8px;background:#0e1520;border-radius:5px;font-size:.85em;color:var(--muted);}
+#tracker{position:fixed;bottom:14px;right:14px;background:var(--panel);border:1px solid var(--gold);border-radius:10px;padding:10px 16px;color:var(--gold);font-size:.85em;z-index:99;}
+#dlbtn{position:fixed;bottom:14px;left:14px;background:var(--cyan);color:#0a0e14;border:none;border-radius:8px;padding:10px 16px;font-weight:bold;font-size:.85em;cursor:pointer;z-index:99;}
+#dlbtn:hover{opacity:.85;}
+</style>
+</head>
+<body>
+
+<h1>📘 Pedagogy + IT Developments</h1>
+<p class="subtitle">Computer Anudeshak 2026 — New Pattern Coverage | Hinglish Notes</p>
+
+<div id="tracker">Score: <span id="score">0</span>/<span id="total">0</span></div>
+<button id="dlbtn" onclick="downloadPage()">⬇ Download</button>
+
+<div class="container">
+
+<!-- ================= WEIGHTAGE OVERVIEW ================= -->
+<div class="section">
+<h2>🎯 Weightage Overview (Paper-I Mental Ability Section)</h2>
+<p>RSSB ne apne 2026 notification me confirm kiya hai ki <b>Pedagogy</b> aur <b>"Major Developments in IT"</b> dono <u>Paper-I ke Mental Ability section</u> me aate hain (Reasoning, Data Interpretation, Data Sufficiency ke saath). Ye naya addition hai 2026 pattern me — 2022 paper me nahi tha, toh isse "New Pattern High-Priority" topic maano.</p>
+<table>
+<tr><th>Topic</th><th>Expected Weightage</th><th>Priority</th></tr>
+<tr><td>Pedagogy (teaching methods, learning theories)</td><td>~4-6 questions</td><td>🔥 High</td></tr>
+<tr><td>Major IT Developments (AI, Cloud, 5G, Blockchain etc)</td><td>~3-5 questions</td><td>🔥 High</td></tr>
+<tr><td>Rest Mental Ability (Reasoning + DI)</td><td>~15-18 questions</td><td>Medium (already covered)</td></tr>
+</table>
+<p style="color:var(--muted);font-size:.8em;">Note: Exact number officially confirm nahi hai (RSSB har baar exact count nahi deta), ye estimate hai based on syllabus weight aur pichle patterns se. Practically dono topics milke paper-1 ka ek accha chunk cover karte hain, isliye inhe halka mat lena.</p>
+</div>
+
+<!-- ================= PEDAGOGY ================= -->
+<div class="section">
+<h2>🧑‍🏫 Pedagogy Basics <span class="weightage">New Pattern Topic</span></h2>
+
+<h3>1. Teaching Methods</h3>
+<div class="def"><b>Pedagogy</b> = teaching ka science aur art — yani bacchon ko kaise sikhaya jaye uska tarika/theory.</div>
+<ul>
+<li><b>Lecture Method:</b> Teacher bolta hai, students sunte hain. One-way communication. Bade classes ke liye theek hai lekin critical thinking kam develop karta hai.</li>
+<li><b>Lecture-cum-Demonstration:</b> Lecture + practical dikhana (jaise experiment karke dikhana). Theory + practice dono.</li>
+<li><b>Project-Based Learning:</b> Students khud ek real-life project pe kaam karte hain — sabse zyada <b>critical thinking</b> aur problem-solving develop karta hai (2022 paper me ye hi correct answer tha).</li>
+<li><b>Inductive Method:</b> Specific examples se general rule nikalna (example → rule). Jaise multiple examples dekh ke pattern samajhna.</li>
+<li><b>Deductive Method:</b> General rule se specific examples solve karna (rule → example). Jaise formula seekh ke sawaal solve karna.</li>
+<li><b>Discussion Method:</b> Group me baat-cheet se seekhna, multiple viewpoints milte hain.</li>
+<li><b>Case Study Method:</b> Kisi real problem ka deep analysis karke uska solution dhoondhna — useful for complex classroom-management type problems.</li>
+</ul>
+
+<h3>2. Learning Theories</h3>
+<div class="def"><b>Behaviourism (Skinner, Pavlov):</b> Learning = stimulus-response + reinforcement (reward/punishment se behavior change hota hai).</div>
+<div class="def"><b>Cognitivism (Piaget, Bruner):</b> Learning = mental processes — information kaise process, store aur retrieve hoti hai.</div>
+<div class="def"><b>Constructivism (Vygotsky):</b> Student khud apna knowledge "construct" karta hai apne experiences se, teacher sirf facilitator hota hai.</div>
+<div class="def"><b>Connectivism:</b> Modern theory — learning networks (internet, social connections) ke through hoti hai; digital age ki learning theory.</div>
+
+<h3>3. Classroom Management</h3>
+<ul>
+<li>Do students jo hamesha problem create karte hain classroom me → best approach hai unhe <b>chhote-chhote projects assign karke continuously observe karna</b> (punishment ya ignore karna sahi approach nahi hai — 2022 paper confirmed answer).</li>
+<li><b>Positive reinforcement</b> > punishment — acche behavior ko reward karo, bura behavior ignore/redirect karo.</li>
+<li><b>Individual differences</b> ko dhyan me rakhna zaroori hai — har student ka learning pace/style alag hota hai.</li>
+</ul>
+
+<h3>4. Evaluation Techniques</h3>
+<table>
+<tr><th>Type</th><th>Kab hoti hai</th><th>Purpose</th></tr>
+<tr><td>Formative Evaluation</td><td>Teaching ke dauraan (ongoing)</td><td>Progress track karna, turant feedback dena</td></tr>
+<tr><td>Summative Evaluation</td><td>Course/unit ke end me</td><td>Final achievement measure karna (jaise final exam)</td></tr>
+<tr><td>Diagnostic Evaluation</td><td>Shuru me ya jab learning gap dikhe</td><td>Specific weaknesses identify karna</td></tr>
+</table>
+<div class="def"><b>Essay Questions</b> ka use hota hai: (1) person ki ability compare karna, (2) principles ko new situation me apply karwana, (3) ideas ka communication test karna — sab options correct hain (2022 PYQ confirmed: "All of the above").</div>
+
+<h3>5. Diagram — Teaching Method Spectrum</h3>
+<svg viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="70" width="660" height="40" rx="8" fill="#1a2430" stroke="#4dd8e6"/>
+<text x="350" y="95" fill="#dbe4ee" font-size="13" text-anchor="middle" font-family="JetBrains Mono">Teacher-Centered ←──────────────→ Student-Centered</text>
+<circle cx="90" cy="140" r="6" fill="#e6b84d"/><text x="90" y="165" fill="#e6b84d" font-size="11" text-anchor="middle">Lecture</text>
+<circle cx="250" cy="140" r="6" fill="#e6b84d"/><text x="250" y="165" fill="#e6b84d" font-size="11" text-anchor="middle">Demo</text>
+<circle cx="420" cy="140" r="6" fill="#b084e6"/><text x="420" y="165" fill="#b084e6" font-size="11" text-anchor="middle">Discussion</text>
+<circle cx="600" cy="140" r="6" fill="#5ee6a0"/><text x="600" y="165" fill="#5ee6a0" font-size="11" text-anchor="middle">Project-Based</text>
+<line x1="20" y1="140" x2="680" y2="140" stroke="#263140" stroke-width="2"/>
+</svg>
+
+<!-- MCQs for Pedagogy -->
+<div class="mcq" data-q="1">
+<div class="q">Q1. Kis teaching method se students me sabse zyada critical thinking develop hoti hai? <span class="tag pyq">PYQ 2022</span></div>
+<div class="opt" onclick="check(this,false)">Lecture Method</div>
+<div class="opt" onclick="check(this,false)">Lecture-cum-Demonstration</div>
+<div class="opt" onclick="check(this,true)">Project Based Teaching Learning</div>
+<div class="opt" onclick="check(this,false)">Inductive-Deductive Method</div>
+<div class="explain">Project-based learning me students khud problem solve karte hain, isliye critical thinking sabse zyada develop hoti hai.</div>
+</div>
+
+<div class="mcq" data-q="2">
+<div class="q">Q2. Classroom me do students hamesha problem create karte hain, aap kya karenge? <span class="tag pyq">PYQ 2022</span></div>
+<div class="opt" onclick="check(this,false)">Unhe class se bahar kar denge</div>
+<div class="opt" onclick="check(this,true)">Chhote-chhote projects deke unka continuous observation karenge</div>
+<div class="opt" onclick="check(this,false)">Unpe koi dhyan nahi denge</div>
+<div class="opt" onclick="check(this,false)">Class me pichhe khada karke saza denge</div>
+<div class="explain">Positive engagement (small projects + observation) behavior improve karta hai, punishment nahi.</div>
+</div>
+
+<div class="mcq" data-q="3">
+<div class="q">Q3. "Essay Questions" ka application kis liye hota hai? <span class="tag pyq">PYQ 2022</span></div>
+<div class="opt" onclick="check(this,false)">Person ki ability compare karne ke liye</div>
+<div class="opt" onclick="check(this,false)">New situation me principles apply karwane ke liye</div>
+<div class="opt" onclick="check(this,false)">Ideas ka communication check karne ke liye</div>
+<div class="opt" onclick="check(this,true)">All of the above</div>
+<div class="explain">Essay questions ek saath multiple purposes serve karte hain — isliye "All of the above" correct hai.</div>
+</div>
+
+<div class="mcq" data-q="4">
+<div class="q">Q4. Vygotsky ki learning theory kis naam se jaani jaati hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Behaviourism</div>
+<div class="opt" onclick="check(this,false)">Cognitivism</div>
+<div class="opt" onclick="check(this,true)">Constructivism</div>
+<div class="opt" onclick="check(this,false)">Connectivism</div>
+<div class="explain">Vygotsky ka theory Constructivism hai — student apna knowledge khud construct karta hai.</div>
+</div>
+
+<div class="mcq" data-q="5">
+<div class="q">Q5. Course ke end me di jaane wali evaluation kaunsi kehlati hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Formative Evaluation</div>
+<div class="opt" onclick="check(this,true)">Summative Evaluation</div>
+<div class="opt" onclick="check(this,false)">Diagnostic Evaluation</div>
+<div class="opt" onclick="check(this,false)">Continuous Evaluation</div>
+<div class="explain">Summative evaluation unit/course ke end me hoti hai final achievement measure karne ke liye.</div>
+</div>
+
+<div class="mcq" data-q="6">
+<div class="q">Q6. "Critical thinking" ability badhane ke liye sabse effective teaching method konsa hai? <span class="tag pyq">PYQ 2022</span></div>
+<div class="opt" onclick="check(this,true)">Project based teaching learning</div>
+<div class="opt" onclick="check(this,false)">Lecture method</div>
+<div class="opt" onclick="check(this,false)">Lecture cum demonstration method</div>
+<div class="opt" onclick="check(this,false)">Inductive-deductive method</div>
+<div class="explain">Repeat concept — RSSB isi tarah ke question repeat karta hai different phrasing me.</div>
+</div>
+
+</div>
+
+<!-- ================= IT DEVELOPMENTS ================= -->
+<div class="section">
+<h2>💻 Major Developments in IT <span class="weightage">New Pattern Topic</span></h2>
+
+<h3>1. Artificial Intelligence (AI) & Machine Learning (ML)</h3>
+<div class="def"><b>AI</b> = Machines ko human-jaisi intelligence dena (decision making, problem solving, learning).</div>
+<div class="def"><b>Machine Learning</b> = AI ka subset — system data se khud seekhta hai bina explicitly programmed hue.</div>
+<div class="def"><b>Deep Learning</b> = ML ka subset — neural networks (brain-jaisa structure) use karke complex patterns seekhta hai.</div>
+<div class="def"><b>Generative AI</b> = AI jo naya content banata hai (text, image, code, video) — jaise ChatGPT, Claude, Gemini, DALL-E. Ye Large Language Models (LLMs) pe based hota hai.</div>
+
+<h3>2. Cloud Computing</h3>
+<div class="def"><b>Cloud Computing</b> = Internet ke through computing services (storage, servers, software) deliver karna, without owning physical hardware.</div>
+<table>
+<tr><th>Service Model</th><th>Kya deta hai</th><th>Example</th></tr>
+<tr><td>IaaS (Infrastructure as a Service)</td><td>Virtual servers, storage, network</td><td>AWS EC2, Azure VM</td></tr>
+<tr><td>PaaS (Platform as a Service)</td><td>Development platform</td><td>Google App Engine, Heroku</td></tr>
+<tr><td>SaaS (Software as a Service)</td><td>Ready-made software</td><td>Gmail, MS Office 365</td></tr>
+</table>
+<div class="def"><b>Deployment Models:</b> Public Cloud (sabke liye shared), Private Cloud (ek organization ke liye), Hybrid Cloud (dono ka mix).</div>
+
+<h3>3. 5G Technology</h3>
+<div class="def"><b>5G</b> = 5th generation mobile network — high speed (up to 10 Gbps), low latency (~1ms), massive device connectivity (IoT ke liye zaroori).</div>
+<ul>
+<li>4G se ~10-100x faster speed</li>
+<li>Latency bahut kam — real-time applications (self-driving cars, remote surgery) possible</li>
+<li>Uses millimeter waves (mmWave) + sub-6GHz bands</li>
+</ul>
+
+<h3>4. Blockchain</h3>
+<div class="def"><b>Blockchain</b> = Distributed ledger technology — data blocks me store hota hai jo cryptographically linked hote hain, decentralized aur tamper-proof.</div>
+<ul>
+<li>Har block me: data, hash (unique fingerprint), previous block ka hash</li>
+<li>Use cases: Cryptocurrency (Bitcoin), smart contracts, supply chain tracking</li>
+</ul>
+
+<h3>5. IoT (Internet of Things)</h3>
+<div class="def"><b>IoT</b> = Physical devices (sensors, appliances) jo internet se connected hokar data share karte hain — jaise smart home devices, wearables.</div>
+
+<h3>6. Other Important Buzzwords</h3>
+<table>
+<tr><th>Term</th><th>Matlab</th></tr>
+<tr><td>Big Data</td><td>Bahut bada, complex data jo traditional tools se handle nahi ho sakta (Volume, Velocity, Variety)</td></tr>
+<tr><td>Edge Computing</td><td>Data ko source ke paas hi process karna, cloud tak bhejne ki jagah (faster response)</td></tr>
+<tr><td>Quantum Computing</td><td>Qubits use karke bahut fast parallel computation</td></tr>
+<tr><td>AR/VR</td><td>Augmented Reality (real world + digital overlay) / Virtual Reality (fully digital environment)</td></tr>
+<tr><td>Cybersecurity Mesh</td><td>Distributed security architecture — modern decentralized IT ke liye</td></tr>
+<tr><td>Digital Twin</td><td>Physical object/system ka virtual replica, simulation ke liye</td></tr>
+</table>
+
+<h3>7. Diagram — Cloud Service Models</h3>
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+<rect x="40" y="30" width="180" height="150" rx="8" fill="#1a2430" stroke="#4dd8e6"/>
+<text x="130" y="55" fill="#4dd8e6" font-size="13" text-anchor="middle">IaaS</text>
+<text x="130" y="75" fill="#dbe4ee" font-size="10" text-anchor="middle">Servers, Storage,</text>
+<text x="130" y="90" fill="#dbe4ee" font-size="10" text-anchor="middle">Network</text>
+<text x="130" y="115" fill="#7d8ba0" font-size="9" text-anchor="middle">AWS EC2</text>
+
+<rect x="260" y="30" width="180" height="150" rx="8" fill="#1a2430" stroke="#e6b84d"/>
+<text x="350" y="55" fill="#e6b84d" font-size="13" text-anchor="middle">PaaS</text>
+<text x="350" y="75" fill="#dbe4ee" font-size="10" text-anchor="middle">Dev Platform,</text>
+<text x="350" y="90" fill="#dbe4ee" font-size="10" text-anchor="middle">Runtime, DB</text>
+<text x="350" y="115" fill="#7d8ba0" font-size="9" text-anchor="middle">Google App Engine</text>
+
+<rect x="480" y="30" width="180" height="150" rx="8" fill="#1a2430" stroke="#b084e6"/>
+<text x="570" y="55" fill="#b084e6" font-size="13" text-anchor="middle">SaaS</text>
+<text x="570" y="75" fill="#dbe4ee" font-size="10" text-anchor="middle">Ready-made</text>
+<text x="570" y="90" fill="#dbe4ee" font-size="10" text-anchor="middle">Software</text>
+<text x="570" y="115" fill="#7d8ba0" font-size="9" text-anchor="middle">Gmail, MS365</text>
+
+<text x="350" y="205" fill="#7d8ba0" font-size="11" text-anchor="middle">Control kam hoti jaati hai IaaS → SaaS, convenience badhti jaati hai →</text>
+</svg>
+
+<!-- MCQs for IT Developments -->
+<div class="mcq" data-q="7">
+<div class="q">Q7. ChatGPT jaisa AI tool jo naya text/content generate karta hai, use kya kehte hain? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Machine Learning</div>
+<div class="opt" onclick="check(this,true)">Generative AI</div>
+<div class="opt" onclick="check(this,false)">Cloud Computing</div>
+<div class="opt" onclick="check(this,false)">Edge Computing</div>
+<div class="explain">Generative AI naya content (text, image, code) generate karta hai, LLM ke through.</div>
+</div>
+
+<div class="mcq" data-q="8">
+<div class="q">Q8. Gmail aur MS Office 365 kis cloud service model ka example hain? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">IaaS</div>
+<div class="opt" onclick="check(this,false)">PaaS</div>
+<div class="opt" onclick="check(this,true)">SaaS</div>
+<div class="opt" onclick="check(this,false)">DaaS</div>
+<div class="explain">SaaS me ready-made software directly internet se use kiya jaata hai.</div>
+</div>
+
+<div class="mcq" data-q="9">
+<div class="q">Q9. 5G technology ka main advantage kya hai 4G ke comparison me? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Sirf zyada battery life</div>
+<div class="opt" onclick="check(this,true)">High speed aur low latency</div>
+<div class="opt" onclick="check(this,false)">Sirf zyada SIM slots</div>
+<div class="opt" onclick="check(this,false)">Koi fark nahi</div>
+<div class="explain">5G ki khaasiyat hai high speed + ultra-low latency, jo IoT/real-time apps ke liye critical hai.</div>
+</div>
+
+<div class="mcq" data-q="10">
+<div class="q">Q10. Blockchain me har block me kya store hota hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Sirf data</div>
+<div class="opt" onclick="check(this,false)">Sirf hash</div>
+<div class="opt" onclick="check(this,true)">Data, apna hash, aur previous block ka hash</div>
+<div class="opt" onclick="check(this,false)">Sirf timestamp</div>
+<div class="explain">Yehi structure blockchain ko tamper-proof banata hai — kisi bhi block me change karne se chain break ho jaati hai.</div>
+</div>
+
+<div class="mcq" data-q="11">
+<div class="q">Q11. Data ko source ke paas process karna (cloud tak bheje bina) kya kehlata hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Cloud Computing</div>
+<div class="opt" onclick="check(this,true)">Edge Computing</div>
+<div class="opt" onclick="check(this,false)">Quantum Computing</div>
+<div class="opt" onclick="check(this,false)">Grid Computing</div>
+<div class="explain">Edge Computing latency kam karta hai kyunki data ko door cloud tak bhejne ki zaroorat nahi.</div>
+</div>
+
+<div class="mcq" data-q="12">
+<div class="q">Q12. Big Data ki characteristics me kaunsa "V" shamil nahi hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Volume</div>
+<div class="opt" onclick="check(this,false)">Velocity</div>
+<div class="opt" onclick="check(this,false)">Variety</div>
+<div class="opt" onclick="check(this,true)">Vocabulary</div>
+<div class="explain">Big Data ke 3 core V's: Volume, Velocity, Variety (kabhi Veracity/Value bhi add kiye jaate hain).</div>
+</div>
+
+</div>
+
+<!-- ================= ADDITIONAL PEDAGOGY TOPICS ================= -->
+<div class="section">
+<h2>📚 Additional Pedagogy Topics <span class="weightage">Extra Coverage</span></h2>
+
+<h3>1. Bloom's Taxonomy (Cognitive Domain)</h3>
+<div class="def"><b>Bloom's Taxonomy</b> = learning objectives ka hierarchy, simple se complex tak. Exam me order poochha jaata hai.</div>
+<table>
+<tr><th>Level (niche se upar)</th><th>Kya karta hai</th><th>Example verb</th></tr>
+<tr><td>1. Remember</td><td>Facts yaad rakhna</td><td>Define, List</td></tr>
+<tr><td>2. Understand</td><td>Meaning samajhna</td><td>Explain, Summarize</td></tr>
+<tr><td>3. Apply</td><td>Knowledge use karna new situation me</td><td>Solve, Use</td></tr>
+<tr><td>4. Analyze</td><td>Parts me todkar samajhna</td><td>Compare, Differentiate</td></tr>
+<tr><td>5. Evaluate</td><td>Judge karna, opinion banana</td><td>Justify, Critique</td></tr>
+<tr><td>6. Create</td><td>Naya kuch banana</td><td>Design, Construct</td></tr>
+</table>
+
+<h3>2. Motivation Theories</h3>
+<div class="def"><b>Maslow's Hierarchy of Needs:</b> Physiological → Safety → Social (Belongingness) → Esteem → Self-Actualization. Niche ki need pehle poori honi chahiye tabhi agli motivate karti hai.</div>
+<div class="def"><b>Intrinsic Motivation:</b> Andar se aati hai (interest, curiosity) — jaise seekhne ka mazaa aana.</div>
+<div class="def"><b>Extrinsic Motivation:</b> Bahar se aati hai (marks, reward, praise, punishment ka darr).</div>
+<ul>
+<li>Achhi teaching me intrinsic motivation ko encourage karna better माना jaata hai long-term learning ke liye.</li>
+<li><b>Herzberg's Two-Factor Theory:</b> Hygiene factors (salary, environment) vs Motivator factors (achievement, recognition).</li>
+</ul>
+
+<h3>3. Teaching Aids</h3>
+<table>
+<tr><th>Type</th><th>Example</th></tr>
+<tr><td>Audio Aids</td><td>Radio, audio recordings</td></tr>
+<tr><td>Visual Aids</td><td>Charts, models, blackboard, flashcards</td></tr>
+<tr><td>Audio-Visual Aids</td><td>Videos, films, computer/projector presentations</td></tr>
+<tr><td>ICT-based Aids</td><td>Smart boards, e-content, online simulations</td></tr>
+</table>
+<div class="def"><b>Teaching Aid ka purpose:</b> Abstract concepts ko concrete banana, attention aur retention badhana — sirf "interesting banane ke liye" nahi, primary purpose hai <b>effective learning</b>.</div>
+
+<h3>4. Inclusive Education</h3>
+<div class="def"><b>Inclusive Education</b> = sabhi students (including differently-abled/special needs) ko ek hi regular classroom me saath padhana, alag-alag support ke saath — segregate karke special school me nahi bhejna.</div>
+<ul>
+<li>Key principle: "Diversity is a strength, not a problem to fix."</li>
+<li>Individualized Education Plan (IEP) — special needs students ke liye customized learning plan.</li>
+</ul>
+
+<h3>5. Additional Practice MCQs</h3>
+
+<div class="mcq" data-q="p7">
+<div class="q">Q7. Bloom's Taxonomy me sabse pehla (basic) level kaunsa hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,true)">Remember</div>
+<div class="opt" onclick="check(this,false)">Analyze</div>
+<div class="opt" onclick="check(this,false)">Create</div>
+<div class="opt" onclick="check(this,false)">Evaluate</div>
+<div class="explain">Bloom's Taxonomy hierarchy: Remember → Understand → Apply → Analyze → Evaluate → Create.</div>
+</div>
+
+<div class="mcq" data-q="p8">
+<div class="q">Q8. Bloom's Taxonomy ka sabse highest (top) level kaunsa hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Understand</div>
+<div class="opt" onclick="check(this,false)">Apply</div>
+<div class="opt" onclick="check(this,true)">Create</div>
+<div class="opt" onclick="check(this,false)">Remember</div>
+<div class="explain">"Create" top level hai — naya kuch design/construct karna sabse complex cognitive skill hai.</div>
+</div>
+
+<div class="mcq" data-q="p9">
+<div class="q">Q9. Maslow ki Hierarchy of Needs me sabse pehle kaunsi need satisfy honi chahiye? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,true)">Physiological Needs</div>
+<div class="opt" onclick="check(this,false)">Self-Actualization</div>
+<div class="opt" onclick="check(this,false)">Esteem Needs</div>
+<div class="opt" onclick="check(this,false)">Social Needs</div>
+<div class="explain">Maslow ke hisaab se basic physiological needs (food, water, sleep) sabse pehle satisfy honi chahiye.</div>
+</div>
+
+<div class="mcq" data-q="p10">
+<div class="q">Q10. Marks/reward se motivate hona kis type ki motivation kehlati hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Intrinsic Motivation</div>
+<div class="opt" onclick="check(this,true)">Extrinsic Motivation</div>
+<div class="opt" onclick="check(this,false)">Self Motivation</div>
+<div class="opt" onclick="check(this,false)">None of these</div>
+<div class="explain">Extrinsic motivation bahar ke factors (reward, marks, praise) se aati hai.</div>
+</div>
+
+<div class="mcq" data-q="p11">
+<div class="q">Q11. Smart board, e-content aur online simulations kis category ki teaching aid hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Audio Aids</div>
+<div class="opt" onclick="check(this,false)">Visual Aids</div>
+<div class="opt" onclick="check(this,false)">Audio-Visual Aids</div>
+<div class="opt" onclick="check(this,true)">ICT-based Aids</div>
+<div class="explain">Smart boards aur digital tools ICT-based teaching aids me aate hain.</div>
+</div>
+
+<div class="mcq" data-q="p12">
+<div class="q">Q12. Inclusive Education ka main principle kya hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Special needs students ko alag school bhejna</div>
+<div class="opt" onclick="check(this,true)">Sabhi students ko ek hi classroom me support ke saath padhana</div>
+<div class="opt" onclick="check(this,false)">Sirf normal students ko admission dena</div>
+<div class="opt" onclick="check(this,false)">Special needs students ko exam se exempt karna</div>
+<div class="explain">Inclusive education = diversity ko regular classroom me hi accommodate karna, segregation nahi.</div>
+</div>
+
+<div class="mcq" data-q="p13">
+<div class="q">Q13. Teaching aid ka primary purpose kya hota hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Sirf class ko interesting banana</div>
+<div class="opt" onclick="check(this,true)">Abstract concepts ko concrete banana aur learning effective karna</div>
+<div class="opt" onclick="check(this,false)">Teacher ka kaam kam karna</div>
+<div class="opt" onclick="check(this,false)">Time pass karna</div>
+<div class="explain">Teaching aids ka core purpose hai learning ko concrete aur retentive banana.</div>
+</div>
+
+<div class="mcq" data-q="p14">
+<div class="q">Q14. Inductive method me kya hota hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,true)">Specific examples se general rule nikalna</div>
+<div class="opt" onclick="check(this,false)">General rule se specific example solve karna</div>
+<div class="opt" onclick="check(this,false)">Sirf lecture dena</div>
+<div class="opt" onclick="check(this,false)">Sirf demonstration karna</div>
+<div class="explain">Inductive: example → rule (bottom-up). Deductive: rule → example (top-down).</div>
+</div>
+
+<div class="mcq" data-q="p15">
+<div class="q">Q15. Diagnostic evaluation kab ki jaati hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Course ke end me</div>
+<div class="opt" onclick="check(this,false)">Teaching ke dauraan continuously</div>
+<div class="opt" onclick="check(this,true)">Shuru me ya jab learning gap dikhe</div>
+<div class="opt" onclick="check(this,false)">Kabhi nahi</div>
+<div class="explain">Diagnostic evaluation specific weaknesses identify karne ke liye hoti hai, usually shuruaat me.</div>
+</div>
+
+<div class="mcq" data-q="p16">
+<div class="q">Q16. Herzberg's Two-Factor Theory me "Hygiene Factors" kya hote hain? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,true)">Salary, environment jaise basic factors</div>
+<div class="opt" onclick="check(this,false)">Achievement aur recognition</div>
+<div class="opt" onclick="check(this,false)">Self-actualization</div>
+<div class="opt" onclick="check(this,false)">Intrinsic motivation</div>
+<div class="explain">Hygiene factors basic conditions hain (salary, environment); Motivators achievement/recognition jaise hote hain.</div>
+</div>
+
+<div class="mcq" data-q="p17">
+<div class="q">Q17. Case Study Method kis type ke problems ke liye useful hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Simple factual recall</div>
+<div class="opt" onclick="check(this,true)">Complex real-life problems ka deep analysis</div>
+<div class="opt" onclick="check(this,false)">Sirf memorization</div>
+<div class="opt" onclick="check(this,false)">Group games</div>
+<div class="explain">Case study method complex, real-world problems ko deeply analyze karne ke liye best hai.</div>
+</div>
+
+<div class="mcq" data-q="p18">
+<div class="q">Q18. Connectivism learning theory kis age ke liye relevant mani jaati hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Ancient education</div>
+<div class="opt" onclick="check(this,true)">Digital/Internet age</div>
+<div class="opt" onclick="check(this,false)">Sirf classroom teaching</div>
+<div class="opt" onclick="check(this,false)">Sirf oral tradition</div>
+<div class="explain">Connectivism modern theory hai — learning digital networks aur connections ke through hoti hai.</div>
+</div>
+
+</div>
+
+<!-- ================= ADDITIONAL IT TOPICS ================= -->
+<div class="section">
+<h2>💾 Additional IT Developments Topics <span class="weightage">Extra Coverage</span></h2>
+
+<h3>1. IT Facts & Figures (exam-relevant numbers)</h3>
+<table>
+<tr><th>Fact</th><th>Value</th></tr>
+<tr><td>5G max theoretical speed</td><td>~10-20 Gbps</td></tr>
+<tr><td>5G typical latency</td><td>~1 millisecond</td></tr>
+<tr><td>4G max theoretical speed</td><td>~1 Gbps</td></tr>
+<tr><td>IoT common protocols</td><td>MQTT, CoAP, Zigbee, Bluetooth LE</td></tr>
+<tr><td>Bitcoin blockchain launch year</td><td>2009 (Satoshi Nakamoto)</td></tr>
+<tr><td>First AI chatbot (historical)</td><td>ELIZA (1966)</td></tr>
+<tr><td>Cloud pioneer example</td><td>AWS (Amazon, 2006) — first major public cloud</td></tr>
+</table>
+
+<h3>2. AI vs ML vs Deep Learning (Hierarchy)</h3>
+<div class="def">AI (sabse bada circle) → ML (AI ka subset) → Deep Learning (ML ka subset, neural networks use karta hai). Yaad rakhne ka tarika: Deep Learning ⊂ ML ⊂ AI.</div>
+
+<h3>3. Additional Practice MCQs</h3>
+
+<div class="mcq" data-q="i7">
+<div class="q">Q13. AI, ML aur Deep Learning ka sahi hierarchy relationship kya hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">ML ⊂ Deep Learning ⊂ AI</div>
+<div class="opt" onclick="check(this,true)">Deep Learning ⊂ ML ⊂ AI</div>
+<div class="opt" onclick="check(this,false)">AI ⊂ ML ⊂ Deep Learning</div>
+<div class="opt" onclick="check(this,false)">Sab alag-alag hain, koi subset nahi</div>
+<div class="explain">AI sabse bada concept, ML uska subset, Deep Learning ML ka subset hai (neural networks use karta hai).</div>
+</div>
+
+<div class="mcq" data-q="i8">
+<div class="q">Q14. 5G network ki typical latency kitni hoti hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">~100 ms</div>
+<div class="opt" onclick="check(this,false)">~50 ms</div>
+<div class="opt" onclick="check(this,true)">~1 ms</div>
+<div class="opt" onclick="check(this,false)">~10 sec</div>
+<div class="explain">5G ki ultra-low latency ~1 millisecond hoti hai, jo real-time applications ke liye zaroori hai.</div>
+</div>
+
+<div class="mcq" data-q="i9">
+<div class="q">Q15. Kaunsa protocol IoT devices ke liye commonly use hota hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,true)">MQTT</div>
+<div class="opt" onclick="check(this,false)">SMTP</div>
+<div class="opt" onclick="check(this,false)">FTP</div>
+<div class="opt" onclick="check(this,false)">HTTP only</div>
+<div class="explain">MQTT lightweight messaging protocol hai jo IoT devices ke liye specially design hua hai.</div>
+</div>
+
+<div class="mcq" data-q="i10">
+<div class="q">Q16. Bitcoin blockchain kis saal launch hui thi? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">2005</div>
+<div class="opt" onclick="check(this,true)">2009</div>
+<div class="opt" onclick="check(this,false)">2015</div>
+<div class="opt" onclick="check(this,false)">2020</div>
+<div class="explain">Bitcoin blockchain Satoshi Nakamoto ne 2009 me launch ki thi.</div>
+</div>
+
+<div class="mcq" data-q="i11">
+<div class="q">Q17. Hybrid Cloud kya hota hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Sirf public cloud</div>
+<div class="opt" onclick="check(this,false)">Sirf private cloud</div>
+<div class="opt" onclick="check(this,true)">Public aur private cloud dono ka mix</div>
+<div class="opt" onclick="check(this,false)">Sirf on-premise servers</div>
+<div class="explain">Hybrid cloud public aur private, dono deployment models ka combination hota hai.</div>
+</div>
+
+<div class="mcq" data-q="i12">
+<div class="q">Q18. Digital Twin ka concept kya hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Do alag physical devices</div>
+<div class="opt" onclick="check(this,true)">Physical object/system ka virtual replica</div>
+<div class="opt" onclick="check(this,false)">Do users ka ek account</div>
+<div class="opt" onclick="check(this,false)">Backup hard disk</div>
+<div class="explain">Digital Twin ek virtual simulation hoti hai kisi physical system ki, testing/analysis ke liye.</div>
+</div>
+
+<div class="mcq" data-q="i13">
+<div class="q">Q19. Augmented Reality (AR) aur Virtual Reality (VR) me kya fark hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,true)">AR real world + digital overlay, VR fully digital environment</div>
+<div class="opt" onclick="check(this,false)">Dono same hain</div>
+<div class="opt" onclick="check(this,false)">AR sirf gaming ke liye, VR sirf education ke liye</div>
+<div class="opt" onclick="check(this,false)">VR real world dikhata hai, AR nahi</div>
+<div class="explain">AR real duniya pe digital info overlay karta hai; VR poori tarah digital/immersive environment banata hai.</div>
+</div>
+
+<div class="mcq" data-q="i14">
+<div class="q">Q20. AWS (Amazon Web Services) ko kis field ka pioneer maana jaata hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Blockchain</div>
+<div class="opt" onclick="check(this,true)">Public Cloud Computing</div>
+<div class="opt" onclick="check(this,false)">5G Networks</div>
+<div class="opt" onclick="check(this,false)">Quantum Computing</div>
+<div class="explain">AWS 2006 me launch hui thi aur first major public cloud provider mani jaati hai.</div>
+</div>
+
+<div class="mcq" data-q="i15">
+<div class="q">Q21. Quantum Computing me basic unit kya kehlata hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Bit</div>
+<div class="opt" onclick="check(this,true)">Qubit</div>
+<div class="opt" onclick="check(this,false)">Byte</div>
+<div class="opt" onclick="check(this,false)">Node</div>
+<div class="explain">Quantum computing me qubit basic unit hai jo simultaneously multiple states me exist kar sakta hai.</div>
+</div>
+
+<div class="mcq" data-q="i16">
+<div class="q">Q22. Big Data ke 3 core characteristics (V's) kya hain? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,true)">Volume, Velocity, Variety</div>
+<div class="opt" onclick="check(this,false)">Value, Vision, Voice</div>
+<div class="opt" onclick="check(this,false)">Volume, Vocabulary, Velocity</div>
+<div class="opt" onclick="check(this,false)">Variety, Vision, Verification</div>
+<div class="explain">Big Data ke 3 core V's: Volume (quantity), Velocity (speed), Variety (types of data).</div>
+</div>
+
+<div class="mcq" data-q="i17">
+<div class="q">Q23. Deep Learning kis structure ko use karke seekhta hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,false)">Simple if-else rules</div>
+<div class="opt" onclick="check(this,true)">Neural Networks (brain-jaisa structure)</div>
+<div class="opt" onclick="check(this,false)">Sirf spreadsheets</div>
+<div class="opt" onclick="check(this,false)">Sirf database queries</div>
+<div class="explain">Deep Learning neural networks use karta hai jo human brain ke neurons se inspired structure hai.</div>
+</div>
+
+<div class="mcq" data-q="i18">
+<div class="q">Q24. Private Cloud kis organization ke liye best suited hai? <span class="tag new">New Pattern</span></div>
+<div class="opt" onclick="check(this,true)">Jinhe zyada security/control chahiye, single organization ke liye</div>
+<div class="opt" onclick="check(this,false)">Jo sabke saath resources share karna chahte hain</div>
+<div class="opt" onclick="check(this,false)">Sirf chhoti startups ke liye</div>
+<div class="opt" onclick="check(this,false)">Sirf free services ke liye</div>
+<div class="explain">Private cloud ek hi organization ke dedicated use ke liye hoti hai, zyada control aur security ke saath.</div>
+</div>
+
+</div>
+
+<script>
+let score=0, total=0;
+document.querySelectorAll('.mcq').forEach(m=>total++);
+document.getElementById('total').innerText=total;
+
+function check(el, isCorrect){
+  const mcq = el.closest('.mcq');
+  if(mcq.classList.contains('answered')) return;
+  mcq.classList.add('answered');
+  const opts = mcq.querySelectorAll('.opt');
+  opts.forEach(o=>o.style.pointerEvents='none');
+  if(isCorrect){
+    el.classList.add('correct');
+    score++;
+  } else {
+    el.classList.add('wrong');
+    opts.forEach(o=>{ if(o.onclick.toString().includes('true')) o.classList.add('correct'); });
+  }
+  document.getElementById('score').innerText=score;
+  mcq.querySelector('.explain').style.display='block';
+}
+
+function downloadPage(){
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Pedagogy_IT_Developments_Anudeshak2026.html';
+  a.click();
+}
+</script>
+</body>
+</html>

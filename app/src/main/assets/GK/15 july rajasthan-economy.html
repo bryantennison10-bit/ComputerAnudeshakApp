@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajasthan Economy — Computer Anudeshak 2026</title>
+<style>
+:root{
+  --bg:#0a0e14; --panel:#111722; --border:#1e2734;
+  --cyan:#22d3ee; --gold:#eab308; --violet:#a78bfa;
+  --text:#dbe4ee; --muted:#8896a6; --green:#34d399; --red:#f87171;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;margin:0;padding:0 0 100px;line-height:1.6}
+header{padding:28px 20px;border-bottom:2px solid var(--border);background:linear-gradient(180deg,#0d1420,#0a0e14);position:relative}
+h1{color:var(--cyan);margin:0 0 6px;font-size:1.6em}
+.sub{color:var(--muted);font-size:.9em}
+.badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.72em;margin-left:8px;font-weight:bold}
+.b-high{background:#4c1d1d;color:var(--red);border:1px solid var(--red)}
+.b-med{background:#4a3b0a;color:var(--gold);border:1px solid var(--gold)}
+.b-low{background:#0f2e2a;color:var(--green);border:1px solid var(--green)}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px;background:var(--panel);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+nav a{color:var(--violet);text-decoration:none;font-size:.85em;border:1px solid var(--border);padding:6px 12px;border-radius:6px}
+nav a:hover{border-color:var(--violet)}
+.stat{display:inline-block;background:#182233;border:1px solid var(--cyan);border-radius:8px;padding:8px 14px;margin:5px;font-size:.85em;min-width:150px}
+.stat b{color:var(--gold);display:block;font-size:1.1em}
+main{max-width:880px;margin:0 auto;padding:20px}
+section{margin-bottom:44px;border:1px solid var(--border);border-radius:10px;padding:22px;background:var(--panel)}
+h2{color:var(--gold);border-bottom:1px solid var(--border);padding-bottom:10px;font-size:1.3em}
+h3{color:var(--cyan);font-size:1.05em;margin-top:26px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.88em}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:left}
+th{background:#182233;color:var(--gold)}
+tr:nth-child(even){background:#0d1420}
+.def{background:#0d1420;border-left:3px solid var(--violet);padding:10px 14px;margin:12px 0;font-size:.92em}
+.def b{color:var(--violet)}
+svg{background:#0d1420;border:1px solid var(--border);border-radius:8px;display:block;margin:16px auto;max-width:100%}
+.mcq{background:#0d1420;border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin:14px 0}
+.mcq .q{font-weight:bold;color:var(--text)}
+.tag{font-size:.68em;padding:2px 8px;border-radius:10px;margin-left:6px}
+.tag-pyq{background:#0f2e2a;color:var(--green);border:1px solid var(--green)}
+.tag-new{background:#1f2937;color:var(--cyan);border:1px solid var(--cyan)}
+.opts{list-style:none;padding:0;margin:10px 0 0}
+.opts li{padding:7px 10px;margin:4px 0;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:.9em}
+.opts li:hover{border-color:var(--cyan)}
+.opts li.correct{background:#0f2e2a;border-color:var(--green);color:var(--green)}
+.opts li.wrong{background:#3a1414;border-color:var(--red);color:var(--red)}
+.opts li.disabled{pointer-events:none}
+#tracker{position:fixed;bottom:16px;right:16px;background:var(--panel);border:1px solid var(--cyan);border-radius:10px;padding:10px 16px;font-size:.85em;color:var(--cyan);z-index:99}
+#dlbtn{position:fixed;bottom:16px;left:16px;background:var(--gold);color:#000;border:none;border-radius:8px;padding:10px 18px;font-weight:bold;font-family:inherit;cursor:pointer;z-index:99;font-size:.85em}
+#dlbtn:hover{opacity:.85}
+.note{color:var(--muted);font-size:.85em;font-style:italic}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏜️ Rajasthan Economy — Complete Notes</h1>
+<div class="sub">Computer Anudeshak 2026 (RSSB) • Paper-I Rajasthan GK • Fasal, Khanij, Udyog, Yojnayein</div>
+</header>
+
+<nav>
+<a href="#crops">Crops <span class="badge b-high">High</span></a>
+<a href="#minerals">Minerals <span class="badge b-high">High</span></a>
+<a href="#industries">Industries <span class="badge b-med">Med</span></a>
+<a href="#schemes">Schemes <span class="badge b-high">High</span></a>
+<a href="#survey">Economic Survey Numbers <span class="badge b-high">High</span></a>
+<a href="#current">Budget & Current Affairs 2025-26 <span class="badge b-high">High</span></a>
+<a href="#livestock">Livestock & Renewable Energy <span class="badge b-med">Med</span></a>
+<a href="#pattern">2026 Pattern Notes</a>
+</nav>
+
+<main>
+
+<section id="pattern">
+<h2>📋 RSSB Computer Anudeshak 2026 — Pattern Update</h2>
+<p>Advt. 07/2026, notification 22 May 2026, 3951 vacancies (Basic + Senior Computer Instructor). Exam dates 22–23 Aug 2026. Do saal purane pattern se largely same hai lekin ye cheeze confirm hui hain:</p>
+<ul>
+<li>Paper-I aur Paper-II dono 100 marks, 2 ghante, <b>1/3rd negative marking</b> — ye fixed hai.</li>
+<li>Qualifying marks: <b>40%</b> general, <b>35%</b> SC/ST.</li>
+<li>Paper-I: Rajasthan GK (History, Culture, Geography, <b>Economy</b>, Art & Heritage) + Current Affairs (Raj + National) + Indian Polity + General Science + Reasoning/Numeracy.</li>
+<li>Economy section pehle utna heavy nahi tha, 2026 syllabus me explicitly "Indian Economy" aur Rajasthan-specific economic development add hua hai — isiliye ye topic is baar zyada important hai.</li>
+<li>Paper-II purely technical CS hai, isme Rajasthan history/economy nahi aata.</li>
+</ul>
+<div class="note">Note: Ye info coaching/aggregator sites se cross-verified hai (class24, testbook, adda247, jrfadda). Official RSSB PDF final authority hai — usse bhi ek baar match kar lena.</div>
+</section>
+
+<section id="crops">
+<h2>🌾 1. Major Crops by Region <span class="badge b-high">High Weightage</span></h2>
+
+<div class="def"><b>Kharif fasal</b>: Jo monsoon (June–Sept) me boyi aur Oct–Nov me kaati jaati hai — e.g. Bajra, Jowar, Moong, Til.<br><b>Rabi fasal</b>: Jo sardi (Oct–Nov) me boyi aur March–April me kaati jaati hai — e.g. Wheat, Sarson, Chana, Jau.</div>
+
+<h3>Region-wise breakdown</h3>
+<table>
+<tr><th>Region</th><th>Main Crop</th><th>Kyun</th></tr>
+<tr><td>Ganganagar–Hanumangarh (North-west, IGNP belt)</td><td>Wheat, Cotton, Mustard</td><td>Indira Gandhi Canal se sinchai available</td></tr>
+<tr><td>Western Arid (Jaisalmer, Barmer, Bikaner)</td><td>Bajra, Guar, Moth</td><td>Kam paani, sandy soil-tolerant crops</td></tr>
+<tr><td>South-eastern Plateau (Kota, Baran, Jhalawar)</td><td>Soybean, Wheat, Jowar</td><td>Black cotton (Mahi-Kanchan) soil, achha rainfall</td></tr>
+<tr><td>Aravalli/Southern (Udaipur, Banswara)</td><td>Maize (Makka), Jowar</td><td>Hilly tribal belt, kam sinchai</td></tr>
+<tr><td>Eastern (Bharatpur, Alwar, Dausa)</td><td>Mustard, Bajra, Wheat</td><td>Semi-arid, alluvial soil</td></tr>
+</table>
+
+<div class="def"><b>Sabse zyada Bajra</b> paida karne wala rajya = Rajasthan (India me #1).<br><b>Mahi-Kanchan</b>: Rajasthan me high-yielding soybean variety, black cotton soil me achhi hoti hai (PYQ confirmed — Q48 se related pattern).</div>
+
+<svg viewBox="0 0 640 260">
+<rect x="0" y="0" width="640" height="260" fill="#0d1420"/>
+<text x="320" y="24" fill="#eab308" text-anchor="middle" font-size="15" font-weight="bold">Rajasthan — Crop Regions (Simplified)</text>
+<rect x="40" y="45" width="150" height="80" fill="#1e2734" stroke="#22d3ee"/>
+<text x="115" y="75" fill="#dbe4ee" text-anchor="middle" font-size="12">North-West</text>
+<text x="115" y="92" fill="#22d3ee" text-anchor="middle" font-size="11">Wheat, Cotton</text>
+<text x="115" y="107" fill="#8896a6" text-anchor="middle" font-size="10">Ganganagar</text>
+
+<rect x="200" y="45" width="150" height="80" fill="#1e2734" stroke="#a78bfa"/>
+<text x="275" y="75" fill="#dbe4ee" text-anchor="middle" font-size="12">Western Arid</text>
+<text x="275" y="92" fill="#a78bfa" text-anchor="middle" font-size="11">Bajra, Guar</text>
+<text x="275" y="107" fill="#8896a6" text-anchor="middle" font-size="10">Jaisalmer, Barmer</text>
+
+<rect x="360" y="45" width="150" height="80" fill="#1e2734" stroke="#34d399"/>
+<text x="435" y="75" fill="#dbe4ee" text-anchor="middle" font-size="12">South-East</text>
+<text x="435" y="92" fill="#34d399" text-anchor="middle" font-size="11">Soybean, Wheat</text>
+<text x="435" y="107" fill="#8896a6" text-anchor="middle" font-size="10">Kota, Baran</text>
+
+<rect x="120" y="150" width="150" height="80" fill="#1e2734" stroke="#eab308"/>
+<text x="195" y="180" fill="#dbe4ee" text-anchor="middle" font-size="12">Southern Aravalli</text>
+<text x="195" y="197" fill="#eab308" text-anchor="middle" font-size="11">Maize, Jowar</text>
+<text x="195" y="212" fill="#8896a6" text-anchor="middle" font-size="10">Udaipur, Banswara</text>
+
+<rect x="290" y="150" width="150" height="80" fill="#1e2734" stroke="#f87171"/>
+<text x="365" y="180" fill="#dbe4ee" text-anchor="middle" font-size="12">Eastern</text>
+<text x="365" y="197" fill="#f87171" text-anchor="middle" font-size="11">Mustard, Bajra</text>
+<text x="365" y="212" fill="#8896a6" text-anchor="middle" font-size="10">Bharatpur, Alwar</text>
+</svg>
+
+<div class="mcq">
+<div class="q">Q1. Suratgarh Krishi Farm Rajasthan me kis desh ki sahayta se sthapit hua? <span class="tag tag-pyq">PYQ 2022</span></div>
+<ul class="opts" data-answer="2">
+<li>USA</li><li>Russia</li><li>Germany</li><li>Japan</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q2. Rajasthan me sabse zyada Bajra utpadan wala rajya sthaan (India me) kya hai? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="0">
+<li>1st</li><li>2nd</li><li>3rd</li><li>5th</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q3. Mahi-Kanchan kis fasal ki high-yielding variety hai? <span class="tag tag-pyq">PYQ 2022 pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>Wheat</li><li>Soybean</li><li>Cotton</li><li>Bajra</li>
+</ul>
+</div>
+</section>
+
+<section id="minerals">
+<h2>⛏️ 2. Minerals of Rajasthan <span class="badge b-high">High Weightage</span></h2>
+
+<div class="def">Rajasthan ko <b>"Khanij ka Ghar"</b> kaha jaata hai — India ke 79 minerals me se 57+ yahan milte hain. Ye topic har saal 3-4 direct questions deta hai (match-the-following format bhi common).</div>
+
+<table>
+<tr><th>Mineral</th><th>Main Location</th><th>Fact</th></tr>
+<tr><td>Zinc & Lead</td><td>Zawar (Udaipur)</td><td>Asia ki sabse purani zinc smelting site; India ka 100% zinc production yahin se</td></tr>
+<tr><td>Silver</td><td>Zawar Mines (Udaipur)</td><td>By-product of zinc-lead ore</td></tr>
+<tr><td>Copper</td><td>Khetri (Jhunjhunu)</td><td>Hindustan Copper Ltd ka major plant</td></tr>
+<tr><td>Crude Oil</td><td>Barmer (Mangala field)</td><td>Cairn/Vedanta operated; Rajasthan India ka bada oil producer</td></tr>
+<tr><td>Marble</td><td>Makrana (Nagaur)</td><td>Taj Mahal isi marble se bana</td></tr>
+<tr><td>Gypsum</td><td>Bikaner, Nagaur, Jaisalmer</td><td>India ka ~70% gypsum yahan se</td></tr>
+<tr><td>Rock Phosphate</td><td>Jhamar Kotra (Udaipur)</td><td>Fertilizer industry ke liye key input</td></tr>
+<tr><td>Tungsten</td><td>Degana (Nagaur)</td><td>Rare mineral, wolframite ore</td></tr>
+<tr><td>Fluorspar</td><td>Mando-ki-Pal (Dungarpur)</td><td>Steel & aluminium industry me use</td></tr>
+<tr><td>Wollastonite</td><td>Rajasthan (largest reserve in India)</td><td>Ceramic & paint industry</td></tr>
+<tr><td>Multi-metal (Rajpura-Dariba)</td><td>Rajsamand</td><td>Zinc-lead-copper complex</td></tr>
+</table>
+
+<div class="def"><b>Thermal Power Stations (Rajasthan ki sabse badi)</b>: <b>Suratgarh Thermal</b> (Ganganagar) — Rajasthan ka sabse bada tapiya vidyut grih. Others: Kota Thermal, Giral Thermal (Barmer, lignite based), Barsingsar Thermal.</div>
+
+<svg viewBox="0 0 640 220">
+<rect width="640" height="220" fill="#0d1420"/>
+<text x="320" y="22" fill="#eab308" text-anchor="middle" font-size="15" font-weight="bold">Mineral → Location Map (Key Belt)</text>
+<circle cx="120" cy="90" r="6" fill="#22d3ee"/><text x="135" y="94" fill="#dbe4ee" font-size="12">Zawar (Udaipur) — Zinc, Lead, Silver</text>
+<circle cx="120" cy="120" r="6" fill="#a78bfa"/><text x="135" y="124" fill="#dbe4ee" font-size="12">Khetri (Jhunjhunu) — Copper</text>
+<circle cx="120" cy="150" r="6" fill="#34d399"/><text x="135" y="154" fill="#dbe4ee" font-size="12">Barmer (Mangala) — Crude Oil</text>
+<circle cx="120" cy="180" r="6" fill="#eab308"/><text x="135" y="184" fill="#dbe4ee" font-size="12">Makrana (Nagaur) — Marble</text>
+<circle cx="400" cy="90" r="6" fill="#f87171"/><text x="415" y="94" fill="#dbe4ee" font-size="12">Degana (Nagaur) — Tungsten</text>
+<circle cx="400" cy="120" r="6" fill="#22d3ee"/><text x="415" y="124" fill="#dbe4ee" font-size="12">Jhamar Kotra (Udaipur) — Rock Phosphate</text>
+<circle cx="400" cy="150" r="6" fill="#a78bfa"/><text x="415" y="154" fill="#dbe4ee" font-size="12">Dungarpur — Fluorspar</text>
+<circle cx="400" cy="180" r="6" fill="#34d399"/><text x="415" y="184" fill="#dbe4ee" font-size="12">Suratgarh (Ganganagar) — Thermal Power</text>
+</svg>
+
+<div class="mcq">
+<div class="q">Q4. Rajasthan ka sabse bada tapiya vidyut grih (thermal power) kaunsa hai? <span class="tag tag-pyq">PYQ pattern</span></div>
+<ul class="opts" data-answer="0">
+<li>Suratgarh Thermal</li><li>Kota Thermal</li><li>Giral Thermal</li><li>Barsingsar Thermal</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q5. Match kijiye — Mine → Mineral: (A) Degana (B) Mando-ki-Pal (C) Jhamar Kotra (D) Goth-Manglod → I.Tungsten II.Florspar III.Rock Phosphate IV.Gypsum <span class="tag tag-pyq">PYQ 2022</span></div>
+<ul class="opts" data-answer="0">
+<li>A-I, B-II, C-III, D-IV</li><li>A-II, B-I, C-III, D-IV</li><li>A-I, B-II, C-IV, D-III</li><li>A-I, B-III, C-II, D-IV</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q6. Zawar mines kis jile me sthit hain? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>Rajsamand</li><li>Udaipur</li><li>Bhilwara</li><li>Chittorgarh</li>
+</ul>
+</div>
+</section>
+
+<section id="industries">
+<h2>🏭 3. Industries of Rajasthan <span class="badge b-med">Medium Weightage</span></h2>
+
+<div class="def"><b>Textile industry</b>: Bhilwara ko "Textile City of Rajasthan" kaha jaata hai (suiting fabric). Pali — cotton textile & printing (Sanganeri, Bagru prints famous).<br><b>Cement industry</b>: Rajasthan India ka top cement producer states me se ek — Chittorgarh, Nimbahera, Sirohi major hubs (limestone availability ki wajah se).<br><b>Marble industry</b>: Makrana + Kishangarh (Ajmer) — Kishangarh Asia ki sabse badi marble mandi mani jaati hai.</div>
+
+<table>
+<tr><th>Industry</th><th>Hub</th></tr>
+<tr><td>Textile (suiting)</td><td>Bhilwara</td></tr>
+<tr><td>Cotton printing (Sanganeri/Bagru)</td><td>Jaipur, Pali</td></tr>
+<tr><td>Cement</td><td>Chittorgarh, Nimbahera, Sirohi</td></tr>
+<tr><td>Marble</td><td>Makrana, Kishangarh</td></tr>
+<tr><td>Handicraft (blue pottery, gems)</td><td>Jaipur</td></tr>
+<tr><td>Leather</td><td>Jodhpur</td></tr>
+<tr><td>Cricket bat (?) / Wool (Pashmina alt.)</td><td>Bikaner (wool)</td></tr>
+</table>
+
+<div class="mcq">
+<div class="q">Q7. "Textile City of Rajasthan" kise kaha jaata hai? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="2">
+<li>Jaipur</li><li>Pali</li><li>Bhilwara</li><li>Kota</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q8. Asia ki sabse badi marble mandi kahan sthit hai? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>Makrana</li><li>Kishangarh</li><li>Udaipur</li><li>Jaipur</li>
+</ul>
+</div>
+</section>
+
+<section id="schemes">
+<h2>📜 4. Government Schemes <span class="badge b-high">High Weightage</span></h2>
+
+<div class="def"><b>Jan Aadhaar Yojana</b> (2019): Rajasthan ki har family ke liye single-card identity — Bhamashah Yojana ki jagah launch hui; 10-digit Jan Aadhaar number, DBT (Direct Benefit Transfer) ke liye use.</div>
+<div class="def"><b>Mukhyamantri Chiranjeevi Swasthya Bima Yojana</b> (2021): Free cashless treatment ₹25 lakh tak (later ₹10L base + ₹15L critical illness top-up scheme structure) — sabhi families ke liye almost universal health cover, government + private empanelled hospitals me.</div>
+<div class="def"><b>e-Mitra</b>: Rajasthan govt ka single-window kiosk-based platform — bills, certificates, applications ke liye; PPP model par chalta hai.</div>
+
+<table>
+<tr><th>Scheme</th><th>Focus / Year</th></tr>
+<tr><td>Jagriti Bal Vikas Yojana</td><td>Women & Child Development, 19 Dec 2021 launch</td></tr>
+<tr><td>Uddan Yojana</td><td>Sanitary napkin distribution, girl students</td></tr>
+<tr><td>Balika Vikas Yojana</td><td>Girl child welfare</td></tr>
+<tr><td>Mukhyamantri Chiranjeevi Yojana</td><td>Health insurance (2021)</td></tr>
+<tr><td>Jan Aadhaar</td><td>Unified family ID (2019)</td></tr>
+<tr><td>e-Mitra</td><td>Digital service delivery kiosk</td></tr>
+<tr><td>Pradhan Mantri Awas Yojana (state impl.)</td><td>Housing — Jodhpur district got 2nd highest allocation (2021)</td></tr>
+</table>
+
+<div class="mcq">
+<div class="q">Q9. Rajasthan me mahila evam baal vikas vibhag dwara 19 Dec 2021 ko kaunsi yojna shuru hui? <span class="tag tag-pyq">PYQ 2022</span></div>
+<ul class="opts" data-answer="0">
+<li>Jagrati Bal Vikas Yojana</li><li>I Am Shakti Udaan Yojana</li><li>Udaan Ke Saath Shakti Yojana</li><li>Balika Vikas Yojana</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q10. Jan Aadhaar Yojana ne kis purani yojna ki jagah li? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>Chiranjeevi Yojana</li><li>Bhamashah Yojana</li><li>e-Mitra</li><li>Annapurna Yojana</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q11. Mukhyamantri Chiranjeevi Swasthya Bima Yojana kis saal shuru hui? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>2019</li><li>2021</li><li>2022</li><li>2023</li>
+</ul>
+</div>
+</section>
+
+<section id="survey">
+<h2>📊 5. Economic Survey — Key Numbers (2025-26) <span class="badge b-high">High Weightage</span></h2>
+<div class="def">Ye numbers Directorate of Economics & Statistics, Rajasthan ki latest Economic Review 2025-26 se hain. Exam me directly figures puchhe jaate hain — yaad rakhna zaroori hai.</div>
+
+<div style="text-align:center">
+<div class="stat">GSDP (current prices)<b>~₹18.75 Lakh Crore</b></div>
+<div class="stat">Growth Rate<b>~10.24%</b></div>
+<div class="stat">Per Capita Income<b>~₹2.02 Lakh</b></div>
+<div class="stat">National GSDP Rank<b>7th</b></div>
+</div>
+
+<h3>Sector-wise GSVA share (2025-26, current prices)</h3>
+<table>
+<tr><th>Sector</th><th>Share</th><th>Includes</th></tr>
+<tr><td>Services (Tertiary)</td><td>~47.7%</td><td>Tourism, banking, transport, real estate, public admin</td></tr>
+<tr><td>Industry (Secondary)</td><td>~26.5%</td><td>Mining, manufacturing, construction, electricity</td></tr>
+<tr><td>Agriculture (Primary)</td><td>~25.7%</td><td>Crops, livestock, forestry, fisheries — 60%+ population isi pe depend</td></tr>
+</table>
+<div class="note">Memory trick: Current prices ka order — Services(47.7) &gt; Industry(26.5) &gt; Agriculture(25.7). Services sabse bada hissa hai lekin agriculture sabse zyada logon ko rozgaar deta hai.</div>
+
+<h3>Other key facts</h3>
+<ul>
+<li>Foodgrain production 2025-26: <b>~283.98 lakh MT</b></li>
+<li>Renewable energy installed capacity: <b>31,500+ MW</b> (Rajasthan India me renewable energy me leading state)</li>
+<li>Total installed power capacity (Aug 2025): <b>~56,494 MW</b></li>
+<li>Limestone production: Rajasthan India ka <b>~23.5%</b> deta hai (2nd largest cement producer state)</li>
+<li>"Rajasthan Millets Promotion Mission" — Rajasthan ko "Millet Bowl of India" banane ka focus</li>
+</ul>
+
+<div class="mcq">
+<div class="q">Q12. Rajasthan Economic Review 2025-26 ke anusaar Services sector ka GSVA me share kitna hai? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>25.7%</li><li>47.7%</li><li>26.5%</li><li>60%</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q13. GSDP ke hisaab se Rajasthan ka India me rank kya hai? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="2">
+<li>3rd</li><li>5th</li><li>7th</li><li>10th</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q14. Rajasthan ki renewable energy installed capacity approximately kitni hai (2025-26)? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>15,000 MW</li><li>31,500+ MW</li><li>56,494 MW</li><li>10,000 MW</li>
+</ul>
+</div>
+</section>
+
+<section id="current">
+<h2>📰 6. Budget 2025-26 / 2026-27 & Current Affairs <span class="badge b-high">High Weightage</span></h2>
+<div class="def">Finance Minister <b>Diya Kumari</b> ne Rajasthan Budget 2025-26 <b>19 February 2025</b> ko pesh kiya. Ye naya pattern topic hai — 2026 syllabus me explicitly "Current Affairs" add hone ki wajah se yahan se questions aane ka strong chance hai.</div>
+
+<table>
+<tr><th>Item</th><th>Figure</th></tr>
+<tr><td>GSDP 2025-26 (projected, current prices)</td><td>~₹19,89,000 crore (16.7% growth over 2024-25)</td></tr>
+<tr><td>Total Expenditure 2025-26</td><td>~₹3,79,617 crore</td></tr>
+<tr><td>Fiscal Deficit target 2025-26</td><td>4.3% of GSDP</td></tr>
+<tr><td>Revenue Deficit 2025-26</td><td>1.6% of GSDP</td></tr>
+</table>
+
+<h3>Naye scheme/announcements (Budget 2025-26)</h3>
+<ul>
+<li><b>Rajasthan Employment Policy 2025</b> — youth ke liye training, internship, apprenticeship</li>
+<li><b>Vivekanand Employment Assistance Fund</b> — ₹500 crore, employment counselling ke liye</li>
+<li><b>Gig and Unorganised Workers Development Fund</b> — ₹350 crore, gig workers ke liye social security</li>
+<li>1.25 lakh naye government posts youth ke liye</li>
+<li><b>Ayushman Bharat–MGRBY</b> (Mukhyamantri Gyaneshwari... integrated scheme) — 1.36 crore families ko health cover</li>
+</ul>
+
+<h3>Other Current Affairs (2025-26)</h3>
+<ul>
+<li>Total merchandise exports FY26: <b>~₹73,055 crore</b> — Gems & Jewellery, Plywood, Engineering goods top items</li>
+<li>MSME Policy 2024 ke tehat ~26 lakh MSMEs Rajasthan me active</li>
+<li>22 May 2025: PM Modi ne 103 redeveloped railway stations (Amrit Bharat Station Scheme) inaugurate ki, jisme Rajasthan bhi shamil, ₹26,000 crore ki projects</li>
+<li>24 Oct 2025: Jaipur-Udaipur & Jaipur-Jodhpur Vande Bharat Express + Jaipur-Kota Intercity launch hue</li>
+</ul>
+
+<div class="mcq">
+<div class="q">Q15. Rajasthan Budget 2025-26 kis din pesh hua tha? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>1 Feb 2025</li><li>19 Feb 2025</li><li>1 April 2025</li><li>31 March 2025</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q16. Rajasthan Budget 2025-26 me youth employment ke liye kaunsi nayi policy announce hui? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="0">
+<li>Rajasthan Employment Policy 2025</li><li>Chiranjeevi Rojgar Yojana</li><li>Yuva Udaan Yojana</li><li>Skill India Mission Rajasthan</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q17. Rajasthan Budget 2025-26 ka fiscal deficit target GSDP ka kitna % hai? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="2">
+<li>1.6%</li><li>3.9%</li><li>4.3%</li><li>5%</li>
+</ul>
+</div>
+</section>
+
+<section id="livestock">
+<h2>🐄 7. Livestock, Renewable Energy & Misc <span class="badge b-med">Medium Weightage</span></h2>
+<div class="def">Rajasthan India ka <b>sabse bada wool-producing rajya</b> hai, aur livestock population ke maamle me bhi top states me hai. Ye Agriculture sector ke "allied activities" me aata hai.</div>
+
+<table>
+<tr><th>Item</th><th>Rajasthan ka status</th></tr>
+<tr><td>Wool production</td><td>India me #1 (biggest wool-producing state)</td></tr>
+<tr><td>Cement production</td><td>India me 2nd largest producer</td></tr>
+<tr><td>Salt production</td><td>India ke total salt utpadan ka ~1/10th (Sambhar Lake key source)</td></tr>
+<tr><td>Oilseeds production</td><td>India me 2nd largest producer</td></tr>
+<tr><td>Solar/Renewable energy</td><td>Installed capacity leader in India (31,500+ MW)</td></tr>
+</table>
+
+<div class="mcq">
+<div class="q">Q18. Wool utpadan me Rajasthan ka India me kya sthaan hai? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="0">
+<li>1st (sabse bada)</li><li>2nd</li><li>3rd</li><li>5th</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q19. Cement production me Rajasthan ka India me sthaan? <span class="tag tag-new">New Pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>1st</li><li>2nd</li><li>3rd</li><li>4th</li>
+</ul>
+</div>
+
+<div class="mcq">
+<div class="q">Q20. Sambhar Lake kis khanij utpadan ke liye prasiddh hai? <span class="tag tag-pyq">PYQ-adjacent</span></div>
+<ul class="opts" data-answer="1">
+<li>Gypsum</li><li>Salt (Namak)</li><li>Marble</li><li>Copper</li>
+</ul>
+</div>
+</section>
+
+</main>
+
+<div id="tracker">Score: <span id="score">0</span> / <span id="total">0</span></div>
+<button id="dlbtn" onclick="downloadPage()">⬇ Download Notes</button>
+
+<script>
+let score=0, total=0;
+document.querySelectorAll('.mcq').forEach(box=>{
+  const ans = parseInt(box.querySelector('.opts').dataset.answer);
+  const opts = box.querySelectorAll('.opts li');
+  total++;
+  opts.forEach((li,i)=>{
+    li.addEventListener('click',()=>{
+      if(box.dataset.done) return;
+      box.dataset.done="1";
+      opts.forEach(o=>o.classList.add('disabled'));
+      if(i===ans){li.classList.add('correct'); score++;}
+      else{li.classList.add('wrong'); opts[ans].classList.add('correct');}
+      document.getElementById('score').textContent=score;
+    });
+  });
+});
+document.getElementById('total').textContent=total;
+
+function downloadPage(){
+  const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'rajasthan-economy-notes.html';
+  a.click();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS PowerPoint — Computer Anudeshak 2026 Notes</title>
+<style>
+  :root{
+    --paper:#FAF7F0;
+    --paper-2:#F1EBDD;
+    --ink:#20263B;
+    --ink-soft:#4B5169;
+    --ppt-orange:#C43E1C;
+    --ppt-orange-soft:#F3D9CE;
+    --gold:#B4872F;
+    --line:#DDD3BE;
+    --green:#2F6F4E;
+    --green-soft:#DCEEE2;
+    --mono:#EFE9DA;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Segoe UI","Segoe UI Historic",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:Georgia,"Times New Roman",serif;
+    color:var(--ink);
+    margin:0 0 .4em 0;
+  }
+  a{color:var(--ppt-orange);}
+
+  /* ---------- Ribbon-style header ---------- */
+  .ribbon{
+    background:linear-gradient(180deg,#A8371A,var(--ppt-orange) 45%,#B9451F);
+    color:#fff;
+    padding:22px 20px 0 20px;
+    position:relative;
+    box-shadow:0 4px 14px rgba(0,0,0,.18);
+  }
+  .ribbon-tabs{
+    display:flex; gap:2px; font-size:.82rem; font-weight:600; letter-spacing:.03em;
+    padding-left:6px; flex-wrap:wrap;
+  }
+  .ribbon-tabs span{
+    padding:8px 14px; border-radius:6px 6px 0 0; opacity:.75; cursor:default;
+  }
+  .ribbon-tabs span.active{ background:var(--paper); color:var(--ppt-orange); opacity:1; font-weight:700;}
+  .ribbon-title{
+    max-width:980px; margin:10px auto 0; padding:18px 14px 26px;
+  }
+  .ribbon-title .eyebrow{
+    text-transform:uppercase; font-size:.72rem; letter-spacing:.16em; opacity:.85; font-family:"Segoe UI",sans-serif;
+  }
+  .ribbon-title h1{ color:#fff; font-size:2rem; margin:.2em 0 .15em; }
+  .ribbon-title p{ margin:0; opacity:.92; max-width:640px; font-size:.98rem;}
+  .download-bar{
+    max-width:980px; margin:0 auto; padding:0 14px 18px; display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:#fff; color:var(--ppt-orange); border:none;
+    padding:10px 18px; border-radius:8px; font-weight:700; font-size:.9rem;
+    cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,.15);
+    font-family:"Segoe UI",sans-serif;
+  }
+  .btn:hover{ background:var(--paper-2); }
+  .btn.ghost{ background:rgba(255,255,255,.12); color:#fff; border:1.5px solid rgba(255,255,255,.6);}
+  .btn.ghost:hover{ background:rgba(255,255,255,.22); }
+
+  /* ---------- layout ---------- */
+  .wrap{ max-width:980px; margin:0 auto; padding:28px 14px 80px; }
+  .lede{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:12px;
+    padding:18px 20px; margin-bottom:30px; font-size:.95rem; color:var(--ink-soft);
+  }
+  .lede b{color:var(--ink);}
+
+  /* TOC */
+  .toc{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:8px; margin-bottom:34px;
+  }
+  .toc a{
+    display:block; background:#fff; border:1px solid var(--line); border-left:4px solid var(--ppt-orange);
+    padding:9px 12px; border-radius:6px; text-decoration:none; color:var(--ink); font-size:.85rem; font-weight:600;
+  }
+  .toc a:hover{ background:var(--ppt-orange-soft); }
+
+  /* ---------- weightage chart ---------- */
+  .weightage{
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px 22px 8px; margin-bottom:36px;
+  }
+  .weightage h2{ font-size:1.15rem; }
+  .weightage .note{ font-size:.82rem; color:var(--ink-soft); margin-bottom:14px;}
+  .bar-row{ display:flex; align-items:center; gap:10px; margin:9px 0; }
+  .bar-label{ width:190px; font-size:.83rem; font-weight:600; flex-shrink:0; }
+  .bar-track{ flex:1; background:var(--paper-2); border-radius:5px; height:18px; overflow:hidden; }
+  .bar-fill{ height:100%; border-radius:5px; background:linear-gradient(90deg,var(--gold),var(--ppt-orange)); }
+  .bar-fill.hi{ background:linear-gradient(90deg,#8f2c14,var(--ppt-orange)); }
+  .bar-pct{ width:42px; font-size:.8rem; color:var(--ink-soft); text-align:right; flex-shrink:0;}
+
+  /* ---------- topic (slide) card ---------- */
+  .topic{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    margin-bottom:38px; overflow:hidden; scroll-margin-top:18px;
+  }
+  .topic-head{
+    background:var(--ink); color:#fff; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  .topic-head h2{ color:#fff; font-size:1.15rem; margin:0; }
+  .topic-num{ font-family:Georgia,serif; opacity:.55; font-size:.85rem; }
+  .imp-tag{
+    font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700;
+    padding:4px 10px; border-radius:20px; white-space:nowrap;
+  }
+  .imp-high{ background:var(--ppt-orange); color:#fff; }
+  .imp-med{ background:var(--gold); color:#221a05;}
+  .topic-body{ padding:20px 22px 8px; }
+
+  .def-box{
+    background:var(--paper-2); border-left:4px solid var(--gold); border-radius:8px;
+    padding:12px 16px; margin:10px 0 18px; font-size:.93rem;
+  }
+  .def-box b.term{ color:var(--ppt-orange); }
+
+  ul.points{ margin:6px 0 18px 0; padding-left:20px; }
+  ul.points li{ margin-bottom:6px; font-size:.94rem; }
+  table.ref{
+    width:100%; border-collapse:collapse; margin:10px 0 20px; font-size:.87rem;
+  }
+  table.ref th, table.ref td{
+    border:1px solid var(--line); padding:7px 10px; text-align:left;
+  }
+  table.ref th{ background:var(--paper-2); font-family:Georgia,serif; }
+  table.ref tr:nth-child(even) td{ background:#fbfaf6; }
+  code.key{
+    background:var(--mono); border:1px solid #D8CDA8; border-radius:4px; padding:1px 7px;
+    font-family:Consolas,"Courier New",monospace; font-size:.85em; color:#5a4300;
+  }
+
+  /* diagram frame */
+  .diagram{
+    background:var(--paper-2); border:1px dashed var(--line); border-radius:10px;
+    padding:14px; margin:14px 0 20px; text-align:center;
+  }
+  .diagram svg{ max-width:100%; height:auto; }
+  .diagram .cap{ font-size:.78rem; color:var(--ink-soft); margin-top:6px; }
+
+  /* ---------- MCQ blocks ---------- */
+  .mcq-section h3{
+    font-size:.95rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ppt-orange);
+    border-bottom:2px solid var(--ppt-orange-soft); padding-bottom:6px; margin:22px 0 12px;
+  }
+  .mcq-section.new h3{ color:var(--green); border-bottom-color:var(--green-soft); }
+  .q{
+    border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:12px; background:#fffdf8;
+  }
+  .q p.qtext{ margin:0 0 8px; font-weight:600; font-size:.93rem; }
+  .q .opts{ display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; font-size:.89rem; margin-bottom:6px;}
+  .q .src{ font-size:.72rem; color:var(--ink-soft); font-style:italic; margin-top:2px;}
+  details.ans{ margin-top:4px; }
+  details.ans summary{
+    cursor:pointer; color:var(--ppt-orange); font-size:.83rem; font-weight:700; list-style:none; display:inline-block;
+  }
+  details.ans summary::-webkit-details-marker{ display:none; }
+  details.ans summary::before{ content:"▸ "; }
+  details.ans[open] summary::before{ content:"▾ "; }
+  details.ans .reveal{
+    background:var(--green-soft); border-left:3px solid var(--green); border-radius:6px;
+    padding:8px 12px; margin-top:6px; font-size:.86rem;
+  }
+
+  footer{
+    text-align:center; color:var(--ink-soft); font-size:.8rem; padding:30px 14px 10px;
+  }
+
+  @media print{
+    .ribbon, .toc, .download-bar{ display:none; }
+    .topic{ break-inside:avoid; }
+  }
+  @media (max-width:600px){
+    .q .opts{ grid-template-columns:1fr; }
+    .bar-label{ width:120px; font-size:.74rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="ribbon">
+  <div class="ribbon-tabs">
+    <span>File</span><span class="active">Home</span><span>Insert</span><span>Design</span>
+    <span>Transitions</span><span>Animations</span><span>Slide Show</span><span>Review</span><span>View</span>
+  </div>
+  <div class="ribbon-title">
+    <div class="eyebrow">Rajasthan Computer Anudeshak 2026 · Paper‑II Technical Notes</div>
+    <h1>MS PowerPoint — Complete Notes + Practice Set</h1>
+    <p>Definitions, diagrams, shortcut keys, and topic-wise MCQs (previous-year + new-pattern) — everything you need from this one topic to answer confidently in the exam.</p>
+  </div>
+  <div class="download-bar">
+    <button class="btn" onclick="downloadPage()">⬇ Download this page (HTML)</button>
+    <button class="btn ghost" onclick="window.print()">🖨 Save as PDF / Print</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="lede">
+    <b>How to use this file:</b> Read the definition box for each topic, study the diagram, then immediately attempt the <b>Previous Year Questions</b> and <b>New Pattern Practice</b> placed right below it — click a question to reveal the answer. Every MCQ below is built only from a topic actually covered on this page, so nothing here will feel unfamiliar in the exam. Based on the <b>18 June 2022 Paper‑II (118B)</b> answer key you uploaded and the 2026 syllabus (RSSB, notification 22 May 2026), the paper pattern is unchanged: <b>100 MCQs, 100 marks, 2 hours, −1/3 negative marking</b> — MS Office (Word/Excel/PowerPoint) remains a fixed, scorable chunk of Paper‑II.
+  </div>
+
+  <div class="toc">
+    <a href="#t1">1. Introduction &amp; File Types</a>
+    <a href="#t2">2. Ribbon &amp; Interface</a>
+    <a href="#t3">3. Views in PowerPoint</a>
+    <a href="#t4">4. Layouts &amp; Placeholders</a>
+    <a href="#t5">5. Masters (Slide/Handout/Notes)</a>
+    <a href="#t6">6. Themes &amp; Design</a>
+    <a href="#t7">7. Text, WordArt &amp; SmartArt</a>
+    <a href="#t8">8. Inserting Objects</a>
+    <a href="#t9">9. Animations vs Transitions</a>
+    <a href="#t10">10. Slide Show &amp; Presenter Tools</a>
+    <a href="#t11">11. Shortcut Keys</a>
+    <a href="#t12">12. Saving, Exporting &amp; Printing</a>
+    <a href="#t13">13. Arrangement, Grouping &amp; Alignment</a>
+    <a href="#t14">14. Sections &amp; Slide Organization</a>
+    <a href="#t15">15. Picture Tools &amp; Background</a>
+    <a href="#t16">16. Zoom (Summary/Section) — 365 Feature</a>
+    <a href="#t17">17. Comments &amp; Review Tab</a>
+    <a href="#t18">18. More Shortcuts &amp; Compatibility Mode</a>
+    <a href="#t19">19. Protection, Properties &amp; Version Timeline</a>
+    <a href="#final">Final Mixed Practice (26 Qs)</a>
+  </div>
+
+  <div class="weightage">
+    <h2>Topic-wise weightage in Paper‑II (Technical Section)</h2>
+    <div class="note">Estimated from analysis of official RSSB Basic/Senior Computer Instructor previous papers (2022 &amp; earlier) + 2026 syllabus emphasis. MS Office questions are consistently asked every year — usually 1–2 direct PowerPoint questions, with more if Word+Excel+PowerPoint are combined.</div>
+
+    <div class="bar-row"><div class="bar-label">DBMS &amp; SQL</div><div class="bar-track"><div class="bar-fill hi" style="width:14%"></div></div><div class="bar-pct">~14%</div></div>
+    <div class="bar-row"><div class="bar-label">Networking &amp; Security</div><div class="bar-track"><div class="bar-fill hi" style="width:12%"></div></div><div class="bar-pct">~12%</div></div>
+    <div class="bar-row"><div class="bar-label">Programming (C/Java/Python)</div><div class="bar-track"><div class="bar-fill hi" style="width:12%"></div></div><div class="bar-pct">~12%</div></div>
+    <div class="bar-row"><div class="bar-label">Data Structures &amp; Algorithms</div><div class="bar-track"><div class="bar-fill" style="width:9%"></div></div><div class="bar-pct">~9%</div></div>
+    <div class="bar-row"><div class="bar-label">Software Engineering</div><div class="bar-track"><div class="bar-fill" style="width:7%"></div></div><div class="bar-pct">~7%</div></div>
+    <div class="bar-row"><div class="bar-label">MS Word</div><div class="bar-track"><div class="bar-fill" style="width:5%"></div></div><div class="bar-pct">~5%</div></div>
+    <div class="bar-row"><div class="bar-label"><b>MS PowerPoint</b></div><div class="bar-track"><div class="bar-fill" style="width:4%;background:linear-gradient(90deg,#8f2c14,var(--ppt-orange));"></div></div><div class="bar-pct"><b>~4%</b></div></div>
+    <div class="bar-row"><div class="bar-label">MS Excel</div><div class="bar-track"><div class="bar-fill" style="width:5%"></div></div><div class="bar-pct">~5%</div></div>
+    <div class="bar-row"><div class="bar-label">Fundamentals of Computer / OS</div><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><div class="bar-pct">~10%</div></div>
+    <div class="bar-row"><div class="bar-label">Pedagogy &amp; Teaching Methods</div><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div><div class="bar-pct">~8%</div></div>
+    <div class="bar-row"><div class="bar-label">Reasoning (in Paper‑II too)</div><div class="bar-track"><div class="bar-fill" style="width:10%"></div></div><div class="bar-pct">~10%</div></div>
+    <div class="bar-row"><div class="bar-label">Misc. (multimedia, internet)</div><div class="bar-track"><div class="bar-fill" style="width:4%"></div></div><div class="bar-pct">~4%</div></div>
+  </div>
+
+  <!-- ============ TOPIC 1 ============ -->
+  <div class="topic" id="t1">
+    <div class="topic-head"><span class="topic-num">01</span><h2>Introduction &amp; File Types</h2><span class="imp-tag imp-med">Asked almost every year</span></div>
+    <div class="topic-body">
+      <div class="def-box"><b class="term">MS PowerPoint</b> is a <b>presentation graphics software</b> in the Microsoft Office suite, used to create slide-based presentations combining text, images, charts, audio, video, and animation. It was originally created by <b>Robert Gaskins and Dennis Austin</b> at Forethought, Inc., and was acquired by Microsoft in 1987.</div>
+      <ul class="points">
+        <li>Default file extension: <code class="key">.pptx</code> (PowerPoint 2007 onward, XML-based). Older binary format: <code class="key">.ppt</code> (97-2003).</li>
+        <li><code class="key">.ppsx</code> / <code class="key">.pps</code> — PowerPoint Show; opens directly in Slide Show mode, not editing mode.</li>
+        <li><code class="key">.potx</code> / <code class="key">.pot</code> — PowerPoint Template.</li>
+        <li><code class="key">.ppam</code> — PowerPoint Add-in. <code class="key">.thmx</code> — Office Theme file.</li>
+        <li>A presentation can be exported/saved as PDF, video (.mp4/.wmv), image formats (.jpg/.png per slide), or as a "Package for CD".</li>
+      </ul>
+
+      <div class="mcq-section">
+        <h3>Previous Year Questions</h3>
+        <div class="q"><p class="qtext">Q. Decorative text in an MS-Word document is called — (concept also tested for PowerPoint text objects)</p>
+          <div class="opts"><span>A. Bookmark</span><span>B. WordArt</span><span>C. SmartArt</span><span>D. ClipArt</span></div>
+          <div class="src">Source: RSSB Computer Instructor 18 June 2022, Paper‑II, Q43</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — WordArt.</b> WordArt is available in PowerPoint too, under Insert → Text → WordArt, for stylised decorative text.</div></details>
+        </div>
+      </div>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Who are credited as the original creators of PowerPoint?</p>
+          <div class="opts"><span>A. Bill Gates &amp; Paul Allen</span><span>B. Robert Gaskins &amp; Dennis Austin</span><span>C. Steve Jobs</span><span>D. Dan Bricklin</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Which extension is used for a PowerPoint file that opens directly as a slide show?</p>
+          <div class="opts"><span>A. .pptx</span><span>B. .potx</span><span>C. .ppsx</span><span>D. .ppam</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: C — .ppsx.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. PowerPoint presentations are widely used as —</p>
+          <div class="opts"><span>A. Note outlines for teachers</span><span>B. Project presentations by students</span><span>C. Communication of planning</span><span>D. All of the above</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: D — All of the above.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 2 ============ -->
+  <div class="topic" id="t2">
+    <div class="topic-head"><span class="topic-num">02</span><h2>Ribbon &amp; Interface</h2><span class="imp-tag imp-med">Frequently asked</span></div>
+    <div class="topic-body">
+      <div class="def-box">The <b class="term">Ribbon</b> is the tabbed toolbar at the top of the PowerPoint window that groups related commands. Each tab contains "groups" of related buttons.</div>
+      <ul class="points">
+        <li><b>Standard Ribbon tabs:</b> File (Backstage view), Home, Insert, Design, Transitions, Animations, Slide Show, Review, View, Help.</li>
+        <li><b>Quick Access Toolbar (QAT):</b> small customizable strip above/below the ribbon for frequently used commands (Save, Undo, Redo).</li>
+        <li><b>Backstage View (File tab):</b> gives access to Save, Save As, Open, Print, Share, Export, Info, Options.</li>
+        <li><b>Status Bar:</b> bottom strip showing slide number, language, view buttons, and zoom slider.</li>
+      </ul>
+      <div class="diagram">
+        <svg viewBox="0 0 700 190" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="700" height="190" rx="10" fill="#fff" stroke="#DDD3BE"/>
+          <rect x="10" y="10" width="680" height="26" rx="4" fill="#C43E1C"/>
+          <text x="20" y="27" font-size="12" fill="#fff" font-family="Segoe UI, sans-serif">File   Home   Insert   Design   Transitions   Animations   Slide Show   Review   View</text>
+          <rect x="10" y="40" width="680" height="60" fill="#F1EBDD" stroke="#DDD3BE"/>
+          <text x="20" y="60" font-size="11" fill="#20263B" font-family="Segoe UI, sans-serif">Clipboard | Slides | Font | Paragraph | Drawing | Editing  — (Home tab groups)</text>
+          <rect x="20" y="70" width="60" height="22" rx="3" fill="#fff" stroke="#B4872F"/>
+          <rect x="90" y="70" width="60" height="22" rx="3" fill="#fff" stroke="#B4872F"/>
+          <rect x="160" y="70" width="60" height="22" rx="3" fill="#fff" stroke="#B4872F"/>
+          <rect x="10" y="108" width="440" height="70" fill="#fff" stroke="#DDD3BE"/>
+          <text x="20" y="126" font-size="11" fill="#4B5169" font-family="Segoe UI, sans-serif">Slide Editing Area</text>
+          <rect x="30" y="135" width="400" height="35" fill="#F1EBDD" stroke="#B4872F" stroke-dasharray="3,2"/>
+          <rect x="460" y="108" width="230" height="70" fill="#fff" stroke="#DDD3BE"/>
+          <text x="468" y="126" font-size="11" fill="#4B5169" font-family="Segoe UI, sans-serif">Slides Thumbnail Pane</text>
+          <rect x="10" y="182" width="680" height="1" fill="#DDD3BE"/>
+        </svg>
+        <div class="cap">Fig: Simplified PowerPoint window — Ribbon (tabs + groups), Thumbnail pane, Slide editing area, Status bar.</div>
+      </div>
+
+      <div class="mcq-section">
+        <h3>Previous Year Questions</h3>
+        <div class="q"><p class="qtext">Q. Which of the following is not a valid Master view option in Microsoft PowerPoint 2016?</p>
+          <div class="opts"><span>A. Notes master</span><span>B. Outline master</span><span>C. Slide master</span><span>D. Handout master</span></div>
+          <div class="src">Source: RSSB Computer Instructor 18 June 2022, Paper‑II, Q27 (Answer key: B)</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Outline master.</b> PowerPoint has only three masters: Slide, Handout, and Notes master. "Outline" is a view, not a master.</div></details>
+        </div>
+      </div>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Which tab contains the "Transitions" gallery in the PowerPoint ribbon?</p>
+          <div class="opts"><span>A. Home</span><span>B. Design</span><span>C. Transitions (its own tab)</span><span>D. Review</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: C.</b> Transitions have their own dedicated ribbon tab.</div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. The File tab in PowerPoint opens which view?</p>
+          <div class="opts"><span>A. Normal view</span><span>B. Backstage view</span><span>C. Reading view</span><span>D. Master view</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Backstage view.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 3 ============ -->
+  <div class="topic" id="t3">
+    <div class="topic-head"><span class="topic-num">03</span><h2>Views in PowerPoint</h2><span class="imp-tag imp-high">High weightage</span></div>
+    <div class="topic-body">
+      <div class="def-box">A <b class="term">View</b> is a way of displaying the presentation for a specific purpose — editing, organizing, or presenting. Found under the <b>View</b> tab or the tiny view buttons on the status bar.</div>
+      <table class="ref">
+        <tr><th>View</th><th>Purpose</th></tr>
+        <tr><td><b>Normal view</b></td><td>Default editing view — shows slide + thumbnail pane + notes pane together.</td></tr>
+        <tr><td><b>Outline view</b></td><td>Shows only text content of slides in outline/hierarchy form (no graphics); good for editing text quickly.</td></tr>
+        <tr><td><b>Slide Sorter view</b></td><td>Shows all slides as thumbnails in a grid — best for <b>rearranging, deleting, duplicating slide order</b> and applying transitions to multiple slides at once.</td></tr>
+        <tr><td><b>Notes Page view</b></td><td>Shows the slide on top half + a large area below to type detailed <b>speaker notes</b>.</td></tr>
+        <tr><td><b>Reading view</b></td><td>Runs the show inside the normal window (with title bar/taskbar visible) rather than full screen.</td></tr>
+        <tr><td><b>Slide Show view</b></td><td>Full-screen presentation view for the audience.</td></tr>
+      </table>
+      <div class="diagram">
+        <svg viewBox="0 0 700 130" xmlns="http://www.w3.org/2000/svg">
+          <text x="10" y="20" font-size="13" font-family="Georgia, serif" fill="#20263B">Slide Sorter View — used to rearrange slide order</text>
+          <g font-family="Segoe UI, sans-serif" font-size="10" fill="#4B5169">
+          <rect x="10" y="35" width="90" height="60" fill="#fff" stroke="#B4872F" rx="4"/><text x="45" y="65" text-anchor="middle">1</text>
+          <rect x="115" y="35" width="90" height="60" fill="#fff" stroke="#B4872F" rx="4"/><text x="150" y="65" text-anchor="middle">2</text>
+          <rect x="220" y="35" width="90" height="60" fill="#fff" stroke="#C43E1C" stroke-width="2.5" rx="4"/><text x="255" y="65" text-anchor="middle">3 (selected)</text>
+          <rect x="325" y="35" width="90" height="60" fill="#fff" stroke="#B4872F" rx="4"/><text x="360" y="65" text-anchor="middle">4</text>
+          <rect x="430" y="35" width="90" height="60" fill="#fff" stroke="#B4872F" rx="4"/><text x="465" y="65" text-anchor="middle">5</text>
+          <rect x="535" y="35" width="90" height="60" fill="#fff" stroke-dasharray="3,2" stroke="#999" rx="4"/><text x="570" y="65" text-anchor="middle">+ New</text>
+          </g>
+          <text x="10" y="115" font-size="11" fill="#4B5169" font-family="Segoe UI, sans-serif">Drag any thumbnail left/right to reorder — this is only possible in Slide Sorter &amp; Normal (thumbnail pane) views.</text>
+        </svg>
+        <div class="cap">Fig: Slide Sorter view lets you drag-reorder, delete, duplicate slides in one glance.</div>
+      </div>
+
+      <div class="mcq-section">
+        <h3>Previous Year Questions</h3>
+        <div class="q"><p class="qtext">Q. Which of the following view is most suitable to rearrange slide in MS-PowerPoint?</p>
+          <div class="opts"><span>A. Slide Sorter</span><span>B. Notes Page</span><span>C. Normal</span><span>D. Slide Show</span></div>
+          <div class="src">Source: RSSB Computer Instructor 18 June 2022, Paper‑II, Q39 (Answer key: A)</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: A — Slide Sorter.</b></div></details>
+        </div>
+      </div>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Which view allows you to type speaker notes below a full picture of the slide?</p>
+          <div class="opts"><span>A. Normal view</span><span>B. Notes Page view</span><span>C. Outline view</span><span>D. Reading view</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Notes Page view.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Which view displays only the text of the slides, without pictures or graphics, for quick text editing?</p>
+          <div class="opts"><span>A. Slide Sorter</span><span>B. Outline view</span><span>C. Reading view</span><span>D. Notes Page</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Outline view.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Which of these is NOT a standard PowerPoint view?</p>
+          <div class="opts"><span>A. Normal</span><span>B. Slide Sorter</span><span>C. Design view</span><span>D. Reading view</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: C — Design view</b> (there is no such view; Design is a ribbon tab, not a view).</div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 4 ============ -->
+  <div class="topic" id="t4">
+    <div class="topic-head"><span class="topic-num">04</span><h2>Layouts &amp; Placeholders</h2><span class="imp-tag imp-med">Moderate</span></div>
+    <div class="topic-body">
+      <div class="def-box">A <b class="term">Slide Layout</b> is a pre-arranged set of placeholders (boxes) for title, content, pictures, charts, etc. A <b class="term">Placeholder</b> is an empty container box on a layout that holds a specific type of content.</div>
+      <ul class="points">
+        <li>Default built-in layouts: Title Slide, Title and Content, Section Header, Two Content, Comparison, Title Only, Blank, Content with Caption, Picture with Caption.</li>
+        <li>The very first slide of any new presentation uses the <b>Title Slide</b> layout by default.</li>
+        <li>Layouts can be changed anytime via Home → Layout, without losing existing content (PowerPoint tries to re-map it).</li>
+      </ul>
+      <div class="mcq-section">
+        <h3>Previous Year Questions</h3>
+        <div class="q"><p class="qtext">Q. Which of the following section does not exist in a slide layout?</p>
+          <div class="opts"><span>A. Titles</span><span>B. Lists</span><span>C. Charts</span><span>D. Animations</span></div>
+          <div class="src">Common repeated exam question (multiple state SSC/RSSB computer papers)</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: D — Animations.</b> Animation is a separate feature, not part of a layout definition.</div></details>
+        </div>
+      </div>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. What is the default layout of the very first slide when you create a new blank presentation?</p>
+          <div class="opts"><span>A. Title Only</span><span>B. Title Slide</span><span>C. Blank</span><span>D. Two Content</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Title Slide.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. A placeholder in PowerPoint is —</p>
+          <div class="opts"><span>A. A background image</span><span>B. A space reserved on a layout to insert text/image/chart</span><span>C. A slide transition effect</span><span>D. A type of animation</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 5 ============ -->
+  <div class="topic" id="t5">
+    <div class="topic-head"><span class="topic-num">05</span><h2>Masters (Slide / Handout / Notes)</h2><span class="imp-tag imp-high">High weightage — directly repeated</span></div>
+    <div class="topic-body">
+      <div class="def-box">A <b class="term">Master</b> is a template slide that stores information (fonts, placeholder positions, colours, background) applied to every slide/handout/note derived from it, so you edit once and it applies everywhere.</div>
+      <table class="ref">
+        <tr><th>Master type</th><th>Controls formatting for</th></tr>
+        <tr><td><b>Slide Master</b></td><td>All slides in the presentation (found: View → Slide Master)</td></tr>
+        <tr><td><b>Handout Master</b></td><td>Printed handouts (multiple slides per page for audience)</td></tr>
+        <tr><td><b>Notes Master</b></td><td>Printed notes pages (slide + speaker notes)</td></tr>
+      </table>
+      <ul class="points">
+        <li>⚠️ <b>There is NO "Outline Master" or "Slide Sorter Master"</b> — only these three exist. This exact trap has been asked directly in the RSSB 2022 paper (see PYQ below).</li>
+        <li>Editing the Slide Master's title placeholder font changes the title font on every slide using that layout.</li>
+      </ul>
+      <div class="mcq-section">
+        <h3>Previous Year Questions (repeated verbatim)</h3>
+        <div class="q"><p class="qtext">Q. Which of the following is not a valid Master view option in Microsoft PowerPoint 2016?</p>
+          <div class="opts"><span>A. Notes master</span><span>B. Outline master</span><span>C. Slide master</span><span>D. Handout master</span></div>
+          <div class="src">Source: RSSB Computer Instructor 18 June 2022, Paper‑II, Q27</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Outline master</b> (this doesn't exist as a master type).</div></details>
+        </div>
+      </div>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Which master controls the layout used when printing multiple slides per page for the audience?</p>
+          <div class="opts"><span>A. Slide Master</span><span>B. Notes Master</span><span>C. Handout Master</span><span>D. Print Master</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: C — Handout Master.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. To change the font of every slide title in one go, an instructor should edit the —</p>
+          <div class="opts"><span>A. Notes Master</span><span>B. Slide Master</span><span>C. Handout Master</span><span>D. Individual slide</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Slide Master.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 6 ============ -->
+  <div class="topic" id="t6">
+    <div class="topic-head"><span class="topic-num">06</span><h2>Themes &amp; Design</h2><span class="imp-tag imp-med">Moderate</span></div>
+    <div class="topic-body">
+      <div class="def-box">A <b class="term">Theme</b> is a coordinated set of colours, fonts, and effects (stored as a <code class="key">.thmx</code> file) applied to the whole presentation for a consistent look.</div>
+      <ul class="points">
+        <li>Theme = Colours + Fonts (Heading/Body) + Effects (shadows, gradients on shapes).</li>
+        <li>"Variants" in the Design tab let you change the colour scheme of the same theme without changing layout structure.</li>
+        <li>PowerPoint Designer (Office 365) auto-suggests professional slide designs based on inserted content.</li>
+      </ul>
+      <div class="mcq-section">
+        <h3>Previous Year Questions</h3>
+        <div class="q"><p class="qtext">Q. In MS-Word document, decorative text is called WordArt. Similarly, a set of coordinated colors/fonts/effects applied to a whole file is called a —</p>
+          <div class="opts"><span>A. Template</span><span>B. Theme</span><span>C. Style</span><span>D. Master</span></div>
+          <div class="src">Concept-linked to RSSB 118B Q43 (WordArt) — commonly paired question style</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Theme.</b></div></details>
+        </div>
+      </div>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. The file extension used for saving a custom PowerPoint theme is —</p>
+          <div class="opts"><span>A. .pptx</span><span>B. .thmx</span><span>C. .potx</span><span>D. .dotx</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — .thmx.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 7 ============ -->
+  <div class="topic" id="t7">
+    <div class="topic-head"><span class="topic-num">07</span><h2>Text, WordArt &amp; SmartArt</h2><span class="imp-tag imp-high">High weightage</span></div>
+    <div class="topic-body">
+      <div class="def-box"><b class="term">WordArt</b> = stylised/decorative text with preset visual effects. <b class="term">SmartArt</b> = a graphic that visually represents information/relationships (lists, processes, hierarchy, cycles) — created via Insert → SmartArt.</div>
+      <ul class="points">
+        <li>SmartArt categories: List, Process, Cycle, Hierarchy (e.g., org chart), Relationship, Matrix, Pyramid.</li>
+        <li>Bullet points and numbering are applied from Home → Paragraph group.</li>
+        <li>Text in a placeholder auto-shrinks (AutoFit) if it overflows the box, unless disabled.</li>
+      </ul>
+      <div class="mcq-section">
+        <h3>Previous Year Questions</h3>
+        <div class="q"><p class="qtext">Q. Decorative text in an MS-Word/PowerPoint document is called —</p>
+          <div class="opts"><span>A. Bookmark</span><span>B. WordArt</span><span>C. SmartArt</span><span>D. ClipArt</span></div>
+          <div class="src">Source: RSSB Computer Instructor 18 June 2022, Paper‑II, Q43</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — WordArt.</b></div></details>
+        </div>
+      </div>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Which graphic type would best represent a step-by-step process on a slide?</p>
+          <div class="opts"><span>A. WordArt</span><span>B. SmartArt (Process)</span><span>C. Table</span><span>D. ClipArt</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — SmartArt (Process).</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. An organisation chart in PowerPoint is typically inserted as which SmartArt category?</p>
+          <div class="opts"><span>A. Cycle</span><span>B. Matrix</span><span>C. Hierarchy</span><span>D. Relationship</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: C — Hierarchy.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 8 ============ -->
+  <div class="topic" id="t8">
+    <div class="topic-head"><span class="topic-num">08</span><h2>Inserting Objects</h2><span class="imp-tag imp-med">Moderate</span></div>
+    <div class="topic-body">
+      <div class="def-box">The <b class="term">Insert</b> tab lets you add non-text elements: pictures, shapes, icons, charts, tables, audio, video, hyperlinks, and action buttons.</div>
+      <ul class="points">
+        <li><b>Action Button:</b> a ready-made button shape (e.g., Home, Next, Sound) that triggers navigation or an action when clicked/hovered — used for interactive presentations.</li>
+        <li><b>Hyperlink:</b> links a slide/text/object to another slide, file, email, or website (Insert → Link).</li>
+        <li>Audio formats supported: <code class="key">.wav</code>, <code class="key">.mp3</code>, <code class="key">.wma</code>, <code class="key">.mid</code>. (<code class="key">.rar</code> is NOT an audio format — it's an archive format.)</li>
+        <li>Video formats supported: <code class="key">.mp4</code>, <code class="key">.wmv</code>, <code class="key">.avi</code>, <code class="key">.mov</code> (limited).</li>
+        <li>Charts inserted via Insert → Chart use an embedded Excel worksheet for data.</li>
+      </ul>
+      <div class="mcq-section">
+        <h3>Previous Year Questions</h3>
+        <div class="q"><p class="qtext">Q. Which of the following is not a valid file extension of an audio file? (asked in the exact same paper, relevant to PPT audio insertion)</p>
+          <div class="opts"><span>A. .wav</span><span>B. .mp3</span><span>C. .mid</span><span>D. .rar</span></div>
+          <div class="src">Source: RSSB Computer Instructor 18 June 2022, Paper‑II, Q17 (Answer key: D)</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: D — .rar</b> (an archive/compression format, not audio).</div></details>
+        </div>
+      </div>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. A button that lets viewers jump to the next/previous/first slide when clicked is called an —</p>
+          <div class="opts"><span>A. Action Button</span><span>B. SmartArt Button</span><span>C. Hyperlink Box</span><span>D. Navigation Chart</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: A — Action Button.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. When you insert a chart in PowerPoint, its underlying data is edited in a linked —</p>
+          <div class="opts"><span>A. Word document</span><span>B. Excel worksheet</span><span>C. Access table</span><span>D. Notepad file</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Excel worksheet.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 9 ============ -->
+  <div class="topic" id="t9">
+    <div class="topic-head"><span class="topic-num">09</span><h2>Animations vs Transitions</h2><span class="imp-tag imp-high">High weightage — very commonly confused pair</span></div>
+    <div class="topic-body">
+      <div class="def-box"><b class="term">Transition</b> = the visual effect that plays <b>between two slides</b> (e.g., Fade, Push, Morph) — set from the <b>Transitions</b> tab. <b class="term">Animation</b> = the visual effect applied to an object <b>within one slide</b> (text/picture entering, emphasising, or exiting) — set from the <b>Animations</b> tab.</div>
+      <table class="ref">
+        <tr><th>Aspect</th><th>Transition</th><th>Animation</th></tr>
+        <tr><td>Applies to</td><td>Whole slide (change from Slide A → Slide B)</td><td>Individual object on a slide</td></tr>
+        <tr><td>Ribbon tab</td><td>Transitions</td><td>Animations</td></tr>
+        <tr><td>Types</td><td>Fade, Push, Wipe, Split, Morph, Reveal</td><td>Entrance, Emphasis, Exit, Motion Path</td></tr>
+      </table>
+      <div class="diagram">
+        <svg viewBox="0 0 700 130" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="30" width="150" height="90" rx="6" fill="#fff" stroke="#B4872F"/>
+          <text x="95" y="80" text-anchor="middle" font-size="12" font-family="Segoe UI, sans-serif" fill="#20263B">Slide 1</text>
+          <path d="M180 75 L245 75" stroke="#C43E1C" stroke-width="2.5" marker-end="url(#arrow)"/>
+          <text x="210" y="65" text-anchor="middle" font-size="10" fill="#C43E1C" font-family="Segoe UI, sans-serif">Transition</text>
+          <rect x="250" y="30" width="150" height="90" rx="6" fill="#fff" stroke="#B4872F"/>
+          <text x="325" y="60" text-anchor="middle" font-size="12" font-family="Segoe UI, sans-serif" fill="#20263B">Slide 2</text>
+          <circle cx="300" cy="90" r="10" fill="#2F6F4E" opacity="0.85"/>
+          <path d="M310 90 L330 90" stroke="#2F6F4E" stroke-width="2" stroke-dasharray="2,2" marker-end="url(#arrow2)"/>
+          <circle cx="345" cy="90" r="10" fill="#F1EBDD" stroke="#2F6F4E"/>
+          <text x="325" y="112" text-anchor="middle" font-size="9" fill="#2F6F4E" font-family="Segoe UI, sans-serif">Animation (object moves in)</text>
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#C43E1C"/></marker>
+            <marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2F6F4E"/></marker>
+          </defs>
+        </svg>
+        <div class="cap">Fig: Transition = between slides; Animation = within a slide, on an object.</div>
+      </div>
+      <div class="mcq-section">
+        <h3>Previous Year Questions</h3>
+        <div class="q"><p class="qtext">Q. Special effects used to introduce slides in a presentation are called —</p>
+          <div class="opts"><span>A. Effects</span><span>B. Custom animations</span><span>C. Transitions</span><span>D. Preset animations</span></div>
+          <div class="src">Commonly repeated PowerPoint question across state-level computer exams</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: C — Transitions.</b></div></details>
+        </div>
+      </div>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. "Morph" is a special type of —</p>
+          <div class="opts"><span>A. Slide Transition</span><span>B. Text Animation</span><span>C. Chart type</span><span>D. SmartArt style</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: A — Slide Transition</b> (introduced in PowerPoint 2016/365; smoothly morphs objects between two similar slides).</div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. An "Exit" animation effect does what to an object?</p>
+          <div class="opts"><span>A. Brings it onto the slide</span><span>B. Makes it leave the slide</span><span>C. Highlights it while staying visible</span><span>D. Moves it along a path</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Makes it leave the slide.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Which animation category makes an object move along a drawn path across the slide?</p>
+          <div class="opts"><span>A. Entrance</span><span>B. Emphasis</span><span>C. Exit</span><span>D. Motion Path</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: D — Motion Path.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 10 ============ -->
+  <div class="topic" id="t10">
+    <div class="topic-head"><span class="topic-num">10</span><h2>Slide Show &amp; Presenter Tools</h2><span class="imp-tag imp-high">High weightage — shortcut keys asked directly</span></div>
+    <div class="topic-body">
+      <div class="def-box"><b class="term">Slide Show</b> tab controls how and when the presentation runs — from beginning, from current slide, custom shows, rehearsed timings, and presenter view for the speaker.</div>
+      <ul class="points">
+        <li><b>Presenter View:</b> shown only to the speaker (on a second monitor/projector setup) — displays current slide, next slide preview, speaker notes, and a timer, while the audience only sees the plain slide.</li>
+        <li><b>Rehearse Timings:</b> records how long you spend on each slide while practicing, then can auto-advance slides at those timings during the real show.</li>
+        <li><b>Custom Slide Show:</b> lets you create a subset/reordered version of slides for a specific audience without duplicating the file.</li>
+        <li><b>Hide Slide:</b> keeps a slide in the file but skips it during the live show.</li>
+      </ul>
+      <div class="mcq-section">
+        <h3>Previous Year Questions</h3>
+        <div class="q"><p class="qtext">Q. In MS-PowerPoint we can run slide show from beginning using ............. key and from current slide using ........... key.</p>
+          <div class="opts"><span>A. F5, F7</span><span>B. F6, F8</span><span>C. F7, Shift + F7</span><span>D. F5, Shift + F5</span></div>
+          <div class="src">Source: RSSB Computer Instructor 18 June 2022, Paper‑II, Q38 (Answer key: D)</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: D — F5, Shift + F5.</b> F5 always starts from slide 1; Shift+F5 starts from the currently selected/open slide.</div></details>
+        </div>
+      </div>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Which view is visible only to the speaker and not the audience during a live presentation?</p>
+          <div class="opts"><span>A. Slide Sorter view</span><span>B. Reading view</span><span>C. Presenter View</span><span>D. Outline view</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: C — Presenter View.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Which feature lets you show a different subset/order of slides to a particular audience without creating a new file?</p>
+          <div class="opts"><span>A. Hide Slide</span><span>B. Custom Slide Show</span><span>C. Rehearse Timings</span><span>D. Broadcast Slide Show</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Custom Slide Show.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. To end a slide show while it is running, which key is used?</p>
+          <div class="opts"><span>A. Esc</span><span>B. Ctrl+End</span><span>C. Alt+F4</span><span>D. F5</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: A — Esc.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 11 ============ -->
+  <div class="topic" id="t11">
+    <div class="topic-head"><span class="topic-num">11</span><h2>Shortcut Keys</h2><span class="imp-tag imp-high">Very high weightage — always 1+ direct question</span></div>
+    <div class="topic-body">
+      <div class="def-box">Shortcut keys are the single most repeated MCQ pattern for PowerPoint in RSSB-type exams — memorise this table thoroughly.</div>
+      <table class="ref">
+        <tr><th>Shortcut</th><th>Action</th></tr>
+        <tr><td><code class="key">Ctrl + N</code></td><td>New presentation</td></tr>
+        <tr><td><code class="key">Ctrl + M</code></td><td>New slide</td></tr>
+        <tr><td><code class="key">Ctrl + O</code></td><td>Open presentation</td></tr>
+        <tr><td><code class="key">Ctrl + S</code></td><td>Save</td></tr>
+        <tr><td><code class="key">F12</code></td><td>Save As</td></tr>
+        <tr><td><code class="key">F5</code></td><td>Start slide show from the beginning</td></tr>
+        <tr><td><code class="key">Shift + F5</code></td><td>Start slide show from the current slide</td></tr>
+        <tr><td><code class="key">Esc</code></td><td>End slide show</td></tr>
+        <tr><td><code class="key">Ctrl + D</code></td><td>Duplicate selected slide/object</td></tr>
+        <tr><td><code class="key">Ctrl + Shift + C / V</code></td><td>Copy formatting / Paste formatting (Format Painter)</td></tr>
+        <tr><td><code class="key">Ctrl + G</code></td><td>Group selected objects</td></tr>
+        <tr><td><code class="key">Ctrl + Shift + G</code></td><td>Ungroup objects</td></tr>
+        <tr><td><code class="key">Tab</code></td><td>Select next object on the slide</td></tr>
+        <tr><td><code class="key">Ctrl + A</code></td><td>Select all slides (in Slide Sorter) / all objects (Normal)</td></tr>
+        <tr><td><code class="key">Win + Shift + S</code></td><td>Open Snipping tool (screenshot section of screen)</td></tr>
+        <tr><td><code class="key">Ctrl + K</code></td><td>Insert hyperlink</td></tr>
+        <tr><td><code class="key">B</code> (during show)</td><td>Blacken/unblacken screen</td></tr>
+        <tr><td><code class="key">W</code> (during show)</td><td>Whiten/unwhiten screen</td></tr>
+      </table>
+      <div class="mcq-section">
+        <h3>Previous Year Questions</h3>
+        <div class="q"><p class="qtext">Q. Command to open Snipping tool menu to take a screenshot of only a section of your screen — (asked in the same paper, general MS shortcut relevant while making slides)</p>
+          <div class="opts"><span>A. Window key + Ctrl + S</span><span>B. Window key + Shift + S</span><span>C. Window key + Alt + X</span><span>D. Ctrl + Shift + K</span></div>
+          <div class="src">Source: RSSB Computer Instructor 18 June 2022, Paper‑II, Q93 (Answer key: B)</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Window key + Shift + S.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. In MS-PowerPoint we can run slide show from beginning using ............. key and from current slide using ........... key.</p>
+          <div class="opts"><span>A. F5, F7</span><span>B. F6, F8</span><span>C. F7, Shift + F7</span><span>D. F5, Shift + F5</span></div>
+          <div class="src">Source: RSSB Computer Instructor 18 June 2022, Paper‑II, Q38</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: D — F5, Shift + F5.</b></div></details>
+        </div>
+      </div>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Which shortcut duplicates the currently selected slide?</p>
+          <div class="opts"><span>A. Ctrl + N</span><span>B. Ctrl + D</span><span>C. Ctrl + M</span><span>D. Ctrl + Shift + D</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Ctrl + D.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Which shortcut inserts a brand-new slide right after the current one?</p>
+          <div class="opts"><span>A. Ctrl + M</span><span>B. Ctrl + N</span><span>C. Ctrl + O</span><span>D. Ctrl + T</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: A — Ctrl + M.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. During a live slide show, pressing "B" on the keyboard —</p>
+          <div class="opts"><span>A. Bolds the selected text</span><span>B. Blacks out the screen</span><span>C. Bookmarks the slide</span><span>D. Brings up the next slide</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Blacks out the screen</b> (press again/click to resume).</div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 12 ============ -->
+  <div class="topic" id="t12">
+    <div class="topic-head"><span class="topic-num">12</span><h2>Saving, Exporting &amp; Printing</h2><span class="imp-tag imp-med">Moderate</span></div>
+    <div class="topic-body">
+      <div class="def-box">PowerPoint files can be exported to several formats via <b>File → Export</b> or <b>Save As</b>, and printed with specific handout layouts.</div>
+      <ul class="points">
+        <li>Export options: PDF/XPS, Video (.mp4/.wmv), Package for CD, Handouts (to MS Word), Image per slide (.jpg/.png).</li>
+        <li>Print layout choices: Full Page Slides, Notes Pages, Outline, and Handouts (1/2/3/4/6/9 slides per page).</li>
+        <li>The "3 slides per page" handout layout automatically includes ruled lines beside each slide for the audience to take notes.</li>
+        <li>Header &amp; Footer dialog (Insert tab) lets you add date, slide number, and footer text — can apply to all slides or skip the title slide.</li>
+      </ul>
+      <div class="mcq-section">
+        <h3>Previous Year Questions</h3>
+        <div class="q"><p class="qtext">Q. Powerpoint presentation may be exported to — </p>
+          <div class="opts"><span>A. Portable Document Format (PDF)</span><span>B. Video file (through File &gt; Export)</span><span>C. .jpg image per slide</span><span>D. All of these</span></div>
+          <div class="src">Commonly repeated in Bharat Skills / state computer teacher MCQ banks</div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: D — All of these.</b></div></details>
+        </div>
+      </div>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Which handout layout includes ruled lines next to each slide thumbnail for note-taking?</p>
+          <div class="opts"><span>A. 6 Slides per page</span><span>B. Outline</span><span>C. 3 Slides per page</span><span>D. Notes Pages</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: C — 3 Slides per page.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Where do you go to add slide numbers and date to every slide at once?</p>
+          <div class="opts"><span>A. Design → Variants</span><span>B. Insert → Header &amp; Footer</span><span>C. View → Slide Master only</span><span>D. Review → Comments</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Insert → Header &amp; Footer.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 13 ============ -->
+  <div class="topic" id="t13">
+    <div class="topic-head"><span class="topic-num">13</span><h2>Arrangement, Grouping &amp; Alignment</h2><span class="imp-tag imp-med">Moderate — new pattern favourite</span></div>
+    <div class="topic-body">
+      <div class="def-box">When multiple objects (shapes, pictures, text boxes) sit on a slide, PowerPoint gives tools to <b class="term">arrange</b> their stacking order, <b class="term">group</b> them as one unit, and <b class="term">align/distribute</b> them evenly — all found under Home → Arrange, or Picture/Shape Format → Arrange.</div>
+      <table class="ref">
+        <tr><th>Command</th><th>What it does</th></tr>
+        <tr><td><b>Bring to Front / Send to Back</b></td><td>Changes stacking (z-order) of overlapping objects</td></tr>
+        <tr><td><b>Bring Forward / Send Backward</b></td><td>Moves an object one step up/down in the stack (not all the way)</td></tr>
+        <tr><td><b>Group (Ctrl+G)</b></td><td>Combines multiple selected objects into a single movable/resizable unit</td></tr>
+        <tr><td><b>Ungroup (Ctrl+Shift+G)</b></td><td>Splits a grouped object back into its parts</td></tr>
+        <tr><td><b>Align Left/Center/Right, Top/Middle/Bottom</b></td><td>Lines up selected objects along an edge or centre</td></tr>
+        <tr><td><b>Distribute Horizontally/Vertically</b></td><td>Spaces 3+ objects evenly apart</td></tr>
+      </table>
+      <ul class="points">
+        <li>To select multiple objects together, click one then hold <code class="key">Shift</code> (or <code class="key">Ctrl</code>) and click the others.</li>
+        <li>"Align to Slide" vs "Align Selected Objects" — a toggle that decides whether alignment is relative to the slide edges or only among the chosen objects.</li>
+      </ul>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Which shortcut combines several selected shapes into one single object?</p>
+          <div class="opts"><span>A. Ctrl+D</span><span>B. Ctrl+G</span><span>C. Ctrl+J</span><span>D. Ctrl+K</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Ctrl+G (Group).</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. To move a partially hidden picture completely behind another shape in one step, use —</p>
+          <div class="opts"><span>A. Send Backward</span><span>B. Send to Back</span><span>C. Bring Forward</span><span>D. Group</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Send to Back.</b> ("Send Backward" only moves it one level down.)</div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Which command spaces three or more selected objects equally apart?</p>
+          <div class="opts"><span>A. Group</span><span>B. Align Center</span><span>C. Distribute Horizontally</span><span>D. Rotate</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: C — Distribute Horizontally.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 14 ============ -->
+  <div class="topic" id="t14">
+    <div class="topic-head"><span class="topic-num">14</span><h2>Sections &amp; Slide Organization</h2><span class="imp-tag imp-med">Moderate</span></div>
+    <div class="topic-body">
+      <div class="def-box">A <b class="term">Section</b> groups a range of slides under a named heading (like chapters) purely for organizing a long presentation — added via right-click in the thumbnail pane → <b>Add Section</b>, or Home → Section.</div>
+      <ul class="points">
+        <li>Sections do not add any extra content — they only organize slides for the author's convenience (e.g., "Introduction", "Data", "Conclusion").</li>
+        <li>A section can be collapsed/expanded in Normal or Slide Sorter view, and can be renamed, moved, or removed (with or without deleting its slides).</li>
+        <li>Useful for team presentations, where different people own different sections.</li>
+      </ul>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Sections in PowerPoint are mainly used to —</p>
+          <div class="opts"><span>A. Add password protection to specific slides</span><span>B. Organize slides into named groups for easier navigation</span><span>C. Apply a different theme automatically</span><span>D. Compress images</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Where can you add a new Section in PowerPoint?</p>
+          <div class="opts"><span>A. Right-click in thumbnail pane → Add Section</span><span>B. Insert tab → Section</span><span>C. File → Section</span><span>D. Review → Section</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: A</b> (also available from Home tab → Section button).</div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 15 ============ -->
+  <div class="topic" id="t15">
+    <div class="topic-head"><span class="topic-num">15</span><h2>Picture Tools &amp; Background</h2><span class="imp-tag imp-med">Moderate</span></div>
+    <div class="topic-body">
+      <div class="def-box">Selecting an inserted picture activates the <b class="term">Picture Format</b> contextual tab, offering corrections, artistic effects, cropping, compression, and background removal.</div>
+      <ul class="points">
+        <li><b>Remove Background:</b> automatically detects and deletes a picture's background, leaving the main subject — found in Picture Format → Remove Background.</li>
+        <li><b>Compress Pictures:</b> reduces file size of embedded images to shrink overall presentation size.</li>
+        <li><b>Corrections / Color / Artistic Effects:</b> adjust brightness-contrast, color saturation/tone, or apply filters (pencil sketch, glass, etc.) to a picture.</li>
+        <li><b>Format Background</b> (Design tab): sets a solid colour, gradient, picture, or pattern as the slide's background — can apply to one slide or all slides.</li>
+        <li><b>Crop to Shape:</b> crops a picture into a predefined shape (circle, star, etc.).</li>
+      </ul>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Which tool automatically detects and removes the background of an inserted photo?</p>
+          <div class="opts"><span>A. Compress Pictures</span><span>B. Remove Background</span><span>C. Crop to Shape</span><span>D. Format Background</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Remove Background.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. To set a gradient or picture fill as the slide's backdrop for all slides, you use —</p>
+          <div class="opts"><span>A. Format Background → Apply to All</span><span>B. Insert → Background</span><span>C. Slide Master → Insert Picture only</span><span>D. Transitions → Effect Options</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: A.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 16 ============ -->
+  <div class="topic" id="t16">
+    <div class="topic-head"><span class="topic-num">16</span><h2>Zoom (Summary/Section) — 365 Feature</h2><span class="imp-tag imp-high">New pattern — 2019/365 feature, likely 2026 focus</span></div>
+    <div class="topic-body">
+      <div class="def-box"><b class="term">PowerPoint Zoom</b> (introduced in PowerPoint 2019/365) creates an interactive, non-linear summary slide that lets the presenter jump between sections/slides in any order during the live show, with a smooth zoom-transition effect.</div>
+      <table class="ref">
+        <tr><th>Zoom Type</th><th>What it links to</th></tr>
+        <tr><td><b>Summary Zoom</b></td><td>Automatically creates a new summary slide with thumbnail links to chosen sections</td></tr>
+        <tr><td><b>Section Zoom</b></td><td>Inserts a link to an existing section, placed anywhere on the current slide</td></tr>
+        <tr><td><b>Slide Zoom</b></td><td>Inserts a link to one specific slide (not a whole section)</td></tr>
+      </table>
+      <ul class="points">
+        <li>Found under: <b>Insert tab → Zoom</b>.</li>
+        <li>Zoom is different from a plain Hyperlink because it visually "zooms into" the destination slide with a cinematic effect rather than a plain jump-cut.</li>
+      </ul>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Which PowerPoint feature lets a presenter navigate slides non-linearly with a cinematic zoom-in effect?</p>
+          <div class="opts"><span>A. Morph transition</span><span>B. PowerPoint Zoom</span><span>C. Custom Slide Show</span><span>D. Action Button</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — PowerPoint Zoom.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Which type of Zoom automatically builds a new slide with thumbnail links to your chosen sections?</p>
+          <div class="opts"><span>A. Slide Zoom</span><span>B. Section Zoom</span><span>C. Summary Zoom</span><span>D. Master Zoom</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: C — Summary Zoom.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Under which ribbon tab is the Zoom feature located?</p>
+          <div class="opts"><span>A. Design</span><span>B. Insert</span><span>C. Transitions</span><span>D. Review</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Insert.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 17 ============ -->
+  <div class="topic" id="t17">
+    <div class="topic-head"><span class="topic-num">17</span><h2>Comments &amp; Review Tab</h2><span class="imp-tag imp-med">Moderate — common trap question</span></div>
+    <div class="topic-body">
+      <div class="def-box">The <b class="term">Review</b> tab handles proofing and collaboration: Spelling, Thesaurus, Comments, Compare, and Language tools.</div>
+      <ul class="points">
+        <li><b>New Comment:</b> attaches a sticky note to a slide/object without changing its content — used for feedback during collaborative editing.</li>
+        <li>⚠️ <b>Exam trap:</b> Unlike MS Word, PowerPoint (through 2016/2019) does <b>not</b> have a "Track Changes" feature that marks inline edits — it only offers <b>Comments</b> and the separate <b>Compare</b> command (Review → Compare) to merge two versions of a file.</li>
+        <li><b>Spelling (F7):</b> runs a spell-check across all slides.</li>
+        <li><b>Compare:</b> merges/reviews differences between two versions of the same presentation, showing suggested changes you can accept/reject slide by slide.</li>
+      </ul>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Which of the following is NOT available in MS-PowerPoint (unlike MS-Word)?</p>
+          <div class="opts"><span>A. Comments</span><span>B. Spelling check</span><span>C. Track Changes (inline)</span><span>D. Compare presentations</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: C — Track Changes.</b> PowerPoint uses Comments + Compare instead of inline tracked changes.</div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Which shortcut key runs the spell-check in PowerPoint?</p>
+          <div class="opts"><span>A. F5</span><span>B. F7</span><span>C. F12</span><span>D. Ctrl+F7</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — F7.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 18 ============ -->
+  <div class="topic" id="t18">
+    <div class="topic-head"><span class="topic-num">18</span><h2>More Shortcuts &amp; Compatibility Mode</h2><span class="imp-tag imp-high">High weightage</span></div>
+    <div class="topic-body">
+      <div class="def-box"><b class="term">Compatibility Mode</b> activates automatically when you open an older <code class="key">.ppt</code> (97-2003) file in a modern PowerPoint version — it restricts newer features to keep the file safely re-saveable in the old format, shown as "[Compatibility Mode]" in the title bar.</div>
+      <table class="ref">
+        <tr><th>Shortcut</th><th>Action</th></tr>
+        <tr><td><code class="key">F7</code></td><td>Spelling check</td></tr>
+        <tr><td><code class="key">Ctrl+Z</code> / <code class="key">Ctrl+Y</code></td><td>Undo / Redo</td></tr>
+        <tr><td><code class="key">Ctrl+E / L / R / J</code></td><td>Centre / Left / Right / Justify align text</td></tr>
+        <tr><td><code class="key">Ctrl+Shift+&gt;</code> / <code class="key">&lt;</code></td><td>Increase / Decrease font size</td></tr>
+        <tr><td><code class="key">Ctrl+B / I / U</code></td><td>Bold / Italic / Underline</td></tr>
+        <tr><td><code class="key">Home / End</code></td><td>Go to first / last slide (in Slide Sorter or thumbnail pane)</td></tr>
+        <tr><td><code class="key">Page Up / Page Down</code></td><td>Move to previous / next slide</td></tr>
+        <tr><td><code class="key">Ctrl+F</code></td><td>Find text</td></tr>
+        <tr><td><code class="key">Ctrl+H</code></td><td>Replace text</td></tr>
+      </table>
+      <ul class="points">
+        <li>To convert a Compatibility Mode file to the modern format, use File → Info → <b>Convert</b>.</li>
+        <li>Some 365-only features (like Morph, Zoom, Designer) are disabled while a file remains in Compatibility Mode.</li>
+      </ul>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. "[Compatibility Mode]" appears in the title bar when —</p>
+          <div class="opts"><span>A. The file is corrupted</span><span>B. An older .ppt file is opened in a newer PowerPoint version</span><span>C. Two people are co-editing the file</span><span>D. The file has a password</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Which shortcut justifies (evenly spreads) a paragraph of text on a slide?</p>
+          <div class="opts"><span>A. Ctrl+E</span><span>B. Ctrl+J</span><span>C. Ctrl+L</span><span>D. Ctrl+R</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Ctrl+J.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. To permanently convert a Compatibility Mode presentation to the current file format, you use —</p>
+          <div class="opts"><span>A. File → Info → Convert</span><span>B. File → Print</span><span>C. Review → Compare</span><span>D. Insert → Convert</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: A.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOPIC 19 ============ -->
+  <div class="topic" id="t19">
+    <div class="topic-head"><span class="topic-num">19</span><h2>Protection, Properties &amp; Version Timeline</h2><span class="imp-tag imp-med">Moderate</span></div>
+    <div class="topic-body">
+      <div class="def-box">PowerPoint offers file-level protection and metadata tools under <b>File → Info</b>, and has evolved through several named versions since its creation.</div>
+      <ul class="points">
+        <li><b>Protect Presentation → Encrypt with Password:</b> requires a password to open the file.</li>
+        <li><b>Mark as Final:</b> makes the file read-only and discourages (not encrypts) further editing.</li>
+        <li><b>Document Properties:</b> metadata such as Title, Author, Tags, Size, and Last Modified date, visible under File → Info.</li>
+        <li><b>Inspect Document:</b> checks for hidden data (comments, speaker notes, personal info) before sharing.</li>
+      </ul>
+      <table class="ref">
+        <tr><th>Version</th><th>Year (approx.)</th></tr>
+        <tr><td>PowerPoint 1.0 (for Macintosh, by Forethought)</td><td>1987</td></tr>
+        <tr><td>First Windows version</td><td>1990</td></tr>
+        <tr><td>PowerPoint 2007 (Ribbon UI &amp; .pptx introduced)</td><td>2007</td></tr>
+        <tr><td>PowerPoint 2016</td><td>2015</td></tr>
+        <tr><td>PowerPoint 2019 (Morph, Zoom, Designer)</td><td>2018</td></tr>
+        <tr><td>Microsoft 365 (continuously updated)</td><td>2020–present</td></tr>
+      </table>
+      <div class="mcq-section new">
+        <h3>New Pattern Practice</h3>
+        <div class="q"><p class="qtext">Q. Which option makes a presentation read-only to discourage (not prevent via password) further edits?</p>
+          <div class="opts"><span>A. Encrypt with Password</span><span>B. Mark as Final</span><span>C. Inspect Document</span><span>D. Protect Sheet</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Mark as Final.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. The Ribbon interface and the .pptx XML-based file format were both introduced starting with which version?</p>
+          <div class="opts"><span>A. PowerPoint 2003</span><span>B. PowerPoint 2007</span><span>C. PowerPoint 2010</span><span>D. PowerPoint 2016</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — PowerPoint 2007.</b></div></details>
+        </div>
+        <div class="q"><p class="qtext">Q. Before sharing a file externally, which tool checks for hidden speaker notes or personal metadata?</p>
+          <div class="opts"><span>A. Compress Pictures</span><span>B. Inspect Document</span><span>C. Mark as Final</span><span>D. Compare</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal"><b>Answer: B — Inspect Document.</b></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FINAL MIXED PRACTICE ============ -->
+  <div class="topic" id="final">
+    <div class="topic-head"><span class="topic-num">★</span><h2>Final Mixed Practice — 26 Questions</h2><span class="imp-tag imp-high">Full topic review (incl. advanced/2026 topics)</span></div>
+    <div class="topic-body">
+      <div class="mcq-section new">
+        <h3>Mixed Set (Previous-Year style + New Pattern)</h3>
+
+        <div class="q"><p class="qtext">1. Which of the following is not a valid Master view option in Microsoft PowerPoint 2016?</p>
+          <div class="opts"><span>A. Notes master</span><span>B. Outline master</span><span>C. Slide master</span><span>D. Handout master</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">2. In MS-PowerPoint we run slide show from beginning using ..... key and from current slide using ..... key.</p>
+          <div class="opts"><span>A. F5, F7</span><span>B. F6, F8</span><span>C. F7, Shift+F7</span><span>D. F5, Shift+F5</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: D</div></details></div>
+
+        <div class="q"><p class="qtext">3. Which view is most suitable to rearrange slides?</p>
+          <div class="opts"><span>A. Slide Sorter</span><span>B. Notes Page</span><span>C. Normal</span><span>D. Reading</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: A</div></details></div>
+
+        <div class="q"><p class="qtext">4. Decorative text in a document is called —</p>
+          <div class="opts"><span>A. Bookmark</span><span>B. WordArt</span><span>C. SmartArt</span><span>D. ClipArt</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">5. Which is not a valid audio file extension?</p>
+          <div class="opts"><span>A. .wav</span><span>B. .mp3</span><span>C. .mid</span><span>D. .rar</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: D</div></details></div>
+
+        <div class="q"><p class="qtext">6. The effect that plays between two slides is called a —</p>
+          <div class="opts"><span>A. Animation</span><span>B. Transition</span><span>C. Theme</span><span>D. Layout</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">7. Which effect makes an object appear on the slide?</p>
+          <div class="opts"><span>A. Entrance</span><span>B. Emphasis</span><span>C. Exit</span><span>D. Motion Path</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: A</div></details></div>
+
+        <div class="q"><p class="qtext">8. Which view shows the speaker notes to only the presenter?</p>
+          <div class="opts"><span>A. Reading View</span><span>B. Presenter View</span><span>C. Outline View</span><span>D. Slide Sorter</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">9. Default extension of a PowerPoint 2016 presentation is —</p>
+          <div class="opts"><span>A. .doc</span><span>B. .pptx</span><span>C. .xls</span><span>D. .ppz</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">10. Which file type opens directly into slide-show mode?</p>
+          <div class="opts"><span>A. .pptx</span><span>B. .potx</span><span>C. .ppsx</span><span>D. .thmx</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: C</div></details></div>
+
+        <div class="q"><p class="qtext">11. Snipping tool shortcut for a partial screenshot is —</p>
+          <div class="opts"><span>A. Win+Ctrl+S</span><span>B. Win+Shift+S</span><span>C. Win+Alt+X</span><span>D. Ctrl+Shift+K</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">12. A theme file is saved with extension —</p>
+          <div class="opts"><span>A. .potx</span><span>B. .thmx</span><span>C. .ppam</span><span>D. .dotx</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">13. Which master controls the print layout of multiple slides per page?</p>
+          <div class="opts"><span>A. Slide Master</span><span>B. Notes Master</span><span>C. Handout Master</span><span>D. Print Master</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: C</div></details></div>
+
+        <div class="q"><p class="qtext">14. Which shortcut inserts a new slide?</p>
+          <div class="opts"><span>A. Ctrl+N</span><span>B. Ctrl+M</span><span>C. Ctrl+O</span><span>D. Ctrl+D</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">15. "Morph" transition was introduced in which PowerPoint version?</p>
+          <div class="opts"><span>A. 2003</span><span>B. 2010</span><span>C. 2016/365</span><span>D. 2007</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: C</div></details></div>
+
+        <div class="q"><p class="qtext">16. Which of these is NOT a PowerPoint view?</p>
+          <div class="opts"><span>A. Outline</span><span>B. Slide Sorter</span><span>C. Design View</span><span>D. Notes Page</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: C</div></details></div>
+
+        <div class="q"><p class="qtext">17. A ready-made clickable shape used for navigation is called —</p>
+          <div class="opts"><span>A. Hyperlink Box</span><span>B. Action Button</span><span>C. SmartArt</span><span>D. Placeholder</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">18. In which tab do you find "Rehearse Timings"?</p>
+          <div class="opts"><span>A. Animations</span><span>B. Slide Show</span><span>C. Review</span><span>D. Transitions</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">19. The default layout for the first slide of a new presentation is —</p>
+          <div class="opts"><span>A. Blank</span><span>B. Title Slide</span><span>C. Title Only</span><span>D. Two Content</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">20. Which key ends a running slide show?</p>
+          <div class="opts"><span>A. Esc</span><span>B. F5</span><span>C. Tab</span><span>D. Ctrl+End</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: A</div></details></div>
+
+        <div class="q"><p class="qtext">21. Which command moves a picture completely to the back of a stack of objects in one step?</p>
+          <div class="opts"><span>A. Send Backward</span><span>B. Send to Back</span><span>C. Group</span><span>D. Align Bottom</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">22. PowerPoint Sections are used to —</p>
+          <div class="opts"><span>A. Password-protect slides</span><span>B. Organize slides into named groups</span><span>C. Add music to a slide</span><span>D. Compress the file</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">23. Which tool auto-detects and deletes a photo's background?</p>
+          <div class="opts"><span>A. Crop to Shape</span><span>B. Remove Background</span><span>C. Compress Pictures</span><span>D. Format Background</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+        <div class="q"><p class="qtext">24. Which Zoom type auto-builds a summary slide of linked sections?</p>
+          <div class="opts"><span>A. Slide Zoom</span><span>B. Section Zoom</span><span>C. Summary Zoom</span><span>D. Master Zoom</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: C</div></details></div>
+
+        <div class="q"><p class="qtext">25. Unlike MS-Word, PowerPoint does not offer inline —</p>
+          <div class="opts"><span>A. Comments</span><span>B. Spelling check</span><span>C. Track Changes</span><span>D. Compare</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: C</div></details></div>
+
+        <div class="q"><p class="qtext">26. "[Compatibility Mode]" in the title bar means —</p>
+          <div class="opts"><span>A. File is password protected</span><span>B. An older .ppt file opened in a newer version</span><span>C. File has hidden slides</span><span>D. File is corrupted</span></div>
+          <details class="ans"><summary>Show Answer</summary><div class="reveal">Answer: B</div></details></div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Prepared for Rajasthan Computer Anudeshak (Basic &amp; Senior Computer Instructor) Exam 2026 · Based on RSSB Paper‑II (18 June 2022) analysis + 2026 syllabus.<br>
+    Good luck with your preparation — revise the shortcut table and the Masters topic one more time the night before the exam. 🎯
+  </footer>
+
+</div>
+
+<script>
+function downloadPage(){
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], {type: 'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'MS_PowerPoint_Computer_Anudeshak_2026_Notes.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>

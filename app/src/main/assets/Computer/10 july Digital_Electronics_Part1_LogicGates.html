@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Electronics Part 1 - Logic Gates | RSSB Computer Anudeshak 2026</title>
+<style>
+:root{
+  --bg:#0a0e14; --panel:#111620; --border:#1e2836;
+  --cyan:#00e5ff; --gold:#ffcf5c; --violet:#b388ff;
+  --text:#dbe4ee; --muted:#8593a6; --green:#4ade80; --red:#ff6b6b;
+}
+*{box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;margin:0;padding:0 0 80px;line-height:1.6;}
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+header{padding:28px 20px;text-align:center;border-bottom:2px solid var(--border);background:linear-gradient(180deg,#111620,#0a0e14);}
+header h1{color:var(--cyan);margin:0 0 6px;font-size:1.6em;text-shadow:0 0 20px rgba(0,229,255,.3);}
+header p{color:var(--muted);margin:4px 0;font-size:.9em;}
+.badge{display:inline-block;background:var(--panel);border:1px solid var(--gold);color:var(--gold);padding:3px 10px;border-radius:20px;font-size:.75em;margin:3px;}
+.container{max-width:900px;margin:0 auto;padding:20px;}
+.weightage{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:24px;}
+.weightage h2{color:var(--gold);margin-top:0;font-size:1.1em;}
+.wbar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.85em;}
+.wbar-label{width:170px;flex-shrink:0;color:var(--text);}
+.wbar-track{flex:1;background:#1a2230;border-radius:6px;height:16px;overflow:hidden;}
+.wbar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--cyan),var(--violet));display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#0a0e14;font-weight:700;font-size:.75em;}
+.section{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:22px;}
+.section h2{color:var(--cyan);border-bottom:1px solid var(--border);padding-bottom:8px;font-size:1.25em;}
+.section h3{color:var(--gold);font-size:1.05em;margin-top:22px;}
+.def{background:#0d1420;border-left:3px solid var(--violet);padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0;font-size:.92em;}
+.def b{color:var(--violet);}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.88em;}
+th,td{border:1px solid var(--border);padding:6px 10px;text-align:center;}
+th{background:#0d1420;color:var(--gold);}
+td{color:var(--text);}
+svg{display:block;margin:14px auto;background:#0d1420;border-radius:8px;border:1px solid var(--border);}
+.mcq{background:#0d1420;border:1px solid var(--border);border-radius:10px;padding:14px;margin:12px 0;}
+.mcq .tag{display:inline-block;font-size:.7em;padding:2px 8px;border-radius:10px;margin-bottom:8px;font-weight:700;}
+.tag.pyq{background:rgba(255,207,92,.15);color:var(--gold);border:1px solid var(--gold);}
+.tag.new{background:rgba(0,229,255,.15);color:var(--cyan);border:1px solid var(--cyan);}
+.q{font-weight:600;margin-bottom:8px;}
+.opt{display:block;width:100%;text-align:left;background:#111620;border:1px solid var(--border);color:var(--text);padding:8px 12px;margin:5px 0;border-radius:6px;cursor:pointer;font-family:inherit;font-size:.88em;transition:.15s;}
+.opt:hover{border-color:var(--cyan);}
+.opt.correct{background:rgba(74,222,128,.15);border-color:var(--green);color:var(--green);}
+.opt.wrong{background:rgba(255,107,107,.15);border-color:var(--red);color:var(--red);}
+.expl{display:none;margin-top:8px;font-size:.85em;color:var(--muted);border-top:1px dashed var(--border);padding-top:8px;}
+.tracker{position:fixed;top:14px;right:14px;background:var(--panel);border:1px solid var(--cyan);border-radius:10px;padding:8px 14px;font-size:.85em;color:var(--cyan);z-index:99;box-shadow:0 0 15px rgba(0,229,255,.2);}
+.dlbtn{position:fixed;bottom:18px;right:18px;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#0a0e14;border:none;padding:12px 20px;border-radius:30px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 4px 20px rgba(0,229,255,.35);z-index:99;font-size:.85em;}
+.dlbtn:hover{transform:translateY(-2px);}
+code{background:#1a2230;color:var(--gold);padding:1px 6px;border-radius:4px;}
+ul{font-size:.92em;}
+</style>
+</head>
+<body>
+
+<div class="tracker">Score: <span id="score">0</span>/<span id="total">0</span></div>
+
+<header>
+<h1>⚡ Digital Electronics — Part 1</h1>
+<p>Logic Gates · Truth Tables · Boolean Algebra · De Morgan's Theorem</p>
+<span class="badge">RSSB Computer Anudeshak 2026</span>
+<span class="badge">Paper-2 Technical</span>
+<span class="badge">Advt. 07/2026</span>
+</header>
+
+<div class="container">
+
+<div class="weightage">
+<h2>📊 Topic Weightage (RSSB Computer Anudeshak / Basic Computer Instructor PYQ pattern k basis pe)</h2>
+<div class="wbar-row"><div class="wbar-label">Logic Gates + Truth Tables</div><div class="wbar-track"><div class="wbar-fill" style="width:40%">High</div></div></div>
+<div class="wbar-row"><div class="wbar-label">Boolean Algebra Laws</div><div class="wbar-track"><div class="wbar-fill" style="width:35%">High</div></div></div>
+<div class="wbar-row"><div class="wbar-label">De Morgan's Theorem</div><div class="wbar-track"><div class="wbar-fill" style="width:25%">Med</div></div></div>
+<div class="wbar-row"><div class="wbar-label">Circuit Simplification</div><div class="wbar-track"><div class="wbar-fill" style="width:25%">Med</div></div></div>
+<div class="wbar-row"><div class="wbar-label">Universal Gates (NAND/NOR)</div><div class="wbar-track"><div class="wbar-fill" style="width:30%">Med-High</div></div></div>
+<p style="color:var(--muted);font-size:.8em;margin-top:10px;">Note: Digital Electronics, OS/Computer Organization ke saath overlap karke aata hai — RSSB technical paper me 8-12% weightage combined digital logic + computer organization se aata hai. Direct "logic gate" PYQ is uploaded 2022 paper me nahi mila (ye paper zyada DB/Networking/OOP heavy tha), isliye is deck me strong new-pattern practice cover kiya hai jo latest trend follow karta hai.</p>
+</div>
+
+<div class="weightage" style="border-color:var(--gold);">
+<h2>🎯 Priority Legend — kaunse question kitna important hai</h2>
+<p style="font-size:.85em;margin:6px 0;"><span style="color:var(--green);font-weight:700;">⭐ CORE</span> — Syllabus me directly likha topic, RSSB conceptual pattern se match karta hai. <b>Zaroor prepare karo.</b></p>
+<p style="font-size:.85em;margin:6px 0;"><span style="color:var(--gold);font-weight:700;">◐ MEDIUM</span> — Concept important hai, exact question-format kam probability but underlying theory poochi ja sakti hai.</p>
+<p style="font-size:.85em;margin:6px 0;"><span style="color:var(--muted);font-weight:700;">○ BONUS</span> — Core ECE-type numerical/circuit-design questions (jaise RRB/SSC JE se liye gaye), RSSB me low probability. Concept samjho, rote mat karo.</p>
+</div>
+
+<!-- SECTION 1: Logic Gates -->
+<div class="section">
+<h2>1️⃣ Logic Gates — Basics</h2>
+
+<div class="def"><b>Logic Gate</b> ek electronic circuit hai jo ek ya do binary inputs (0/1) leke ek binary output deta hai, based on Boolean logic ke rules par. Ye digital electronics ki building blocks hain.</div>
+
+<h3>AND Gate</h3>
+<div class="def">Output <b>1</b> tabhi hoga jab <b>saare inputs 1</b> hon. Symbol: <code>Y = A.B</code></div>
+<svg viewBox="0 0 300 130" width="320" height="140">
+<path d="M60 30 L60 100 L90 100 A35 35 0 0 0 90 30 Z" fill="none" stroke="#00e5ff" stroke-width="2"/>
+<line x1="20" y1="45" x2="60" y2="45" stroke="#dbe4ee" stroke-width="2"/>
+<line x1="20" y1="85" x2="60" y2="85" stroke="#dbe4ee" stroke-width="2"/>
+<line x1="125" y1="65" x2="160" y2="65" stroke="#dbe4ee" stroke-width="2"/>
+<text x="10" y="40" fill="#ffcf5c" font-size="14">A</text>
+<text x="10" y="95" fill="#ffcf5c" font-size="14">B</text>
+<text x="165" y="70" fill="#b388ff" font-size="14">Y</text>
+</svg>
+<table><tr><th>A</th><th>B</th><th>Y=A.B</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>
+
+<h3>OR Gate</h3>
+<div class="def">Output <b>1</b> hoga agar <b>koi bhi ek input 1</b> ho. Symbol: <code>Y = A+B</code></div>
+<table><tr><th>A</th><th>B</th><th>Y=A+B</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>
+
+<h3>NOT Gate (Inverter)</h3>
+<div class="def">Single input leta hai aur output ko <b>invert (complement)</b> kar deta hai. Symbol: <code>Y = A'</code> ya <code>Ā</code></div>
+<table><tr><th>A</th><th>Y=A'</th></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></table>
+
+<h3>NAND Gate (AND + NOT)</h3>
+<div class="def">AND gate ka complement. Output 0 hoga sirf jab saare inputs 1 hon. <b>NAND Universal Gate hai</b> — isse akela use karke koi bhi aur gate bana sakte hain.</div>
+<table><tr><th>A</th><th>B</th><th>Y</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table>
+
+<h3>NOR Gate (OR + NOT)</h3>
+<div class="def">OR gate ka complement. Output 1 hoga sirf jab saare inputs 0 hon. <b>NOR bhi Universal Gate hai.</b></div>
+<table><tr><th>A</th><th>B</th><th>Y</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table>
+
+<h3>XOR Gate (Exclusive OR)</h3>
+<div class="def">Output 1 hoga jab inputs <b>alag-alag (different)</b> hon. Symbol: <code>Y = A⊕B</code>. Formula: <code>Y = AB' + A'B</code></div>
+<table><tr><th>A</th><th>B</th><th>Y</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table>
+
+<h3>XNOR Gate (Exclusive NOR)</h3>
+<div class="def">XOR ka complement. Output 1 hoga jab dono inputs <b>same</b> hon. Formula: <code>Y = AB + A'B'</code></div>
+<table><tr><th>A</th><th>B</th><th>Y</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q1. Which gate gives output 1 only when all inputs are 1?</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">AND Gate</button>
+<button class="opt" onclick="check(this,false)">OR Gate</button>
+<button class="opt" onclick="check(this,false)">NOR Gate</button>
+<button class="opt" onclick="check(this,false)">XOR Gate</button>
+</div><div class="expl">AND gate ka basic rule yehi hai — sab 1 tabhi output 1.</div></div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q2. Which of the following is called a "Universal Gate"?</div>
+<div class="opts">
+<button class="opt" onclick="check(this,false)">AND</button>
+<button class="opt" onclick="check(this,false)">OR</button>
+<button class="opt" onclick="check(this,true)">NAND</button>
+<button class="opt" onclick="check(this,false)">XOR</button>
+</div><div class="expl">NAND aur NOR dono universal gates hain — inse AND, OR, NOT sab bana sakte hain.</div></div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q3. XOR gate output 1 kab hota hai?</div>
+<div class="opts">
+<button class="opt" onclick="check(this,false)">Jab dono inputs same hon</button>
+<button class="opt" onclick="check(this,true)">Jab dono inputs different hon</button>
+<button class="opt" onclick="check(this,false)">Jab dono inputs 0 hon</button>
+<button class="opt" onclick="check(this,false)">Kabhi nahi</button>
+</div><div class="expl">XOR ka matlab hi "exclusive" hai — sirf ek input 1 ho toh output 1.</div></div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q4. NOR gate ka output kab 1 hoga?</div>
+<div class="opts">
+<button class="opt" onclick="check(this,false)">Jab koi ek input 1 ho</button>
+<button class="opt" onclick="check(this,true)">Jab saare inputs 0 hon</button>
+<button class="opt" onclick="check(this,false)">Jab saare inputs 1 hon</button>
+<button class="opt" onclick="check(this,false)">Kabhi nahi</button>
+</div><div class="expl">NOR = NOT(OR). OR ka output sirf tabhi 0 hota hai jab saare inputs 0 hon, aur NOT usse invert kar deta hai → NOR output 1.</div></div>
+
+</div>
+
+<!-- SECTION 2: Boolean Algebra -->
+<div class="section">
+<h2>2️⃣ Boolean Algebra — Laws & Rules</h2>
+<div class="def">Boolean Algebra ek mathematical system hai jo <b>binary variables (0,1)</b> aur logical operations (AND, OR, NOT) ko deal karta hai. George Boole ne isse develop kiya tha.</div>
+
+<h3>Basic Postulates / Identities</h3>
+<table>
+<tr><th>Law</th><th>AND Form</th><th>OR Form</th></tr>
+<tr><td>Identity Law</td><td>A.1 = A</td><td>A+0 = A</td></tr>
+<tr><td>Null Law</td><td>A.0 = 0</td><td>A+1 = 1</td></tr>
+<tr><td>Idempotent Law</td><td>A.A = A</td><td>A+A = A</td></tr>
+<tr><td>Complement Law</td><td>A.A' = 0</td><td>A+A' = 1</td></tr>
+<tr><td>Double Negation</td><td colspan="2">(A')' = A</td></tr>
+</table>
+
+<h3>Commutative, Associative, Distributive Laws</h3>
+<table>
+<tr><th>Law</th><th>Rule</th></tr>
+<tr><td>Commutative</td><td>A.B = B.A , A+B = B+A</td></tr>
+<tr><td>Associative</td><td>(A.B).C = A.(B.C) , (A+B)+C = A+(B+C)</td></tr>
+<tr><td>Distributive</td><td>A.(B+C) = A.B + A.C</td></tr>
+<tr><td>Absorption</td><td>A + A.B = A , A.(A+B) = A</td></tr>
+</table>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q5. According to Boolean Algebra, A + A.B is equal to -</div>
+<div class="opts">
+<button class="opt" onclick="check(this,false)">B</button>
+<button class="opt" onclick="check(this,true)">A</button>
+<button class="opt" onclick="check(this,false)">A.B</button>
+<button class="opt" onclick="check(this,false)">1</button>
+</div><div class="expl">Ye Absorption Law hai: A + A.B = A(1+B) = A.1 = A.</div></div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q6. A + A' ka value kya hoga?</div>
+<div class="opts">
+<button class="opt" onclick="check(this,false)">0</button>
+<button class="opt" onclick="check(this,true)">1</button>
+<button class="opt" onclick="check(this,false)">A</button>
+<button class="opt" onclick="check(this,false)">A'</button>
+</div><div class="expl">Complement Law: A+A' = 1 hamesha (kyunki ek toh 0 hoga ek 1).</div></div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q7. Simplify: A.(A+B)</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">A</button>
+<button class="opt" onclick="check(this,false)">B</button>
+<button class="opt" onclick="check(this,false)">A+B</button>
+<button class="opt" onclick="check(this,false)">A.B</button>
+</div><div class="expl">Absorption Law: A.(A+B) = A.</div></div>
+
+</div>
+
+<!-- SECTION 3: De Morgan's -->
+<div class="section">
+<h2>3️⃣ De Morgan's Theorem</h2>
+<div class="def"><b>De Morgan's Theorem</b> Boolean expressions ko simplify karne ke liye 2 rules deta hai — complement of AND/OR operations ko convert karne ke liye. Circuit design aur simplification me bahut important.</div>
+
+<h3>Theorem 1</h3>
+<div class="def"><code>(A.B)' = A' + B'</code><br>Yani: complement of a product = sum of complements</div>
+
+<h3>Theorem 2</h3>
+<div class="def"><code>(A+B)' = A'.B'</code><br>Yani: complement of a sum = product of complements</div>
+
+<div class="def"><b>Trick to remember:</b> "Break the bar, change the sign" — jab bar (complement line) todte ho, AND ↔ OR sign change ho jata hai.</div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q8. According to De Morgan's Theorem, (A.B)' equals -</div>
+<div class="opts">
+<button class="opt" onclick="check(this,false)">A' . B'</button>
+<button class="opt" onclick="check(this,true)">A' + B'</button>
+<button class="opt" onclick="check(this,false)">A + B</button>
+<button class="opt" onclick="check(this,false)">A . B</button>
+</div><div class="expl">Theorem 1: (A.B)' = A' + B'.</div></div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q9. (A+B)' is equivalent to -</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">A'.B'</button>
+<button class="opt" onclick="check(this,false)">A'+B'</button>
+<button class="opt" onclick="check(this,false)">A.B</button>
+<button class="opt" onclick="check(this,false)">A+B</button>
+</div><div class="expl">Theorem 2: (A+B)' = A'.B'.</div></div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q10. De Morgan's theorem ka use kis liye hota hai?</div>
+<div class="opts">
+<button class="opt" onclick="check(this,false)">Memory allocation ke liye</button>
+<button class="opt" onclick="check(this,true)">Boolean expressions simplify karne ke liye</button>
+<button class="opt" onclick="check(this,false)">Number system conversion ke liye</button>
+<button class="opt" onclick="check(this,false)">File compression ke liye</button>
+</div><div class="expl">De Morgan's Theorem specifically Boolean logic circuits ko simplify karne me use hota hai.</div></div>
+
+</div>
+
+<!-- SECTION 4: Circuit Simplification / Universal Gates -->
+<div class="section">
+<h2>4️⃣ Universal Gates & Circuit Simplification</h2>
+<div class="def">NAND aur NOR ko <b>Universal Gates</b> kaha jata hai kyunki inhe akela (repeat karke) use karke AND, OR, NOT — teeno basic gates bana sakte hain. Ye hardware cost kam karne ke liye real circuits me use hote hain.</div>
+
+<h3>NAND se NOT banana</h3>
+<div class="def">Dono inputs ko short karke same signal do: <code>NOT(A) = NAND(A,A)</code></div>
+
+<h3>NAND se AND banana</h3>
+<div class="def"><code>AND(A,B) = NOT(NAND(A,B)) = NAND( NAND(A,B), NAND(A,B) )</code></div>
+
+<h3>NAND se OR banana</h3>
+<div class="def">De Morgan use karke: <code>OR(A,B) = NAND(NOT A, NOT B)</code></div>
+
+<svg viewBox="0 0 400 150" width="420" height="160">
+<rect x="20" y="20" width="90" height="50" rx="6" fill="none" stroke="#00e5ff" stroke-width="2"/>
+<text x="35" y="50" fill="#dbe4ee" font-size="13">NAND(A,A)</text>
+<text x="130" y="50" fill="#ffcf5c" font-size="13">= A'  (NOT)</text>
+
+<rect x="20" y="90" width="90" height="50" rx="6" fill="none" stroke="#b388ff" stroke-width="2"/>
+<text x="30" y="120" fill="#dbe4ee" font-size="12">NAND→NAND</text>
+<text x="130" y="120" fill="#ffcf5c" font-size="13">= AND(A,B)</text>
+</svg>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q11. Which gates are known as "Universal Gates"?</div>
+<div class="opts">
+<button class="opt" onclick="check(this,false)">AND, OR</button>
+<button class="opt" onclick="check(this,true)">NAND, NOR</button>
+<button class="opt" onclick="check(this,false)">XOR, XNOR</button>
+<button class="opt" onclick="check(this,false)">NOT, AND</button>
+</div><div class="expl">NAND aur NOR — inse baaki sab basic gates construct ho sakte hain.</div></div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q12. NOT gate ko NAND gate se kaise banaya jata hai?</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">Dono inputs ko short/connect karke</button>
+<button class="opt" onclick="check(this,false)">Ek input ko 0 rakh kar</button>
+<button class="opt" onclick="check(this,false)">Ye possible nahi hai</button>
+<button class="opt" onclick="check(this,false)">Do NAND gates ko parallel me lagakar</button>
+</div><div class="expl">NAND ke dono inputs ko same signal A se jodne par output A' (NOT A) milta hai.</div></div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q13. Simplify the Boolean expression: A.B + A.B'</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">A</button>
+<button class="opt" onclick="check(this,false)">B</button>
+<button class="opt" onclick="check(this,false)">A.B</button>
+<button class="opt" onclick="check(this,false)">1</button>
+</div><div class="expl">A.B + A.B' = A.(B+B') = A.1 = A.</div></div>
+
+<div class="mcq"><span class="tag pyq">PYQ-Similar Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q14. A combinational logic circuit with 2ⁿ input lines and single output line is called -</div>
+<div class="opts">
+<button class="opt" onclick="check(this,false)">Encoder</button>
+<button class="opt" onclick="check(this,true)">Multiplexer</button>
+<button class="opt" onclick="check(this,false)">Decoder</button>
+<button class="opt" onclick="check(this,false)">Demultiplexer</button>
+</div><div class="expl">Ye actual RSSB 2022 (Basic Computer Instructor, Paper-II) ka verified question hai (Q30) — Multiplexer 2ⁿ input lines se 1 output line deta hai select lines ke basis par.</div></div>
+
+</div>
+
+<div class="section">
+<h2>5️⃣ Similar Govt-Exam PYQ Patterns (RRB Technician / SSC JE / Other Technical Exams)</h2>
+<div class="def">⚠️ Note: RSSB ke apne purane papers me pure "logic gate" ka direct question verified nahi mila (uploaded 2022 paper DB/Networking/OOP heavy tha). Ye neeche wale questions <b>other similar technical recruitment exams</b> (RRB Technician, SSC JE, etc.) me repeatedly puche gaye hain aur RSSB ke new pattern se match karte hain — practice ke liye important hain.</div>
+
+<div class="mcq"><span class="tag pyq">Cross-Exam PYQ</span>
+<div class="q"><span style="color:var(--muted);font-weight:700;font-size:.85em;">○ BONUS</span> Q15. Assertion (A): NOR and NAND gates are universal gates. Reason (R): Digital circuits can be made by repetitive use of these. Choose correct option -</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">Both A and R are true, R correctly explains A</button>
+<button class="opt" onclick="check(this,false)">A is true, R is false</button>
+<button class="opt" onclick="check(this,false)">A is false, R is true</button>
+<button class="opt" onclick="check(this,false)">Both A and R are false</button>
+</div><div class="expl">RRB Technician exam me repeatedly aaya hai. NAND/NOR ko baar-baar (repetitively) use karke koi bhi digital circuit design ho sakta hai — yehi unhe universal banata hai.</div></div>
+
+<div class="mcq"><span class="tag pyq">Cross-Exam PYQ</span>
+<div class="q"><span style="color:var(--muted);font-weight:700;font-size:.85em;">○ BONUS</span> Q16. To implement an OR gate using only NAND gates, kitne NAND gates chahiye?</div>
+<div class="opts">
+<button class="opt" onclick="check(this,false)">2</button>
+<button class="opt" onclick="check(this,true)">3</button>
+<button class="opt" onclick="check(this,false)">4</button>
+<button class="opt" onclick="check(this,false)">1</button>
+</div><div class="expl">2 NAND gates NOT ke liye (dono inputs invert karne) + 1 NAND gate final combine ke liye = 3 total.</div></div>
+
+<div class="mcq"><span class="tag pyq">Cross-Exam PYQ</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q17. NAND gate ka output LOW tab hoga jab dono inputs -</div>
+<div class="opts">
+<button class="opt" onclick="check(this,false)">Dono LOW hon</button>
+<button class="opt" onclick="check(this,false)">Ek HIGH ek LOW ho</button>
+<button class="opt" onclick="check(this,true)">Dono HIGH hon</button>
+<button class="opt" onclick="check(this,false)">Kabhi LOW nahi hota</button>
+</div><div class="expl">NAND = NOT(AND). AND ka output sirf tab HIGH hota hai jab dono HIGH hon, aur NAND usko invert kar deta hai — toh output LOW.</div></div>
+
+<div class="mcq"><span class="tag pyq">Cross-Exam PYQ</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q18. OR gate ke 4 inputs hain — ek HIGH, baaki teen LOW. Output kya hoga?</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">HIGH</button>
+<button class="opt" onclick="check(this,false)">LOW</button>
+<button class="opt" onclick="check(this,false)">Alternately high-low</button>
+<button class="opt" onclick="check(this,false)">Depends on magnitude</button>
+</div><div class="expl">OR gate rule: koi bhi ek input HIGH ho toh output HIGH — chahe baaki sab LOW hon.</div></div>
+
+<div class="mcq"><span class="tag pyq">Cross-Exam PYQ</span>
+<div class="q"><span style="color:var(--gold);font-weight:700;font-size:.85em;">◐ MEDIUM</span> Q19. Half Adder circuit banane ke liye kaunse gates chahiye?</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">XOR (Sum) + AND (Carry)</button>
+<button class="opt" onclick="check(this,false)">OR + NOT</button>
+<button class="opt" onclick="check(this,false)">NAND only</button>
+<button class="opt" onclick="check(this,false)">NOR only</button>
+</div><div class="expl">Half Adder: Sum = A⊕B (XOR gate), Carry = A.B (AND gate). Ye combination bahut exams me repeat hota hai.</div></div>
+
+<div class="mcq"><span class="tag pyq">Cross-Exam PYQ</span>
+<div class="q"><span style="color:var(--muted);font-weight:700;font-size:.85em;">○ BONUS</span> Q20. Simplify the Boolean expression: Y = AB + A(B+C) + B(B+C)</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">Y = AB + AC + B (further reduces to B + AC)</button>
+<button class="opt" onclick="check(this,false)">Y = A + B + C</button>
+<button class="opt" onclick="check(this,false)">Y = ABC</button>
+<button class="opt" onclick="check(this,false)">Y = 1</button>
+</div><div class="expl">Y = AB+AB+AC+B+BC = AB+AC+B+BC = B(1+A+C)+AC = B + AC. SSC JE / RRB level simplification — Distributive + Absorption laws step by step apply karo.</div></div>
+
+</div>
+
+<div class="section">
+<h2>6️⃣ Numerical / Expression Evaluation Practice (Boolean Algebra Application)</h2>
+<div class="def">Exam me diye gaye A, B, C values ke saath Boolean expression evaluate karna aata hai — step by step solve karna practice karo.</div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q29. If A=1, B=0, C=1, then find the value of Y = (A.B) + C'</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">0</button>
+<button class="opt" onclick="check(this,false)">1</button>
+<button class="opt" onclick="check(this,false)">2</button>
+<button class="opt" onclick="check(this,false)">Undefined</button>
+</div><div class="expl">A.B = 1.0 = 0. C' = 1' = 0. Y = 0+0 = 0.</div></div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q30. If A=0, B=1, C=1, then find Y = A'.(B+C)</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">1</button>
+<button class="opt" onclick="check(this,false)">0</button>
+<button class="opt" onclick="check(this,false)">A</button>
+<button class="opt" onclick="check(this,false)">C</button>
+</div><div class="expl">A' = 0' = 1. B+C = 1+1 = 1. Y = 1.1 = 1.</div></div>
+
+<div class="mcq"><span class="tag new">New Pattern</span>
+<div class="q"><span style="color:var(--green);font-weight:700;font-size:.85em;">⭐ CORE</span> Q31. If A=1, B=1, evaluate Y = (A⊕B) + (A.B)</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">1</button>
+<button class="opt" onclick="check(this,false)">0</button>
+<button class="opt" onclick="check(this,false)">2</button>
+<button class="opt" onclick="check(this,false)">A</button>
+</div><div class="expl">A⊕B = 1⊕1 = 0 (same values). A.B = 1.1 = 1. Y = 0+1 = 1.</div></div>
+
+<div class="mcq"><span class="tag pyq">Cross-Exam PYQ</span>
+<div class="q"><span style="color:var(--gold);font-weight:700;font-size:.85em;">◐ MEDIUM</span> Q32. If A=0, B=0, C=1, evaluate the NAND-based expression Y = (A.B.C)'</div>
+<div class="opts">
+<button class="opt" onclick="check(this,true)">1</button>
+<button class="opt" onclick="check(this,false)">0</button>
+<button class="opt" onclick="check(this,false)">A</button>
+<button class="opt" onclick="check(this,false)">Undefined</button>
+</div><div class="expl">A.B.C = 0.0.1 = 0. NAND ka output complement hota hai: 0' = 1.</div></div>
+
+</div>
+
+</div>
+
+<button class="dlbtn" onclick="downloadPage()">⬇ Download Notes</button>
+
+<script>
+let score=0, total=0;
+function check(btn,isCorrect){
+  const opts = btn.parentElement.querySelectorAll('.opt');
+  if(btn.parentElement.dataset.answered) return;
+  btn.parentElement.dataset.answered = "1";
+  total++; document.getElementById('total').innerText = total;
+  opts.forEach(o=>o.disabled=true);
+  if(isCorrect){ btn.classList.add('correct'); score++; document.getElementById('score').innerText = score; }
+  else{
+    btn.classList.add('wrong');
+    opts.forEach(o=>{ if(o.onclick.toString().includes(',true')) o.classList.add('correct'); });
+  }
+  btn.parentElement.parentElement.querySelector('.expl').style.display='block';
+}
+function downloadPage(){
+  const html = '<!DOCTYPE html>\\n'+document.documentElement.outerHTML;
+  const blob = new Blob([html],{type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Digital_Electronics_Part1_LogicGates.html';
+  a.click();
+}
+</script>
+</body>
+</html>

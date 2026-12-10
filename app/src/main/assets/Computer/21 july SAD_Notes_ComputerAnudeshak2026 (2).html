@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Analysis & Design — Computer Anudeshak 2026</title>
+<style>
+:root{
+  --ink:#1c2b2d;
+  --paper:#f7f4ec;
+  --card:#ffffff;
+  --accent:#0f6e5c;
+  --accent2:#c25b2c;
+  --accent3:#2b5ea8;
+  --muted:#6b6459;
+  --line:#dcd6c6;
+  --high:#fff2c6;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Segoe UI',Verdana,sans-serif; line-height:1.55;
+}
+h1,h2,h3,h4{font-family:Georgia,'Times New Roman',serif; margin:0.2em 0 0.4em;}
+.topbar{
+  position:sticky; top:0; z-index:50; background:var(--ink); color:#fff;
+  padding:10px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+}
+.topbar .brand{font-weight:700; letter-spacing:.5px; font-size:15px;}
+.topbar nav{display:flex; gap:12px; flex-wrap:wrap; font-size:13px;}
+.topbar nav a{color:#e9e4d6; text-decoration:none; padding:4px 8px; border-radius:5px;}
+.topbar nav a:hover{background:#33453f;}
+#downloadBtn{
+  background:var(--accent2); color:#fff; border:none; padding:8px 16px;
+  border-radius:20px; font-weight:700; cursor:pointer; font-size:13px;
+}
+#downloadBtn:hover{background:#a5471f;}
+.hero{
+  padding:36px 20px 20px; max-width:1000px; margin:0 auto; text-align:left;
+  border-bottom:3px solid var(--accent);
+}
+.hero h1{font-size:2rem; color:var(--accent);}
+.hero p.tag{color:var(--muted); font-size:14.5px; max-width:720px;}
+.badges{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+.badge{background:var(--card); border:1px solid var(--line); padding:5px 10px; border-radius:6px; font-size:12.5px; color:var(--ink);}
+.wrap{max-width:1000px; margin:0 auto; padding:10px 20px 60px;}
+
+.weightbox{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin:22px 0;}
+.weightbox h3{color:var(--accent2);}
+.wrow{display:flex; align-items:center; gap:10px; margin:8px 0; font-size:14px;}
+.wname{width:230px; flex-shrink:0;}
+.wbarwrap{flex:1; background:#eee6d0; border-radius:6px; overflow:hidden; height:16px;}
+.wbar{height:100%; background:linear-gradient(90deg,var(--accent),var(--accent3));}
+.wpct{width:44px; text-align:right; font-weight:700; color:var(--accent2);}
+.note-small{font-size:12px; color:var(--muted); margin-top:8px;}
+
+section.topic{margin:34px 0; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; scroll-margin-top:70px;}
+section.topic > h2{color:#fff; background:var(--accent); display:inline-block; padding:6px 16px; border-radius:6px; font-size:1.3rem;}
+.subhead{color:var(--accent3); border-bottom:2px solid var(--line); padding-bottom:4px; margin-top:26px;}
+.defbox{
+  background:#eef7f2; border-left:4px solid var(--accent); padding:10px 14px; margin:12px 0; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.defbox b{color:var(--accent);}
+ul,ol{padding-left:22px;}
+li{margin:5px 0;}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.8px;}
+th,td{border:1px solid var(--line); padding:7px 10px; text-align:left;}
+th{background:#efe9d6;}
+.diagram{background:#fbfaf5; border:1px dashed var(--line); border-radius:8px; padding:14px; margin:16px 0; text-align:center;}
+.diagram svg{max-width:100%; height:auto;}
+.diagram figcaption{font-size:12.5px; color:var(--muted); margin-top:6px;}
+
+.mcqs{margin-top:20px; background:#fffaf0; border:1px solid #ecd9a8; border-radius:10px; padding:16px 18px;}
+.mcqs h3{color:var(--accent2); margin-top:0;}
+.q{margin:14px 0; padding-bottom:12px; border-bottom:1px dashed #e0d3a5;}
+.q:last-child{border-bottom:none;}
+.qtext{font-weight:600; font-size:14.5px;}
+.opts{display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; margin:6px 0 4px; font-size:13.8px;}
+.opt{padding:3px 6px; border-radius:5px; cursor:pointer;}
+.opt:hover{background:var(--high);}
+.opt.correct-shown{background:#c9f0d8; font-weight:700;}
+.tag-year{font-size:11px; background:var(--accent3); color:#fff; padding:2px 7px; border-radius:10px; margin-left:6px;}
+.tag-new{font-size:11px; background:var(--accent2); color:#fff; padding:2px 7px; border-radius:10px; margin-left:6px;}
+.ans{display:none; font-size:13px; margin-top:4px; color:var(--accent); font-weight:600;}
+.showans{font-size:12px; color:var(--accent3); cursor:pointer; text-decoration:underline;}
+
+footer{text-align:center; padding:26px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--line);}
+
+@media print{
+  .topbar, #downloadBtn, .showans{display:none !important;}
+  body{background:#fff;}
+  section.topic{break-inside:avoid; border:1px solid #ccc;}
+  .ans{display:block !important;}
+}
+@media(max-width:640px){
+  .opts{grid-template-columns:1fr;}
+  .wname{width:140px; font-size:12.5px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">📘 SAD Notes · Computer Anudeshak 2026</div>
+  <nav>
+    <a href="#sdlc">SDLC</a>
+    <a href="#feasibility">Requirement/Feasibility</a>
+    <a href="#structured">Structured Analysis</a>
+    <a href="#uml">UML</a>
+    <a href="#testing">Testing</a>
+    <a href="#implementation">Implementation/Maintenance</a>
+    <a href="#practice">Practice Set</a>
+  </nav>
+  <button id="downloadBtn" onclick="window.print()">⬇ Download / Print PDF</button>
+</div>
+
+<div class="hero">
+  <h1>System Analysis & Design (SDLC + UML) — Hinglish Notes</h1>
+  <p class="tag">Ye notes RSSB <b>Computer Anudeshak 2026</b> (Basic + Senior Computer Instructor) exam ke naye pattern ko dhyan me rakh kar banaye gaye hain. Topic cover: Requirement Gathering & Feasibility Analysis, Structured Analysis/Design, UML basics (Use Case, Class, Sequence), Testing types, System Implementation & Maintenance. Har topic ke sath definitions, diagrams aur MCQs (previous year + new pattern practice) diye gaye hain.</p>
+  <div class="badges">
+    <span class="badge">Exam: RSSB Computer Anudeshak 2026 (Aug 2026 tentative)</span>
+    <span class="badge">Paper: Technical (100 Marks)</span>
+    <span class="badge">Negative Marking: 1/3</span>
+    <span class="badge">Source: 2022 Previous Paper (118B) + New Pattern Research</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="weightbox">
+  <h3>📊 Topic-wise Estimated Weightage (SAD Section)</h3>
+  <div class="wrow"><div class="wname">SDLC Models & Phases</div><div class="wbarwrap"><div class="wbar" style="width:24%"></div></div><div class="wpct">24%</div></div>
+  <div class="wrow"><div class="wname">Requirement & Feasibility</div><div class="wbarwrap"><div class="wbar" style="width:14%"></div></div><div class="wpct">14%</div></div>
+  <div class="wrow"><div class="wname">Structured Analysis (DFD/DD)</div><div class="wbarwrap"><div class="wbar" style="width:18%"></div></div><div class="wpct">18%</div></div>
+  <div class="wrow"><div class="wname">UML Diagrams</div><div class="wbarwrap"><div class="wbar" style="width:18%"></div></div><div class="wpct">18%</div></div>
+  <div class="wrow"><div class="wname">Testing Types & Levels</div><div class="wbarwrap"><div class="wbar" style="width:16%"></div></div><div class="wpct">16%</div></div>
+  <div class="wrow"><div class="wname">Implementation & Maintenance</div><div class="wbarwrap"><div class="wbar" style="width:10%"></div></div><div class="wpct">10%</div></div>
+  <p class="note-small">Note: 2022 ke 118B paper me is unit se seedhe 4-6 questions the (Q1,2,3,26,54,55,56 type — teaching pedagogy + SAD mix). 2026 naye pattern me SAD/SDLC/Testing/UML ka weightage DBMS aur OS jaisa hi rakha gaya hai (official syllabus me "System Analysis & Design" ab separate heading hai) — isliye is baar isse 8-12 direct questions expect karo. Ye estimate hai, exact weightage official OMR ke baad hi confirm hoga.</p>
+</div>
+
+<!-- ============ SDLC ============ -->
+<section class="topic" id="sdlc">
+<h2>1️⃣ SDLC — Software/System Development Life Cycle</h2>
+
+<div class="defbox"><b>Definition:</b> SDLC ek structured process hai jisme software banane ke liye planning se lekar maintenance tak ke sabhi steps step-by-step follow kiye jaate hain, taaki quality software time aur budget ke andar bane.</div>
+
+<h3 class="subhead">SDLC ke 6 Phases (yaad rakho: <i>P-A-D-C-T-M</i>)</h3>
+<table>
+<tr><th>Phase</th><th>Kaam</th></tr>
+<tr><td>1. Planning</td><td>Problem identify karna, scope define karna, resources plan</td></tr>
+<tr><td>2. Analysis (Requirement Gathering)</td><td>User se requirements lena — SRS document banta hai</td></tr>
+<tr><td>3. Design</td><td>System architecture, DFD, ER diagram, UML diagrams banana</td></tr>
+<tr><td>4. Coding / Implementation</td><td>Actual program likhna</td></tr>
+<tr><td>5. Testing</td><td>Bugs/errors dhundna aur fix karna</td></tr>
+<tr><td>6. Maintenance</td><td>Deployment ke baad updates, bug-fix, enhancement</td></tr>
+</table>
+
+<h3 class="subhead">Software Process / SDLC Models (Q26 type — bahut important)</h3>
+<ul>
+<li><b>Waterfall Model:</b> Sequential model — ek phase khatam, tabhi agla start. Simple projects ke liye best, changes late me expensive.</li>
+<li><b>Prototype Model:</b> Pehle ek chhota working sample (prototype) banate hain user ko dikhane ke liye, feedback ke baad final system.</li>
+<li><b>Spiral Model:</b> Risk analysis pe focus, phases repeat hote hain (loop/spiral form me) — bada, complex, risky project ke liye.</li>
+<li><b>Incremental Model:</b> Software ko chhote-chhote parts (increments) me banate aur deliver karte hain.</li>
+<li><b>Agile Model:</b> Chhote sprints me kaam, customer collaboration + fast changes accept.</li>
+<li><b>V-Model:</b> Har development phase ka corresponding testing phase hota hai (Verification & Validation).</li>
+<li><b>RAD (Rapid Application Development):</b> Kam time me fast prototyping + reusable components se app banana.</li>
+</ul>
+
+<div class="diagram">
+<svg viewBox="0 0 760 160" xmlns="http://www.w3.org/2000/svg">
+  <g font-family="Segoe UI" font-size="13" fill="#1c2b2d">
+    <rect x="10" y="60" width="100" height="40" rx="6" fill="#0f6e5c"/><text x="60" y="85" text-anchor="middle" fill="#fff">Planning</text>
+    <rect x="130" y="60" width="100" height="40" rx="6" fill="#2b5ea8"/><text x="180" y="85" text-anchor="middle" fill="#fff">Analysis</text>
+    <rect x="250" y="60" width="100" height="40" rx="6" fill="#0f6e5c"/><text x="300" y="85" text-anchor="middle" fill="#fff">Design</text>
+    <rect x="370" y="60" width="100" height="40" rx="6" fill="#2b5ea8"/><text x="420" y="85" text-anchor="middle" fill="#fff">Coding</text>
+    <rect x="490" y="60" width="100" height="40" rx="6" fill="#0f6e5c"/><text x="540" y="85" text-anchor="middle" fill="#fff">Testing</text>
+    <rect x="610" y="60" width="140" height="40" rx="6" fill="#c25b2c"/><text x="680" y="85" text-anchor="middle" fill="#fff">Maintenance</text>
+    <path d="M110 80 H130 M230 80 H250 M350 80 H370 M470 80 H490 M590 80 H610" stroke="#333" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#333"/></marker></defs>
+</svg>
+<figcaption>Fig: Waterfall Model — sequential SDLC phases</figcaption>
+</div>
+
+<div class="mcqs">
+<h3>Practice MCQs — SDLC & Models</h3>
+
+<div class="q"><div class="qtext">Q1. Which one of the following is not a software process model? <span class="tag-year">2022 Paper Q26</span></div>
+<div class="opts"><div class="opt">(A) Linear sequential model</div><div class="opt">(B) Prototype model</div><div class="opt">(C) The spiral model</div><div class="opt correct">(D) COCOMO model</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (D) COCOMO — ye cost estimation model hai, process model nahi.</div></div>
+
+<div class="q"><div class="qtext">Q2. SDLC ka sabse pehla phase kaunsa hai?</div>
+<div class="opts"><div class="opt correct">(A) Planning / Requirement Gathering</div><div class="opt">(B) Design</div><div class="opt">(C) Testing</div><div class="opt">(D) Coding</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (A)</div></div>
+
+<div class="q"><div class="qtext">Q3. Spiral Model kis cheez pe sabse zyada focus karta hai?</div>
+<div class="opts"><div class="opt">(A) Coding speed</div><div class="opt correct">(B) Risk analysis</div><div class="opt">(C) Documentation</div><div class="opt">(D) Testing only</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+<div class="q"><div class="qtext">Q4. In which model does software ship in small deliverable parts? <span class="tag-new">New Pattern</span></div>
+<div class="opts"><div class="opt">(A) Waterfall</div><div class="opt correct">(B) Incremental</div><div class="opt">(C) V-Model</div><div class="opt">(D) None</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+<div class="q"><div class="qtext">Q5. In which steps of SDLC actual programming of software code is done? <span class="tag-year">Senior Instructor Paper Q55</span></div>
+<div class="opts"><div class="opt correct">(A) Development and documentation</div><div class="opt">(B) Maintenance and evaluation</div><div class="opt">(C) Design</div><div class="opt">(D) Analysis</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (A) — Actual coding "Development" step me hoti hai, na ki Analysis/Design/Maintenance me.</div></div>
+</div>
+</section>
+
+<!-- ============ FEASIBILITY ============ -->
+<section class="topic" id="feasibility">
+<h2>2️⃣ Requirement Gathering & Feasibility Analysis</h2>
+
+<div class="defbox"><b>Requirement Gathering:</b> User/client se system ki zarooratein (requirements) collect karna — interviews, questionnaires, observation, document analysis, JAD sessions ke through.</div>
+
+<h3 class="subhead">Requirement Gathering Techniques</h3>
+<ul>
+<li><b>Interview</b> — user se seedha baat karke.</li>
+<li><b>Questionnaire</b> — bade group se likhit sawal.</li>
+<li><b>Observation</b> — user ko kaam karte dekh kar.</li>
+<li><b>Document Analysis</b> — existing forms/reports study karna.</li>
+<li><b>JAD (Joint Application Development)</b> — sab stakeholders ek sath session me.</li>
+<li><b>Prototyping</b> — sample dikha kar feedback lena.</li>
+</ul>
+
+<h3 class="subhead">Feasibility Study — 5 Types (yaad: TELOS)</h3>
+<table>
+<tr><th>Type</th><th>Matlab</th></tr>
+<tr><td><b>T</b>echnical</td><td>Kya humare paas technology/tools/hardware available hai?</td></tr>
+<tr><td><b>E</b>conomic</td><td>Cost vs benefit — kya project financially fayda hai (Cost-Benefit Analysis)?</td></tr>
+<tr><td><b>L</b>egal</td><td>Kya system legal rules/laws follow karta hai?</td></tr>
+<tr><td><b>O</b>perational</td><td>Kya organization me ye system smoothly chalega?</td></tr>
+<tr><td><b>S</b>chedule</td><td>Kya project time-limit ke andar complete ho sakta hai?</td></tr>
+</table>
+
+<div class="mcqs">
+<h3>Practice MCQs — Requirement & Feasibility</h3>
+<div class="q"><div class="qtext">Q1. Studying existing forms and reports to gather requirements is called -</div>
+<div class="opts"><div class="opt">(A) Interview</div><div class="opt">(B) Observation</div><div class="opt correct">(C) Document Analysis</div><div class="opt">(D) Prototyping</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (C)</div></div>
+
+<div class="q"><div class="qtext">Q2. Cost-benefit analysis kis feasibility ka part hai?</div>
+<div class="opts"><div class="opt">(A) Technical</div><div class="opt correct">(B) Economic</div><div class="opt">(C) Legal</div><div class="opt">(D) Operational</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+<div class="q"><div class="qtext">Q3. The first step to the system study project is to - <span class="tag-year">2022 Paper Q56</span></div>
+<div class="opts"><div class="opt correct">(A) Define system performance criteria</div><div class="opt">(B) Describe information needs</div><div class="opt">(C) Staff for the study project</div><div class="opt">(D) Announce the study project</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (A)</div></div>
+
+<div class="q"><div class="qtext">Q4. JAD full form kya hai? <span class="tag-new">New Pattern</span></div>
+<div class="opts"><div class="opt correct">(A) Joint Application Development</div><div class="opt">(B) Java Application Design</div><div class="opt">(C) Joint Analysis Design</div><div class="opt">(D) None</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (A)</div></div>
+
+<div class="q"><div class="qtext">Q5. .......... specification is also known as SRS document. <span class="tag-year">Senior Instructor Paper Q37</span></div>
+<div class="opts"><div class="opt">(A) White box</div><div class="opt">(B) Grey box</div><div class="opt correct">(C) Black box</div><div class="opt">(D) None of the mentioned</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (C) — Black box specification requirement ko document karti hai bina internal implementation detail ke, isi liye SRS ko black box specification bhi kehte hain.</div></div>
+</div>
+</section>
+
+<!-- ============ STRUCTURED ANALYSIS ============ -->
+<section class="topic" id="structured">
+<h2>3️⃣ Structured Analysis / Design</h2>
+
+<div class="defbox"><b>Structured Analysis:</b> System ko graphically model karne ka process — mainly DFD (Data Flow Diagram) aur Data Dictionary use karke system ka data flow samjhaya jaata hai.</div>
+
+<h3 class="subhead">DFD (Data Flow Diagram) — Symbols</h3>
+<table>
+<tr><th>Symbol</th><th>Naam</th><th>Matlab</th></tr>
+<tr><td>⭕ / गोला</td><td>Process</td><td>Data ko transform karta hai</td></tr>
+<tr><td>➡️</td><td>Data Flow</td><td>Data ka movement dikhata hai</td></tr>
+<tr><td>▭ (2 lines)</td><td>Data Store</td><td>Data storage (file/table)</td></tr>
+<tr><td>▭ (square)</td><td>External Entity</td><td>System ke bahar ka source/destination</td></tr>
+</table>
+
+<div class="diagram">
+<svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI" font-size="12">
+  <rect x="20" y="65" width="90" height="40" fill="#eef7f2" stroke="#0f6e5c" stroke-width="2"/><text x="65" y="90" text-anchor="middle">Customer</text>
+  <circle cx="260" cy="85" r="42" fill="#fff2c6" stroke="#c25b2c" stroke-width="2"/><text x="260" y="82" text-anchor="middle">Process</text><text x="260" y="96" text-anchor="middle">Order</text>
+  <path d="M110 85 H218" stroke="#333" stroke-width="2" marker-end="url(#a2)"/>
+  <path d="M302 85 H420" stroke="#333" stroke-width="2" marker-end="url(#a2)"/>
+  <rect x="420" y="65" width="110" height="18" fill="none" stroke="#2b5ea8" stroke-width="2"/>
+  <line x1="420" y1="65" x2="530" y2="65" stroke="#2b5ea8" stroke-width="2"/>
+  <text x="475" y="79" text-anchor="middle">D1 Order File</text>
+  <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#333"/></marker></defs>
+</svg>
+<figcaption>Fig: Basic DFD — External Entity → Process → Data Store</figcaption>
+</div>
+
+<h3 class="subhead">Important Terms</h3>
+<ul>
+<li><b>Black Hole:</b> DFD me aisa process jisme sirf input aata hai, output kabhi nahi jaata.</li>
+<li><b>Gray Hole:</b> Aisa process jisme output, input se zyada dikhta hai (impossible flow).</li>
+<li><b>Data Dictionary:</b> DFD me use hue sabhi data elements ki detail (name, type, size, description) ka collection.</li>
+<li><b>Structure Chart:</b> Program modules ka hierarchy dikhata hai (top-down design).</li>
+</ul>
+
+<div class="mcqs">
+<h3>Practice MCQs — Structured Analysis</h3>
+<div class="q"><div class="qtext">Q1. A black hole in a DFD is - <span class="tag-year">2022 Paper Q25</span></div>
+<div class="opts"><div class="opt">(A) A data store with no in bound flows</div><div class="opt correct">(B) A data store with only in bound flows</div><div class="opt">(C) A data store with more than one in bound flow</div><div class="opt">(D) None of these</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B) — Black hole = jisme data sirf andar (in) aata hai, bahar (out) kabhi nahi jaata. (Iske ulta "Miracle" hota hai — bina input ke output milna.)</div></div>
+
+<div class="q"><div class="qtext">Q2. DFD me process ko kis symbol se dikhaya jaata hai?</div>
+<div class="opts"><div class="opt correct">(A) Circle</div><div class="opt">(B) Rectangle</div><div class="opt">(C) Arrow</div><div class="opt">(D) Diamond</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (A)</div></div>
+
+<div class="q"><div class="qtext">Q3. Data Dictionary kis cheez ki details store karta hai? <span class="tag-new">New Pattern</span></div>
+<div class="opts"><div class="opt">(A) Sirf process ki</div><div class="opt correct">(B) DFD ke sabhi data elements ki</div><div class="opt">(C) Sirf entity ki</div><div class="opt">(D) None</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+</div>
+</section>
+
+<!-- ============ UML ============ -->
+<section class="topic" id="uml">
+<h2>4️⃣ UML Basics — Use Case, Class, Sequence Diagram</h2>
+
+<div class="defbox"><b>UML (Unified Modeling Language):</b> Object-oriented system ko visually design/document karne ki standard graphical language.</div>
+
+<h3 class="subhead">(a) Use Case Diagram</h3>
+<p>System ke functional requirements ko <b>Actor</b> (user/external system) aur <b>Use Case</b> (system ka ek kaam/function) ke through dikhata hai.</p>
+<ul>
+<li><b>Actor:</b> Stick figure — system use karne wala user ya external system.</li>
+<li><b>Use Case:</b> Oval — system ka ek specific function/action.</li>
+<li><b>Relationships:</b> Association, Include (mandatory sub-function), Extend (optional sub-function), Generalization.</li>
+</ul>
+<div class="diagram">
+<svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI" font-size="12">
+  <g stroke="#333" stroke-width="2" fill="none"><circle cx="40" cy="55" r="9"/><line x1="40" y1="64" x2="40" y2="95"/><line x1="20" y1="75" x2="60" y2="75"/><line x1="40" y1="95" x2="25" y2="120"/><line x1="40" y1="95" x2="55" y2="120"/></g>
+  <text x="40" y="140" text-anchor="middle">User</text>
+  <ellipse cx="220" cy="55" rx="80" ry="24" fill="#eef7f2" stroke="#0f6e5c" stroke-width="2"/><text x="220" y="59" text-anchor="middle">Login to System</text>
+  <ellipse cx="220" cy="120" rx="80" ry="24" fill="#fff2c6" stroke="#c25b2c" stroke-width="2"/><text x="220" y="124" text-anchor="middle">Withdraw Cash</text>
+  <path d="M62 60 L140 56" stroke="#333" stroke-width="1.5"/>
+  <path d="M62 80 L140 115" stroke="#333" stroke-width="1.5"/>
+</svg>
+<figcaption>Fig: Use Case Diagram — Actor + Use Cases</figcaption>
+</div>
+
+<h3 class="subhead">(b) Class Diagram</h3>
+<p>System ki <b>classes, unke attributes, methods aur relationships</b> (association, aggregation, composition, inheritance) dikhata hai. Structure ko represent karta hai (static view).</p>
+<div class="diagram">
+<svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI" font-size="12">
+  <rect x="30" y="15" width="140" height="100" fill="#fff" stroke="#2b5ea8" stroke-width="2"/>
+  <line x1="30" y1="45" x2="170" y2="45" stroke="#2b5ea8"/>
+  <line x1="30" y1="80" x2="170" y2="80" stroke="#2b5ea8"/>
+  <text x="100" y="33" text-anchor="middle" font-weight="bold">Student</text>
+  <text x="38" y="58">- name: String</text>
+  <text x="38" y="72">- roll: int</text>
+  <text x="38" y="95">+ getMarks()</text>
+</svg>
+<figcaption>Fig: Class Diagram — 3 parts: Class name / Attributes / Methods</figcaption>
+</div>
+
+<h3 class="subhead">(c) Sequence Diagram</h3>
+<p>Objects ke beech <b>time ke order me messages</b> (calls) kaise exchange hote hain — ye dikhata hai (dynamic/behavioral view).</p>
+<div class="diagram">
+<svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI" font-size="12">
+  <line x1="70" y1="20" x2="70" y2="140" stroke="#999" stroke-dasharray="4"/>
+  <line x1="280" y1="20" x2="280" y2="140" stroke="#999" stroke-dasharray="4"/>
+  <rect x="35" y="5" width="70" height="20" fill="#eef7f2" stroke="#0f6e5c"/><text x="70" y="19" text-anchor="middle">User</text>
+  <rect x="240" y="5" width="80" height="20" fill="#fff2c6" stroke="#c25b2c"/><text x="280" y="19" text-anchor="middle">Server</text>
+  <path d="M70 60 H274" stroke="#333" marker-end="url(#a3)"/><text x="175" y="55" text-anchor="middle">requestLogin()</text>
+  <path d="M280 100 H76" stroke="#333" marker-end="url(#a3)" stroke-dasharray="5,3"/><text x="175" y="95" text-anchor="middle">returnResponse()</text>
+  <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#333"/></marker></defs>
+</svg>
+<figcaption>Fig: Sequence Diagram — lifelines + time-ordered messages</figcaption>
+</div>
+
+<h3 class="subhead">Quick Compare</h3>
+<table>
+<tr><th>Diagram</th><th>Type</th><th>Kya dikhata hai</th></tr>
+<tr><td>Use Case</td><td>Behavioral</td><td>System kya functionality deta hai (user perspective)</td></tr>
+<tr><td>Class</td><td>Structural</td><td>System ka static structure (classes/attributes/methods)</td></tr>
+<tr><td>Sequence</td><td>Behavioral</td><td>Objects ke beech time-based message flow</td></tr>
+</table>
+
+<div class="mcqs">
+<h3>Practice MCQs — UML</h3>
+<div class="q"><div class="qtext">Q1. Kaunsa UML diagram system ka static structure dikhata hai?</div>
+<div class="opts"><div class="opt">(A) Use Case Diagram</div><div class="opt correct">(B) Class Diagram</div><div class="opt">(C) Sequence Diagram</div><div class="opt">(D) Activity Diagram</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+<div class="q"><div class="qtext">Q2. Actor UML use case diagram me kis symbol se represent hota hai?</div>
+<div class="opts"><div class="opt">(A) Oval</div><div class="opt">(B) Rectangle</div><div class="opt correct">(C) Stick figure</div><div class="opt">(D) Diamond</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (C)</div></div>
+
+<div class="q"><div class="qtext">Q3. Sequence Diagram kis type ka diagram hai?</div>
+<div class="opts"><div class="opt">(A) Structural</div><div class="opt correct">(B) Behavioral</div><div class="opt">(C) Physical</div><div class="opt">(D) None</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+<div class="q"><div class="qtext">Q4. Class diagram me class box ke teen sections kaunse hote hain? <span class="tag-new">New Pattern</span></div>
+<div class="opts"><div class="opt correct">(A) Name, Attributes, Methods</div><div class="opt">(B) Name, Object, Link</div><div class="opt">(C) Actor, Process, Flow</div><div class="opt">(D) None</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (A)</div></div>
+</div>
+</section>
+
+<!-- ============ TESTING ============ -->
+<section class="topic" id="testing">
+<h2>5️⃣ Testing Types & Levels</h2>
+
+<div class="defbox"><b>Software Testing:</b> Software me bugs/errors dhundhne aur ye confirm karne ka process ki software requirements ke hisaab se sahi kaam kar raha hai.</div>
+
+<h3 class="subhead">Test Levels — Sahi Order (Important)</h3>
+<div class="defbox"><b>Order:</b> Unit → Integration → System → Acceptance</div>
+<table>
+<tr><th>Level</th><th>Matlab</th></tr>
+<tr><td>Unit Testing</td><td>Chhote-chhote individual module/function ka test</td></tr>
+<tr><td>Integration Testing</td><td>Multiple modules ko jodkar test karna</td></tr>
+<tr><td>System Testing</td><td>Poore system ka end-to-end test</td></tr>
+<tr><td>Acceptance Testing</td><td>Client/user dwara final approval ke liye test</td></tr>
+</table>
+
+<h3 class="subhead">Testing Techniques</h3>
+<ul>
+<li><b>Black Box Testing:</b> Internal code dekhe bina, sirf input-output test.</li>
+<li><b>White Box Testing:</b> Internal code/logic dekh kar test (structural).</li>
+<li><b>Gorilla Testing:</b> Ek particular module ko baar-baar heavily test karna.</li>
+<li><b>Fuzz Testing:</b> Random/invalid data dal kar crash dhundna.</li>
+<li><b>Regression Testing:</b> Code change ke baad purane features abhi bhi sahi chal rahe hain ya nahi, ye check karna.</li>
+<li><b>Smoke Testing:</b> Build ka basic sanity check.</li>
+<li><b>Mutation Testing:</b> Code me jaan-bujhkar chhote faults (mutants) daal kar test cases ki quality check karna — ye ek <b>Fault-Based Testing</b> technique hai.</li>
+</ul>
+
+<div class="mcqs">
+<h3>Practice MCQs — Testing</h3>
+<div class="q"><div class="qtext">Q1. The test levels are performed in which of the following order? <span class="tag-year">2022 Paper Q54</span></div>
+<div class="opts"><div class="opt correct">(A) Unit, Integration, System, Acceptance</div><div class="opt">(B) It is based on nature of the project</div><div class="opt">(C) Unit, Integration, Acceptance, System</div><div class="opt">(D) Unit, System, Integration, Acceptance</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (A) — Standard order: Unit → Integration → System → Acceptance.</div></div>
+
+<div class="q"><div class="qtext">Q2. Which testing focuses on heavily testing of one particular module? <span class="tag-year">2022 Paper Q55</span></div>
+<div class="opts"><div class="opt correct">(A) Gorilla Testing</div><div class="opt">(B) Fuzz Testing</div><div class="opt">(C) Inter System Testing</div><div class="opt">(D) Breadth Testing</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (A)</div></div>
+
+<div class="q"><div class="qtext">Q3. Internal code dekhe bina test karna kehlata hai -</div>
+<div class="opts"><div class="opt correct">(A) Black Box Testing</div><div class="opt">(B) White Box Testing</div><div class="opt">(C) Unit Testing</div><div class="opt">(D) None</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (A)</div></div>
+
+<div class="q"><div class="qtext">Q4. Code change ke baad old features check karna kehlata hai - <span class="tag-new">New Pattern</span></div>
+<div class="opts"><div class="opt">(A) Smoke Testing</div><div class="opt correct">(B) Regression Testing</div><div class="opt">(C) Unit Testing</div><div class="opt">(D) Fuzz Testing</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+<div class="q"><div class="qtext">Q5. Which of these is fault base testing technique? <span class="tag-year">Senior Instructor Paper Q100</span></div>
+<div class="opts"><div class="opt">(A) Stress testing</div><div class="opt">(B) Unit testing</div><div class="opt">(C) Beta testing</div><div class="opt correct">(D) Mutation testing</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (D) — Mutation testing code me chhote-chhote artificial faults (mutants) insert karke dekhta hai ki existing test cases un faults ko pakad paate hain ya nahi.</div></div>
+</div>
+</section>
+
+<!-- ============ IMPLEMENTATION ============ -->
+<section class="topic" id="implementation">
+<h2>6️⃣ System Implementation & Maintenance</h2>
+
+<h3 class="subhead">Implementation Strategies</h3>
+<ul>
+<li><b>Direct/Plunge:</b> Purana system ek dum band, naya turant start (risky).</li>
+<li><b>Parallel:</b> Purana aur naya dono system kuch samay ek sath chalana.</li>
+<li><b>Phased:</b> System ko parts me implement karna.</li>
+<li><b>Pilot:</b> Pehle ek chhote group/branch me test karke phir sabme lagu karna.</li>
+</ul>
+
+<h3 class="subhead">Maintenance ke Types</h3>
+<table>
+<tr><th>Type</th><th>Matlab</th></tr>
+<tr><td>Corrective</td><td>Bugs/errors fix karna</td></tr>
+<tr><td>Adaptive</td><td>Naye environment (OS/hardware) ke hisaab se badalna</td></tr>
+<tr><td>Perfective</td><td>Performance/features improve karna</td></tr>
+<tr><td>Preventive</td><td>Future problems se bachne ke liye pehle se sudharna</td></tr>
+</table>
+
+<div class="mcqs">
+<h3>Practice MCQs — Implementation & Maintenance</h3>
+<div class="q"><div class="qtext">Q1. Purane aur naye system ko kuch samay tak ek sath chalana kehlata hai -</div>
+<div class="opts"><div class="opt">(A) Direct Implementation</div><div class="opt correct">(B) Parallel Implementation</div><div class="opt">(C) Phased Implementation</div><div class="opt">(D) Pilot Implementation</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+<div class="q"><div class="qtext">Q2. Naye hardware/OS ke liye software ko badalna kaunsi maintenance hai?</div>
+<div class="opts"><div class="opt">(A) Corrective</div><div class="opt correct">(B) Adaptive</div><div class="opt">(C) Perfective</div><div class="opt">(D) Preventive</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+<div class="q"><div class="qtext">Q3. Bug fix karna kaunsi maintenance category me aata hai? <span class="tag-new">New Pattern</span></div>
+<div class="opts"><div class="opt correct">(A) Corrective</div><div class="opt">(B) Adaptive</div><div class="opt">(C) Perfective</div><div class="opt">(D) Preventive</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (A)</div></div>
+</div>
+</section>
+
+<!-- ============ FINAL PRACTICE SET ============ -->
+<section class="topic" id="practice">
+<h2>🎯 Final Mixed Practice Set (Exam-Level, sabhi topics combined)</h2>
+<div class="mcqs">
+
+<div class="q"><div class="qtext">Q1. SRS document kis phase me banta hai?</div>
+<div class="opts"><div class="opt">(A) Design</div><div class="opt correct">(B) Requirement Analysis</div><div class="opt">(C) Testing</div><div class="opt">(D) Maintenance</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+<div class="q"><div class="qtext">Q2. V-Model me kya specialty hai?</div>
+<div class="opts"><div class="opt">(A) Sirf coding pe focus</div><div class="opt correct">(B) Har development phase ka testing phase hota hai</div><div class="opt">(C) Risk analysis loop</div><div class="opt">(D) None</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+<div class="q"><div class="qtext">Q3. Data Flow Diagram me External Entity ko kis symbol se dikhaya jaata hai?</div>
+<div class="opts"><div class="opt correct">(A) Rectangle/Square</div><div class="opt">(B) Circle</div><div class="opt">(C) Arrow</div><div class="opt">(D) Two parallel lines</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (A)</div></div>
+
+<div class="q"><div class="qtext">Q4. Which of the following is not a software system model? (recall style, based on Q26 paper pattern)</div>
+<div class="opts"><div class="opt">(A) Waterfall</div><div class="opt">(B) Spiral</div><div class="opt correct">(C) COCOMO</div><div class="opt">(D) Prototype</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (C) — COCOMO estimation model hai.</div></div>
+
+<div class="q"><div class="qtext">Q5. Use case diagram ka "Include" relationship kya batata hai?</div>
+<div class="opts"><div class="opt correct">(A) Ek use case doosre ke bina complete nahi (mandatory)</div><div class="opt">(B) Optional behavior</div><div class="opt">(C) Class inheritance</div><div class="opt">(D) None</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (A)</div></div>
+
+<div class="q"><div class="qtext">Q6. Acceptance testing kaun karta hai?</div>
+<div class="opts"><div class="opt">(A) Developer</div><div class="opt correct">(B) Client/User</div><div class="opt">(C) Tester team internally only</div><div class="opt">(D) None</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+<div class="q"><div class="qtext">Q7. Feasibility study me "Schedule Feasibility" kya check karta hai?</div>
+<div class="opts"><div class="opt">(A) Legal issues</div><div class="opt">(B) Cost</div><div class="opt correct">(C) Kya project time pe complete hoga</div><div class="opt">(D) Technology availability</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (C)</div></div>
+
+<div class="q"><div class="qtext">Q8. Gray hole in DFD ka matlab?</div>
+<div class="opts"><div class="opt">(A) No input at all</div><div class="opt correct">(B) Output, input se zyada dikhna (impossible flow)</div><div class="opt">(C) No output at all</div><div class="opt">(D) None</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+<div class="q"><div class="qtext">Q9. Which UML diagram uses lifelines and messages?</div>
+<div class="opts"><div class="opt">(A) Class Diagram</div><div class="opt">(B) Use Case Diagram</div><div class="opt correct">(C) Sequence Diagram</div><div class="opt">(D) None</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (C)</div></div>
+
+<div class="q"><div class="qtext">Q10. Pilot Implementation strategy me kya hota hai?</div>
+<div class="opts"><div class="opt">(A) Purana system turant band</div><div class="opt correct">(B) Ek chhote group/branch me pehle test karna</div><div class="opt">(C) Sab jagah ek sath launch</div><div class="opt">(D) None</div></div>
+<span class="showans" onclick="this.nextElementSibling.style.display='block';this.style.display='none';">Answer dikhaye</span><div class="ans">Ans: (B)</div></div>
+
+</div>
+</section>
+
+</div>
+
+<footer>
+Made for Computer Anudeshak 2026 preparation · Hinglish notes based on 2022 previous paper (118B) analysis + 2026 official syllabus research · Best of luck! 🎯<br>
+Use the "Download / Print PDF" button top-right to save this page.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBMS MCQ Practice — Computer Anudeshak 2026</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; font-size: 14px; background: #F5F5F5; color: #212121; }
+.header { background: #1A237E; color: white; padding: 16px 20px; }
+.header h1 { font-size: 18px; }
+.header p { font-size: 12px; opacity: .8; margin-top: 4px; }
+.scorebar { background: #283593; padding: 10px 20px; display: flex; gap: 20px; flex-wrap: wrap; }
+.score-box { background: rgba(255,255,255,.15); padding: 6px 14px; border-radius: 4px; color: white; font-size: 13px; }
+.score-box span { font-weight: bold; font-size: 16px; }
+.filters { background: white; padding: 10px 20px; border-bottom: 1px solid #E0E0E0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.filters label { font-size: 12px; color: #666; }
+.filter-btn { padding: 4px 12px; border: 1px solid #BDBDBD; border-radius: 12px; background: white; cursor: pointer; font-size: 12px; }
+.filter-btn.active { background: #1A237E; color: white; border-color: #1A237E; }
+.container { max-width: 860px; margin: 16px auto; padding: 0 16px 40px; }
+.q-card { background: white; border-radius: 6px; border: 1px solid #E0E0E0; margin-bottom: 14px; overflow: hidden; }
+.q-header { padding: 12px 16px 6px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.q-num { font-weight: bold; color: #1A237E; font-size: 13px; flex-shrink: 0; }
+.q-text { font-size: 14px; line-height: 1.6; flex: 1; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 16px 8px; }
+.tag { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+.tag-pyq { background: #FFEBEE; color: #C62828; }
+.tag-new { background: #E3F2FD; color: #1565C0; }
+.tag-topic { background: #F3E5F5; color: #6A1B9A; }
+.options { padding: 6px 16px 12px; }
+.opt { padding: 8px 12px; margin: 4px 0; border-radius: 4px; border: 1px solid #E0E0E0; cursor: pointer; font-size: 13px; display: flex; gap: 8px; align-items: flex-start; transition: background .15s; }
+.opt:hover { background: #F5F5F5; }
+.opt.correct { background: #E8F5E9; border-color: #2E7D32; color: #1B5E20; font-weight: 600; }
+.opt.wrong { background: #FFEBEE; border-color: #C62828; color: #B71C1C; }
+.opt.revealed-correct { background: #E8F5E9; border-color: #2E7D32; }
+.opt-letter { font-weight: bold; min-width: 18px; color: #666; }
+.opt.correct .opt-letter, .opt.revealed-correct .opt-letter { color: #1B5E20; }
+.opt.wrong .opt-letter { color: #B71C1C; }
+.explanation { background: #FFF8E1; border-top: 1px solid #FFE082; padding: 10px 16px; font-size: 13px; display: none; }
+.explanation::before { content: "💡 Explanation: "; font-weight: bold; color: #E65100; }
+.q-card.answered .explanation { display: block; }
+.result-icon { font-size: 14px; }
+code { background: #F5F5F5; padding: 1px 5px; border-radius: 3px; font-family: monospace; font-size: 12px; border: 1px solid #E0E0E0; }
+.hidden { display: none; }
+.reset-btn { background: #C62828; color: white; border: none; padding: 10px 24px; border-radius: 4px; cursor: pointer; font-size: 14px; margin: 10px 0; }
+.progress { font-size: 13px; color: #666; padding: 8px 20px; background: white; border-bottom: 1px solid #E0E0E0; }
+.progress-bar { height: 4px; background: #E0E0E0; }
+.progress-fill { height: 100%; background: #2E7D32; transition: width .3s; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>💻 DBMS MCQ Practice — Computer Anudeshak 2026</h1>
+  <p>50 Questions | PYQ Type + New Pattern | Answers with Explanations</p>
+</div>
+
+<div class="scorebar">
+  <div class="score-box">Total: <span id="total">50</span></div>
+  <div class="score-box">Attempted: <span id="attempted">0</span></div>
+  <div class="score-box" style="background:rgba(46,125,50,.4)">Correct: <span id="correct">0</span></div>
+  <div class="score-box" style="background:rgba(198,40,40,.4)">Wrong: <span id="wrong">0</span></div>
+  <div class="score-box">Score: <span id="score">0%</span></div>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+<div class="filters">
+  <label>Filter by Topic:</label>
+  <button class="filter-btn active" onclick="filterQ('all')">All (50)</button>
+  <button class="filter-btn" onclick="filterQ('Keys')">Keys</button>
+  <button class="filter-btn" onclick="filterQ('Normalization')">Normalization</button>
+  <button class="filter-btn" onclick="filterQ('SQL DDL')">SQL DDL</button>
+  <button class="filter-btn" onclick="filterQ('SQL DML')">SQL DML</button>
+  <button class="filter-btn" onclick="filterQ('SQL SELECT')">SQL SELECT</button>
+  <button class="filter-btn" onclick="filterQ('SQL DCL')">SQL DCL</button>
+  <button class="filter-btn" onclick="filterQ('Rel. Algebra')">Rel. Algebra</button>
+  <button class="filter-btn" onclick="filterQ('ACID')">ACID</button>
+  <button class="filter-btn" onclick="filterQ('View/Index')">View/Index</button>
+  <button class="filter-btn" onclick="filterQ('NoSQL')">NoSQL</button>
+  <button class="filter-btn" onclick="filterQ('DFD')">DFD</button>
+  <button class="filter-btn" onclick="filterQ('Integrity')">Integrity</button>
+  <button class="reset-btn" onclick="resetAll()">↺ Reset</button>
+</div>
+
+<div class="container" id="quizContainer"></div>
+
+<script>
+const qs = [
+  // ── KEYS ───────────────────────────────────────────────────────
+  { id:1, type:"PYQ", topic:"Keys",
+    q:"Kaunsi key ek table mein uniquely ek row identify karti hai aur kabhi NULL nahi ho sakti?",
+    opts:["Super Key","Candidate Key","Primary Key","Foreign Key"], ans:2,
+    exp:"Primary Key = uniquely identify + NULL nahi + table mein sirf ek. Candidate key NULL nahi hoti par PK specifically chosen one hai." },
+
+  { id:2, type:"PYQ", topic:"Keys",
+    q:"Table: Student(Roll_No, Name, Email, Phone) — Candidate Keys kaun kaun si hongi?",
+    opts:["Sirf Roll_No","Roll_No, Email, Phone","Roll_No, Name","Name, Email"], ans:1,
+    exp:"Candidate Key = minimal super key. Roll_No, Email, Phone teeno akele uniquely identify kar sakte hain. Name alone unique nahi hota." },
+
+  { id:3, type:"New", topic:"Keys",
+    q:"Super Key aur Candidate Key mein main farq kya hai?",
+    opts:["Koi farq nahi","Super Key mein extra (unnecessary) attributes ho sakte hain — Candidate Key minimal hoti hai","Candidate Key mein extra attributes ho sakte hain","Super Key sirf ek column ki hoti hai"], ans:1,
+    exp:"Super Key → koi bhi unique combination (extra columns ok). Candidate Key → minimal super key (koi extra column nahi)." },
+
+  { id:4, type:"PYQ", topic:"Keys",
+    q:"Enrollment(Roll_No, Course_ID, Grade) table mein Primary Key kya hogi?",
+    opts:["Roll_No","Course_ID","Grade","Roll_No + Course_ID (Composite)"], ans:3,
+    exp:"Ek student ek course mein ek baar enroll ho sakta hai. Isliye Roll_No + Course_ID dono milke unique hain = Composite PK." },
+
+  { id:5, type:"New", topic:"Keys",
+    q:"Foreign Key ke baare mein kaunsa statement SAHI hai?",
+    opts:["Foreign Key kabhi NULL nahi ho sakti","Foreign Key doosri table ki Primary Key ko refer karti hai","Ek table mein sirf ek Foreign Key ho sakti hai","Foreign Key unique honi chahiye"], ans:1,
+    exp:"FK ya NULL hoti hai ya referenced table ki PK mein exist karti hai. Multiple FK allowed hain. FK NULL ho sakti hai." },
+
+  { id:6, type:"PYQ", topic:"Keys",
+    q:"Kaunsi key automatically unique hoti hai lekin NULL allow karti hai?",
+    opts:["Primary Key","Foreign Key","Unique Key","Composite Key"], ans:2,
+    exp:"Unique Key = uniqueness ensure karta hai lekin NULL allow karta hai (ek NULL ho sakti hai). PK null nahi ho sakti." },
+
+  // ── NORMALIZATION ──────────────────────────────────────────────
+  { id:7, type:"PYQ", topic:"Normalization",
+    q:"1NF ki basic condition kya hai?",
+    opts:["Koi partial dependency nahi","Koi transitive dependency nahi","Har cell mein atomic (single) value honi chahiye","Har column Candidate Key hona chahiye"], ans:2,
+    exp:"1NF = atomic values. Har cell mein ek hi value. Koi multi-valued attributes nahi, koi repeating groups nahi." },
+
+  { id:8, type:"PYQ", topic:"Normalization",
+    q:"Table mein Composite PK {A, B} hai. Column C sirf A pe depend karta hai (B pe nahi). Ye kya violation hai?",
+    opts:["1NF violation","2NF violation","3NF violation","BCNF violation"], ans:1,
+    exp:"2NF = No partial dependency. C sirf PK ke ek part (A) pe depend karta hai = partial dependency = 2NF violation." },
+
+  { id:9, type:"PYQ", topic:"Normalization",
+    q:"Transitive dependency remove karna kaunse Normal Form ka kaam hai?",
+    opts:["1NF","2NF","3NF","BCNF"], ans:2,
+    exp:"3NF = 2NF + No transitive dependency. A→B→C type dependency (non-key columns ka apas mein depend karna) 3NF mein remove hoti hai." },
+
+  { id:10, type:"New", topic:"Normalization",
+    q:"BCNF ka rule kya hai?",
+    opts:["Koi partial dependency nahi","Koi transitive dependency nahi","Har functional dependency X→Y mein X Candidate Key hona chahiye","Koi multi-valued dependency nahi"], ans:2,
+    exp:"BCNF = 3NF se strict. X→Y mein X must be Candidate Key. 3NF mein kuch anomalies possible hain jo BCNF mein nahi." },
+
+  { id:11, type:"PYQ", topic:"Normalization",
+    q:"Ek table 3NF mein hai. Ye table zaroor __ mein bhi hogi?",
+    opts:["BCNF","4NF","1NF aur 2NF dono mein","Sirf 1NF mein"], ans:2,
+    exp:"3NF hone ke liye pehle 2NF mein hona zaroori hai, 2NF ke liye 1NF zaroori hai. Toh 3NF table zaroor 1NF aur 2NF mein bhi hogi." },
+
+  { id:12, type:"PYQ", topic:"Normalization",
+    q:"Student(Roll_No, Name, Dept_ID, Dept_Name) table mein Roll_No→Dept_ID→Dept_Name dependency hai. Ye kya hai?",
+    opts:["Partial dependency","Transitive dependency","Functional dependency","Full dependency"], ans:1,
+    exp:"Roll_No → Dept_ID → Dept_Name = transitive dependency. Dept_Name directly Roll_No pe depend nahi karti — beech mein Dept_ID hai = 3NF violation." },
+
+  { id:13, type:"New", topic:"Normalization",
+    q:"Kaunsa Normal Form sabse strict hai?",
+    opts:["1NF","2NF","3NF","BCNF"], ans:3,
+    exp:"1NF < 2NF < 3NF < BCNF order hai strictness mein. BCNF sabse strict hai — 3NF se zyada conditions." },
+
+  // ── SQL DDL ────────────────────────────────────────────────────
+  { id:14, type:"PYQ", topic:"SQL DDL",
+    q:"Kaunsa command table ki structure bhi delete karta hai aur data bhi — permanently?",
+    opts:["DELETE","TRUNCATE","DROP","ALTER"], ans:2,
+    exp:"DROP TABLE = table + structure + data sab permanently khatam. TRUNCATE = sirf data (structure bachti). DELETE = conditional data delete." },
+
+  { id:15, type:"PYQ", topic:"SQL DDL",
+    q:"DELETE, TRUNCATE, aur DROP mein kaunsa command rollback possible nahi karta?",
+    opts:["DELETE","TRUNCATE","DROP","TRUNCATE aur DROP dono"], ans:3,
+    exp:"TRUNCATE aur DROP dono DDL commands hain = auto-commit = rollback possible nahi. DELETE DML hai = rollback possible hai." },
+
+  { id:16, type:"New", topic:"SQL DDL",
+    q:"Existing table mein naya column add karne ke liye kaunsa syntax sahi hai?",
+    opts:["ALTER TABLE Student INSERT Phone VARCHAR(15)","ALTER TABLE Student ADD Phone VARCHAR(15)","ALTER TABLE Student NEW Phone VARCHAR(15)","MODIFY TABLE Student ADD Phone VARCHAR(15)"], ans:1,
+    exp:"ALTER TABLE table_name ADD column_name datatype; — ADD keyword column add karne ke liye use hota hai." },
+
+  { id:17, type:"New", topic:"SQL DDL",
+    q:"TRUNCATE aur DELETE mein main farq?",
+    opts:["Koi farq nahi","TRUNCATE fast hai aur rollback possible nahi | DELETE slow hai rollback possible","TRUNCATE sirf ek row delete karta hai","DELETE DDL command hai"], ans:1,
+    exp:"TRUNCATE = DDL = fast = auto-commit = rollback nahi. DELETE = DML = slow = WHERE clause se partial delete = rollback possible." },
+
+  // ── SQL DML ────────────────────────────────────────────────────
+  { id:18, type:"PYQ", topic:"SQL DML",
+    q:"UPDATE statement mein WHERE clause na likhne par kya hoga?",
+    opts:["Error aayega","Koi row update nahi hogi","Sirf pehli row update hogi","Saari rows update ho jaayengi"], ans:3,
+    exp:"WHERE nahi = koi condition nahi = saari rows affected. Ye common mistake hai — hamesha WHERE use karo specific update ke liye." },
+
+  { id:19, type:"New", topic:"SQL DML",
+    q:"Correct INSERT syntax kaunsa hai?",
+    opts:["INSERT Student VALUES (101, 'Amit')","INSERT INTO Student VALUES (101, 'Amit')","INSERT INTO Student SET VALUES (101, 'Amit')","ADD INTO Student (101, 'Amit')"], ans:1,
+    exp:"Correct: INSERT INTO table_name VALUES (...) ya INSERT INTO table_name (col1, col2) VALUES (...)" },
+
+  { id:20, type:"New", topic:"SQL DML",
+    q:"Sirf specific student ka data delete karna hai. Correct query?",
+    opts:["DELETE Student WHERE Roll_No = 101","DELETE FROM Student WHERE Roll_No = 101","REMOVE FROM Student WHERE Roll_No = 101","DELETE * FROM Student WHERE Roll_No = 101"], ans:1,
+    exp:"Correct syntax: DELETE FROM table_name WHERE condition; — FROM keyword zaroori hai." },
+
+  // ── SQL SELECT ─────────────────────────────────────────────────
+  { id:21, type:"PYQ", topic:"SQL SELECT",
+    q:"WHERE aur HAVING mein kya farq hai?",
+    opts:["Koi farq nahi","WHERE grouped data pe kaam karta hai","HAVING GROUP BY ke BAAD filter karta hai, WHERE GROUP BY se PEHLE","HAVING sirf COUNT pe kaam karta hai"], ans:2,
+    exp:"WHERE = rows filter karo GROUP BY se pehle. HAVING = grouped results filter karo GROUP BY ke baad. HAVING mein aggregate functions use ho sakte hain." },
+
+  { id:22, type:"PYQ", topic:"SQL SELECT",
+    q:"Query: SELECT Dept, COUNT(*) FROM Student GROUP BY Dept HAVING COUNT(*) > 3; — Kya return karega?",
+    opts:["Saare departments","Exactly 3 students wale departments","3 se zyada students wale departments","3 ya usse kam students wale departments"], ans:2,
+    exp:"HAVING COUNT(*) > 3 = strictly greater than 3. 3 wale nahi aayenge, 4+ wale aayenge." },
+
+  { id:23, type:"PYQ", topic:"SQL SELECT",
+    q:"INNER JOIN kya return karta hai?",
+    opts:["Left table ki saari rows","Right table ki saari rows","Sirf dono tables ki matching rows","Dono tables ki saari rows"], ans:2,
+    exp:"INNER JOIN = Venn diagram ka common (intersection) area. Sirf wo rows jahan dono tables mein match ho." },
+
+  { id:24, type:"New", topic:"SQL SELECT",
+    q:"LEFT JOIN kya return karta hai?",
+    opts:["Sirf matching rows","Left table ki saari rows + right table ki matching rows (no match = NULL)","Right table ki saari rows","Dono tables ki saari rows"], ans:1,
+    exp:"LEFT JOIN = left table ki saari rows aayengi. Right mein match nahi toh NULL aayega. Employee LEFT JOIN Department = saare employees dikhenge chahe dept ho ya na ho." },
+
+  { id:25, type:"New", topic:"SQL SELECT",
+    q:"SELECT DISTINCT Dept FROM Student; — kya return karega?",
+    opts:["Saare students aur unka dept","Unique department names (duplicates remove)","Alphabetical order mein departments","Sabse zyada students wala dept"], ans:1,
+    exp:"DISTINCT = duplicate values remove karta hai. Agar CS 5 students mein hai toh bhi 'CS' sirf ek baar aayega." },
+
+  { id:26, type:"New", topic:"SQL SELECT",
+    q:"ORDER BY default kis order mein sort karta hai?",
+    opts:["DESC (bade se chhote)","ASC (chhote se bade)","Insertion order","Random"], ans:1,
+    exp:"ORDER BY column = default ASC (ascending). Bade se chhote ke liye ORDER BY column DESC explicitly likhna padta hai." },
+
+  // ── SQL DCL ────────────────────────────────────────────────────
+  { id:27, type:"PYQ", topic:"SQL DCL",
+    q:"User1 ki SELECT permission hataane ke liye kaunsa command use karenge?",
+    opts:["DELETE PERMISSION SELECT FROM user1","REMOVE SELECT ON Student FROM user1","REVOKE SELECT ON Student FROM user1","DROP SELECT ON Student FROM user1"], ans:2,
+    exp:"REVOKE permission_name ON table FROM user; — REVOKE permission wapas leta hai. GRANT deta hai." },
+
+  { id:28, type:"New", topic:"SQL DCL",
+    q:"GRANT SELECT ON Student TO user1 WITH GRANT OPTION; — iska matlab?",
+    opts:["User1 sirf SELECT kar sakta hai","User1 ye permission aage doosre users ko bhi de sakta hai","User1 table drop kar sakta hai","User1 ko admin privileges milte hain"], ans:1,
+    exp:"WITH GRANT OPTION = user1 ko permission aage doosron ko bhi dene ki authority milti hai. Bina is option ke sirf khud use kar sakta hai." },
+
+  // ── RELATIONAL ALGEBRA ─────────────────────────────────────────
+  { id:29, type:"PYQ", topic:"Rel. Algebra",
+    q:"Relational Algebra mein σ (sigma) operator ka kaam kya hai?",
+    opts:["Columns select karna","Tables join karna","Rows filter karna (condition ke basis pe)","Data sort karna"], ans:2,
+    exp:"σ = SELECT/FILTER operator = rows filter karna. SQL mein WHERE clause ke equivalent. π = PROJECT = columns select karna." },
+
+  { id:30, type:"PYQ", topic:"Rel. Algebra",
+    q:"π(Name, Age)(Student) — iska matlab kya hai?",
+    opts:["Name aur Age ki condition se rows filter karo","Student table se sirf Name aur Age columns dikhao","Name se sort karo","Name aur Age ke basis pe group karo"], ans:1,
+    exp:"π = PROJECT operator. π(col1, col2)(table) = SELECT col1, col2 FROM table. Sirf specified columns result mein aayenge." },
+
+  { id:31, type:"PYQ", topic:"Rel. Algebra",
+    q:"σ(Dept='CS')(Student) SQL mein kya hoga?",
+    opts:["SELECT Dept FROM Student","SELECT * FROM Student GROUP BY Dept","SELECT * FROM Student WHERE Dept='CS'","SELECT CS FROM Student"], ans:2,
+    exp:"σ(condition)(table) = SELECT * FROM table WHERE condition. Sigma = filter rows." },
+
+  { id:32, type:"New", topic:"Rel. Algebra",
+    q:"R − S (Set Difference) kya return karta hai?",
+    opts:["R aur S ki common rows","R mein hain lekin S mein nahi hain wo rows","S mein hain lekin R mein nahi","R aur S ki saari rows"], ans:1,
+    exp:"R − S = R ki woh rows jo S mein nahi hain. Jaise: CS students − IT students = sirf CS wale jo IT mein nahi hain." },
+
+  { id:33, type:"New", topic:"Rel. Algebra",
+    q:"UNION operation ke liye kya condition zaroori hai?",
+    opts:["Dono tables mein same Primary Key honi chahiye","Dono tables mein same number of columns aur compatible data types hone chahiye","Dono tables mein same rows honi chahiye","Koi condition nahi"], ans:1,
+    exp:"UNION compatible tables pe kaam karta hai — same number of columns + compatible data types (union compatible condition)." },
+
+  { id:34, type:"PYQ", topic:"Rel. Algebra",
+    q:"Pehle CS department filter karo, phir sirf Name column dikhao — Correct RA expression?",
+    opts:["π(Name)(σ(Dept='CS')(Student))","σ(Dept='CS')(π(Name)(Student))","π(Dept='CS')(σ(Name)(Student))","σ(Name)(π(Dept='CS')(Student))"], ans:0,
+    exp:"Pehle σ se rows filter karo, phir π se column select karo. Inner operation pehle hota hai: π(Name)(σ(Dept='CS')(Student))" },
+
+  // ── TRC ────────────────────────────────────────────────────────
+  { id:35, type:"New", topic:"Rel. Algebra",
+    q:"Tuple Relational Calculus (TRC) ka format kya hai?",
+    opts:["{t | P(t)}","(t : P(t))","SELECT t WHERE P(t)","σ{P(t)}"], ans:0,
+    exp:"{t | P(t)} = wo tuples t dikhao jahan condition P(t) true ho. t = ek row/tuple, P(t) = condition." },
+
+  // ── ACID + SEMAPHORE ───────────────────────────────────────────
+  { id:36, type:"PYQ", topic:"ACID",
+    q:"ACID mein 'A' kya represent karta hai?",
+    opts:["Authorization","Atomicity","Availability","Accuracy"], ans:1,
+    exp:"A = Atomicity = transaction ya pura execute hoga ya bilkul nahi. Beech mein fail hua toh pura rollback. ATM example: ya paise mile ya balance wapas." },
+
+  { id:37, type:"PYQ", topic:"ACID",
+    q:"Semaphore initial value = 8, 12 P operations, 7 V operations. Final value?",
+    opts:["-4","3","27","1"], ans:1,
+    exp:"Formula: Initial − P + V = 8 − 12 + 7 = 3. P = value ghata do (wait), V = value badhao (signal)." },
+
+  { id:38, type:"PYQ", topic:"ACID",
+    q:"Semaphore initial value = 5, 9 P operations, 4 V operations. Final value?",
+    opts:["0","18","-4","0 (wait after 5 P ops)"], ans:3,
+    exp:"5 − 9 + 4 = 0. Formula: Initial − P + V = Final value." },
+
+  { id:39, type:"PYQ", topic:"ACID",
+    q:"Ek transaction ke beech mein system crash ho gaya — kaunsa ACID property incomplete changes rollback karaati hai?",
+    opts:["Consistency","Isolation","Durability","Atomicity"], ans:3,
+    exp:"Atomicity = ya pura ho ya rollback. System crash = incomplete transaction = rollback guaranteed. Consistency validate karti hai, Durability committed data save karti hai." },
+
+  { id:40, type:"New", topic:"ACID",
+    q:"Isolation property kya ensure karti hai?",
+    opts:["Transaction pura hoga","DB valid state mein rahega","Ek transaction doosre se independently execute hoga — concurrent transactions safe","Changes permanent rahenge"], ans:2,
+    exp:"Isolation = concurrency control. 2 users ek saath same data access karein toh bhi dono ka transaction sahi hoga. Dirty reads, phantom reads prevent hoti hain." },
+
+  { id:41, type:"New", topic:"ACID",
+    q:"Binary Semaphore ki valid values kya hain?",
+    opts:["Koi bhi positive integer","Sirf 0 ya 1","0 se 255 tak","Negative values bhi ho sakti hain"], ans:1,
+    exp:"Binary Semaphore = sirf 2 states: 0 (locked/busy) ya 1 (free). Mutual exclusion ke liye use hota hai. Counting semaphore koi bhi non-negative value le sakta hai." },
+
+  // ── VIEW / INDEX ───────────────────────────────────────────────
+  { id:42, type:"PYQ", topic:"View/Index",
+    q:"View ke baare mein kaunsa statement SAHI hai?",
+    opts:["View physical storage mein data store karti hai","View actually data store nahi karti — sirf query store hoti hai","View ko update nahi kiya ja sakta","View sirf ek table pe banai ja sakti hai"], ans:1,
+    exp:"View = virtual table = no physical storage. Jab view query karo, tab underlying query run hoti hai. Base table update ho toh view mein bhi reflect hoga." },
+
+  { id:43, type:"PYQ", topic:"View/Index",
+    q:"Index ka main purpose kya hai?",
+    opts:["Data ko sort karke store karna","Data retrieval (searching) fast karna","Duplicate data remove karna","Data compress karna"], ans:1,
+    exp:"Index = book ke peeche wala index jaise. Searching fast karta hai. Extra storage use karta hai. B-tree structure mein store hota hai." },
+
+  { id:44, type:"New", topic:"View/Index",
+    q:"Base Table aur View mein main farq?",
+    opts:["Koi farq nahi","Base Table physically stored hai, View virtual hai (no physical storage)","View physically stored hai, Base Table nahi","Dono virtually stored hain"], ans:1,
+    exp:"Base Table = actual physical data on disk. View = virtual table = saved query. View physically exist nahi karti — sirf definition store hoti hai." },
+
+  // ── NoSQL ──────────────────────────────────────────────────────
+  { id:45, type:"PYQ", topic:"NoSQL",
+    q:"Kaunsa database NoSQL NAHI hai?",
+    opts:["MongoDB","HBase","CouchDB","QBase"], ans:3,
+    exp:"QBase NoSQL NAHI hai — ye actually koi real database nahi hai. MongoDB (Document), HBase (Column-family), CouchDB (Document) — ye teeno NoSQL hain." },
+
+  { id:46, type:"PYQ", topic:"NoSQL",
+    q:"MongoDB kis type ka NoSQL database hai?",
+    opts:["Key-Value","Graph","Document","Column-family"], ans:2,
+    exp:"MongoDB = Document-based NoSQL database. Data JSON/BSON documents mein store hota hai. CouchDB bhi document-based hai." },
+
+  { id:47, type:"PYQ", topic:"NoSQL",
+    q:"HBase kis framework ke saath commonly use hota hai?",
+    opts:["MySQL","Apache Hadoop","Oracle","PostgreSQL"], ans:1,
+    exp:"HBase = Column-family NoSQL = Apache Hadoop ke saath big data processing mein use hota hai. Hadoop Distributed File System (HDFS) pe kaam karta hai." },
+
+  { id:48, type:"New", topic:"NoSQL",
+    q:"Social network ke liye (friends, connections) best NoSQL type?",
+    opts:["Key-Value","Document","Graph","Column-family"], ans:2,
+    exp:"Graph database (jaise Neo4j) relationships aur connections ke liye best hai. Social networks mein nodes (users) aur edges (connections) naturally graph mein fit hote hain." },
+
+  // ── DFD ────────────────────────────────────────────────────────
+  { id:49, type:"PYQ", topic:"DFD",
+    q:"DFD mein 'Black Hole' kya hota hai?",
+    opts:["Data sirf jaata hai, aata nahi","Data sirf aata hai, jaata nahi","Data loop mein ghoomta hai","Koi flow nahi hota"], ans:1,
+    exp:"Black Hole = only inbound flow, no outbound flow. Data aata hai lekin kahan jaata hai pata nahi. Ye DFD error hai — data ka use nahi ho raha." },
+
+  { id:50, type:"PYQ", topic:"DFD",
+    q:"DFD mein 'White Hole' kya indicate karta hai?",
+    opts:["Data store jahan sirf data aata hai (no output)","Data store se sirf data jaata hai (koi input nahi)","Process jahan sab data transform hota hai","External entity"], ans:1,
+    exp:"White Hole = only outbound flow, no inbound flow. Data 'magically' aata hai — source kahan hai pata nahi. Ye bhi DFD error hai." },
+
+  // ── INTEGRITY ──────────────────────────────────────────────────
+  { id:51, type:"PYQ", topic:"Integrity",
+    q:"Entity Integrity constraint kya ensure karta hai?",
+    opts:["Foreign Key NULL nahi hogi","Primary Key NULL nahi hogi","Saare columns unique honge","Koi duplicate rows nahi hongi"], ans:1,
+    exp:"Entity Integrity = Primary Key kabhi NULL nahi ho sakti. Agar PK NULL ho toh row ko uniquely identify nahi kar sakte = entity integrity violation." },
+
+  { id:52, type:"PYQ", topic:"Integrity",
+    q:"Referential Integrity kab violate hoti hai?",
+    opts:["PK NULL ho","Child table mein aisi FK value ho jo Parent table mein exist nahi karti","Unique constraint fail ho","Domain constraint fail ho"], ans:1,
+    exp:"Referential Integrity = FK must reference existing PK in parent table. Orphan records (jinka parent nahi) = referential integrity violation." },
+
+  { id:53, type:"New", topic:"Integrity",
+    q:"Domain Integrity kya ensure karti hai?",
+    opts:["PK NULL nahi hogi","FK valid reference karti hai","Column mein valid data types aur ranges hain (NOT NULL, CHECK, datatype)","Business rules apply hoti hain"], ans:2,
+    exp:"Domain Integrity = har column mein valid values. Datatype correct ho, range valid ho, NOT NULL constraint ho. Example: Age column mein string allowed nahi." },
+
+  { id:54, type:"New", topic:"Integrity",
+    q:"RDBMS ki 3-level architecture mein sabse neecha (lowest) level kaunsa hai?",
+    opts:["External/View Level","Conceptual/Logical Level","Internal/Physical Level","Schema Level"], ans:2,
+    exp:"Internal/Physical Level = sabse neecha = data actually disk pe kaise store hota hai — bytes, blocks, file organization, B-tree indexes." },
+
+  { id:55, type:"New", topic:"Integrity",
+    q:"BEFORE INSERT trigger kab execute hota hai?",
+    opts:["INSERT ke baad","DELETE ke baad","INSERT se pehle (row insert hone se pehle)","UPDATE ke baad"], ans:2,
+    exp:"BEFORE INSERT = row insert hone se PEHLE trigger chalega. Validation ke liye use hota hai. Agar condition fail ho toh INSERT rok sakte hain." },
+];
+
+let attempted = 0, correctCount = 0, wrongCount = 0;
+
+function buildQuiz(filtered) {
+  const c = document.getElementById('quizContainer');
+  c.innerHTML = '';
+  document.getElementById('total').textContent = filtered.length;
+  filtered.forEach(q => {
+    const div = document.createElement('div');
+    div.className = 'q-card';
+    div.id = 'q' + q.id;
+    div.dataset.topic = q.topic;
+    div.dataset.answered = 'false';
+    div.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">Q${q.id}.</span>
+        <span class="q-text">${q.q}</span>
+      </div>
+      <div class="tags">
+        <span class="tag tag-${q.type === 'PYQ' ? 'pyq' : 'new'}">${q.type === 'PYQ' ? '⭐ PYQ Type' : '🆕 New Pattern'}</span>
+        <span class="tag tag-topic">${q.topic}</span>
+      </div>
+      <div class="options">
+        ${q.opts.map((o, i) => `<div class="opt" id="q${q.id}o${i}" onclick="check(${q.id},${i},${q.ans})">
+          <span class="opt-letter">${String.fromCharCode(65+i)})</span>
+          <span>${o}</span>
+        </div>`).join('')}
+      </div>
+      <div class="explanation">${q.exp}</div>`;
+    c.appendChild(div);
+  });
+}
+
+function check(qid, selected, correct) {
+  const card = document.getElementById('q' + qid);
+  if (card.dataset.answered === 'true') return;
+  card.dataset.answered = 'true';
+  card.classList.add('answered');
+  attempted++;
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach((o, i) => {
+    o.style.pointerEvents = 'none';
+    if (i === correct) o.classList.add('revealed-correct');
+  });
+  if (selected === correct) {
+    opts[selected].classList.add('correct');
+    correctCount++;
+  } else {
+    opts[selected].classList.add('wrong');
+    wrongCount++;
+  }
+  document.getElementById('attempted').textContent = attempted;
+  document.getElementById('correct').textContent = correctCount;
+  document.getElementById('wrong').textContent = wrongCount;
+  const pct = attempted > 0 ? Math.round((correctCount / attempted) * 100) : 0;
+  document.getElementById('score').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = Math.round((attempted / qs.length) * 100) + '%';
+}
+
+function filterQ(topic) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  const filtered = topic === 'all' ? qs : qs.filter(q => q.topic === topic);
+  buildQuiz(filtered);
+}
+
+function resetAll() {
+  attempted = 0; correctCount = 0; wrongCount = 0;
+  document.getElementById('attempted').textContent = 0;
+  document.getElementById('correct').textContent = 0;
+  document.getElementById('wrong').textContent = 0;
+  document.getElementById('score').textContent = '0%';
+  document.getElementById('progressFill').style.width = '0%';
+  buildQuiz(qs);
+}
+
+buildQuiz(qs);
+</script>
+</body>
+</html>

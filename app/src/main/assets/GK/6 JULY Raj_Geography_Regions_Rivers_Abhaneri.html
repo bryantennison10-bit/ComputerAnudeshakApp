@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj. Geography — Regions & Rivers | Computer Anudeshak 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117;
+  --panel:#161b22;
+  --panel2:#1c2229;
+  --border:#30363d;
+  --text:#c9d1d9;
+  --muted:#8b949e;
+  --cyan:#22d3ee;
+  --gold:#fbbf24;
+  --violet:#a78bfa;
+  --orange:#f97316;
+  --green:#4ade80;
+  --red:#f87171;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'JetBrains Mono',monospace;
+  line-height:1.6;
+  padding-bottom:80px;
+}
+.container{max-width:960px;margin:0 auto;padding:20px;}
+
+/* HEADER */
+.hero{
+  background:linear-gradient(135deg,#12161d,#0d1117);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:24px;
+  margin-bottom:24px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute; top:-40px; right:-40px;
+  width:180px; height:180px;
+  background:radial-gradient(circle,rgba(34,211,238,.15),transparent 70%);
+}
+.hero h1{
+  margin:0 0 6px 0;
+  color:var(--cyan);
+  font-size:1.5rem;
+  letter-spacing:.5px;
+}
+.hero .sub{color:var(--muted); font-size:.85rem;}
+.badges{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+.badge{
+  padding:5px 12px; border-radius:20px; font-size:.72rem; font-weight:700;
+  border:1px solid var(--border); background:var(--panel2);
+}
+.badge.weight{color:var(--gold); border-color:rgba(251,191,36,.4);}
+.badge.exam{color:var(--violet); border-color:rgba(167,139,250,.4);}
+
+.toolbar{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
+.btn{
+  background:var(--panel2); color:var(--cyan); border:1px solid var(--cyan);
+  padding:8px 16px; border-radius:8px; font-family:inherit; font-weight:700;
+  font-size:.8rem; cursor:pointer; transition:.2s;
+}
+.btn:hover{background:var(--cyan); color:#00131a;}
+.btn.alt{color:var(--gold); border-color:var(--gold);}
+.btn.alt:hover{background:var(--gold); color:#1a1400;}
+
+/* SECTION */
+.section{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
+  margin-bottom:22px;
+}
+.section h2{
+  color:var(--cyan);
+  font-size:1.15rem;
+  border-bottom:2px solid var(--border);
+  padding-bottom:10px;
+  margin-top:0;
+  display:flex; align-items:center; gap:10px;
+}
+.weight-stars{color:var(--gold); font-size:.85rem;}
+.section h3{color:var(--violet); font-size:1rem; margin-top:22px;}
+
+.def-box{
+  background:var(--panel2);
+  border-left:4px solid var(--violet);
+  padding:12px 16px;
+  border-radius:8px;
+  margin:14px 0;
+  font-size:.88rem;
+}
+.def-box b{color:var(--violet);}
+
+.note-box{
+  background:rgba(248,113,113,.08);
+  border-left:4px solid var(--red);
+  padding:12px 16px;
+  border-radius:8px;
+  margin:14px 0;
+  font-size:.85rem;
+}
+.note-box b{color:var(--red);}
+
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:.82rem;}
+th,td{border:1px solid var(--border); padding:8px 10px; text-align:left;}
+th{background:var(--panel2); color:var(--cyan);}
+tr:nth-child(even){background:rgba(255,255,255,.02);}
+
+.river-card{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+  margin:14px 0;
+}
+.river-card h4{margin:0 0 8px 0; color:var(--gold); font-size:1rem;}
+.river-card ul{margin:6px 0; padding-left:20px; font-size:.85rem;}
+.river-card li{margin-bottom:4px;}
+.river-card li span.k{color:var(--cyan); font-weight:700;}
+
+svg{width:100%; height:auto; display:block; margin:16px 0;}
+
+/* MCQ */
+.mcq{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:16px;
+  margin:14px 0;
+}
+.mcq-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;}
+.mcq-q{font-size:.9rem; font-weight:700; color:var(--text);}
+.tag{
+  font-size:.65rem; font-weight:800; padding:3px 9px; border-radius:12px; white-space:nowrap;
+}
+.tag.pyq{background:rgba(249,115,22,.15); color:var(--orange); border:1px solid var(--orange);}
+.tag.new{background:rgba(167,139,250,.15); color:var(--violet); border:1px solid var(--violet);}
+.options{display:flex; flex-direction:column; gap:8px;}
+.opt{
+  background:var(--bg); border:1px solid var(--border); border-radius:8px;
+  padding:9px 12px; cursor:pointer; font-size:.83rem; transition:.15s;
+}
+.opt:hover{border-color:var(--cyan);}
+.opt.correct{border-color:var(--green); background:rgba(74,222,128,.1); color:var(--green);}
+.opt.wrong{border-color:var(--red); background:rgba(248,113,113,.1); color:var(--red);}
+.explain{
+  margin-top:10px; font-size:.78rem; color:var(--muted);
+  border-top:1px dashed var(--border); padding-top:8px; display:none;
+}
+.explain.show{display:block;}
+
+/* SCORE TRACKER */
+#scoreTracker{
+  position:fixed; bottom:16px; right:16px;
+  background:var(--panel); border:1px solid var(--cyan);
+  border-radius:12px; padding:10px 18px;
+  font-size:.85rem; font-weight:700; color:var(--cyan);
+  box-shadow:0 4px 20px rgba(0,0,0,.5);
+  z-index:99;
+}
+#scoreTracker span{color:var(--gold);}
+
+@media print{
+  #scoreTracker,.toolbar{display:none;}
+  body{background:#fff; color:#000;}
+  .section,.hero,.mcq,.river-card,.def-box,.note-box{border-color:#999; background:#fff;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>🗺️ Rajasthan Geography — Regions aur Nadiyan</h1>
+    <div class="sub">Marwar / Mewar / Hadoti + Chambal / Banas / Luni + Abhaneri (Chand Baori & Harshat Mata) — RSSB Computer Anudeshak 2026 (Paper-1, Rajasthan GK)</div>
+    <div class="badges">
+      <span class="badge weight">⭐ WEIGHTAGE: HIGH (Geography se Paper-1 Rajasthan GK me usually 3–5 Q aate hain)</span>
+      <span class="badge exam">📅 Exam: 22–23 Aug 2026</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn" onclick="window.print()">🖨️ Print / PDF Save karo</button>
+      <button class="btn alt" onclick="downloadPage()">⬇️ HTML Download karo</button>
+    </div>
+  </div>
+
+  <div class="note-box" style="margin-bottom:22px;">
+    <b>📌 PYQ Source Note:</b> Computer Anudeshak abhi tak sirf ek baar hua hai (18 June 2022), isliye is exact exam ke genuine PYQ limited hain (sirf Abhaneri wala question neeche isi paper se hai). Rajasthan Geography ke facts baaki Rajasthan exams (RPSC/RSMSSB/Patwari/RAS/REET) me baar-baar repeat hote hain — usi verified fact-pool se jo questions <span class="tag pyq" style="display:inline;">PYQ</span> tag ke saath hain woh liye gaye hain. <span class="tag new" style="display:inline;">NEW PATTERN</span> wale questions upar diye gaye theory se hi bane hain, koi extra cheez nahi.
+  </div>
+
+  <!-- ============ SECTION 1: REGIONS ============ -->
+  <div class="section">
+    <h2>1️⃣ Cultural-Geographical Regions <span class="weight-stars">★★★★☆</span></h2>
+
+    <div class="def-box">
+      <b>Definition:</b> Rajasthan ko traditionally <b>cultural-geographical regions</b> me baanta gaya hai — language ke dialect, historical princely rule, climate aur terrain ke basis par — na ki current 50-district (2023 ke baad wale) administrative map ke basis par. Exam ke liye purana <b>33-district</b> wala grouping hi poocha jaata hai.
+    </div>
+
+    <table>
+      <tr><th>Region</th><th>Main Districts</th><th>Identity / Important Fact</th></tr>
+      <tr><td><b style="color:var(--gold)">Marwar</b></td><td>Jodhpur, Barmer, Jaisalmer, Bikaner, Nagaur, Pali, Jalore</td><td>Sabse bada region; Thar Desert; Marwari dialect; <b>Luni nadi</b> iski lifeline hai; Rathore rulers (capital: Jodhpur)</td></tr>
+      <tr><td><b style="color:var(--gold)">Mewar</b></td><td>Udaipur, Chittorgarh, Rajsamand, Bhilwara, Pratapgarh</td><td>South-central, Aravalli hills; fertile black-cotton soil; <b>Banas aur Berach nadiyan</b>; Sisodia rulers (capital: Udaipur/Chittor)</td></tr>
+      <tr><td><b style="color:var(--gold)">Hadoti</b></td><td>Kota, Bundi, Baran, Jhalawar</td><td>South-east plateau; naam <b>Hada Rajputs</b> se aaya; <b>Chambal river</b> basin; miniature painting aur fresco work ke liye famous</td></tr>
+      <tr><td>Shekhawati</td><td>Sikar, Jhunjhunu, Churu</td><td>Painted havelis / frescoes ke liye famous</td></tr>
+      <tr><td>Dhundhar</td><td>Jaipur, Dausa, Alwar</td><td>Kachhwaha rule; hand-block printing ka hub</td></tr>
+      <tr><td>Godwad</td><td>Pali, Sirohi, Jalore</td><td>Aravalli ke foothills area ("God" = foothill)</td></tr>
+      <tr><td>Vagad</td><td>Banswara, Dungarpur</td><td>Sabse south wala region, tribal belt (Bhil, Damor)</td></tr>
+      <tr><td>Mewat</td><td>Alwar, Bharatpur (parts)</td><td>Meo community dominant area</td></tr>
+    </table>
+
+    <div id="regionSvg"></div>
+
+    <h3>Practice — Regions</h3>
+
+    <div class="mcq" data-correct="1">
+      <div class="mcq-head"><div class="mcq-q">Q1. Inme se kaunse districts Hadoti region me aate hain?</div><span class="tag new">NEW PATTERN</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Jodhpur, Barmer, Bikaner</div>
+        <div class="opt" data-idx="1">(B) Kota, Bundi, Baran, Jhalawar</div>
+        <div class="opt" data-idx="2">(C) Udaipur, Chittorgarh, Bhilwara</div>
+        <div class="opt" data-idx="3">(D) Sikar, Jhunjhunu, Churu</div>
+      </div>
+      <div class="explain">Hadoti = Kota + Bundi + Baran + Jhalawar. Naam Hada Rajputs se aaya hai jinhone historically yahan raj kiya tha.</div>
+    </div>
+
+    <div class="mcq" data-correct="2">
+      <div class="mcq-head"><div class="mcq-q">Q2. Marwar region ki mukhya nadi kaunsi hai?</div><span class="tag new">NEW PATTERN</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Chambal</div>
+        <div class="opt" data-idx="1">(B) Banas</div>
+        <div class="opt" data-idx="2">(C) Luni</div>
+        <div class="opt" data-idx="3">(D) Mahi</div>
+      </div>
+      <div class="explain">Luni hi arid Marwar/western Rajasthan region ki ekmatra significant nadi hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="0">
+      <div class="mcq-head"><div class="mcq-q">Q3. "Van Ki Aasha" nadi ka ghar aur Sisodia rulers ki fertile plains kaunsa region hai?</div><span class="tag new">NEW PATTERN</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Mewar</div>
+        <div class="opt" data-idx="1">(B) Marwar</div>
+        <div class="opt" data-idx="2">(C) Hadoti</div>
+        <div class="opt" data-idx="3">(D) Vagad</div>
+      </div>
+      <div class="explain">Mewar me Banas ("Van Ki Aasha") aur Berach nadiyan behti hain, aur yahan Sisodia dynasty ne Udaipur/Chittorgarh se raj kiya tha.</div>
+    </div>
+
+    <div class="mcq" data-correct="1">
+      <div class="mcq-head"><div class="mcq-q">Q4. Godwad region me kaunse districts aate hain?</div><span class="tag new">NEW PATTERN</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Banswara, Dungarpur</div>
+        <div class="opt" data-idx="1">(B) Pali, Sirohi, Jalore</div>
+        <div class="opt" data-idx="2">(C) Jaipur, Dausa, Alwar</div>
+        <div class="opt" data-idx="3">(D) Kota, Bundi</div>
+      </div>
+      <div class="explain">Godwad = Aravalli ke foothill region, jisme Pali, Sirohi aur Jalore aate hain.</div>
+    </div>
+
+    <div class="mcq" data-correct="2">
+      <div class="mcq-head"><div class="mcq-q">Q4b. Match karo: Hadoti region me kaunsi dialect boli jaati hai?</div><span class="tag pyq">PYQ (RPSC/REET me repeat hua hai)</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Marwari</div>
+        <div class="opt" data-idx="1">(B) Mewati</div>
+        <div class="opt" data-idx="2">(C) Hadoti dialect (Kota-Bundi belt)</div>
+        <div class="opt" data-idx="3">(D) Dhundhari</div>
+      </div>
+      <div class="explain">Rajasthan ki 5 main dialects region ke hisaab se: Marwari (Jodhpur/west), Mewari (Udaipur), Hadoti (Kota-Bundi), Dhundhari (Jaipur), Mewati (Alwar). Region↔dialect ka yeh mapping bahut frequently repeat hone wala question hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="0">
+      <div class="mcq-head"><div class="mcq-q">Q4c. Hada Chauhan dynasty (jisne Hadoti ko naam diya) kaunse twin cities se raj karti thi?</div><span class="tag pyq">PYQ (RPSC/Patwari me repeat hua hai)</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Kota–Bundi</div>
+        <div class="opt" data-idx="1">(B) Jodhpur–Jaisalmer</div>
+        <div class="opt" data-idx="2">(C) Udaipur–Chittorgarh</div>
+        <div class="opt" data-idx="3">(D) Jaipur–Alwar</div>
+      </div>
+      <div class="explain">Hada Chauhan (Hada Rajput) dynasty Hadoti region par apni twin capitals Kota aur Bundi se raj karti thi.</div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 2: RIVERS ============ -->
+  <div class="section">
+    <h2>2️⃣ Nadiyan — Chambal / Banas / Luni <span class="weight-stars">★★★★★</span></h2>
+
+    <div class="def-box">
+      <b>Rajasthan ki nadiyon ka drainage classification:</b><br>
+      • <b>Bay of Bengal drainage (~23%)</b> — Chambal aur uski tributaries, Banas, Banganga (sab eventually Ganga me Yamuna ke through milti hain)<br>
+      • <b>Arabian Sea drainage (~17%)</b> — Luni, West Banas, Sabarmati, Mahi (Rann of Kutch / Gulf of Khambhat me jaati hain)<br>
+      • <b>Inland drainage (~60%, sabse bada share)</b> — Ghaggar, Sambhar Lake me khatam hone wali nadiyan — kisi bhi samundar tak nahi pahunchti
+    </div>
+
+    <div class="note-box">
+      <b>⚠️ Common Confusion:</b> "Banas" naam ki DO nadiyan hain India me. <b>East Banas</b> (Rajasthan ki apni nadi, Chambal ki tributary, niche cover ki hai) ko <b>West Banas</b> se confuse mat karo, jo Sirohi se nikalti hai aur Rann of Kutch me khatam hoti hai (Arabian Sea drainage). Exam me ye distinction test hota hai!
+    </div>
+
+    <div class="river-card">
+      <h4>🌊 Chambal River</h4>
+      <ul>
+        <li><span class="k">Origin:</span> Janapav Hills (Singar Chouri peak), Mhow ke paas, Indore district, Madhya Pradesh (Vindhya range)</li>
+        <li><span class="k">Ancient naam:</span> Charmanvati (Mahabharata me mention hai)</li>
+        <li><span class="k">Total length:</span> ~960–1024 km; Rajasthan me Chaurasigarh (Chittorgarh) ke paas enter karti hai</li>
+        <li><span class="k">Rajasthan ke districts jinse guzarti hai:</span> Chittorgarh, Kota, Bundi, Baran, Sawai Madhopur, Karauli, Dholpur</li>
+        <li><span class="k">Tributaries:</span> Banas & Mej (left bank); Parbati, Kali Sindh, Shipra (right bank)</li>
+        <li><span class="k">Dams (cascade):</span> Gandhi Sagar (MP) → Rana Pratap Sagar → Jawahar Sagar → Kota Barrage (Gandhi Sagar chhod ke baaki sab Rajasthan me hain)</li>
+        <li><span class="k">Milti hai:</span> Yamuna River se, Pachnada (Etawah, UP) me — Ganga basin ka part</li>
+        <li><span class="k">Famous kis liye:</span> North India ki sabse clean nadi; National Chambal (Gharial) Sanctuary; Rajasthan ki sabse badi nadi (volume/basin ke hisaab se)</li>
+      </ul>
+    </div>
+
+    <div class="river-card">
+      <h4>🌊 Banas River (East Banas)</h4>
+      <ul>
+        <li><span class="k">Origin:</span> Khamnor Hills (Veeron ka Math), Kumbhalgarh ke paas, Rajsamand district — Aravalli Range</li>
+        <li><span class="k">Length:</span> ~512 km — poori tarah <b>Rajasthan ke andar hi</b> behti hai</li>
+        <li><span class="k">Basin area:</span> ~45,833 km² — Rajasthan ke andar kisi bhi nadi ka <b>sabse bada catchment area</b></li>
+        <li><span class="k">Nickname:</span> "Van Ki Aasha" (Hope of the Forest)</li>
+        <li><span class="k">Path:</span> Mewar se NE direction me flow karti hai → Hadoti cross karti hai → Chambal me milti hai, Rameshwar ke paas, Sawai Madhopur district</li>
+        <li><span class="k">Tributaries:</span> Berach, Menali (right bank); Kothari, Khari, Dai, Morel, Kalisil (left bank)</li>
+        <li><span class="k">Key project:</span> Bisalpur Dam (Deoli, Tonk ke paas) — Jaipur city ko drinking water supply karta hai</li>
+      </ul>
+    </div>
+
+    <div class="river-card">
+      <h4>🌊 Luni River</h4>
+      <ul>
+        <li><span class="k">Origin:</span> Naga Pahar (Aravalli), Pushkar valley ke paas, Ajmer district — source ke paas "Saraswati/Sagarmati" naam se jaani jaati hai</li>
+        <li><span class="k">Naam ka origin:</span> Govindgarh (Ajmer) ke baad "Luni" ban jaati hai, jahan aage jaake yeh saline ho jaati hai — "Luni" = namkeen</li>
+        <li><span class="k">Length:</span> ~530 km — <b>western Rajasthan / Thar Desert ki sabse lambi nadi</b></li>
+        <li><span class="k">Basin:</span> ~37,363 km²</li>
+        <li><span class="k">Path:</span> Ajmer → Nagaur → Pali → Jodhpur → Barmer → Jalore → Sirohi → aur <b>Rann of Kutch</b>, Gujarat me khatam</li>
+        <li><span class="k">Tributaries:</span> Jojari, Sukri, Jawai, Bandi, Sagi, Guhiya, Mithri</li>
+        <li><span class="k">Drainage:</span> Arabian Sea (Rann of Kutch ke through) — directly samundar tak nahi pahunchti, marshy Rann me hi dissipate ho jaati hai</li>
+      </ul>
+    </div>
+
+    <table>
+      <tr><th>Feature</th><th>Chambal</th><th>Banas</th><th>Luni</th></tr>
+      <tr><td>Origin state</td><td>Madhya Pradesh</td><td>Rajasthan (Rajsamand)</td><td>Rajasthan (Ajmer)</td></tr>
+      <tr><td>Length</td><td>~960–1024 km</td><td>~512 km</td><td>~530 km</td></tr>
+      <tr><td>Kis me girti hai</td><td>Yamuna → Ganga → Bay of Bengal</td><td>Chambal → wahi jo Chambal ka</td><td>Rann of Kutch → Arabian Sea</td></tr>
+      <tr><td>Region</td><td>Hadoti</td><td>Mewar / Hadoti</td><td>Marwar</td></tr>
+      <tr><td>Nature</td><td>Perennial</td><td>Seasonal (garmi me sookh jaati hai)</td><td>Seasonal, downstream me saline</td></tr>
+    </table>
+
+    <div id="riverSvg"></div>
+
+    <h3>Practice — Nadiyan</h3>
+
+    <div class="mcq" data-correct="2">
+      <div class="mcq-head"><div class="mcq-q">Q5. Chambal River kahan se originate hoti hai?</div><span class="tag pyq">PYQ (RPSC/Patwari me baar-baar repeat)</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Khamnor Hills, Rajasthan</div>
+        <div class="opt" data-idx="1">(B) Naga Pahar, Ajmer</div>
+        <div class="opt" data-idx="2">(C) Janapav Hills (Singar Chouri peak), Mhow ke paas, Madhya Pradesh</div>
+        <div class="opt" data-idx="3">(D) Mount Abu, Sirohi</div>
+      </div>
+      <div class="explain">Chambal Vindhya Range me Janapav Hills (Singar Chouri peak) se nikalti hai, Mhow, Indore district (MP) ke paas — Rajasthan ke ANDAR nahi. Yeh exact question kai RPSC/Patwari/RAS papers me repeat hua hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="0">
+      <div class="mcq-head"><div class="mcq-q">Q5b. Rajasthan aur Madhya Pradesh ke beech ek significant stretch tak natural boundary kaunsi nadi banati hai?</div><span class="tag pyq">PYQ (RPSC/Patwari me baar-baar repeat)</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Chambal</div>
+        <div class="opt" data-idx="1">(B) Banas</div>
+        <div class="opt" data-idx="2">(C) Luni</div>
+        <div class="opt" data-idx="3">(D) Mahi</div>
+      </div>
+      <div class="explain">Chambal apne course ke ek part me Rajasthan–MP boundary banati hai, phir UP me enter karke Yamuna me mil jaati hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="1">
+      <div class="mcq-head"><div class="mcq-q">Q6. "Van Ki Aasha" kis nadi ko kaha jaata hai?</div><span class="tag new">NEW PATTERN</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Luni</div>
+        <div class="opt" data-idx="1">(B) Banas</div>
+        <div class="opt" data-idx="2">(C) Chambal</div>
+        <div class="opt" data-idx="3">(D) Mahi</div>
+      </div>
+      <div class="explain">Banas = "Van Ki Aasha" (Hope of the Forest), sage Vashishth ke local legend ke hisaab se.</div>
+    </div>
+
+    <div class="mcq" data-correct="0">
+      <div class="mcq-head"><div class="mcq-q">Q7. Luni River finally kahan drain hoti hai?</div><span class="tag new">NEW PATTERN</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Rann of Kutch</div>
+        <div class="opt" data-idx="1">(B) Bay of Bengal</div>
+        <div class="opt" data-idx="2">(C) Sambhar Lake</div>
+        <div class="opt" data-idx="3">(D) Arabian Sea directly</div>
+      </div>
+      <div class="explain">Luni marshy Rann of Kutch (Gujarat) me dissipate ho jaati hai — Arabian Sea drainage system ka part hai, par directly open sea tak nahi pahunchti.</div>
+    </div>
+
+    <div class="mcq" data-correct="3">
+      <div class="mcq-head"><div class="mcq-q">Q8. Inme se kaunsi Chambal River ki tributary NAHI hai?</div><span class="tag new">NEW PATTERN</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Banas</div>
+        <div class="opt" data-idx="1">(B) Kali Sindh</div>
+        <div class="opt" data-idx="2">(C) Parbati</div>
+        <div class="opt" data-idx="3">(D) Jawai</div>
+      </div>
+      <div class="explain">Jawai Luni ki tributary hai, Chambal ki nahi. Chambal ki tributaries: Banas, Mej, Parbati, Kali Sindh, Shipra.</div>
+    </div>
+
+    <div class="mcq" data-correct="1">
+      <div class="mcq-head"><div class="mcq-q">Q9. Kis nadi ka drainage basin PURI tarah Rajasthan ke ANDAR hai, aur sabse bada bhi hai?</div><span class="tag new">NEW PATTERN</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Chambal</div>
+        <div class="opt" data-idx="1">(B) Banas</div>
+        <div class="opt" data-idx="2">(C) Luni</div>
+        <div class="opt" data-idx="3">(D) Mahi</div>
+      </div>
+      <div class="explain">Banas basin (~45,833 km²) poori tarah Rajasthan ke andar hai aur state ka sabse bada aisa basin hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="0">
+      <div class="mcq-head"><div class="mcq-q">Q10. Gandhi Sagar, Rana Pratap Sagar, Jawahar Sagar aur Kota Barrage dams kis nadi par cascade me bane hain?</div><span class="tag new">NEW PATTERN</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Chambal</div>
+        <div class="opt" data-idx="1">(B) Banas</div>
+        <div class="opt" data-idx="2">(C) Luni</div>
+        <div class="opt" data-idx="3">(D) Mahi</div>
+      </div>
+      <div class="explain">Ye chaaron mil ke Chambal Valley Project banate hain — Chambal River par dams ka ek cascade.</div>
+    </div>
+
+    <div class="mcq" data-correct="1">
+      <div class="mcq-head"><div class="mcq-q">Q11. Inme se kaunsi Chambal River ki tributary hai (Luni ki tributaries se distinguish karne ke liye baar-baar poocha jaata hai)?</div><span class="tag pyq">PYQ (RPSC/Patwari me baar-baar repeat)</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Jawai</div>
+        <div class="opt" data-idx="1">(B) Banas</div>
+        <div class="opt" data-idx="2">(C) Sukri</div>
+        <div class="opt" data-idx="3">(D) Bandi</div>
+      </div>
+      <div class="explain">Banas Chambal ki tributary hai. Jawai, Sukri, aur Bandi teeno Luni ki tributaries hain — ek classic exam trap jo test karta hai ki kahin tum dono river systems mix toh nahi kar rahe.</div>
+    </div>
+
+    <div class="mcq" data-correct="2">
+      <div class="mcq-head"><div class="mcq-q">Q12. Luni River kis city ke paas Pushkar valley se originate hoti hai, aur kis state ke Rann of Kutch me khatam hoti hai?</div><span class="tag pyq">PYQ (RPSC/Patwari me baar-baar repeat)</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Jodhpur → Rajasthan</div>
+        <div class="opt" data-idx="1">(B) Udaipur → Madhya Pradesh</div>
+        <div class="opt" data-idx="2">(C) Ajmer → Gujarat</div>
+        <div class="opt" data-idx="3">(D) Kota → Gujarat</div>
+      </div>
+      <div class="explain">Luni Ajmer ke paas (Pushkar valley/Naga Pahar) se originate hoti hai aur Gujarat ke Rann of Kutch me khatam hoti hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="0">
+      <div class="mcq-head"><div class="mcq-q">Q13. Exams me Chambal ko Rajasthan ki "________ nadi" bataya jaata hai (length/volume ke hisaab se).</div><span class="tag pyq">PYQ (RPSC/Patwari me baar-baar repeat)</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Sabse badi (Largest)</div>
+        <div class="opt" data-idx="1">(B) Sabse chhoti</div>
+        <div class="opt" data-idx="2">(C) Sabse zyada polluted</div>
+        <div class="opt" data-idx="3">(D) Seasonal</div>
+      </div>
+      <div class="explain">Chambal ko baar-baar Rajasthan se guzarne wali sabse badi nadi bataya jaata hai (discharge/basin ke hisaab se), aur yeh Rajasthan ki ekmatra major perennial, near-zero-pollution nadi bhi hai.</div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION 3: ABHANERI ============ -->
+  <div class="section">
+    <h2>3️⃣ Abhaneri — Chand Baori aur Harshat Mata Temple <span class="weight-stars">★★★☆☆</span></h2>
+
+    <div class="def-box">
+      <b>Location:</b> Abhaneri village, <b>Dausa district</b>, Jaipur se ~95 km, Jaipur–Agra highway par.
+    </div>
+
+    <div class="river-card">
+      <h4>🏛️ Chand Baori (Stepwell)</h4>
+      <ul>
+        <li><span class="k">Kisne banwaya:</span> Raja Chanda ("Raja Chand") of the <b>Nikumbha (Nikumbh) dynasty</b>, 8th–9th century AD</li>
+        <li><span class="k">Depth/Scale:</span> ~19.5–30 m (100 ft) deep, ~3,500 narrow steps, 13 storeys tak, inverted-pyramid (ulti pyramid) design me</li>
+        <li><span class="k">Purpose:</span> Arid zone me water conservation + community gathering place; bottom ka temperature surface se 5–6°C thanda rehta hai</li>
+        <li><span class="k">Fame:</span> India/world ke sabse deep aur sabse bade stepwells me se ek; Rajasthan ka famous cultural symbol; baad me Mughal era me pavilions, verandah add hue</li>
+      </ul>
+    </div>
+
+    <div class="river-card">
+      <h4>🛕 Harshat Mata Temple</h4>
+      <ul>
+        <li><span class="k">Kiske paas hai:</span> Chand Baori ke bilkul adjacent (same Abhaneri complex)</li>
+        <li><span class="k">Kab bana:</span> ~9th century AD, believed hai ki Gurjara-Pratihara influence ke under bana (shayad ek local Chahamana vassal ke saath), Chand Baori ke lagbhag same time par</li>
+        <li><span class="k">Devi:</span> Harshat Mata — khushi aur joy ki devi (local legend: unki smile se pura village roshan ho jaata tha)</li>
+        <li><span class="k">Aaj ki condition:</span> Zyadatar ruins me hai — medieval invasions me destroy hui (traditionally Mahmud of Ghazni ke raids se jodi jaati hai); ASI ke protection me hai</li>
+      </ul>
+    </div>
+
+    <div id="stepwellSvg"></div>
+
+    <h3>Practice — Abhaneri</h3>
+
+    <div class="mcq" data-correct="1">
+      <div class="mcq-head"><div class="mcq-q">Q14. Abhaneri ka Chand Baori kis dynasty ke ruler ne banwaya tha?</div><span class="tag pyq">PYQ (RSSB 18 June 2022, Q1)</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Sisodia</div>
+        <div class="opt" data-idx="1">(B) Nikumbha (Raja Chanda)</div>
+        <div class="opt" data-idx="2">(C) Rathore</div>
+        <div class="opt" data-idx="3">(D) Kachhwaha</div>
+      </div>
+      <div class="explain">Chand Baori Nikumbha dynasty ke Raja Chanda ne banwaya tha, ~8th–9th century AD. (Note: original 2022 RSSB question me "Chand Baori world famous hai" aur "Harshat Mata temple yahan famous hai" jaise true statements test hue the — dono historically confirmed hain; ye claim ki temple "Pratiharon ke Feudal Chauhans" ne banaya, historians disputed/unconfirmed maante hain — woh iske bajaye Nikumbha ruler / Gurjara-Pratihara influence ko credit dete hain. Paper-1 ka official answer key is question ke liye publish nahi hua tha, isliye ise verified-facts version samjho, exact original options nahi.)</div>
+    </div>
+
+    <div class="mcq" data-correct="0">
+      <div class="mcq-head"><div class="mcq-q">Q15. Chand Baori kaunse district me hai?</div><span class="tag new">NEW PATTERN</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Dausa</div>
+        <div class="opt" data-idx="1">(B) Jaipur</div>
+        <div class="opt" data-idx="2">(C) Sawai Madhopur</div>
+        <div class="opt" data-idx="3">(D) Bharatpur</div>
+      </div>
+      <div class="explain">Abhaneri village (Chand Baori & Harshat Mata Temple ke saath) Dausa district me hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="2">
+      <div class="mcq-head"><div class="mcq-q">Q16. Harshat Mata ko kis cheez ki devi maana jaata hai?</div><span class="tag new">NEW PATTERN</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) Daulat</div>
+        <div class="opt" data-idx="1">(B) Yudh</div>
+        <div class="opt" data-idx="2">(C) Khushi aur Anand</div>
+        <div class="opt" data-idx="3">(D) Vidya</div>
+      </div>
+      <div class="explain">Harshat Mata (Harsha = happiness/khushi) ko khushi aur samridhi ki devi ke roop me pooja jaata hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="3">
+      <div class="mcq-head"><div class="mcq-q">Q17. Chand Baori me approximately kitne steps hain?</div><span class="tag new">NEW PATTERN</span></div>
+      <div class="options">
+        <div class="opt" data-idx="0">(A) 1,000</div>
+        <div class="opt" data-idx="1">(B) 2,000</div>
+        <div class="opt" data-idx="2">(C) 2,500</div>
+        <div class="opt" data-idx="3">(D) 3,500</div>
+      </div>
+      <div class="explain">Chand Baori me approximately 3,500 narrow steps hain, 13 storeys tak.</div>
+    </div>
+  </div>
+
+  <div id="scoreTracker">Score: <span id="scoreVal">0</span> / <span id="totalVal">0</span></div>
+</div>
+
+<script>
+// ---- MCQ interaction & scoring ----
+let score = 0, answered = 0;
+const mcqs = document.querySelectorAll('.mcq');
+document.getElementById('totalVal').textContent = mcqs.length;
+
+mcqs.forEach(mcq=>{
+  const correctIdx = parseInt(mcq.dataset.correct);
+  const opts = mcq.querySelectorAll('.opt');
+  const explain = mcq.querySelector('.explain');
+  let done = false;
+  opts.forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      if(done) return;
+      done = true;
+      answered++;
+      const idx = parseInt(opt.dataset.idx);
+      if(idx === correctIdx){
+        opt.classList.add('correct');
+        score++;
+      } else {
+        opt.classList.add('wrong');
+        opts[correctIdx].classList.add('correct');
+      }
+      explain.classList.add('show');
+      document.getElementById('scoreVal').textContent = score;
+    });
+  });
+});
+
+function downloadPage(){
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Raj_Geography_Regions_Rivers_Abhaneri.html';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ---- SVG: Regions schematic map ----
+document.getElementById('regionSvg').innerHTML = `
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="700" height="320" fill="#0d1117" rx="10"/>
+  <!-- Marwar (west) -->
+  <rect x="30" y="60" width="220" height="200" rx="14" fill="#22d3ee22" stroke="#22d3ee" stroke-width="2"/>
+  <text x="140" y="150" fill="#22d3ee" font-size="16" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">MARWAR</text>
+  <text x="140" y="172" fill="#8b949e" font-size="11" text-anchor="middle" font-family="JetBrains Mono">Jodhpur・Bikaner・Jaisalmer</text>
+  <text x="140" y="188" fill="#8b949e" font-size="11" text-anchor="middle" font-family="JetBrains Mono">nadi: Luni</text>
+  <!-- Mewar (south-central) -->
+  <rect x="270" y="130" width="200" height="150" rx="14" fill="#fbbf2422" stroke="#fbbf24" stroke-width="2"/>
+  <text x="370" y="200" fill="#fbbf24" font-size="16" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">MEWAR</text>
+  <text x="370" y="222" fill="#8b949e" font-size="11" text-anchor="middle" font-family="JetBrains Mono">Udaipur・Chittorgarh</text>
+  <text x="370" y="238" fill="#8b949e" font-size="11" text-anchor="middle" font-family="JetBrains Mono">nadi: Banas, Berach</text>
+  <!-- Hadoti (south-east) -->
+  <rect x="490" y="170" width="180" height="120" rx="14" fill="#a78bfa22" stroke="#a78bfa" stroke-width="2"/>
+  <text x="580" y="220" fill="#a78bfa" font-size="16" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">HADOTI</text>
+  <text x="580" y="242" fill="#8b949e" font-size="11" text-anchor="middle" font-family="JetBrains Mono">Kota・Bundi・Baran</text>
+  <text x="580" y="258" fill="#8b949e" font-size="11" text-anchor="middle" font-family="JetBrains Mono">nadi: Chambal</text>
+  <!-- Shekhawati (north) -->
+  <rect x="270" y="20" width="200" height="90" rx="14" fill="#f9731622" stroke="#f97316" stroke-width="2"/>
+  <text x="370" y="60" fill="#f97316" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">SHEKHAWATI</text>
+  <text x="370" y="82" fill="#8b949e" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Sikar・Jhunjhunu・Churu</text>
+  <text x="350" y="310" fill="#4b5563" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Schematic layout (scale me nahi) — sirf orientation ke liye</text>
+</svg>`;
+
+// ---- SVG: River flow schematic ----
+document.getElementById('riverSvg').innerHTML = `
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="700" height="280" fill="#0d1117" rx="10"/>
+  <!-- Chambal -->
+  <text x="20" y="30" fill="#22d3ee" font-size="13" font-weight="700" font-family="JetBrains Mono">CHAMBAL</text>
+  <circle cx="40" cy="55" r="6" fill="#22d3ee"/><text x="55" y="60" fill="#c9d1d9" font-size="11" font-family="JetBrains Mono">Janapav Hills (MP)</text>
+  <line x1="40" y1="62" x2="40" y2="90" stroke="#22d3ee" stroke-width="2"/>
+  <circle cx="40" cy="95" r="5" fill="#22d3ee"/><text x="55" y="99" fill="#c9d1d9" font-size="11" font-family="JetBrains Mono">Kota, Bundi, Dholpur se guzarti hai</text>
+  <line x1="40" y1="100" x2="40" y2="125" stroke="#22d3ee" stroke-width="2"/>
+  <rect x="20" y="125" width="220" height="24" rx="6" fill="#22d3ee22" stroke="#22d3ee"/>
+  <text x="130" y="141" fill="#22d3ee" font-size="11" text-anchor="middle" font-family="JetBrains Mono">→ Yamuna → Ganga → Bay of Bengal</text>
+
+  <!-- Banas -->
+  <text x="20" y="180" fill="#fbbf24" font-size="13" font-weight="700" font-family="JetBrains Mono">BANAS</text>
+  <circle cx="40" cy="205" r="6" fill="#fbbf24"/><text x="55" y="210" fill="#c9d1d9" font-size="11" font-family="JetBrains Mono">Khamnor Hills (Rajsamand)</text>
+  <line x1="40" y1="212" x2="40" y2="235" stroke="#fbbf24" stroke-width="2"/>
+  <rect x="20" y="235" width="260" height="24" rx="6" fill="#fbbf2422" stroke="#fbbf24"/>
+  <text x="150" y="251" fill="#fbbf24" font-size="11" text-anchor="middle" font-family="JetBrains Mono">→ Chambal me milti hai Rameshwar (Sawai Madhopur) ke paas</text>
+
+  <!-- Luni -->
+  <text x="420" y="30" fill="#a78bfa" font-size="13" font-weight="700" font-family="JetBrains Mono">LUNI</text>
+  <circle cx="440" cy="55" r="6" fill="#a78bfa"/><text x="455" y="60" fill="#c9d1d9" font-size="11" font-family="JetBrains Mono">Naga Pahar, Pushkar (Ajmer) ke paas</text>
+  <line x1="440" y1="62" x2="440" y2="90" stroke="#a78bfa" stroke-width="2"/>
+  <circle cx="440" cy="95" r="5" fill="#a78bfa"/><text x="455" y="99" fill="#c9d1d9" font-size="11" font-family="JetBrains Mono">Jodhpur, Barmer, Jalore, Sirohi</text>
+  <line x1="440" y1="100" x2="440" y2="125" stroke="#a78bfa" stroke-width="2"/>
+  <rect x="420" y="125" width="240" height="24" rx="6" fill="#a78bfa22" stroke="#a78bfa"/>
+  <text x="540" y="141" fill="#a78bfa" font-size="11" text-anchor="middle" font-family="JetBrains Mono">→ Rann of Kutch me dissipate (Arabian Sea)</text>
+</svg>`;
+
+// ---- SVG: Stepwell cross-section ----
+document.getElementById('stepwellSvg').innerHTML = `
+<svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="500" height="260" fill="#0d1117" rx="10"/>
+  <text x="250" y="26" fill="#fbbf24" font-size="14" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">CHAND BAORI — inverted pyramid stepwell</text>
+  <!-- Inverted pyramid steps -->
+  <polygon points="150,40 350,40 250,220" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+  <line x1="170" y1="65" x2="330" y2="65" stroke="#30363d"/>
+  <line x1="188" y1="90" x2="312" y2="90" stroke="#30363d"/>
+  <line x1="205" y1="115" x2="295" y2="115" stroke="#30363d"/>
+  <line x1="222" y1="140" x2="278" y2="140" stroke="#30363d"/>
+  <line x1="238" y1="165" x2="262" y2="165" stroke="#30363d"/>
+  <circle cx="250" cy="205" r="10" fill="#22d3ee" opacity="0.5"/>
+  <text x="250" y="238" fill="#8b949e" font-size="10" text-anchor="middle" font-family="JetBrains Mono">~3,500 steps · 13 storeys · ~30m deep</text>
+  <text x="380" y="150" fill="#a78bfa" font-size="10" font-family="JetBrains Mono">Harshat Mata</text>
+  <text x="380" y="164" fill="#a78bfa" font-size="10" font-family="JetBrains Mono">Temple →</text>
+  <rect x="400" y="130" width="60" height="60" fill="none" stroke="#a78bfa" stroke-width="1.5" rx="4"/>
+  <polygon points="400,130 430,105 460,130" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
+</svg>`;
+</script>
+</body>
+</html>

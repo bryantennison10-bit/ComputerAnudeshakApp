@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haveli Chitrakala + Bewan/Kawad/Phad + Hastkala | RSSB Computer Anudeshak 2026</title>
+<style>
+  :root{
+    --bg:#0d1117;
+    --panel:#141a23;
+    --panel2:#1b2330;
+    --border:#2a3441;
+    --cyan:#5ee6e6;
+    --cyan-dim:#3aa3a3;
+    --gold:#e8c468;
+    --violet:#b48cf2;
+    --green:#6fd98c;
+    --red:#f08080;
+    --text:#dbe4ee;
+    --text-dim:#8b98a9;
+    --font-mono:'Consolas','Courier New',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    margin:0;
+    padding:0;
+    line-height:1.65;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:20px 18px 100px;}
+
+  /* HEADER */
+  header{
+    border-bottom:2px solid var(--cyan-dim);
+    padding-bottom:16px;
+    margin-bottom:22px;
+  }
+  header .tag{
+    font-family:var(--font-mono);
+    color:var(--gold);
+    font-size:13px;
+    letter-spacing:1px;
+  }
+  header h1{
+    color:var(--cyan);
+    font-size:26px;
+    margin:6px 0 4px;
+    font-family:var(--font-mono);
+  }
+  header p.sub{color:var(--text-dim);font-size:14px;margin:0;}
+
+  .weightage-strip{
+    display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;
+  }
+  .wbadge{
+    background:var(--panel2);
+    border:1px solid var(--border);
+    border-left:4px solid var(--gold);
+    padding:8px 12px;
+    border-radius:6px;
+    font-size:13px;
+    flex:1;
+    min-width:200px;
+  }
+  .wbadge b{color:var(--gold);}
+  .wbadge.high{border-left-color:#f08080;}
+  .wbadge.high b{color:#f08080;}
+
+  /* NAV */
+  .navtabs{
+    display:flex;gap:8px;flex-wrap:wrap;
+    margin:18px 0 26px;
+    position:sticky;top:0;
+    background:var(--bg);
+    padding:10px 0;
+    z-index:50;
+    border-bottom:1px solid var(--border);
+  }
+  .navtabs a{
+    color:var(--cyan);
+    text-decoration:none;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    border:1px solid var(--cyan-dim);
+    padding:6px 10px;
+    border-radius:5px;
+    background:var(--panel);
+  }
+  .navtabs a:hover{background:var(--panel2);}
+
+  /* SECTION */
+  section{margin-bottom:46px;}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:14px;
+  }
+  .sec-title .num{
+    background:var(--cyan);
+    color:#08111a;
+    font-family:var(--font-mono);
+    font-weight:bold;
+    width:34px;height:34px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:7px;
+    flex-shrink:0;
+  }
+  .sec-title h2{
+    color:var(--cyan);
+    font-size:20px;
+    margin:0;
+    font-family:var(--font-mono);
+  }
+  .sec-title .imp{
+    margin-left:auto;
+    font-size:11px;
+    font-family:var(--font-mono);
+    padding:3px 9px;
+    border-radius:12px;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    white-space:nowrap;
+  }
+
+  /* THEORY CARD */
+  .theory{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:18px 20px;
+    margin-bottom:16px;
+  }
+  .theory h3{
+    color:var(--gold);
+    font-size:16px;
+    margin:0 0 8px;
+    border-bottom:1px dashed var(--border);
+    padding-bottom:6px;
+  }
+  .theory p{margin:8px 0;font-size:14.5px;}
+  .theory ul{margin:8px 0;padding-left:20px;font-size:14.5px;}
+  .theory li{margin-bottom:5px;}
+  .hi{color:var(--cyan);font-weight:600;}
+  .key{
+    display:inline-block;
+    background:#22303d;
+    color:var(--gold);
+    padding:1px 7px;
+    border-radius:4px;
+    font-family:var(--font-mono);
+    font-size:13px;
+  }
+  .note{
+    background:#22303d;
+    border-left:3px solid var(--violet);
+    padding:8px 12px;
+    border-radius:6px;
+    font-size:13.5px;
+    margin:10px 0;
+    color:var(--text-dim);
+  }
+  .note b{color:var(--violet);}
+  .confuse{
+    background:#2a1f1f;
+    border-left:3px solid var(--red);
+    padding:8px 12px;
+    border-radius:6px;
+    font-size:13.5px;
+    margin:10px 0;
+  }
+  .confuse b{color:var(--red);}
+
+  /* COMPARE TABLE */
+  table.cmp{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+    font-size:13.5px;
+  }
+  table.cmp th{
+    background:#1b2330;
+    color:var(--cyan);
+    padding:8px 10px;
+    text-align:left;
+    border:1px solid var(--border);
+    font-family:var(--font-mono);
+    font-size:12.5px;
+  }
+  table.cmp td{
+    padding:8px 10px;
+    border:1px solid var(--border);
+    vertical-align:top;
+  }
+  table.cmp tr:nth-child(even){background:#10161f;}
+
+  /* MCQ */
+  .mcq{
+    background:var(--panel2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:16px 18px;
+    margin-bottom:14px;
+  }
+  .mcq .qhead{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:10px;margin-bottom:10px;
+  }
+  .mcq .qtext{font-size:14.5px;font-weight:600;color:var(--text);}
+  .tagpyq{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    background:#16321f;
+    color:var(--green);
+    border:1px solid var(--green);
+    padding:2px 8px;
+    border-radius:10px;
+    white-space:nowrap;
+  }
+  .tagnew{
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    background:#2a2040;
+    color:var(--violet);
+    border:1px solid var(--violet);
+    padding:2px 8px;
+    border-radius:10px;
+    white-space:nowrap;
+  }
+  .opts{display:flex;flex-direction:column;gap:7px;}
+  .opt{
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:9px 12px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:13.5px;
+    text-align:left;
+    transition:0.15s;
+  }
+  .opt:hover{border-color:var(--cyan-dim);}
+  .opt.correct{background:#16321f;border-color:var(--green);color:var(--green);}
+  .opt.wrong{background:#3a1d1d;border-color:var(--red);color:var(--red);}
+  .opt.disabled{cursor:default;}
+  .explain{
+    margin-top:10px;
+    font-size:13px;
+    color:var(--text-dim);
+    background:#0d1117;
+    border-radius:6px;
+    padding:9px 12px;
+    display:none;
+    border-left:3px solid var(--gold);
+  }
+  .explain b{color:var(--gold);}
+
+  /* SVG WRAP */
+  .svgwrap{
+    background:#0d1117;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:10px;
+    margin:14px 0;
+    text-align:center;
+  }
+  .svgwrap svg{max-width:100%;height:auto;}
+  .svgcap{font-size:12px;color:var(--text-dim);margin-top:6px;font-style:italic;}
+
+  /* SCORE TRACKER */
+  #scorebox{
+    position:fixed;
+    top:90px;
+    right:14px;
+    background:var(--panel2);
+    border:1px solid var(--gold);
+    border-radius:10px;
+    padding:10px 14px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    z-index:200;
+    box-shadow:0 4px 14px rgba(0,0,0,0.5);
+    min-width:120px;
+  }
+  #scorebox .lbl{color:var(--text-dim);font-size:10.5px;letter-spacing:1px;}
+  #scorebox .val{color:var(--gold);font-size:20px;font-weight:bold;}
+  #scorebox .sub{color:var(--cyan);font-size:11px;margin-top:2px;}
+
+  /* DOWNLOAD BTN */
+  #dlbtn{
+    position:fixed;
+    bottom:18px;
+    right:18px;
+    background:var(--cyan);
+    color:#08111a;
+    border:none;
+    padding:12px 20px;
+    border-radius:30px;
+    font-family:var(--font-mono);
+    font-weight:bold;
+    font-size:13.5px;
+    cursor:pointer;
+    z-index:200;
+    box-shadow:0 4px 14px rgba(0,0,0,0.5);
+  }
+  #dlbtn:hover{background:var(--gold);}
+
+  /* FOOTER */
+  footer{
+    text-align:center;
+    color:var(--text-dim);
+    font-size:12px;
+    margin-top:40px;
+    border-top:1px solid var(--border);
+    padding-top:16px;
+  }
+
+  @media print{
+    #scorebox,#dlbtn,.navtabs{display:none !important;}
+    body{background:#fff;color:#000;}
+    .theory,.mcq,.svgwrap{background:#fff;border:1px solid #999;}
+    .theory h3,.sec-title h2,header h1{color:#000;}
+  }
+
+  @media (max-width:600px){
+    #scorebox{top:auto;bottom:80px;right:10px;padding:8px 10px;}
+    header h1{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="scorebox">
+  <div class="lbl">SCORE TRACKER</div>
+  <div class="val"><span id="scoreVal">0</span>/<span id="scoreTotal">0</span></div>
+  <div class="sub" id="scorePct">0% accuracy</div>
+</div>
+
+<button id="dlbtn" onclick="window.print()">⬇ Download / Print PDF</button>
+
+<div class="wrap">
+
+<header>
+  <div class="tag">RSSB COMPUTER ANUDESHAK 2026 // PAPER-1 // RAJASTHAN KALA &amp; SANSKRITI</div>
+  <h1>Haveli Chitrakala · Bewan-Kawad-Phad · Hastkala Cluster</h1>
+  <p class="sub">Thewa · Usta Kala · Meenakari · Jatt Patti — Verified PYQ + New Pattern MCQs (Hinglish)</p>
+  <div class="weightage-strip">
+    <div class="wbadge high"><b>High Weightage:</b> 18 June 2022 paper me hi 3 direct PYQ aaye is cluster se (Q34, Q6, Q38) — Art &amp; Culture section recurring hai.</div>
+    <div class="wbadge"><b>Exam Pattern 2026:</b> Paper-1 = 100 Q / 100 marks / 2 hrs, 1/3 negative marking — pattern same hai jaisa 2022 me tha.</div>
+    <div class="wbadge"><b>Strategy:</b> Ye 3 topics ek hi "Lok Kala/Hastkala" family ke hain — saath revise karo, confusion khatam.</div>
+  </div>
+</header>
+
+<div class="navtabs">
+  <a href="#sec1">① Haveli Chitrakala</a>
+  <a href="#sec2">② Bewan vs Kawad vs Phad</a>
+  <a href="#sec3">③ Hastkala Cluster</a>
+  <a href="#sec4">④ Quick Revision Table</a>
+  <a href="#sec5">⑤ Mixed Practice</a>
+</div>
+
+<!-- ================= SECTION 1: HAVELI CHITRAKALA ================= -->
+<section id="sec1">
+  <div class="sec-title">
+    <div class="num">1</div>
+    <h2>Haveli Chitrakala (Haveli Painting)</h2>
+    <span class="imp">★ High</span>
+  </div>
+
+  <div class="theory">
+    <h3>📖 Theory — Definition &amp; Century</h3>
+    <p>Haveli nirman kala (architecture + wall painting dono) ka vikas Rajasthan me mukhya roop se <span class="hi">17th-18th century</span> me hua. Lekin PYQ ka official confirmed answer hai ki Haveli Chitrakala (wall fresco art specifically) <span class="key">18th century</span> ki den hai.</p>
+    <ul>
+      <li>Haveli banane ka mukhya credit jaata hai <span class="hi">Seth-Sahukaron (merchants/businessmen)</span> ko — unhone apni daulat dikhane ke liye bhavya havelian banwayi.</li>
+      <li>Haveli nirman shaili <span class="hi">shuddh roop se Hindu shaili</span> hai, baad me Iranian/Mughal/European prabhav bhi dikha.</li>
+      <li>Sabse zyada havelian <span class="hi">Shekhawati region</span> (Jhunjhunu, Sikar, Churu) me bani — isliye Shekhawati ko <span class="key">"Open Air Art Gallery of Rajasthan"</span> kaha jata hai.</li>
+      <li>Diwaron par jo painting hoti hai use <span class="hi">Fresco technique</span> kehte hain — natural minerals/khanij se bane rang use hote hain jo aaj bhi chamak rakhte hain.</li>
+      <li>Vishay (themes): Ramayana-Mahabharata ke drishya, raja-darbar, local jeevan, aur kuch havelion me <span class="hi">European influence</span> bhi dikhta hai (train, steamer, English kapde — globalisation ka asar).</li>
+    </ul>
+
+    <h3 style="margin-top:14px;">🏛️ Famous Havelian — Quick List</h3>
+    <table class="cmp">
+      <tr><th>Haveli</th><th>Location</th><th>Banwane wala / Khaas baat</th></tr>
+      <tr><td>Patwon ki Haveli</td><td>Jaisalmer</td><td>Seth Gumanchand Bapna, 18th century uttarardh, 5-storey, Hindu-Iranian-Jewish-Mughal mix</td></tr>
+      <tr><td>Nathmal ki Haveli</td><td>Jaisalmer</td><td>19th century, Lalu &amp; Hathi bhai brothers ne banayi</td></tr>
+      <tr><td>Bachhawaton ki Haveli</td><td>Bikaner</td><td>Sabse prachin Bikaner haveli, 1593 AD, Karan Singh Bachhawat</td></tr>
+      <tr><td>Goyanka ki Haveli</td><td>Fatehpur (Shekhawati)</td><td>Bhitti chitron (frescoes) ke liye prasiddh</td></tr>
+    </table>
+    <div class="note"><b>Yaad rakhne ka trick:</b> Jaisalmer ko "City of Havelis" bhi kaha jata hai — yellow sandstone par jaali-kaam ke liye famous.</div>
+  </div>
+
+  <div class="svgwrap">
+    <svg viewBox="0 0 700 190" xmlns="http://www.w3.org/2000/svg">
+      <rect width="700" height="190" fill="#0d1117"/>
+      <line x1="50" y1="100" x2="650" y2="100" stroke="#3aa3a3" stroke-width="2"/>
+      <!-- markers -->
+      <g font-family="Consolas,monospace" font-size="12" fill="#dbe4ee">
+        <circle cx="120" cy="100" r="6" fill="#e8c468"/>
+        <text x="120" y="80" text-anchor="middle" fill="#e8c468">1593 AD</text>
+        <text x="120" y="130" text-anchor="middle">Bachhawaton ki</text>
+        <text x="120" y="145" text-anchor="middle">Haveli (Bikaner)</text>
+
+        <circle cx="320" cy="100" r="7" fill="#5ee6e6"/>
+        <text x="320" y="75" text-anchor="middle" fill="#5ee6e6" font-weight="bold">18th Century</text>
+        <text x="320" y="130" text-anchor="middle">Haveli Chitrakala</text>
+        <text x="320" y="145" text-anchor="middle">ka swarna kaal (PYQ)</text>
+
+        <circle cx="470" cy="100" r="6" fill="#e8c468"/>
+        <text x="470" y="80" text-anchor="middle" fill="#e8c468">18th Cent. (uttarardh)</text>
+        <text x="470" y="130" text-anchor="middle">Patwon ki Haveli</text>
+        <text x="470" y="145" text-anchor="middle">(Jaisalmer)</text>
+
+        <circle cx="600" cy="100" r="6" fill="#b48cf2"/>
+        <text x="600" y="80" text-anchor="middle" fill="#b48cf2">19th Century</text>
+        <text x="600" y="130" text-anchor="middle">Nathmal ki Haveli</text>
+        <text x="600" y="145" text-anchor="middle">(Jaisalmer)</text>
+      </g>
+    </svg>
+    <div class="svgcap">Fig 1.1 — Haveli Chitrakala timeline: key havelian aur unka kaal</div>
+  </div>
+
+  <!-- MCQs Section 1 -->
+  <div class="mcq" data-correct="1">
+    <div class="qhead">
+      <div class="qtext">Q1. Haveli painting belongs to which century?</div>
+      <span class="tagpyq">✓ PYQ — Paper 1, 18 Jun 2022, Q34</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) 19th century</button>
+      <button class="opt" data-idx="1">(B) 18th century</button>
+      <button class="opt" data-idx="2">(C) 20th century</button>
+      <button class="opt" data-idx="3">(D) 17th century</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Haveli Chitrakala (wall fresco art) ko officially 18th century ki den mana jata hai, jab Shekhawati ke seth-sahukaron ne haveli nirman ko protsahan diya.</div>
+  </div>
+
+  <div class="mcq" data-correct="2">
+    <div class="qhead">
+      <div class="qtext">Q2. Shekhawati region ko kis upanaam se jaana jaata hai, uski havelion ki diwaron par bani bhitti-chitrakala ki wajah se?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Land of Lakes</button>
+      <button class="opt" data-idx="1">(B) Golden City</button>
+      <button class="opt" data-idx="2">(C) Open Air Art Gallery of Rajasthan</button>
+      <button class="opt" data-idx="3">(D) City of Forts</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Shekhawati (Jhunjhunu-Sikar-Churu) ki har haveli ki diwaar fresco se sajja hai, isliye ise "Open Air Art Gallery" kaha jata hai.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <div class="qhead">
+      <div class="qtext">Q3. Rajasthan me haveli nirman me mukhya yog kis varg ka raha hai?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Seth-Sahukar (Marwari vyaapari)</button>
+      <button class="opt" data-idx="1">(B) Rajputana sena</button>
+      <button class="opt" data-idx="2">(C) British administration</button>
+      <button class="opt" data-idx="3">(D) Brahmin pandit samuday</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Seth-sahukaron (jaise Birla, Goenka, Poddar, Singhania) ne apni samajik haisiyat dikhane ke liye bhavya havelian banwayi.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <div class="qhead">
+      <div class="qtext">Q4. "Patwon ki Haveli" kahan sthit hai aur kisne banwayi thi?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Jaisalmer — Seth Gumanchand Bapna</button>
+      <button class="opt" data-idx="1">(B) Bikaner — Karan Singh Bachhawat</button>
+      <button class="opt" data-idx="2">(C) Jodhpur — Maharaja Man Singh</button>
+      <button class="opt" data-idx="3">(D) Udaipur — Maharana Pratap</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Jaisalmer ki 5-manzili Patwon ki Haveli, Seth Gumanchand Bapna ne 18th century ke uttarardh me banwayi — Hindu, Iranian, Jewish aur Mughal architecture ka mix hai.</div>
+  </div>
+</section>
+
+<!-- ================= SECTION 2: BEWAN vs KAWAD vs PHAD ================= -->
+<section id="sec2">
+  <div class="sec-title">
+    <div class="num">2</div>
+    <h2>Bewan vs Kawad vs Phad — Folk Art Trio</h2>
+    <span class="imp">★ High</span>
+  </div>
+
+  <div class="confuse">
+    <b>⚠️ Sabse common confusion:</b> Bewan, Kawad aur Phad teeno hi exam me ek hi MCQ ke options me ek-doosre se confuse karne ke liye diye jaate hain (jaise PYQ Q6 me hua). Teeno alag-alag cheezen hain — neeche clearly samjho.
+  </div>
+
+  <div class="theory">
+    <h3>🪵 Bewan — "Lakdi ka chhota mandir"</h3>
+    <p><span class="hi">Bewan</span> ek <span class="key">lakdi se bana hua singhasan (throne)</span> hota hai, jis par <span class="hi">Thakurji ki murti ko shringarit karke baithaya jata hai</span>. Ise "Miniature Wooden Temple" ya "Devi Vimaan" bhi kehte hain.</p>
+    <ul>
+      <li>Nirman sthal: <span class="hi">Bassi gaon, Chittorgarh</span> (Mewar region).</li>
+      <li>Kaath-kala ke janmdata: <span class="hi">Prabhat ji Suthar</span> — 1652 AD me Rawat Govind Das ke shasan kaal me Malpura (Tonk) se Bassi laaye gaye the.</li>
+      <li>Avsar: <span class="hi">Jal-Jhulni Ekadashi</span> (Bhadrapad Shukla Ekadashi) par Bewan ki sawari talab ke kinare nikali jaati hai aur Thakurji ko snan karaya jata hai.</li>
+    </ul>
+
+    <h3 style="margin-top:14px;">🚪 Kawad — "Chalta-phirta devghar"</h3>
+    <p><span class="hi">Kawad</span> bhi lakdi se bani mandirnuma kalakriti hai, lekin isme <span class="key">kapaaton/dwaaron (multiple doors/panels)</span> hote hain jin par pauranik kathaon ka chitran hota hai.</p>
+    <ul>
+      <li>Banane wali jaati: <span class="hi">Kheradi jaati</span> (Bassi gaon, Chittorgarh) ka pushtaini vyavsay hai.</li>
+      <li>Vaachan: <span class="hi">Kawadiya Bhat</span> dwara kapaat kholte-kholte katha sunayi jaati hai, antim kapaat me Ram-Sita-Lakshman ke darshan hote hain.</li>
+      <li>Mashhoor Kawad nirmaata: <span class="hi">Mangilal Mistri</span>. Ise lakhari (laal) rang se ranga jata hai.</li>
+    </ul>
+
+    <h3 style="margin-top:14px;">🎨 Phad — "Khadi/cloth par lok devta ki gatha"</h3>
+    <p><span class="hi">Phad</span> ek <span class="key">khadi ya reje ke kapde par bana hua chitran</span> hai, jisme lok devta-devi (jaise Pabuji, Devnarayanji) ke jeevan, dharmik-pauranik kathaon ya aitihasik gathaon ko ankit kiya jata hai.</p>
+    <ul>
+      <li>Mukhya kendra: <span class="hi">Shahpura, Bhilwara</span> (Bhilwara aur Chittorgarh me bhi prachalit).</li>
+      <li>Banane wali jaati: <span class="hi">Joshi gotra ke Chhipe</span>, jinhe "Chitara" kaha jata hai.</li>
+      <li>Vaachan: <span class="hi">Bhopa</span> log Phad ko lakdi par lapet kar gaon-gaon le jaate hain aur Ravanhattha vaadya yantra ke saath katha sunate hain.</li>
+    </ul>
+  </div>
+
+  <div class="svgwrap">
+    <svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg">
+      <rect width="700" height="240" fill="#0d1117"/>
+      <!-- Card 1: Bewan -->
+      <g>
+        <rect x="20" y="20" width="200" height="200" rx="10" fill="#141a23" stroke="#e8c468" stroke-width="1.5"/>
+        <text x="120" y="45" text-anchor="middle" fill="#e8c468" font-family="Consolas,monospace" font-weight="bold" font-size="15">BEWAN</text>
+        <!-- simple throne icon -->
+        <rect x="90" y="70" width="60" height="8" fill="#e8c468"/>
+        <rect x="95" y="78" width="50" height="40" fill="none" stroke="#e8c468" stroke-width="2"/>
+        <rect x="100" y="118" width="10" height="20" fill="#8b98a9"/>
+        <rect x="130" y="118" width="10" height="20" fill="#8b98a9"/>
+        <text x="120" y="160" text-anchor="middle" fill="#dbe4ee" font-size="11">Lakdi ka singhasan</text>
+        <text x="120" y="175" text-anchor="middle" fill="#dbe4ee" font-size="11">Thakurji ki murti</text>
+        <text x="120" y="195" text-anchor="middle" fill="#5ee6e6" font-size="10">📍 Bassi, Chittorgarh</text>
+      </g>
+      <!-- Card 2: Kawad -->
+      <g>
+        <rect x="250" y="20" width="200" height="200" rx="10" fill="#141a23" stroke="#5ee6e6" stroke-width="1.5"/>
+        <text x="350" y="45" text-anchor="middle" fill="#5ee6e6" font-family="Consolas,monospace" font-weight="bold" font-size="15">KAWAD</text>
+        <!-- doors icon -->
+        <rect x="320" y="68" width="60" height="55" fill="none" stroke="#5ee6e6" stroke-width="2"/>
+        <line x1="350" y1="68" x2="350" y2="123" stroke="#5ee6e6" stroke-width="1.5"/>
+        <line x1="320" y1="95" x2="380" y2="95" stroke="#5ee6e6" stroke-width="1.5"/>
+        <text x="350" y="160" text-anchor="middle" fill="#dbe4ee" font-size="11">Multi-door mandirnuma</text>
+        <text x="350" y="175" text-anchor="middle" fill="#dbe4ee" font-size="11">Kheradi jaati banate hain</text>
+        <text x="350" y="195" text-anchor="middle" fill="#5ee6e6" font-size="10">📍 Bassi, Chittorgarh</text>
+      </g>
+      <!-- Card 3: Phad -->
+      <g>
+        <rect x="480" y="20" width="200" height="200" rx="10" fill="#141a23" stroke="#b48cf2" stroke-width="1.5"/>
+        <text x="580" y="45" text-anchor="middle" fill="#b48cf2" font-family="Consolas,monospace" font-weight="bold" font-size="15">PHAD</text>
+        <!-- cloth scroll icon -->
+        <rect x="545" y="68" width="70" height="50" fill="none" stroke="#b48cf2" stroke-width="2"/>
+        <line x1="545" y1="80" x2="615" y2="80" stroke="#b48cf2" stroke-width="1"/>
+        <line x1="545" y1="92" x2="615" y2="92" stroke="#b48cf2" stroke-width="1"/>
+        <line x1="545" y1="104" x2="615" y2="104" stroke="#b48cf2" stroke-width="1"/>
+        <text x="580" y="160" text-anchor="middle" fill="#dbe4ee" font-size="11">Khadi cloth painting</text>
+        <text x="580" y="175" text-anchor="middle" fill="#dbe4ee" font-size="11">Lok devta ki gatha</text>
+        <text x="580" y="195" text-anchor="middle" fill="#b48cf2" font-size="10">📍 Shahpura, Bhilwara</text>
+      </g>
+    </svg>
+    <div class="svgcap">Fig 2.1 — Bewan, Kawad aur Phad ka visual comparison (material + center)</div>
+  </div>
+
+  <table class="cmp">
+    <tr><th>Pehlu</th><th>Bewan</th><th>Kawad</th><th>Phad</th></tr>
+    <tr><td>Material</td><td>Lakdi (wood)</td><td>Lakdi (wood)</td><td>Khadi / reja cloth</td></tr>
+    <tr><td>Roop</td><td>Singhasan (throne)</td><td>Mandirnuma, multi-door</td><td>Flat painted cloth scroll</td></tr>
+    <tr><td>Mukhya kendra</td><td>Bassi (Chittorgarh)</td><td>Bassi (Chittorgarh)</td><td>Shahpura (Bhilwara)</td></tr>
+    <tr><td>Banane wale</td><td>Suthar (Prabhat ji Suthar)</td><td>Kheradi jaati</td><td>Joshi gotra Chhipe ("Chitara")</td></tr>
+    <tr><td>Vishay</td><td>Thakurji ki murti</td><td>Ram-Sita pauranik katha</td><td>Pabuji/Devnarayanji jeevan-gatha</td></tr>
+  </table>
+
+  <!-- MCQs Section 2 -->
+  <div class="mcq" data-correct="3">
+    <div class="qhead">
+      <div class="qtext">Q5. Rajasthan's famous folk art "Bewan" is —</div>
+      <span class="tagpyq">✓ PYQ — Paper 1, 18 Jun 2022, Q6</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) A temple-shaped figure made of wood with doors</button>
+      <button class="opt" data-idx="1">(B) A sword-shaped figure made of wood used in Ramleela drama</button>
+      <button class="opt" data-idx="2">(C) Presenting the life of a folk deity through paintings on khadi cloth</button>
+      <button class="opt" data-idx="3">(D) A throne made of wood on which the idol of Thakurji is adorned and seated</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Option (A) Kawad ki definition hai, Option (C) Phad ki definition hai — yehi exam ka trap hota hai! Bewan sirf Thakurji ke liye bana lakdi ka singhasan hai (Option D).</div>
+  </div>
+
+  <div class="mcq" data-correct="2">
+    <div class="qhead">
+      <div class="qtext">Q6. Bewan ka nirman mukhya roop se kahan hota hai?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Shahpura, Bhilwara</button>
+      <button class="opt" data-idx="1">(B) Nathdwara, Rajsamand</button>
+      <button class="opt" data-idx="2">(C) Bassi, Chittorgarh</button>
+      <button class="opt" data-idx="3">(D) Molela, Rajsamand</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Bewan aur Kawad dono hi Bassi (Chittorgarh) gaon me bante hain — yahi gaon kaath-kala ka prasiddh kendra hai.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <div class="qhead">
+      <div class="qtext">Q7. Kawad banane ka pushtaini vyavsay kis jaati ka hai?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Suthar jaati</button>
+      <button class="opt" data-idx="1">(B) Kheradi jaati</button>
+      <button class="opt" data-idx="2">(C) Lakhara jaati</button>
+      <button class="opt" data-idx="3">(D) Joshi jaati</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Bassi (Chittorgarh) ke Kheradi jaati ke log Kawad banane ka kaam karte hain. Mangilal Mistri prasiddh Kawad nirmaata hain.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <div class="qhead">
+      <div class="qtext">Q8. Phad chitran ka mukhya kendra kahan hai?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Shahpura, Bhilwara</button>
+      <button class="opt" data-idx="1">(B) Bassi, Chittorgarh</button>
+      <button class="opt" data-idx="2">(C) Pratapgarh</button>
+      <button class="opt" data-idx="3">(D) Bikaner</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Shahpura (Bhilwara) Phad chitrankan ka mukhya kendra hai; Bhilwara aur Chittorgarh me bhi yeh kala prachalit hai.</div>
+  </div>
+
+  <div class="mcq" data-correct="2">
+    <div class="qhead">
+      <div class="qtext">Q9. Kis tyohar ke avsar par Bewan ki sawari talab ke kinare le jaayi jaati hai?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Gangaur</button>
+      <button class="opt" data-idx="1">(B) Teej</button>
+      <button class="opt" data-idx="2">(C) Jal-Jhulni Ekadashi (Bhadrapad Shukla Ekadashi)</button>
+      <button class="opt" data-idx="3">(D) Makar Sankranti</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Jal-Jhulni Ekadashi par Thakurji ki murti ko Bewan par baithakar talab le jaaya jata hai aur snan karaya jata hai.</div>
+  </div>
+</section>
+
+<!-- ================= SECTION 3: HASTKALA CLUSTER ================= -->
+<section id="sec3">
+  <div class="sec-title">
+    <div class="num">3</div>
+    <h2>Hastkala Cluster — Thewa · Usta · Meenakari · Jatt Patti</h2>
+    <span class="imp">★ High</span>
+  </div>
+
+  <div class="theory">
+    <h3>💎 Thewa Kala — "Kaanch me sona"</h3>
+    <p><span class="hi">Thewa</span> ek aabhushan-nirman kala hai jisme <span class="key">rangeen kaanch (Belgian glass) par sone ki baarik kalakriti</span> jodi jaati hai.</p>
+    <ul>
+      <li>Mukhya kendra: <span class="hi">Pratapgarh district</span> — sirf Raj Soni parivaar ko yeh kala aati hai.</li>
+      <li>Pravartak: <span class="hi">Nathuji Soni</span> (17th century, Mughal-kaal). Samant Singh (Pratapgarh ke shasak) ne is parivaar ko "Raj Soni" ki upadhi di.</li>
+      <li>Vishesh: <span class="hi">Encyclopedia Britannica</span> me bhi iska zikr hai; isko Geographical Indication (GI) tag mila hai.</li>
+      <li>Process: Sone ki patti par "Tankan" naam ki kalam se design banakar kaanch me jodi jaati hai (Tharna + Wada process).</li>
+    </ul>
+
+    <h3 style="margin-top:14px;">🐪 Usta Kala — "Camel hide par sunehri kaam"</h3>
+    <p><span class="hi">Usta Kala</span>, <span class="key">oont ki khaal par swarna meenakari aur munavvat ka kaam</span> hai — Bikaner shaili ki khaasiyat.</p>
+    <ul>
+      <li>Mukhya kendra: <span class="hi">Bikaner</span>.</li>
+      <li>Udgam: <span class="hi">Iran/Persia</span> se — Bikaner ke chhathe raja <span class="hi">Rai Singh</span> aur <span class="hi">Karan Singh</span> Usta kalakaron ko Mughal darbar se Bikaner laaye.</li>
+      <li>Swarna kaal: <span class="hi">Maharaja Anup Singh</span> ka shasan kaal (1669–1698 AD).</li>
+      <li>Aadhunik master: <span class="hi">Hisamuddin Usta</span> — Padma Shri (1986), National Award (1967), nirdeshak the "Usta Camel Hide Training Centre" (1975, Bikaner). 1987 me unka nidhan hua.</li>
+    </ul>
+
+    <h3 style="margin-top:14px;">✨ Meenakari — "Dhaatu par rangon ki jadai"</h3>
+    <p><span class="hi">Meenakari</span>, <span class="key">sone-chandi par enamel rangon ki jadai</span> karne ki kala hai. Mool roop se yeh <span class="hi">Persia (Iran)</span> ki kala hai.</p>
+    <ul>
+      <li>Mukhya kendra: <span class="hi">Jaipur</span> ("Gulabi Nagari" ki pehchaan in se bhi hai).</li>
+      <li>Rajasthan laane wale: <span class="hi">Maharaja Man Singh I</span> (Amer) — Lahore se kushal meenakaron ko jaipur darbar laaye.</li>
+      <li>Pramukh kalakar: <span class="hi">Kudrat Singh</span> (Padma Shri 1988).</li>
+      <li>Anya kendra: Nathdwara (chandi par), Pratapgarh (kaanch-sone par), Bikaner.</li>
+    </ul>
+
+    <h3 style="margin-top:14px;">🧶 Jatt Patti — "Bakri ke baalon ki buntai"</h3>
+    <p><span class="hi">Jatt Patti</span>, <span class="key">bakri ke baalon se buni hui patti/cloth</span> banane ki kala hai.</p>
+    <ul>
+      <li>Mukhya kendra: <span class="hi">Barmer district</span> (kuch sources me Nagaur galat-roop se diya jata hai — exam me trap ka dhyaan rakho).</li>
+    </ul>
+    <div class="confuse"><b>⚠️ PYQ trap:</b> Ek matching-type prashn me "Jatt Patti — Nagaur" galat jodi ke roop me diya gaya tha. Sahi answer hai <b>Jatt Patti — Barmer</b>.</div>
+  </div>
+
+  <div class="svgwrap">
+    <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+      <rect width="700" height="260" fill="#0d1117"/>
+      <text x="350" y="28" text-anchor="middle" fill="#5ee6e6" font-family="Consolas,monospace" font-size="14" font-weight="bold">HASTKALA — KALA ↔ KENDRA MAP</text>
+      <!-- 4 nodes in grid -->
+      <g font-family="Consolas,monospace" font-size="12">
+        <!-- Thewa -->
+        <circle cx="140" cy="90" r="38" fill="#1b2330" stroke="#e8c468" stroke-width="2"/>
+        <text x="140" y="86" text-anchor="middle" fill="#e8c468" font-weight="bold">THEWA</text>
+        <text x="140" y="102" text-anchor="middle" fill="#dbe4ee" font-size="10">Glass+Gold</text>
+        <text x="140" y="150" text-anchor="middle" fill="#5ee6e6">📍 Pratapgarh</text>
+
+        <!-- Usta -->
+        <circle cx="320" cy="90" r="38" fill="#1b2330" stroke="#b48cf2" stroke-width="2"/>
+        <text x="320" y="86" text-anchor="middle" fill="#b48cf2" font-weight="bold">USTA</text>
+        <text x="320" y="102" text-anchor="middle" fill="#dbe4ee" font-size="10">Camel-hide</text>
+        <text x="320" y="150" text-anchor="middle" fill="#5ee6e6">📍 Bikaner</text>
+
+        <!-- Meenakari -->
+        <circle cx="500" cy="90" r="38" fill="#1b2330" stroke="#6fd98c" stroke-width="2"/>
+        <text x="500" y="86" text-anchor="middle" fill="#6fd98c" font-weight="bold">MEENAKARI</text>
+        <text x="500" y="102" text-anchor="middle" fill="#dbe4ee" font-size="10">Gold enamel</text>
+        <text x="500" y="150" text-anchor="middle" fill="#5ee6e6">📍 Jaipur</text>
+
+        <!-- Jatt Patti -->
+        <circle cx="610" cy="200" r="0" fill="none"/>
+        <circle cx="600" cy="90" r="38" fill="#1b2330" stroke="#f08080" stroke-width="2"/>
+        <text x="600" y="86" text-anchor="middle" fill="#f08080" font-weight="bold" font-size="11">JATT PATTI</text>
+        <text x="600" y="102" text-anchor="middle" fill="#dbe4ee" font-size="10">Goat-hair</text>
+        <text x="600" y="150" text-anchor="middle" fill="#5ee6e6">📍 Barmer</text>
+      </g>
+      <text x="350" y="200" text-anchor="middle" fill="#8b98a9" font-size="11">Common founders/artists: Nathuji Soni (Thewa) · Hisamuddin Usta (Usta) · Kudrat Singh (Meenakari)</text>
+      <text x="350" y="220" text-anchor="middle" fill="#8b98a9" font-size="11">Note: Sabhi 4 kalaon ka samanya tatva — "dhaatu/material par baarik haath-kaarigari"</text>
+    </svg>
+    <div class="svgcap">Fig 3.1 — Char hastkalaon ka kendra-wise schematic naksha (geographically accurate map nahi)</div>
+  </div>
+
+  <table class="cmp">
+    <tr><th>Kala</th><th>Material</th><th>Kendra</th><th>Founder / Pramukh Kalakar</th><th>Khaas baat</th></tr>
+    <tr><td>Thewa</td><td>Belgian glass + gold</td><td>Pratapgarh</td><td>Nathuji Soni</td><td>Encyclopedia Britannica me ullekh, GI tag</td></tr>
+    <tr><td>Usta Kala</td><td>Camel hide + gold</td><td>Bikaner</td><td>Hisamuddin Usta (Padma Shri 1986)</td><td>Swarna kaal — Maharaja Anup Singh</td></tr>
+    <tr><td>Meenakari</td><td>Gold/silver + enamel</td><td>Jaipur</td><td>Kudrat Singh (Padma Shri 1988)</td><td>Man Singh I Lahore se laaye</td></tr>
+    <tr><td>Jatt Patti</td><td>Bakri ke baal (goat hair)</td><td>Barmer</td><td>—</td><td>Weaving/buntai craft</td></tr>
+  </table>
+
+  <!-- MCQs Section 3 -->
+  <div class="mcq" data-correct="2">
+    <div class="qhead">
+      <div class="qtext">Q10. Late Hisamuddin was an accomplished artist of which Handicraft?</div>
+      <span class="tagpyq">✓ PYQ — Paper 1, 18 Jun 2022, Q38</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Jatt Patti craft</button>
+      <button class="opt" data-idx="1">(B) Meenakari</button>
+      <button class="opt" data-idx="2">(C) Usta craft</button>
+      <button class="opt" data-idx="3">(D) Thewa craft</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Hisamuddin Usta (Padma Shri 1986, National Award 1967) Bikaner ki Usta kala (camel-hide gold meenakari) ke maahir kalakar the. Note: scanned paper par candidate ki pen-marking unreliable hai, isliye humne independently verify kiya.</div>
+  </div>
+
+  <div class="mcq" data-correct="2">
+    <div class="qhead">
+      <div class="qtext">Q11. Thewa kala Rajasthan ke kis jile se sambandhit hai?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Bikaner</button>
+      <button class="opt" data-idx="1">(B) Jaipur</button>
+      <button class="opt" data-idx="2">(C) Pratapgarh</button>
+      <button class="opt" data-idx="3">(D) Barmer</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Thewa kala (rangeen kaanch par sone ki kaarigari) sirf Pratapgarh ke Raj Soni parivaar ko aati hai.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <div class="qhead">
+      <div class="qtext">Q12. Thewa kala ke pravartak (founder) kaun the?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Kudrat Singh</button>
+      <button class="opt" data-idx="1">(B) Nathuji Soni</button>
+      <button class="opt" data-idx="2">(C) Hisamuddin Usta</button>
+      <button class="opt" data-idx="3">(D) Prabhat ji Suthar</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Nathuji Soni ko Thewa kala ka pravartak mana jata hai (17th century). Samant Singh ne unke parivaar ko "Raj Soni" upadhi di.</div>
+  </div>
+
+  <div class="mcq" data-correct="2">
+    <div class="qhead">
+      <div class="qtext">Q13. Meenakari kala ko Rajasthan (Jaipur) kaun laaya tha?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Maharana Pratap</button>
+      <button class="opt" data-idx="1">(B) Sawai Jai Singh</button>
+      <button class="opt" data-idx="2">(C) Maharaja Man Singh I</button>
+      <button class="opt" data-idx="3">(D) Maharaja Sawai Ram Singh</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Amer ke Maharaja Man Singh I, Lahore se kushal meenakaron ko Jaipur darbar laaye the — yahi se Meenakari ka vikas shuru hua.</div>
+  </div>
+
+  <div class="mcq" data-correct="3">
+    <div class="qhead">
+      <div class="qtext">Q14. Bakri ke baalon se Jatt Patti buntai ka mukhya kendra kaunsa jila hai?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Nagaur</button>
+      <button class="opt" data-idx="1">(B) Jodhpur</button>
+      <button class="opt" data-idx="2">(C) Bikaner</button>
+      <button class="opt" data-idx="3">(D) Barmer</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Sahi kendra Barmer hai. Kayi pairing-type PYQs me "Jatt Patti — Nagaur" galat jodi diya jata hai — yeh exam ka common trap hai.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <div class="qhead">
+      <div class="qtext">Q15. Usta kala ka "Swarna Kaal" kis shasak ke shasan kaal ko kaha jata hai?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Raja Rai Singh</button>
+      <button class="opt" data-idx="1">(B) Maharaja Anup Singh (1669–1698 AD)</button>
+      <button class="opt" data-idx="2">(C) Maharaja Ganga Singh</button>
+      <button class="opt" data-idx="3">(D) Karan Singh</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Maharaja Anup Singh Rathore ke shasan kaal (1669-1698) ko Usta kala ka swarna kaal kehte hain.</div>
+  </div>
+</section>
+
+<!-- ================= SECTION 4: QUICK REVISION TABLE ================= -->
+<section id="sec4">
+  <div class="sec-title">
+    <div class="num">4</div>
+    <h2>Quick Revision Table — Sab Ek Jagah</h2>
+  </div>
+  <div class="theory">
+    <table class="cmp">
+      <tr><th>Topic</th><th>Definition (1-line)</th><th>Kendra</th><th>Key Person</th></tr>
+      <tr><td>Haveli Chitrakala</td><td>Haveli diwaron par fresco wall-painting</td><td>Shekhawati (Jhunjhunu-Sikar-Churu)</td><td>Seth-Sahukar (Goenka, Birla...)</td></tr>
+      <tr><td>Bewan</td><td>Thakurji ke liye lakdi ka singhasan</td><td>Bassi, Chittorgarh</td><td>Prabhat ji Suthar</td></tr>
+      <tr><td>Kawad</td><td>Multi-door lakdi ka mandirnuma kalakriti</td><td>Bassi, Chittorgarh</td><td>Mangilal Mistri (Kheradi jaati)</td></tr>
+      <tr><td>Phad</td><td>Khadi cloth par lok devta ki gatha</td><td>Shahpura, Bhilwara</td><td>Joshi gotra "Chitara"</td></tr>
+      <tr><td>Thewa</td><td>Kaanch par sone ki kaarigari</td><td>Pratapgarh</td><td>Nathuji Soni</td></tr>
+      <tr><td>Usta Kala</td><td>Oont ki khaal par swarna meenakari</td><td>Bikaner</td><td>Hisamuddin Usta</td></tr>
+      <tr><td>Meenakari</td><td>Dhaatu par enamel rangon ki jadai</td><td>Jaipur</td><td>Kudrat Singh / Man Singh I</td></tr>
+      <tr><td>Jatt Patti</td><td>Bakri ke baalon se buntai</td><td>Barmer</td><td>—</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ================= SECTION 5: MIXED PRACTICE ================= -->
+<section id="sec5">
+  <div class="sec-title">
+    <div class="num">5</div>
+    <h2>Mixed Practice Set — Final Revision</h2>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <div class="qhead">
+      <div class="qtext">Q16. Kawad aur Bewan dono Bassi (Chittorgarh) me bante hain, lekin unme mool antar kya hai?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Kawad chandi se aur Bewan sone se bana hota hai</button>
+      <button class="opt" data-idx="1">(B) Kawad multi-door mandirnuma hai, Bewan ek singhasan hai</button>
+      <button class="opt" data-idx="2">(C) Dono ek hi cheez ke alag naam hain</button>
+      <button class="opt" data-idx="3">(D) Kawad khadi cloth par banta hai, Bewan lakdi par</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Kawad ek "chalta-phirta devghar" (multi-door) hai jisme katha-vaachan hota hai, jabki Bewan sirf Thakurji ki murti baithane ka singhasan hai — dono lakdi se bante hain par roop alag hai.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <div class="qhead">
+      <div class="qtext">Q17. Kis Rajasthani hastkala ka ullekh Encyclopedia Britannica me kiya gaya hai?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Thewa Kala</button>
+      <button class="opt" data-idx="1">(B) Jatt Patti</button>
+      <button class="opt" data-idx="2">(C) Bewan</button>
+      <button class="opt" data-idx="3">(D) Phad</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Pratapgarh ki Thewa kala ka ullekh Encyclopedia Britannica ke "P" upkhand me kiya gaya hai.</div>
+  </div>
+
+  <div class="mcq" data-correct="2">
+    <div class="qhead">
+      <div class="qtext">Q18. Usta kala ka udgam (origin) kahan hua tha?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Rajasthan (sthaaniya kala)</button>
+      <button class="opt" data-idx="1">(B) Gujarat</button>
+      <button class="opt" data-idx="2">(C) Iran (Persia)</button>
+      <button class="opt" data-idx="3">(D) Afghanistan</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Usta kala ka udgam Persia (Iran) me hua, jise Mughal darbar ke madhyam se Bikaner laaya gaya.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <div class="qhead">
+      <div class="qtext">Q19. Bassi gaon, jo Bewan aur Kawad nirman ke liye prasiddh hai, kis jile me sthit hai?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Bhilwara</button>
+      <button class="opt" data-idx="1">(B) Chittorgarh</button>
+      <button class="opt" data-idx="2">(C) Udaipur</button>
+      <button class="opt" data-idx="3">(D) Rajsamand</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Bassi, Chittorgarh jile ka gaon hai — Mewar region ki kaath-kala ka prasiddh kendra.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <div class="qhead">
+      <div class="qtext">Q20. Haveli, Bewan/Kawad aur Thewa/Usta/Meenakari — teeno cluster ka samanya tatva (common theme) kya hai?</div>
+      <span class="tagnew">New Pattern</span>
+    </div>
+    <div class="opts">
+      <button class="opt" data-idx="0">(A) Sabhi Rajasthan ki traditional kala-kaarigari hain jo specific district/parivaar se judi hain</button>
+      <button class="opt" data-idx="1">(B) Sabhi ek hi sadi (century) me bani hain</button>
+      <button class="opt" data-idx="2">(C) Sabhi sirf Jaipur me hoti hain</button>
+      <button class="opt" data-idx="3">(D) Sabhi sirf dharmik avsaron par hi banti hain</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Yeh sabhi Rajasthan ki regional, family-craft-based traditional kalaen hain — har ek apne specific district/parivaar se identified hai, jo exam me "kala-kendra" matching questions ka aadhar banta hai.</div>
+  </div>
+
+</section>
+
+<footer>
+  Tayyari shubh ho! 🇮🇳 RSSB Computer Anudeshak 2026 (Advt. 07/2026) ke liye — Best of luck, Himanshu.<br>
+  Sabhi PYQ facts independently web-verified hain, candidate pen-markings par bharosa nahi kiya gaya.
+</footer>
+
+</div>
+
+<script>
+  let score = 0, attempted = 0;
+  document.querySelectorAll('.mcq').forEach(mcq => {
+    const correctIdx = parseInt(mcq.getAttribute('data-correct'));
+    const opts = mcq.querySelectorAll('.opt');
+    const explainEl = mcq.querySelector('.explain');
+    opts.forEach(opt => {
+      opt.addEventListener('click', function(){
+        if(mcq.classList.contains('answered')) return;
+        mcq.classList.add('answered');
+        attempted++;
+        const idx = parseInt(this.getAttribute('data-idx'));
+        opts.forEach(o => o.classList.add('disabled'));
+        if(idx === correctIdx){
+          this.classList.add('correct');
+          score++;
+        } else {
+          this.classList.add('wrong');
+          opts[correctIdx].classList.add('correct');
+        }
+        explainEl.style.display = 'block';
+        updateScore();
+      });
+    });
+  });
+  function updateScore(){
+    document.getElementById('scoreVal').textContent = score;
+    document.getElementById('scoreTotal').textContent = attempted;
+    const pct = attempted ? Math.round((score/attempted)*100) : 0;
+    document.getElementById('scorePct').textContent = pct + '% accuracy';
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS & Computer Organization — RSSB Computer Anudeshak 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1117; --bg2:#11161d; --card:#161b22; --card2:#1c2230;
+  --border:#262d3a;
+  --cyan:#5fe3ec; --cyan-dim:#2a8a93;
+  --gold:#e8c158; --gold-dim:#7a661f;
+  --violet:#b48bff; --violet-dim:#5a4391;
+  --text:#dbe2ea; --text-dim:#8b96a5;
+  --green:#3fd97f; --red:#ff6b6b;
+  --mono:'JetBrains Mono',monospace; --sans:'Inter','Hind',sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--sans);
+  line-height:1.65; padding-bottom:120px;
+}
+.wrap{max-width:880px; margin:0 auto; padding:0 18px;}
+
+/* HEADER */
+header{
+  background:linear-gradient(160deg,#0f1420 0%,#161020 60%,#0d1117 100%);
+  border-bottom:2px solid var(--border); padding:34px 0 26px; position:relative; overflow:hidden;
+}
+header::before{
+  content:"";position:absolute; inset:0;
+  background-image:radial-gradient(circle at 85% 15%, rgba(95,227,236,0.10), transparent 45%),
+                    radial-gradient(circle at 10% 90%, rgba(180,139,255,0.10), transparent 45%);
+}
+.eyebrow{
+  font-family:var(--mono); font-size:12px; letter-spacing:2px; color:var(--gold);
+  text-transform:uppercase; position:relative; z-index:1;
+}
+h1{
+  font-family:var(--mono); font-size:clamp(24px,4vw,34px); font-weight:800;
+  margin-top:8px; color:#fff; position:relative; z-index:1; letter-spacing:-0.5px;
+}
+h1 span{color:var(--cyan);}
+.subtitle{color:var(--text-dim); margin-top:8px; font-size:15px; position:relative; z-index:1;}
+.exam-meta{
+  display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; position:relative; z-index:1;
+}
+.pill{
+  font-family:var(--mono); font-size:11.5px; padding:5px 11px; border-radius:20px;
+  border:1px solid var(--border); background:rgba(255,255,255,0.03); color:var(--text-dim);
+}
+.pill.hot{border-color:var(--gold-dim); color:var(--gold);}
+.pill.live{border-color:var(--cyan-dim); color:var(--cyan);}
+
+/* NAV / TOC */
+.toc{
+  background:var(--card); border:1px solid var(--border); border-radius:10px;
+  margin:26px 0; padding:16px 18px;
+}
+.toc-title{font-family:var(--mono); font-size:12px; color:var(--violet); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px;}
+.toc ol{list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+.toc a{color:var(--text-dim); text-decoration:none; font-size:13.5px; display:flex; gap:8px;}
+.toc a:hover{color:var(--cyan);}
+.toc .n{color:var(--cyan); font-family:var(--mono); font-weight:700;}
+
+/* SECTION */
+section.topic{margin:38px 0;}
+.topic-head{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  border-bottom:2px solid var(--border); padding-bottom:10px; margin-bottom:18px;
+}
+.topic-num{font-family:var(--mono); color:var(--violet); font-size:13px;}
+h2{font-family:var(--mono); font-size:21px; color:#fff; font-weight:700;}
+h2 .hl{color:var(--cyan);}
+.weight{
+  font-family:var(--mono); font-size:11px; padding:4px 10px; border-radius:6px; white-space:nowrap;
+  border:1px solid var(--gold-dim); color:var(--gold); background:rgba(232,193,88,0.06);
+}
+.weight.high{border-color:#ff8a6b88; color:#ff9d7a; background:rgba(255,107,107,0.07);}
+
+h3{font-family:var(--mono); font-size:15.5px; color:var(--cyan); margin:22px 0 10px; font-weight:600;}
+p{margin-bottom:12px; font-size:15px;}
+p strong{color:#fff;}
+.hi{color:var(--gold); font-weight:600;}
+.term{color:var(--violet); font-weight:600;}
+code{
+  font-family:var(--mono); background:var(--card2); padding:2px 6px; border-radius:4px;
+  color:var(--cyan); font-size:13.5px;
+}
+ul.theory-list{margin:10px 0 14px 0; padding-left:20px;}
+ul.theory-list li{margin-bottom:7px; font-size:14.5px;}
+
+.note-box{
+  border-left:3px solid var(--violet); background:rgba(180,139,255,0.06); border-radius:0 8px 8px 0;
+  padding:12px 16px; margin:14px 0; font-size:14px;
+}
+.note-box .lbl{font-family:var(--mono); font-size:11px; color:var(--violet); text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:4px;}
+
+.exam-trap{
+  border-left:3px solid var(--red); background:rgba(255,107,107,0.07); border-radius:0 8px 8px 0;
+  padding:12px 16px; margin:14px 0; font-size:14px;
+}
+.exam-trap .lbl{font-family:var(--mono); font-size:11px; color:var(--red); text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:4px;}
+
+/* DIAGRAM */
+.diagram-wrap{
+  background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px;
+  margin:18px 0; text-align:center;
+}
+.diagram-cap{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); margin-top:10px;}
+svg{max-width:100%; height:auto;}
+
+/* TABLE */
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px;}
+th{
+  background:var(--card2); color:var(--gold); font-family:var(--mono); text-align:left;
+  padding:8px 10px; border:1px solid var(--border); font-size:12px;
+}
+td{padding:8px 10px; border:1px solid var(--border); color:var(--text);}
+tr:nth-child(even) td{background:rgba(255,255,255,0.015);}
+
+/* MCQ */
+.mcq{
+  background:var(--card); border:1px solid var(--border); border-radius:10px;
+  padding:16px 18px; margin:14px 0;
+}
+.mcq-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;}
+.mcq-q{font-size:14.5px; font-weight:600; color:#fff;}
+.tag{
+  font-family:var(--mono); font-size:10px; padding:3px 8px; border-radius:5px; white-space:nowrap;
+  text-transform:uppercase; letter-spacing:0.5px;
+}
+.tag.pyq{background:rgba(232,193,88,0.12); color:var(--gold); border:1px solid var(--gold-dim);}
+.tag.new{background:rgba(95,227,236,0.10); color:var(--cyan); border:1px solid var(--cyan-dim);}
+.opts{display:grid; gap:8px; margin-top:8px;}
+.opt{
+  background:var(--card2); border:1px solid var(--border); border-radius:7px; padding:9px 12px;
+  cursor:pointer; font-size:13.8px; transition:all .15s; display:flex; gap:8px;
+}
+.opt:hover{border-color:var(--cyan-dim);}
+.opt .k{font-family:var(--mono); color:var(--text-dim); font-weight:700;}
+.opt.correct{background:rgba(63,217,127,0.12); border-color:var(--green); color:#c9f7d8;}
+.opt.wrong{background:rgba(255,107,107,0.12); border-color:var(--red); color:#ffd4d4;}
+.opt.disabled{cursor:default; pointer-events:none; opacity:.55;}
+.explain{
+  margin-top:10px; font-size:13px; color:var(--text-dim); display:none; padding-top:10px;
+  border-top:1px dashed var(--border);
+}
+.explain.show{display:block;}
+.explain .lbl{color:var(--cyan); font-family:var(--mono); font-size:11px; text-transform:uppercase;}
+
+/* SCORE TRACKER */
+.score-float{
+  position:fixed; bottom:18px; right:18px; z-index:99;
+  background:linear-gradient(135deg,var(--card),var(--card2)); border:1px solid var(--border);
+  border-radius:14px; padding:12px 16px; box-shadow:0 8px 30px rgba(0,0,0,0.45);
+  font-family:var(--mono); min-width:150px;
+}
+.score-float .sf-label{font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px;}
+.score-float .sf-val{font-size:22px; font-weight:800; color:var(--cyan); margin-top:2px;}
+.score-float .sf-val span{color:var(--text-dim); font-size:14px; font-weight:500;}
+.score-float .sf-bar{height:5px; background:var(--border); border-radius:4px; margin-top:8px; overflow:hidden;}
+.score-float .sf-fill{height:100%; background:linear-gradient(90deg,var(--violet),var(--cyan)); width:0%; transition:width .3s;}
+
+/* DOWNLOAD BTN */
+.dl-bar{
+  position:fixed; top:14px; right:14px; z-index:100; display:flex; gap:8px;
+}
+.dl-btn{
+  font-family:var(--mono); font-size:12px; background:var(--card); color:var(--cyan);
+  border:1px solid var(--cyan-dim); padding:8px 14px; border-radius:8px; cursor:pointer;
+  display:flex; align-items:center; gap:6px; box-shadow:0 4px 14px rgba(0,0,0,.4);
+}
+.dl-btn:hover{background:var(--card2); border-color:var(--cyan);}
+
+footer{
+  text-align:center; color:var(--text-dim); font-family:var(--mono); font-size:12px;
+  padding:30px 0; border-top:1px solid var(--border); margin-top:50px;
+}
+
+@media print{
+  .score-float, .dl-bar{display:none !important;}
+  body{background:#fff; color:#000;}
+  .card, .mcq, .diagram-wrap, .toc{border-color:#ccc;}
+}
+@media (max-width:640px){
+  .toc ol{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="dl-bar">
+  <button class="dl-btn" onclick="window.print()">⬇ Save / Print PDF</button>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">RSSB Computer Anudeshak 2026 · Paper 2 · New Topic Deck</div>
+    <h1>Operating Systems & <span>Computer Organization</span></h1>
+    <p class="subtitle">Process Management, Scheduling, Deadlocks, Semaphores, Memory & Booting — Hinglish notes + verified PYQ (18 June 2022) + new-pattern MCQs.</p>
+    <div class="exam-meta">
+      <span class="pill hot">Advt. 07/2026 · Exam 22–23 Aug 2026</span>
+      <span class="pill live">2026 syllabus confirmed: OS + Computer Org. block</span>
+      <span class="pill">7 sub-topics · 29 MCQs · 6 diagrams</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="toc">
+    <div class="toc-title">Is page mein kya hai</div>
+    <ol>
+      <li><a href="#t1"><span class="n">01</span> Process & Process States</a></li>
+      <li><a href="#t2"><span class="n">02</span> CPU Scheduling Algorithms</a></li>
+      <li><a href="#t3"><span class="n">03</span> Race Condition & Critical Section</a></li>
+      <li><a href="#t4"><span class="n">04</span> Semaphores (Sync.)</a></li>
+      <li><a href="#t5"><span class="n">05</span> Deadlocks</a></li>
+      <li><a href="#t6"><span class="n">06</span> Memory, Cache & Decoders</a></li>
+      <li><a href="#t7"><span class="n">07</span> Booting Process</a></li>
+    </ol>
+  </div>
+
+  <div class="note-box">
+    <span class="lbl">Why this deck</span>
+    Paper 2 (18 June 2022) ka analysis aur official RSSB 2026 syllabus (Advt. 07/2026) confirm karta hai — <strong>"Operating Systems: CPU scheduling, Deadlocks, Memory management, file systems, disk scheduling... Process, threads and their synchronization"</strong> ek poora alag confirmed block hai. Yeh topics tumhare existing DSA/Networking/DBMS decks mein cover nahi hue the, isliye aaj yeh poora naya deck.
+  </div>
+
+  <!-- ============ TOPIC 1 ============ -->
+  <section class="topic" id="t1">
+    <div class="topic-head">
+      <div><span class="topic-num">01 /07</span> <h2>Process & <span class="hl">Process States</span></h2></div>
+      <span class="weight high">High Weightage</span>
+    </div>
+
+    <p>Ek <span class="term">process</span> ek program hai jo execution mein hai — usse memory, CPU time, aur resources allocate hote hain. Process apne lifecycle mein multiple <span class="hi">states</span> se guzarta hai. RSSB 2022 paper mein direct question aaya tha "OS mein kitne states process ho sakte hain" — answer 5 verified hai.</p>
+
+    <h3>5 Standard Process States</h3>
+    <ul class="theory-list">
+      <li><span class="term">New</span> — process create ho raha hai (abhi memory allocate nahi hui)</li>
+      <li><span class="term">Ready</span> — process execution ke liye taiyar hai, CPU ka wait kar raha hai</li>
+      <li><span class="term">Running</span> — CPU instructions execute kar raha hai (ek time pe sirf 1 process per core)</li>
+      <li><span class="term">Waiting / Blocked</span> — kisi event (I/O, signal) ka wait kar raha hai</li>
+      <li><span class="term">Terminated</span> — execution complete, process exit ho gaya</li>
+    </ul>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--cyan)"/></marker>
+        </defs>
+        <style>
+          .st{font-family:'JetBrains Mono',monospace; font-size:13px; fill:#dbe2ea; text-anchor:middle;}
+          .ln{stroke:#5fe3ec; stroke-width:2; fill:none; marker-end:url(#arrow1);}
+          .lbl2{font-family:'JetBrains Mono',monospace; font-size:10px; fill:#e8c158; text-anchor:middle;}
+        </style>
+        <circle cx="80" cy="60" r="42" fill="#1c2230" stroke="#b48bff" stroke-width="2"/>
+        <text x="80" y="64" class="st">New</text>
+        <circle cx="330" cy="60" r="42" fill="#1c2230" stroke="#5fe3ec" stroke-width="2"/>
+        <text x="330" y="64" class="st">Ready</text>
+        <circle cx="580" cy="60" r="42" fill="#1c2230" stroke="#3fd97f" stroke-width="2"/>
+        <text x="580" y="64" class="st">Running</text>
+        <circle cx="330" cy="210" r="42" fill="#1c2230" stroke="#ff6b6b" stroke-width="2"/>
+        <text x="330" y="206" class="st">Waiting /</text>
+        <text x="330" y="222" class="st">Blocked</text>
+        <circle cx="580" cy="210" r="42" fill="#1c2230" stroke="#e8c158" stroke-width="2"/>
+        <text x="580" y="214" class="st">Terminated</text>
+
+        <path class="ln" d="M122,60 H288"/>
+        <text x="205" y="48" class="lbl2">admitted</text>
+
+        <path class="ln" d="M372,60 H538"/>
+        <text x="455" y="48" class="lbl2">dispatch</text>
+
+        <path class="ln" d="M538,75 Q450,120 372,75"/>
+        <text x="455" y="135" class="lbl2">time-out / preempt</text>
+
+        <path class="ln" d="M555,98 Q420,160 372,185"/>
+        <text x="500" y="170" class="lbl2">I/O or event wait</text>
+
+        <path class="ln" d="M372,200 Q450,140 538,98"/>
+        <text x="500" y="200" class="lbl2">event done</text>
+
+        <path class="ln" d="M580,168 V152"/>
+        <text x="610" y="155" class="lbl2">exit</text>
+      </svg>
+      <div class="diagram-cap">Fig 1.1 — Process State Transition Diagram (5 states)</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q1. How many states can a process be processed in, in operating systems?</span><span class="tag pyq">Verified PYQ 2022</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. 2</div>
+        <div class="opt" data-correct="false">B. 3</div>
+        <div class="opt" data-correct="false">C. 4</div>
+        <div class="opt" data-correct="true">D. 5</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Standard 5 states: New, Ready, Running, Waiting, Terminated. RSSB official answer key confirms <strong>D = 5</strong> (Q.85, Paper 2, 18 June 2022).</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q2. A process moves from "Running" to "Ready" state when —</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. It requests I/O</div>
+        <div class="opt" data-correct="true">B. Its time slice (time quantum) expires and it is preempted</div>
+        <div class="opt" data-correct="false">C. It completes execution</div>
+        <div class="opt" data-correct="false">D. It is just created</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> I/O request → Waiting. Completion → Terminated. Creation → New. Only <strong>preemption / time-out</strong> sends Running → Ready.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q3. Which state transition is NOT valid in the standard 5-state process model?</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. Ready → Running</div>
+        <div class="opt" data-correct="false">B. Running → Waiting</div>
+        <div class="opt" data-correct="true">C. New → Running directly</div>
+        <div class="opt" data-correct="false">D. Waiting → Ready</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Naya process pehle <strong>Ready</strong> queue mein jaata hai (admission), uske baad hi scheduler use Running mein dispatch karta hai. New se directly Running possible nahi hai.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q4. The Process Control Block (PCB) does NOT typically store —</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. Process state</div>
+        <div class="opt" data-correct="false">B. Program counter</div>
+        <div class="opt" data-correct="false">C. CPU registers</div>
+        <div class="opt" data-correct="true">D. Source code of other unrelated processes</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> PCB sirf <strong>apne process</strong> ki info store karta hai — state, PC, registers, scheduling info, memory limits, I/O status. Other processes ka source code nahi.</div>
+    </div>
+
+  </section>
+
+  <!-- ============ TOPIC 2 ============ -->
+  <section class="topic" id="t2">
+    <div class="topic-head">
+      <div><span class="topic-num">02 /07</span> <h2>CPU <span class="hl">Scheduling Algorithms</span></h2></div>
+      <span class="weight high">High Weightage</span>
+    </div>
+
+    <p>CPU scheduler decide karta hai ki <span class="hi">ready queue</span> mein se kaunsa process CPU pe chalega. Numeracy-style numerical questions iss topic se exam mein common hain (jaise tumhare confirmed Numeracy PYQ pattern mein dikha — averages/calculation type).</p>
+
+    <h3>Key Algorithms</h3>
+    <table>
+      <tr><th>Algorithm</th><th>Type</th><th>Key Idea</th></tr>
+      <tr><td><strong>FCFS</strong> (First Come First Serve)</td><td>Non-preemptive</td><td>Jo pehle aaya, pehle chalega — simple, par "convoy effect" hota hai</td></tr>
+      <tr><td><strong>SJF</strong> (Shortest Job First)</td><td>Non-preemptive / Preemptive (SRTF)</td><td>Sabse chhota burst time wala process pehle</td></tr>
+      <tr><td><strong>Priority Scheduling</strong></td><td>Both possible</td><td>Highest priority process pehle; starvation ka risk</td></tr>
+      <tr><td><strong>Round Robin</strong></td><td>Preemptive</td><td>Fixed time quantum, circular queue — fair, interactive systems ke liye best</td></tr>
+    </table>
+
+    <div class="exam-trap">
+      <span class="lbl">Exam Trap</span>
+      SJF hamesha minimum <strong>average waiting time</strong> deta hai (jab sab processes ek saath available hain) — par ye non-practical hai kyunki burst time advance mein pata nahi hota.
+    </div>
+
+    <h3>Worked Numerical (New Pattern style)</h3>
+    <p>4 processes hai: P1(Arrival=0, Burst=5), P2(Arrival=1, Burst=3), P3(Arrival=2, Burst=8), P4(Arrival=3, Burst=6).</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg">
+        <style>.gt{font-family:'JetBrains Mono',monospace; font-size:12px; fill:#dbe2ea; text-anchor:middle;} .gl{font-family:'JetBrains Mono',monospace; font-size:11px; fill:#8b96a5; text-anchor:middle;}</style>
+        <text x="310" y="18" class="gl" style="fill:#e8c158">FCFS Gantt Chart (order = arrival order)</text>
+        <rect x="20" y="35" width="100" height="40" fill="#1c2230" stroke="#5fe3ec"/><text x="70" y="60" class="gt">P1 (5)</text>
+        <rect x="120" y="35" width="60" height="40" fill="#1c2230" stroke="#b48bff"/><text x="150" y="60" class="gt">P2 (3)</text>
+        <rect x="180" y="35" width="160" height="40" fill="#1c2230" stroke="#e8c158"/><text x="260" y="60" class="gt">P3 (8)</text>
+        <rect x="340" y="35" width="120" height="40" fill="#1c2230" stroke="#3fd97f"/><text x="400" y="60" class="gt">P4 (6)</text>
+        <text x="20" y="90" class="gl">0</text><text x="120" y="90" class="gl">5</text><text x="180" y="90" class="gl">8</text><text x="340" y="90" class="gl">16</text><text x="460" y="90" class="gl">22</text>
+        <text x="310" y="120" class="gl">Completion → P1:5, P2:8, P3:16, P4:22 | Avg Waiting Time = 5.75</text>
+      </svg>
+      <div class="diagram-cap">Fig 2.1 — FCFS execution order with Gantt chart</div>
+    </div>
+
+    <p><span class="hi">Calculation:</span> Waiting Time = Turnaround Time − Burst Time, Turnaround = Completion − Arrival.<br>
+    P1: TAT=5-0=5, WT=0 &nbsp;|&nbsp; P2: TAT=8-1=7, WT=4 &nbsp;|&nbsp; P3: TAT=16-2=14, WT=6 &nbsp;|&nbsp; P4: TAT=22-3=19, WT=13<br>
+    <strong>Avg WT = (0+4+6+13)/4 = 5.75</strong></p>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q5. For the FCFS schedule above, what is the average waiting time?</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. 5.75</div>
+        <div class="opt" data-correct="false">B. 5.25</div>
+        <div class="opt" data-correct="false">C. 11.25</div>
+        <div class="opt" data-correct="false">D. 6.75</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Waiting times: P1=0, P2=4, P3=6, P4=13 → sum=23, avg = 23/4 = <strong>5.75</strong>.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q6. Which scheduling algorithm can cause "starvation" of low-priority processes?</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. FCFS</div>
+        <div class="opt" data-correct="false">B. Round Robin</div>
+        <div class="opt" data-correct="true">C. Priority Scheduling</div>
+        <div class="opt" data-correct="false">D. None of these</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Agar high-priority processes continuously aate rahein, toh low-priority process kabhi CPU nahi pa sakta — isse <strong>starvation</strong> kehte hain. Solution: <span class="term">Aging</span> (priority gradually badhana).</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q7. In Round Robin scheduling, if the time quantum is very large (≈ ∞), the algorithm behaves like —</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. FCFS</div>
+        <div class="opt" data-correct="false">B. SJF</div>
+        <div class="opt" data-correct="false">C. Priority Scheduling</div>
+        <div class="opt" data-correct="false">D. Deadlock</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Bada quantum matlab process bina preempt hue end tak chalega — yani <strong>FCFS</strong> jaisa behavior. Chhota quantum bahut zyada context switching overhead deta hai.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q8. "Convoy effect" — short processes ko long process ke peeche wait karna padta hai — kis algorithm mein hota hai?</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. FCFS</div>
+        <div class="opt" data-correct="false">B. Round Robin</div>
+        <div class="opt" data-correct="false">C. SJF</div>
+        <div class="opt" data-correct="false">D. Multilevel Queue</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> FCFS mein agar pehle ek bahut bada burst-time process aa jaaye, toh chhote processes uske peeche fas jaate hain — isse <strong>Convoy Effect</strong> kehte hain.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q9. Which CPU scheduling algorithm is "non-preemptive" by definition (never interrupted mid-execution)?</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. FCFS</div>
+        <div class="opt" data-correct="false">B. Round Robin</div>
+        <div class="opt" data-correct="false">C. SRTF (Shortest Remaining Time First)</div>
+        <div class="opt" data-correct="false">D. Multilevel Feedback Queue</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> FCFS hamesha non-preemptive hota hai. Round Robin aur SRTF preemptive hote hain (time quantum / shorter job aane par interrupt).</div>
+    </div>
+
+  </section>
+
+  <!-- ============ TOPIC 3 ============ -->
+  <section class="topic" id="t3">
+    <div class="topic-head">
+      <div><span class="topic-num">03 /07</span> <h2>Race Condition & <span class="hl">Critical Section</span></h2></div>
+      <span class="weight">Medium Weightage</span>
+    </div>
+
+    <p>Jab <span class="hi">multiple threads/processes</span> ek shared resource (variable, file, memory) ko <strong>same time</strong> access karne ki koshish karte hain, aur final result iss baat pe depend karta hai ki kaunsa process pehle execute hua — usse <span class="term">Race Condition</span> kehte hain. Yeh exactly 2022 paper mein direct verified question tha (Q.48).</p>
+
+    <h3>Critical Section</h3>
+    <p>Wo code segment jahan shared resource access hota hai — usse <span class="term">Critical Section</span> kehte hain. Race condition avoid karne ke liye critical section ko <span class="hi">mutually exclusive</span> banana padta hai (locks, semaphores, mutex).</p>
+
+    <h3>3 Requirements of a Critical Section Solution</h3>
+    <ul class="theory-list">
+      <li><span class="term">Mutual Exclusion</span> — sirf 1 process critical section mein ho sakta hai at a time</li>
+      <li><span class="term">Progress</span> — agar koi critical section mein nahi hai, koi waiting process turant enter kar sake</li>
+      <li><span class="term">Bounded Waiting</span> — koi process infinite wait na kare</li>
+    </ul>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q10. If three threads are trying to share a single object at the same time, which condition will arise in the scenario?</span><span class="tag pyq">Verified PYQ 2022</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. Time-lapse</div>
+        <div class="opt" data-correct="true">B. Critical situation</div>
+        <div class="opt" data-correct="false">C. Race condition</div>
+        <div class="opt" data-correct="false">D. Recursion</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> RSSB official answer key (Q.48, Paper 2) ke according correct option <strong>B = Critical situation</strong> hai (note: option wording "Race condition" bhi conceptually close lagti hai, par official key B hi confirm karti hai — exam mein RSSB ki key follow karo, board ki key hi final maani jaati hai).</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q11. The "Bounded Waiting" condition in critical section solutions ensures —</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. Only one process accesses CS at a time</div>
+        <div class="opt" data-correct="false">B. Free process can enter CS immediately</div>
+        <div class="opt" data-correct="true">C. A waiting process gets a finite turn within bounded time</div>
+        <div class="opt" data-correct="false">D. CS code never executes</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Bounded waiting guarantee karta hai ki koi process <strong>indefinitely starve</strong> na ho — finite number of turns ke baad usko CS mil hi jayega.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q12. Which of the following is NOT a method to achieve mutual exclusion?</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. Semaphores</div>
+        <div class="opt" data-correct="false">B. Mutex locks</div>
+        <div class="opt" data-correct="false">C. Peterson's Algorithm</div>
+        <div class="opt" data-correct="true">D. Round Robin Scheduling</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Round Robin ek <strong>CPU scheduling</strong> technique hai, mutual exclusion ka tool nahi. Semaphore, Mutex, aur Peterson's Algorithm — teeno synchronization tools hain.</div>
+    </div>
+
+  </section>
+
+  <!-- ============ TOPIC 4 ============ -->
+  <section class="topic" id="t4">
+    <div class="topic-head">
+      <div><span class="topic-num">04 /07</span> <h2><span class="hl">Semaphores</span> (Synchronization)</h2></div>
+      <span class="weight high">High Weightage</span>
+    </div>
+
+    <p><span class="term">Semaphore</span> ek integer variable hai jo process synchronization ke liye use hota hai. Iske 2 operations hote hain — <span class="hi">P (wait)</span> jo value decrement karta hai, aur <span class="hi">V (signal)</span> jo value increment karta hai.</p>
+
+    <h3>Types of Semaphore</h3>
+    <ul class="theory-list">
+      <li><span class="term">Binary Semaphore</span> — value sirf 0 ya 1 (mutex jaisa)</li>
+      <li><span class="term">Counting Semaphore</span> — value koi bhi integer ho sakti hai (resource count manage karta hai)</li>
+    </ul>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg">
+        <style>.sg{font-family:'JetBrains Mono',monospace; font-size:13px; fill:#dbe2ea; text-anchor:middle;} .sg2{font-family:'JetBrains Mono',monospace; font-size:11px; fill:#8b96a5; text-anchor:middle;}</style>
+        <rect x="40" y="60" width="140" height="60" rx="8" fill="#1c2230" stroke="#e8c158" stroke-width="2"/>
+        <text x="110" y="85" class="sg">P (wait)</text><text x="110" y="105" class="sg2">S = S − 1</text>
+
+        <rect x="230" y="60" width="140" height="60" rx="8" fill="#1c2230" stroke="#5fe3ec" stroke-width="2"/>
+        <text x="300" y="85" class="sg">Critical</text><text x="300" y="103" class="sg">Section</text>
+
+        <rect x="420" y="60" width="140" height="60" rx="8" fill="#1c2230" stroke="#3fd97f" stroke-width="2"/>
+        <text x="490" y="85" class="sg">V (signal)</text><text x="490" y="105" class="sg2">S = S + 1</text>
+
+        <path d="M180,90 H230" stroke="#5fe3ec" stroke-width="2" marker-end="url(#arrow1)"/>
+        <path d="M370,90 H420" stroke="#5fe3ec" stroke-width="2" marker-end="url(#arrow1)"/>
+        <text x="300" y="30" class="sg2" style="fill:#b48bff">If S &lt; 0 after P() → process blocks/waits in queue</text>
+      </svg>
+      <div class="diagram-cap">Fig 4.1 — Semaphore wait (P) / signal (V) flow around Critical Section</div>
+    </div>
+
+    <h3>Worked Numerical (Verified PYQ pattern)</h3>
+    <p>Counting semaphore initialized to <strong>8</strong>. Then <strong>12 P (wait)</strong> operations and <strong>7 V (signal)</strong> operations are completed.</p>
+    <p><span class="hi">Calculation:</span> Final value = Initial − P-ops + V-ops = 8 − 12 + 7 = <strong>3</strong></p>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q13. A counting semaphore was initialized to 8. Then 12 P (wait) operations and 7 V (signal) operations were completed on this semaphore. The resulting value of semaphore is —</span><span class="tag pyq">Verified PYQ 2022</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. 4</div>
+        <div class="opt" data-correct="true">B. 3</div>
+        <div class="opt" data-correct="false">C. 5</div>
+        <div class="opt" data-correct="false">D. 1</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> 8 − 12 + 7 = 3. RSSB official key confirms <strong>B = 3</strong> (Q.87, Paper 2).</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q14. A binary semaphore is initialized to 1. After 3 P (wait) and 2 V (signal) operations, what is the value, and what does it indicate?</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. 0, and one process is blocked/waiting</div>
+        <div class="opt" data-correct="false">B. 1, no process waiting</div>
+        <div class="opt" data-correct="false">C. 3, all processes proceeded</div>
+        <div class="opt" data-correct="false">D. -2, invalid state</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> 1 − 3 + 2 = 0. Binary semaphore value 0 ka matlab hai resource currently locked hai aur agle process ko wait karna padega.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q15. Difference between Mutex and Semaphore — which statement is correct?</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. Mutex can have multiple owners simultaneously</div>
+        <div class="opt" data-correct="true">B. Mutex is a locking mechanism; semaphore is a signaling mechanism that can also count resources</div>
+        <div class="opt" data-correct="false">C. Semaphore is always binary, Mutex can be any integer</div>
+        <div class="opt" data-correct="false">D. Both are exactly the same in every aspect</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Mutex = ownership-based lock (jo lock kare wahi unlock kar sake). Semaphore = signaling mechanism, counting semaphore se multiple resource instances bhi manage ho sakte hain.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q16. "Busy waiting" / spinlock problem in semaphores wastes —</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. CPU cycles</div>
+        <div class="opt" data-correct="false">B. Disk space</div>
+        <div class="opt" data-correct="false">C. Network bandwidth</div>
+        <div class="opt" data-correct="false">D. None of these</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Spinlock implementation mein process CPU pe continuously loop chalata rehta hai value check karne ke liye — isse <strong>CPU cycles waste</strong> hote hain (block-based semaphore is liye better hota hai).</div>
+    </div>
+
+  </section>
+
+  <!-- ============ TOPIC 5 ============ -->
+  <section class="topic" id="t5">
+    <div class="topic-head">
+      <div><span class="topic-num">05 /07</span> <h2><span class="hl">Deadlocks</span></h2></div>
+      <span class="weight high">High Weightage</span>
+    </div>
+
+    <p><span class="term">Deadlock</span> ek aisi situation hai jahan 2 ya zyada processes ek dusre ke resource ka wait karte rehte hain, aur koi bhi aage nahi badh paata — system <span class="hi">permanently stuck</span> ho jaata hai.</p>
+
+    <h3>4 Necessary Conditions (Coffman Conditions)</h3>
+    <ul class="theory-list">
+      <li><span class="term">Mutual Exclusion</span> — resource ek time pe ek hi process use kar sakta hai</li>
+      <li><span class="term">Hold and Wait</span> — process apne paas resource hold karke aur resource ka wait karta hai</li>
+      <li><span class="term">No Preemption</span> — resource forcefully kisi process se nahi cheena ja sakta</li>
+      <li><span class="term">Circular Wait</span> — processes ek circular chain mein ek dusre ke resource ka wait karte hain</li>
+    </ul>
+
+    <div class="exam-trap">
+      <span class="lbl">Exam Trap</span> Deadlock hone ke liye <strong>chaaron conditions ek saath</strong> true honi chahiye. Agar inme se ek bhi tod di jaaye (deadlock prevention), toh deadlock avoid ho jaata hai.
+    </div>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg">
+        <style>.dz{font-family:'JetBrains Mono',monospace; font-size:13px; fill:#dbe2ea; text-anchor:middle;}</style>
+        <circle cx="120" cy="60" r="36" fill="#1c2230" stroke="#5fe3ec" stroke-width="2"/><text x="120" y="65" class="dz">P1</text>
+        <circle cx="380" cy="60" r="36" fill="#1c2230" stroke="#5fe3ec" stroke-width="2"/><text x="380" y="65" class="dz">P2</text>
+        <rect x="80" y="180" width="80" height="40" rx="6" fill="#1c2230" stroke="#e8c158" stroke-width="2"/><text x="120" y="204" class="dz">R1</text>
+        <rect x="340" y="180" width="80" height="40" rx="6" fill="#1c2230" stroke="#e8c158" stroke-width="2"/><text x="380" y="204" class="dz">R2</text>
+
+        <path d="M150,82 L350,82" stroke="#ff6b6b" stroke-width="2" marker-end="url(#arrow1)"/>
+        <text x="250" y="72" class="dz" style="font-size:11px; fill:#ff6b6b">requests</text>
+        <path d="M340,195 L160,195" stroke="#ff6b6b" stroke-width="2" marker-end="url(#arrow1)"/>
+        <text x="250" y="215" class="dz" style="font-size:11px; fill:#ff6b6b">requests</text>
+        <path d="M120,96 L120,180" stroke="#3fd97f" stroke-width="2" marker-end="url(#arrow1)"/>
+        <text x="95" y="140" class="dz" style="font-size:11px; fill:#3fd97f">holds</text>
+        <path d="M380,180 L380,96" stroke="#3fd97f" stroke-width="2" marker-end="url(#arrow1)"/>
+        <text x="405" y="140" class="dz" style="font-size:11px; fill:#3fd97f">holds</text>
+      </svg>
+      <div class="diagram-cap">Fig 5.1 — Circular Wait: P1 holds R1 wants R2, P2 holds R2 wants R1 → Deadlock</div>
+    </div>
+
+    <h3>Deadlock Handling Methods</h3>
+    <table>
+      <tr><th>Method</th><th>Idea</th></tr>
+      <tr><td><strong>Prevention</strong></td><td>4 conditions mein se koi 1 ko hone hi na do (design-time)</td></tr>
+      <tr><td><strong>Avoidance</strong></td><td>Banker's Algorithm — resource allocate karne se pehle check karo safe state hai ya nahi</td></tr>
+      <tr><td><strong>Detection & Recovery</strong></td><td>Deadlock hone do, detect karo (resource allocation graph), phir process kill/rollback karo</td></tr>
+      <tr><td><strong>Ignore (Ostrich Algorithm)</strong></td><td>Real systems (jaise UNIX/Windows) mostly yeh approach use karte hain — deadlock rare hai toh ignore karo</td></tr>
+    </table>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q17. Which of the following is NOT one of the 4 necessary (Coffman) conditions for deadlock?</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. Mutual Exclusion</div>
+        <div class="opt" data-correct="false">B. Hold and Wait</div>
+        <div class="opt" data-correct="true">C. CPU Scheduling</div>
+        <div class="opt" data-correct="false">D. Circular Wait</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> 4 conditions: Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait. CPU Scheduling inmein se nahi hai.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q18. The Banker's Algorithm is used for —</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. CPU Scheduling</div>
+        <div class="opt" data-correct="true">B. Deadlock Avoidance</div>
+        <div class="opt" data-correct="false">C. Memory Paging</div>
+        <div class="opt" data-correct="false">D. File Allocation</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Banker's Algorithm resource request ko grant karne se pehle check karta hai ki system <strong>safe state</strong> mein rahega ya nahi — yeh deadlock <span class="term">avoidance</span> technique hai (prevention nahi).</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q19. Breaking which condition is the most practical way to prevent deadlock in most real systems?</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. Mutual Exclusion (almost impossible to remove)</div>
+        <div class="opt" data-correct="true">B. Circular Wait (impose resource ordering)</div>
+        <div class="opt" data-correct="false">C. None — deadlock cannot be prevented</div>
+        <div class="opt" data-correct="false">D. Increasing CPU speed</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Resources ko ek fixed <strong>numbering/ordering</strong> de do, aur processes ko sirf increasing order mein request karne do — isse circular wait possible nahi rehta.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q20. A Resource Allocation Graph (RAG) with a cycle, where each resource has only ONE instance, indicates —</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. Deadlock has definitely occurred</div>
+        <div class="opt" data-correct="false">B. Deadlock may or may not occur</div>
+        <div class="opt" data-correct="false">C. System is always safe</div>
+        <div class="opt" data-correct="false">D. None of these</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Agar single-instance resources hain, toh cycle in RAG = <strong>deadlock confirmed</strong>. Multi-instance resources mein cycle hone par deadlock zaroori nahi (sirf necessary condition, sufficient nahi).</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q21. Starvation is different from deadlock because —</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. In starvation, the process is waiting but the system as a whole keeps making progress</div>
+        <div class="opt" data-correct="false">B. Starvation never happens in real OS</div>
+        <div class="opt" data-correct="false">C. Starvation requires circular wait, deadlock does not</div>
+        <div class="opt" data-correct="false">D. They mean exactly the same thing</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Deadlock mein <strong>sab kuch ruk jaata hai</strong>. Starvation mein system chalta rehta hai, par ek specific process ko baar-baar resource nahi milta (e.g., low priority process).</div>
+    </div>
+
+  </section>
+
+  <!-- ============ TOPIC 6 ============ -->
+  <section class="topic" id="t6">
+    <div class="topic-head">
+      <div><span class="topic-num">06 /07</span> <h2>Memory, <span class="hl">Cache & Decoders</span></h2></div>
+      <span class="weight high">High Weightage</span>
+    </div>
+
+    <p>Computer Organization & Architecture syllabus block mein <span class="term">memory hierarchy</span>, <span class="term">cache memory</span>, aur <span class="term">decoders</span> directly cover hote hain — 2022 paper mein dono pe verified questions aaye the.</p>
+
+    <h3>Memory Hierarchy</h3>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg">
+        <style>.mh{font-family:'JetBrains Mono',monospace; font-size:13px; fill:#0d1117; text-anchor:middle; font-weight:700;} .mh2{font-family:'JetBrains Mono',monospace; font-size:10.5px; fill:#8b96a5; text-anchor:middle;}</style>
+        <polygon points="220,20 280,20 340,70 160,70" fill="#5fe3ec"/><text x="250" y="50" class="mh">Registers</text>
+        <polygon points="160,70 340,70 365,120 135,120" fill="#9fe9ee"/><text x="250" y="100" class="mh">Cache (L1/L2/L3)</text>
+        <polygon points="135,120 365,120 390,170 110,170" fill="#e8c158"/><text x="250" y="150" class="mh">Main Memory (RAM)</text>
+        <polygon points="110,170 390,170 420,220 80,220" fill="#b48bff"/><text x="250" y="200" class="mh">Secondary Storage (HDD/SSD)</text>
+        <text x="250" y="245" class="mh2">↑ Speed & Cost increase &nbsp;&nbsp;|&nbsp;&nbsp; Capacity increases ↓</text>
+      </svg>
+      <div class="diagram-cap">Fig 6.1 — Memory Hierarchy Pyramid (fastest/costliest at top)</div>
+    </div>
+
+    <p><span class="term">Cache Memory</span> ek <span class="hi">high-speed, small-size</span> memory hai jo CPU aur Main Memory ke beech baithti hai — yeh frequently-used data store karke <strong>memory-processor speed mismatch</strong> ko minimize karti hai.</p>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q22. Which of the following memory is used to minimize memory-processor speed mismatch?</span><span class="tag pyq">Verified PYQ 2022</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. UVEPROM</div>
+        <div class="opt" data-correct="false">B. Flash memory</div>
+        <div class="opt" data-correct="false">C. DVD</div>
+        <div class="opt" data-correct="true">D. Cache memory</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> RSSB official key confirms <strong>D = Cache memory</strong> (Q.57, Paper 2). Cache, RAM se fast hota hai aur CPU register se slow — beech ka buffer.</div>
+    </div>
+
+    <h3>Decoders & Memory Chip Construction</h3>
+    <p>Yeh ek classic Computer Organization numerical hai jahan chhote RAM chips ko jodke bada RAM banaya jaata hai, decoders ki help se.</p>
+
+    <div class="note-box">
+      <span class="lbl">Worked Example (Verified PYQ pattern)</span>
+      Ek RAM chip ki capacity <strong>1024 words of 8 bits each (1k × 8)</strong> hai. <strong>1k × 8 RAM chips</strong> se <strong>16k × 16 RAM</strong> banane ke liye, enable line ke saath kitne <strong>2×4 decoders</strong> chahiye?
+      <br><br>
+      <strong>Solution:</strong> 16k address ko select karne ke liye 4 extra address bits chahiye (16k/1k = 16 = 2⁴). Ek 4-to-16 decoder banane ke liye 2×4 decoders ko 2 levels mein arrange karte hain:
+      <ul class="theory-list">
+        <li>Level 1: <strong>1</strong> decoder — upper 2 bits decode karke 4 enable signals banata hai</li>
+        <li>Level 2: <strong>4</strong> decoders — har enable signal se ek decoder activate hota hai, lower 2 bits decode karke total 16 outputs</li>
+      </ul>
+      Total 2×4 decoders = 1 + 4 = <strong>5</strong>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q23. A RAM chip has a capacity of 1024 words of 8 bits each (1k×8). The number of 2×4 decoders needed (with enable line) to construct a 16k×16 RAM from 1k×8 RAM is —</span><span class="tag pyq">Verified PYQ 2022</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. 4</div>
+        <div class="opt" data-correct="true">B. 5</div>
+        <div class="opt" data-correct="false">C. 6</div>
+        <div class="opt" data-correct="false">D. 7</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> 16k = 16 × 1k, jiske liye 4-to-16 decoder chahiye = 1 (level-1) + 4 (level-2) = <strong>5</strong> total 2×4 decoders. RSSB key confirms <strong>B = 5</strong> (Q.74).</div>
+    </div>
+
+    <h3>Paging vs Segmentation</h3>
+    <table>
+      <tr><th>Paging</th><th>Segmentation</th></tr>
+      <tr><td>Memory ko fixed-size <strong>pages</strong> mein divide karta hai</td><td>Memory ko variable-size <strong>logical segments</strong> mein divide karta hai (code, data, stack)</td></tr>
+      <tr><td>Internal fragmentation possible</td><td>External fragmentation possible</td></tr>
+      <tr><td>User ko transparent</td><td>Programmer/logical view ke according</td></tr>
+    </table>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q24. Internal fragmentation is more commonly associated with —</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. Paging (fixed-size blocks)</div>
+        <div class="opt" data-correct="false">B. Segmentation (variable-size blocks)</div>
+        <div class="opt" data-correct="false">C. Caching</div>
+        <div class="opt" data-correct="false">D. None of these</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Paging mein agar process ka last page poora use nahi hota, toh bacha hua space waste hota hai — <strong>internal fragmentation</strong>. Segmentation mein external fragmentation zyada common hai.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q25. Cache memory works on the principle of —</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. Locality of Reference</div>
+        <div class="opt" data-correct="false">B. Round Robin</div>
+        <div class="opt" data-correct="false">C. Circular Wait</div>
+        <div class="opt" data-correct="false">D. FIFO only</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Cache memory <strong>Locality of Reference</strong> principle pe based hai — recently/frequently used data dobara use hone ki sambhavna zyada hoti hai, isliye usse cache mein rakha jaata hai.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q26. Which is the correct order of memory speed (fastest to slowest)?</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. Register → Cache → RAM → Hard Disk</div>
+        <div class="opt" data-correct="false">B. RAM → Register → Cache → Hard Disk</div>
+        <div class="opt" data-correct="false">C. Hard Disk → RAM → Cache → Register</div>
+        <div class="opt" data-correct="false">D. Cache → Register → RAM → Hard Disk</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> Memory hierarchy pyramid top se bottom: <strong>Register (fastest) → Cache → RAM → Secondary Storage (slowest)</strong>.</div>
+    </div>
+
+  </section>
+
+  <!-- ============ TOPIC 7 ============ -->
+  <section class="topic" id="t7">
+    <div class="topic-head">
+      <div><span class="topic-num">07 /07</span> <h2><span class="hl">Booting</span> Process</h2></div>
+      <span class="weight">Medium Weightage</span>
+    </div>
+
+    <p>Jab computer <span class="hi">power on</span> hota hai, toh OS load hone se pehle ek fixed sequence of steps hota hai — usse <span class="term">Booting</span> kehte hain.</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 700 130" xmlns="http://www.w3.org/2000/svg">
+        <style>.bt{font-family:'JetBrains Mono',monospace; font-size:12px; fill:#dbe2ea; text-anchor:middle;}</style>
+        <rect x="10" y="30" width="120" height="55" rx="8" fill="#1c2230" stroke="#b48bff" stroke-width="2"/><text x="70" y="62" class="bt">Power ON</text>
+        <rect x="160" y="30" width="120" height="55" rx="8" fill="#1c2230" stroke="#5fe3ec" stroke-width="2"/><text x="220" y="58" class="bt">POST</text><text x="220" y="74" class="bt" style="font-size:10px">(self-test)</text>
+        <rect x="310" y="30" width="120" height="55" rx="8" fill="#1c2230" stroke="#e8c158" stroke-width="2"/><text x="370" y="58" class="bt">BIOS/UEFI</text><text x="370" y="74" class="bt" style="font-size:10px">finds bootstrap</text>
+        <rect x="460" y="30" width="120" height="55" rx="8" fill="#1c2230" stroke="#3fd97f" stroke-width="2"/><text x="520" y="58" class="bt">Bootstrap</text><text x="520" y="74" class="bt" style="font-size:10px">loader (ROM)</text>
+        <rect x="600" y="30" width="95" height="55" rx="8" fill="#1c2230" stroke="#ff6b6b" stroke-width="2"/><text x="647" y="62" class="bt">OS Loads</text>
+        <path d="M130,57 H160" stroke="#5fe3ec" stroke-width="2" marker-end="url(#arrow1)"/>
+        <path d="M280,57 H310" stroke="#5fe3ec" stroke-width="2" marker-end="url(#arrow1)"/>
+        <path d="M430,57 H460" stroke="#5fe3ec" stroke-width="2" marker-end="url(#arrow1)"/>
+        <path d="M580,57 H600" stroke="#5fe3ec" stroke-width="2" marker-end="url(#arrow1)"/>
+      </svg>
+      <div class="diagram-cap">Fig 7.1 — Boot Sequence: Power On → POST → BIOS/UEFI → Bootstrap Loader → OS</div>
+    </div>
+
+    <p><span class="term">Bootstrap Loader</span> ek chhota program hota hai jo <strong>ROM</strong> (non-volatile memory) mein store hota hai, kyunki yeh OS load hone se bhi pehle chalta hai — isliye RAM mein nahi ho sakta (RAM toh power off pe khaali ho jaata hai).</p>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q27. A tiny bootstrap loader program is situated in —</span><span class="tag pyq">Verified PYQ 2022</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A. Hard disk</div>
+        <div class="opt" data-correct="true">B. ROM</div>
+        <div class="opt" data-correct="false">C. BIOS only (separate chip)</div>
+        <div class="opt" data-correct="false">D. None of these</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> RSSB official key confirms <strong>B = ROM</strong> (Q.75, Paper 2). Bootstrap loader ROM mein hota hai kyunki power-off ke baad bhi data preserve rehta hai (non-volatile).</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q28. POST (Power-On Self-Test) checks —</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. Hardware components (RAM, keyboard, etc.) before OS loads</div>
+        <div class="opt" data-correct="false">B. Only user passwords</div>
+        <div class="opt" data-correct="false">C. Internet connectivity</div>
+        <div class="opt" data-correct="false">D. Application software integrity</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> POST hardware-level test hai — RAM, keyboard, graphics card jaise components OS load hone se pehle check karta hai. Koi issue hone par beep code/error aata hai.</div>
+    </div>
+
+    <div class="mcq" data-mcq>
+      <div class="mcq-top"><span class="mcq-q">Q29. "Warm boot" vs "Cold boot" — the key difference is —</span><span class="tag new">New Pattern</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A. Cold boot starts from completely powered-off state; warm boot is a restart without full power cycle</div>
+        <div class="opt" data-correct="false">B. Warm boot is always faster than cold boot for no reason</div>
+        <div class="opt" data-correct="false">C. They are identical processes</div>
+        <div class="opt" data-correct="false">D. Cold boot only happens in summer</div>
+      </div>
+      <div class="explain"><span class="lbl">Explanation</span> <strong>Cold boot</strong> = power completely off se start (full POST). <strong>Warm boot</strong> = restart/reboot bina power cycle ke (e.g., Ctrl+Alt+Del) — kuch checks skip ho sakte hain.</div>
+    </div>
+
+  </section>
+
+  <div class="note-box">
+    <span class="lbl">Next in Series</span>
+    Iske baad agle decks mein cover karenge: <strong>Cybersecurity & Ethical Hacking</strong> (malware types, password cracking, encoding, checksum — Paper 2 mein ~9 questions ka cluster), <strong>Software Engineering & SDLC/Testing</strong> (process models, testing levels, decision tables), aur <strong>Shiksha Shastra / Pedagogy</strong> (confirmed 2026 syllabus block, teaching methods). Bol dena kab banana hai!
+  </div>
+
+</div>
+
+<div class="score-float">
+  <div class="sf-label">Score</div>
+  <div class="sf-val"><span id="sf-correct">0</span><span> / <span id="sf-total">0</span></span></div>
+  <div class="sf-bar"><div class="sf-fill" id="sf-fill"></div></div>
+</div>
+
+<footer>
+  RSSB Computer Anudeshak 2026 (Advt. 07/2026) · Built for Himanshu · Topics: OS & Computer Organization<br>
+  Verified PYQ source: RSSB Official Answer Key, Paper-II, 118B, 18 June 2022 (अन्तिम उत्तर कुंजी, dated 31-08-2022)
+</footer>
+
+<script>
+let correct = 0, total = 0;
+document.querySelectorAll('[data-mcq]').forEach(block=>{
+  const opts = block.querySelectorAll('.opt');
+  const explain = block.querySelector('.explain');
+  let answered = false;
+  opts.forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      if(answered) return;
+      answered = true;
+      total++;
+      const isCorrect = opt.getAttribute('data-correct') === 'true';
+      if(isCorrect) correct++;
+      opts.forEach(o=>{
+        o.classList.add('disabled');
+        if(o.getAttribute('data-correct') === 'true') o.classList.add('correct');
+      });
+      if(!isCorrect) opt.classList.add('wrong');
+      explain.classList.add('show');
+      document.getElementById('sf-correct').textContent = correct;
+      document.getElementById('sf-total').textContent = total;
+      document.getElementById('sf-fill').style.width = total ? (correct/total*100)+'%' : '0%';
+    });
+  });
+});
+</script>
+
+</body>
+</html>

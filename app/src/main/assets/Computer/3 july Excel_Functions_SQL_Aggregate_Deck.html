@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS Excel Complete + SQL Aggregate — RSSB Computer Anudeshak 2026</title>
+<style>
+:root{
+  --bg:#0a0e16; --panel:#111827; --panel2:#161f2e; --panel3:#1b2436; --border:#22304a;
+  --cyan:#5eead4; --cyan-soft:rgba(94,234,212,0.12);
+  --gold:#f2c14e; --gold-soft:rgba(242,193,78,0.14);
+  --violet:#b18cf0; --violet-soft:rgba(177,140,240,0.14);
+  --green:#5fd576; --green-soft:rgba(95,213,118,0.14);
+  --red:#f06464; --red-soft:rgba(240,100,100,0.14);
+  --text:#dbe4ee; --muted:#7e8da3;
+  --mono:'Consolas','JetBrains Mono','Courier New',monospace;
+  --sans:'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;padding-bottom:80px;
+  background-image:radial-gradient(circle at 12% 0%, rgba(94,234,212,0.06), transparent 40%),
+                    radial-gradient(circle at 88% 15%, rgba(177,140,240,0.06), transparent 40%);}
+h1,h2,h3,h4{font-family:var(--mono);letter-spacing:.3px;margin:0 0 8px;}
+a{color:var(--cyan);text-decoration:none;}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px;}
+code,.code{font-family:var(--mono);background:var(--panel3);color:var(--gold);padding:2px 7px;border-radius:5px;font-size:0.92em;border:1px solid var(--border);}
+
+/* IDE top bar */
+.idebar{position:sticky;top:0;z-index:60;background:var(--panel);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap;}
+.dots{display:flex;gap:6px;}
+.dot{width:11px;height:11px;border-radius:50%;}
+.dot.r{background:#ff5f56;}.dot.y{background:#ffbd2e;}.dot.g{background:#27c93f;}
+.fname{font-family:var(--mono);font-size:12.5px;color:var(--muted);}
+.idebar nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;}
+.idebar nav a{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--border);
+  padding:4px 9px;border-radius:6px;}
+.idebar nav a:hover{color:var(--cyan);border-color:var(--cyan);}
+
+/* Header */
+.hero{padding:28px 0 10px;}
+.hero .tag{font-family:var(--mono);font-size:12px;color:var(--violet);background:var(--violet-soft);
+  border:1px solid var(--violet);display:inline-block;padding:3px 10px;border-radius:20px;margin-bottom:10px;}
+.hero h1{font-size:1.55rem;color:var(--cyan);}
+.hero p{color:var(--muted);font-size:.95rem;max-width:760px;}
+.metarow{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+.metarow span{font-family:var(--mono);font-size:11.5px;border:1px solid var(--border);background:var(--panel2);
+  padding:4px 10px;border-radius:6px;color:var(--muted);}
+
+/* Correction banner */
+.fixbox{background:var(--red-soft);border:1px solid var(--red);border-radius:10px;padding:14px 16px;margin:18px 0;}
+.fixbox b{color:var(--red);}
+
+/* Weightage */
+.weight-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;}
+@media(max-width:640px){.weight-grid{grid-template-columns:1fr;}}
+.wcard{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+.wcard h4{color:var(--gold);font-size:.95rem;margin-bottom:6px;}
+.stars{color:var(--gold);letter-spacing:2px;font-size:.95rem;}
+.wcard p{color:var(--muted);font-size:.83rem;margin:6px 0 0;}
+
+/* Section card */
+.section{margin:30px 0;}
+.sechead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--border);padding-bottom:8px;margin-bottom:16px;}
+.sechead h2{color:var(--cyan);font-size:1.2rem;margin:0;}
+.badge{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:6px;border:1px solid;}
+.badge.high{color:var(--gold);border-color:var(--gold);background:var(--gold-soft);}
+.badge.vhigh{color:var(--red);border-color:var(--red);background:var(--red-soft);}
+
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:16px;}
+.card h3{color:var(--gold);font-size:1.02rem;}
+.card h3 .ico{margin-right:6px;}
+.def{background:var(--cyan-soft);border-left:3px solid var(--cyan);padding:10px 14px;border-radius:6px;margin:10px 0;font-size:.92rem;}
+.def b{color:var(--cyan);}
+
+table.fn{width:100%;border-collapse:collapse;margin:12px 0;font-size:.88rem;}
+table.fn th,table.fn td{border:1px solid var(--border);padding:7px 10px;text-align:left;}
+table.fn th{background:var(--panel3);color:var(--gold);font-family:var(--mono);font-size:.8rem;}
+table.fn td code{font-size:.85em;}
+
+.svgwrap{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px;margin:14px 0;text-align:center;}
+.svgwrap svg{max-width:100%;height:auto;}
+.svgcap{color:var(--muted);font-size:.78rem;margin-top:6px;font-family:var(--mono);}
+
+/* MCQ */
+.mcq{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:12px 0;}
+.mcq .qline{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;}
+.mcq .qtext{font-size:.93rem;font-weight:600;color:var(--text);}
+.tagpyq{font-family:var(--mono);font-size:10px;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold);
+  padding:2px 7px;border-radius:5px;white-space:nowrap;}
+.tagnew{font-family:var(--mono);font-size:10px;background:var(--violet-soft);color:var(--violet);border:1px solid var(--violet);
+  padding:2px 7px;border-radius:5px;white-space:nowrap;}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:560px){.opts{grid-template-columns:1fr;}}
+.opts button{background:var(--panel3);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:7px;
+  text-align:left;cursor:pointer;font-size:.86rem;font-family:var(--sans);transition:.15s;}
+.opts button:hover{border-color:var(--cyan);}
+.mcq.answered .opts button{cursor:default;}
+.mcq.answered .opts button:hover{border-color:var(--border);}
+.opts button.correct{background:var(--green-soft);border-color:var(--green);color:var(--green);}
+.opts button.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red);}
+.explain{display:none;margin-top:10px;padding:10px 12px;background:var(--panel3);border-left:3px solid var(--cyan);
+  border-radius:6px;font-size:.85rem;color:var(--muted);}
+.explain b{color:var(--cyan);}
+
+/* Cheatsheet */
+.cheat{background:var(--panel2);border:1px solid var(--gold);border-radius:12px;padding:18px 20px;margin:24px 0;}
+.cheat h3{color:var(--gold);}
+.cheat ul{margin:8px 0 0 18px;padding:0;font-size:.88rem;}
+.cheat li{margin-bottom:5px;}
+
+/* Floating score */
+.float-score{position:fixed;top:70px;right:14px;background:var(--panel);border:1px solid var(--cyan);border-radius:12px;
+  padding:10px 14px;z-index:70;font-family:var(--mono);font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.4);min-width:120px;}
+.float-score .lbl{color:var(--muted);font-size:10px;}
+.float-score .val{color:var(--cyan);font-size:1.1rem;font-weight:700;}
+.float-score button{margin-top:6px;width:100%;background:var(--panel3);border:1px solid var(--border);color:var(--muted);
+  padding:4px;border-radius:6px;font-size:10px;cursor:pointer;font-family:var(--mono);}
+
+.dlbtn{position:fixed;bottom:16px;right:14px;z-index:70;background:linear-gradient(135deg,var(--cyan),var(--violet));
+  color:#08111b;border:none;padding:12px 18px;border-radius:30px;font-family:var(--mono);font-weight:700;font-size:13px;
+  cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.5);}
+
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:30px 0;font-family:var(--mono);}
+
+@media print{
+  .idebar,.float-score,.dlbtn{display:none !important;}
+  body{background:#fff;color:#000;}
+  .card,.mcq,.wcard,.cheat,.svgwrap,.fixbox{background:#f4f4f4 !important;border-color:#ccc !important;}
+  .opts button{color:#000;}
+}
+</style>
+</head>
+<body>
+
+<div class="idebar">
+  <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+  <span class="fname">ms_excel_complete_sql_aggregate.html — RSSB Computer Anudeshak 2026</span>
+  <nav>
+    <a href="#excel">Excel Fn</a>
+    <a href="#lookup">VLOOKUP</a>
+    <a href="#insert">Insert Col</a>
+    <a href="#ref">Referencing</a>
+    <a href="#text">Text Fn</a>
+    <a href="#date">Date Fn</a>
+    <a href="#tools">Sort/Filter/CF</a>
+    <a href="#charts">Charts/Pivot</a>
+    <a href="#whatif">What-If</a>
+    <a href="#view">Freeze/Protect</a>
+    <a href="#format">File Formats</a>
+    <a href="#shortcuts">Shortcuts</a>
+    <a href="#sql">SQL Aggregate</a>
+    <a href="#groupby">GROUP BY</a>
+    <a href="#cheat">Cheatsheet</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+<div class="hero">
+  <span class="tag">PAPER-2 :: MS EXCEL (COMPLETE) + DBMS(SQL)</span>
+  <h1>MS Excel — Complete Coverage + SQL Aggregate Functions</h1>
+  <p>Ab yeh deck sirf functions tak limited nahi — poora MS Excel chapter cover karta hai jitna Computer Anudeshak level pe pucha jaata hai: Functions (SUM, AVERAGE, IF, VLOOKUP, LCM), Cell Referencing, Text &amp; Date Functions, Sorting/Filtering/Conditional Formatting/Data Validation, Charts &amp; PivotTables, What-If Analysis (Goal Seek/Scenario Manager/Data Table), Freeze Panes/Protect Sheet, File Formats aur Keyboard Shortcuts — plus <b>SQL Aggregate Functions</b> (AVG/SUM/COUNT/MAX/MIN + GROUP BY/HAVING) jo har saal DBMS section mein guaranteed aata hai.</p>
+  <div class="metarow">
+    <span>📅 RSSB Computer Anudeshak 2026 — Exam 22-23 Aug 2026</span>
+    <span>⚠️ 1/3 Negative Marking</span>
+    <span>📘 Source: Verified RSSB Paper-2, 18 June 2022 (118B) Official Answer Key</span>
+  </div>
+</div>
+
+<div class="fixbox">
+  <b>⚠️ Note Correction (apni jaldi-jaldi likhi note me galti thi):</b> Tune likha tha "Insert 3 cols: select <b>G</b> → right-click → Insert ×3" — lekin official RSSB answer key (Q28, Paper-2, 18 June 2022) ke according correct option hai <b>select column H</b>, not G. Reason neeche "Insert Column Trick" section me logic ke saath samjhaya hai — yaad rakhna isi se related ek PYQ exam me directly aaya tha.
+</div>
+
+<div class="weight-grid">
+  <div class="wcard">
+    <h4>MS Excel (Complete Chapter)</h4>
+    <div class="stars">★★★★☆</div>
+    <p>Har saal Paper-2 me 3-5 questions guaranteed across functions, referencing, What-If Analysis, sorting/filtering, charts aur shortcuts. Low-effort, high-return topic — ratta se direct marks.</p>
+  </div>
+  <div class="wcard">
+    <h4>SQL / DBMS (Aggregate Fn included)</h4>
+    <div class="stars">★★★★★</div>
+    <p>DBMS overall Paper-2 ka ~15-18% hissa hai. Aggregate functions + GROUP BY/HAVING ek bilkul guaranteed, scoring sub-topic hai — concept clear ho jaye toh kabhi galat nahi hota.</p>
+  </div>
+</div>
+
+<!-- ============ SECTION A: EXCEL FUNCTIONS ============ -->
+<div class="section" id="excel">
+  <div class="sechead">
+    <h2>📊 SECTION A — MS Excel: Functions &amp; Formulas</h2>
+    <span class="badge high">HIGH WEIGHTAGE</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>Formula vs Function — basic fark</h3>
+    <div class="def"><b>Formula:</b> User dwara banaya gaya expression jo <code>=</code> se shuru hota hai aur calculations, references, operators use karta hai. Example: <code>=A1+B1*2</code></div>
+    <div class="def"><b>Function:</b> Excel ka built-in predefined formula jo specific calculation karta hai, fixed naam + arguments ke saath. Example: <code>=SUM(A1:A10)</code> — har function ek "mini-program" hai jo already Excel me likha hua hai.</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">🔢</span>Math &amp; Statistical Functions</h3>
+    <table class="fn">
+      <tr><th>Function</th><th>Syntax</th><th>Kaam kya karta hai</th></tr>
+      <tr><td><code>SUM()</code></td><td><code>=SUM(A1:A10)</code></td><td>Range ke sabhi numbers ka total</td></tr>
+      <tr><td><code>AVERAGE()</code></td><td><code>=AVERAGE(A1:A10)</code></td><td>Arithmetic mean (average) nikalta hai</td></tr>
+      <tr><td><code>COUNT()</code></td><td><code>=COUNT(A1:A10)</code></td><td>Sirf numeric values wale cells count karta hai</td></tr>
+      <tr><td><code>COUNTA()</code></td><td><code>=COUNTA(A1:A10)</code></td><td>Non-empty cells count (text+number sab)</td></tr>
+      <tr><td><code>COUNTBLANK()</code></td><td><code>=COUNTBLANK(A1:A10)</code></td><td>Empty (khaali) cells count karta hai</td></tr>
+      <tr><td><code>COUNTIF()</code></td><td><code>=COUNTIF(A1:A10,"&gt;50")</code></td><td>Condition match karne wale cells count</td></tr>
+      <tr><td><code>MAX() / MIN()</code></td><td><code>=MAX(A1:A10)</code></td><td>Range ki sabse badi / sabse choti value</td></tr>
+    </table>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="qline"><span class="qtext">Q1. Which function counts only cells containing numeric data, ignoring text and blanks?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) COUNTA()</button>
+      <button data-letter="B" onclick="ans(this)">B) COUNTBLANK()</button>
+      <button data-letter="C" onclick="ans(this)">C) COUNT()</button>
+      <button data-letter="D" onclick="ans(this)">D) COUNTIF()</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> <code>COUNT()</code> sirf numeric values wale cells count karta hai. Text/blank cells ke liye <code>COUNTA()</code> ya <code>COUNTBLANK()</code> use hota hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="qline"><span class="qtext">Q2. =COUNTIF(B2:B10,"&gt;75") is used to count –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Sum of all values &gt; 75</button>
+      <button data-letter="B" onclick="ans(this)">B) Cells with value greater than 75</button>
+      <button data-letter="C" onclick="ans(this)">C) Average of values &gt; 75</button>
+      <button data-letter="D" onclick="ans(this)">D) Error if no value matches</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> COUNTIF condition criteria pe match karne wale cells ki sankhya return karta hai, sum/average nahi.</div>
+  </div>
+
+  <div class="card" id="lcm">
+    <h3><span class="ico">🧮</span>LCM() &amp; GCD() Functions — Verified PYQ wala topic</h3>
+    <div class="def"><b>LCM(number1, number2,...)</b> — Diye gaye numbers ka Least Common Multiple (chhota sa multiple jo sabse divisible ho) return karta hai.</div>
+    <div class="def"><b>GCD(number1, number2,...)</b> — Greatest Common Divisor (sabse bada common factor) return karta hai.</div>
+    <div class="svgwrap">
+      <svg viewBox="0 0 460 130" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="20" width="100" height="40" rx="8" fill="#161f2e" stroke="#22304a"/>
+        <text x="60" y="45" fill="#5eead4" font-family="Consolas" font-size="14" text-anchor="middle">5</text>
+        <rect x="130" y="20" width="100" height="40" rx="8" fill="#161f2e" stroke="#22304a"/>
+        <text x="180" y="45" fill="#5eead4" font-family="Consolas" font-size="14" text-anchor="middle">7</text>
+        <rect x="250" y="20" width="100" height="40" rx="8" fill="#161f2e" stroke="#22304a"/>
+        <text x="300" y="45" fill="#5eead4" font-family="Consolas" font-size="14" text-anchor="middle">35</text>
+        <path d="M60 60 L235 95" stroke="#b18cf0" stroke-width="1.5" fill="none"/>
+        <path d="M180 60 L235 95" stroke="#b18cf0" stroke-width="1.5" fill="none"/>
+        <path d="M300 60 L235 95" stroke="#b18cf0" stroke-width="1.5" fill="none"/>
+        <rect x="170" y="95" width="130" height="30" rx="8" fill="#f2c14e22" stroke="#f2c14e"/>
+        <text x="235" y="115" fill="#f2c14e" font-family="Consolas" font-size="14" text-anchor="middle">LCM = 35</text>
+      </svg>
+      <div class="svgcap">=LCM(5,7,35) → 35 hi sabse chhota number hai jo 5, 7 aur 35 teeno se divisible hai (35÷5=7, 35÷7=5, 35÷35=1)</div>
+    </div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="qline"><span class="qtext">Q3 (PYQ). What will be the output of the following in MS-Excel? =LCM(5, 7, 35)</span><span class="tagpyq">PYQ 2022 · Q37</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) 70</button>
+      <button data-letter="B" onclick="ans(this)">B) 1225</button>
+      <button data-letter="C" onclick="ans(this)">C) 12</button>
+      <button data-letter="D" onclick="ans(this)">D) 35</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Official answer key confirms <b>D) 35</b>. 35 hi smallest common multiple hai jo 5, 7 aur 35 teeno ko divide karta hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="qline"><span class="qtext">Q4. What will =GCD(12, 18) return in Excel?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) 36</button>
+      <button data-letter="B" onclick="ans(this)">B) 6</button>
+      <button data-letter="C" onclick="ans(this)">C) 2</button>
+      <button data-letter="D" onclick="ans(this)">D) 216</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> 12 aur 18 ka greatest common divisor 6 hai (12=2×6, 18=3×6). 36 inka LCM hota, GCD nahi.</div>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">🔁</span>Logical Functions — IF, IFERROR, AND, OR</h3>
+    <div class="def"><b>IF(logical_test, value_if_true, value_if_false)</b> — condition true hai toh first value, false hai toh second value return karta hai.<br>Example: <code>=IF(A1&gt;=40,"Pass","Fail")</code></div>
+    <div class="def"><b>IFERROR(value, value_if_error)</b> — agar formula error de (#DIV/0!, #N/A etc.) toh custom value dikhata hai, warna normal result.</div>
+    <div class="def"><b>AND() / OR()</b> — multiple logical conditions ko combine karte hain. AND = sab true ho tabhi TRUE; OR = ek bhi true ho toh TRUE.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="qline"><span class="qtext">Q5. =IF(15&gt;10,"Yes","No") will return –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Yes</button>
+      <button data-letter="B" onclick="ans(this)">B) No</button>
+      <button data-letter="C" onclick="ans(this)">C) TRUE</button>
+      <button data-letter="D" onclick="ans(this)">D) #ERROR</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> 15&gt;10 condition TRUE hai, isliye IF function value_if_true yaani "Yes" return karega.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="qline"><span class="qtext">Q6. Which function displays a custom message instead of #DIV/0! error?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) IF()</button>
+      <button data-letter="B" onclick="ans(this)">B) AND()</button>
+      <button data-letter="C" onclick="ans(this)">C) IFERROR()</button>
+      <button data-letter="D" onclick="ans(this)">D) OR()</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> IFERROR() specially error values ko catch karke custom output deta hai.</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION: LOOKUP ============ -->
+<div class="section" id="lookup">
+  <div class="sechead">
+    <h2>🔍 VLOOKUP &amp; HLOOKUP Functions</h2>
+    <span class="badge high">HIGH WEIGHTAGE</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>VLOOKUP — Vertical Lookup</h3>
+    <div class="def"><b>Syntax:</b> <code>=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])</code><br>
+    Excel table ke <b>pehle column</b> me lookup_value ko search karta hai, aur match milne par <b>same row</b> ke col_index_num wale column se value return karta hai.</div>
+    <ul style="font-size:.88rem;color:var(--muted);margin-top:8px;">
+      <li><b>range_lookup = TRUE/1 (ya blank)</b> → Approximate match (default)</li>
+      <li><b>range_lookup = FALSE/0</b> → Exact match — yeh hi exam me zyada poocha jata hai</li>
+    </ul>
+    <div class="svgwrap">
+      <svg viewBox="0 0 440 160" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="10" width="90" height="28" fill="#161f2e" stroke="#5eead4"/>
+        <text x="65" y="29" fill="#5eead4" font-family="Consolas" font-size="11" text-anchor="middle">ID (col 1)</text>
+        <rect x="110" y="10" width="90" height="28" fill="#161f2e" stroke="#22304a"/>
+        <text x="155" y="29" fill="#dbe4ee" font-family="Consolas" font-size="11" text-anchor="middle">Name</text>
+        <rect x="200" y="10" width="90" height="28" fill="#161f2e" stroke="#f2c14e"/>
+        <text x="245" y="29" fill="#f2c14e" font-family="Consolas" font-size="11" text-anchor="middle">Salary (col 3)</text>
+
+        <rect x="20" y="38" width="90" height="28" fill="#0d1320" stroke="#22304a"/>
+        <text x="65" y="57" fill="#dbe4ee" font-family="Consolas" font-size="11" text-anchor="middle">101</text>
+        <rect x="110" y="38" width="90" height="28" fill="#0d1320" stroke="#22304a"/>
+        <text x="155" y="57" fill="#dbe4ee" font-family="Consolas" font-size="11" text-anchor="middle">Aman</text>
+        <rect x="200" y="38" width="90" height="28" fill="#0d1320" stroke="#22304a"/>
+        <text x="245" y="57" fill="#dbe4ee" font-family="Consolas" font-size="11" text-anchor="middle">25000</text>
+
+        <rect x="20" y="66" width="90" height="28" fill="#1a2a1f" stroke="#5fd576"/>
+        <text x="65" y="85" fill="#5fd576" font-family="Consolas" font-size="11" text-anchor="middle">102 ✓</text>
+        <rect x="110" y="66" width="90" height="28" fill="#0d1320" stroke="#22304a"/>
+        <text x="155" y="85" fill="#dbe4ee" font-family="Consolas" font-size="11" text-anchor="middle">Riya</text>
+        <rect x="200" y="66" width="90" height="28" fill="#1a2a1f" stroke="#5fd576"/>
+        <text x="245" y="85" fill="#5fd576" font-family="Consolas" font-size="11" text-anchor="middle">31000</text>
+
+        <path d="M65 94 L65 110 L245 110 L245 94" stroke="#5fd576" stroke-width="1.5" fill="none" stroke-dasharray="3,3"/>
+        <text x="155" y="125" fill="#5fd576" font-family="Consolas" font-size="11" text-anchor="middle">lookup_value=102 match → row se col 3 value = 31000</text>
+        <text x="155" y="145" fill="#7e8da3" font-family="Consolas" font-size="10" text-anchor="middle">=VLOOKUP(102, A2:C3, 3, FALSE) → 31000</text>
+      </svg>
+      <div class="svgcap">VLOOKUP pehle column me match dhundta hai, fir same row ke col_index_num column se value laata hai</div>
+    </div>
+    <div class="def" style="margin-top:10px;"><b>HLOOKUP — Horizontal Lookup:</b> <code>=HLOOKUP(lookup_value, table_array, row_index_num, [range_lookup])</code> — VLOOKUP jaisa hi, bas search <b>pehli row</b> me hota hai aur result <b>same column</b> ke row_index_num wali row se aata hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="qline"><span class="qtext">Q7. In VLOOKUP, the lookup_value is always searched in –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Last column of the table</button>
+      <button data-letter="B" onclick="ans(this)">B) First column of the table</button>
+      <button data-letter="C" onclick="ans(this)">C) First row of the table</button>
+      <button data-letter="D" onclick="ans(this)">D) Any column you specify</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> VLOOKUP hamesha table_array ke <b>first column</b> me lookup_value search karta hai — yeh ek fixed rule hai jo galat option ko trap banata hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="qline"><span class="qtext">Q8. Setting range_lookup = FALSE in VLOOKUP/HLOOKUP ensures –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Search happens in reverse order</button>
+      <button data-letter="B" onclick="ans(this)">B) Approximate match only</button>
+      <button data-letter="C" onclick="ans(this)">C) Exact match only</button>
+      <button data-letter="D" onclick="ans(this)">D) Function returns an error always</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> FALSE/0 set karne se sirf exact match accept hota hai; match na milne par #N/A error aata hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="qline"><span class="qtext">Q9. HLOOKUP differs from VLOOKUP because it searches in the –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) First row instead of first column</button>
+      <button data-letter="B" onclick="ans(this)">B) Last row instead of first row</button>
+      <button data-letter="C" onclick="ans(this)">C) Last column instead of first column</button>
+      <button data-letter="D" onclick="ans(this)">D) Entire sheet</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> "H" = Horizontal → search row-wise (first row), result same column ke row_index_num wali row se.</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION: INSERT COLUMN ============ -->
+<div class="section" id="insert">
+  <div class="sechead">
+    <h2>📐 Insert Row/Column Trick (PYQ Trap)</h2>
+    <span class="badge high">EXAM TRAP</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>Rule: Naya column kahaan insert hota hai?</h3>
+    <div class="def">Excel me jab tum kisi column ko select karke right-click → <b>Insert</b> karte ho, naya blank column always selected column ke <b>LEFT (pehle)</b> insert hota hai — selected column aur uske right wale sab columns ek position right shift ho jaate hain.</div>
+    <div class="svgwrap">
+      <svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+        <text x="10" y="18" fill="#7e8da3" font-family="Consolas" font-size="11">BEFORE:</text>
+        <rect x="10" y="25" width="60" height="32" fill="#161f2e" stroke="#22304a"/><text x="40" y="46" fill="#dbe4ee" font-family="Consolas" font-size="12" text-anchor="middle">F</text>
+        <rect x="70" y="25" width="60" height="32" fill="#161f2e" stroke="#22304a"/><text x="100" y="46" fill="#dbe4ee" font-family="Consolas" font-size="12" text-anchor="middle">G</text>
+        <rect x="130" y="25" width="60" height="32" fill="#1a2a1f" stroke="#5fd576" stroke-width="2"/><text x="160" y="46" fill="#5fd576" font-family="Consolas" font-size="12" text-anchor="middle">H ✓select</text>
+
+        <text x="10" y="85" fill="#7e8da3" font-family="Consolas" font-size="11">AFTER (3× Insert on selected H):</text>
+        <rect x="10" y="92" width="55" height="32" fill="#161f2e" stroke="#22304a"/><text x="37" y="113" fill="#dbe4ee" font-family="Consolas" font-size="11" text-anchor="middle">F</text>
+        <rect x="65" y="92" width="55" height="32" fill="#161f2e" stroke="#22304a"/><text x="92" y="113" fill="#dbe4ee" font-family="Consolas" font-size="11" text-anchor="middle">G</text>
+        <rect x="120" y="92" width="55" height="32" fill="#f2c14e22" stroke="#f2c14e" stroke-dasharray="3,2"/><text x="147" y="113" fill="#f2c14e" font-family="Consolas" font-size="10" text-anchor="middle">NEW</text>
+        <rect x="175" y="92" width="55" height="32" fill="#f2c14e22" stroke="#f2c14e" stroke-dasharray="3,2"/><text x="202" y="113" fill="#f2c14e" font-family="Consolas" font-size="10" text-anchor="middle">NEW</text>
+        <rect x="230" y="92" width="55" height="32" fill="#f2c14e22" stroke="#f2c14e" stroke-dasharray="3,2"/><text x="257" y="113" fill="#f2c14e" font-family="Consolas" font-size="10" text-anchor="middle">NEW</text>
+        <rect x="285" y="92" width="55" height="32" fill="#161f2e" stroke="#5fd576" stroke-width="2"/><text x="312" y="113" fill="#5fd576" font-family="Consolas" font-size="11" text-anchor="middle">H</text>
+      </svg>
+      <div class="svgcap">Column H ko select karke 3 baar Insert karne se 3 naye blank columns G aur H ke beech aate hain (H khud right shift ho jaata hai)</div>
+    </div>
+    <div class="def" style="background:var(--red-soft);border-color:var(--red);"><b>Galat tareeka:</b> Agar G ko select karke insert karte, naya column F aur G ke beech aata (G aur H ke beech nahi) — kyunki insert hamesha selected column ke left side hota hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="qline"><span class="qtext">Q10 (PYQ). In Excel 2016, if you want to insert 3 columns between Column G and H you would –</span><span class="tagpyq">PYQ 2022 · Q28</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Select column G and right click insert ×3</button>
+      <button data-letter="B" onclick="ans(this)">B) Select column H and right click insert ×3</button>
+      <button data-letter="C" onclick="ans(this)">C) Select columns E,F,G and insert ×3</button>
+      <button data-letter="D" onclick="ans(this)">D) Select columns D,E,F and insert ×3</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Official answer = <b>B</b>. Naya column hamesha selected column ke LEFT aata hai, isliye G aur H ke beech jagah banane ke liye H ko select karna padta hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="qline"><span class="qtext">Q11. If you select column C and Insert once, the new blank column appears –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Between old column B and C</button>
+      <button data-letter="B" onclick="ans(this)">B) Between old column C and D</button>
+      <button data-letter="C" onclick="ans(this)">C) At the end of sheet</button>
+      <button data-letter="D" onclick="ans(this)">D) Replaces column C</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Selected column ke LEFT me naya column insert hota hai — isliye B aur C ke beech.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="qline"><span class="qtext">Q12. To insert a new row above row 5 in Excel, you should –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Select row 4 and Insert</button>
+      <button data-letter="B" onclick="ans(this)">B) Select row 6 and Insert</button>
+      <button data-letter="C" onclick="ans(this)">C) Select row 5 and Insert</button>
+      <button data-letter="D" onclick="ans(this)">D) Not possible in Excel</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Rows ke liye bhi same rule — naya row selected row ke ABOVE aata hai, isliye row 5 select karna correct hai.</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION: CELL REFERENCING ============ -->
+<div class="section" id="ref">
+  <div class="sechead">
+    <h2>🎯 Cell Referencing — Relative, Absolute &amp; Mixed</h2>
+    <span class="badge high">HIGH WEIGHTAGE</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>Teen Type ke References</h3>
+    <div class="def"><b>Relative Reference (A1):</b> Formula ko copy/drag karne par row aur column dono <i>change</i> ho jaate hain — jitni cells shift karo, reference bhi utna hi shift hota hai.</div>
+    <div class="def"><b>Absolute Reference ($A$1):</b> Row aur column dono <code>$</code> se <i>lock</i> ho jaate hain — copy karne par bilkul change nahi hota, hamesha same cell point karta hai.</div>
+    <div class="def"><b>Mixed Reference ($A1 ya A$1):</b> Sirf column ya sirf row lock hota hai — <code>$A1</code> = column A locked (row change hoga), <code>A$1</code> = row 1 locked (column change hoga).</div>
+    <div class="svgwrap">
+      <svg viewBox="0 0 460 130" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="15" width="130" height="34" rx="6" fill="#161f2e" stroke="#22304a"/>
+        <text x="75" y="37" fill="#5eead4" font-family="Consolas" font-size="12" text-anchor="middle">B2: =A1</text>
+        <rect x="10" y="60" width="130" height="34" rx="6" fill="#161f2e" stroke="#22304a"/>
+        <text x="75" y="82" fill="#dbe4ee" font-family="Consolas" font-size="12" text-anchor="middle">B3 copy → =A2</text>
+        <path d="M75 49 L75 60" stroke="#5eead4" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+        <rect x="170" y="15" width="150" height="34" rx="6" fill="#161f2e" stroke="#22304a"/>
+        <text x="245" y="37" fill="#f2c14e" font-family="Consolas" font-size="12" text-anchor="middle">B2: =$A$1</text>
+        <rect x="170" y="60" width="150" height="34" rx="6" fill="#161f2e" stroke="#22304a"/>
+        <text x="245" y="82" fill="#dbe4ee" font-family="Consolas" font-size="12" text-anchor="middle">B3 copy → =$A$1</text>
+        <path d="M245 49 L245 60" stroke="#f2c14e" stroke-width="1.5" marker-end="url(#arr1)"/>
+
+        <text x="245" y="115" fill="#7e8da3" font-family="Consolas" font-size="10" text-anchor="middle">Relative badalta hai, Absolute LOCK rehta hai chahe kahin bhi copy karo</text>
+        <defs><marker id="arr1" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#7e8da3"/></marker></defs>
+      </svg>
+      <div class="svgcap">Relative reference cell-position ke saath shift hota hai; Absolute reference ($ se lock) fixed rehta hai</div>
+    </div>
+    <div class="def" style="background:var(--red-soft);border-color:var(--red);"><b>Trick:</b> F4 key press karke reference type quickly cycle karo — A1 → $A$1 → A$1 → $A1 → A1 (wapas).</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="qline"><span class="qtext">Q20. If cell B2 contains formula =$A$1 and it is copied to cell C5, the formula in C5 will be –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) =B4</button>
+      <button data-letter="B" onclick="ans(this)">B) =D5</button>
+      <button data-letter="C" onclick="ans(this)">C) =$A$1</button>
+      <button data-letter="D" onclick="ans(this)">D) =A1</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> $ sign dono row aur column ko lock karta hai, isliye copy karne par reference bilkul change nahi hota — hamesha $A$1 hi rahega.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="qline"><span class="qtext">Q21. Which key is used to quickly toggle between relative, absolute and mixed references while editing a formula?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) F2</button>
+      <button data-letter="B" onclick="ans(this)">B) F4</button>
+      <button data-letter="C" onclick="ans(this)">C) F5</button>
+      <button data-letter="D" onclick="ans(this)">D) F9</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> F4 cell reference ko cycle karta hai: A1 → $A$1 → A$1 → $A1 → A1.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="qline"><span class="qtext">Q22. In the mixed reference A$1, which part is locked?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Row (1) is locked, column (A) can change</button>
+      <button data-letter="B" onclick="ans(this)">B) Column (A) is locked, row (1) can change</button>
+      <button data-letter="C" onclick="ans(this)">C) Both are locked</button>
+      <button data-letter="D" onclick="ans(this)">D) Neither is locked</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> $ jis part ke pehle lagta hai wahi lock hota hai — A$1 me $ row number (1) ke pehle hai, isliye row locked hai, column A drag karne par change hoga.</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION: TEXT FUNCTIONS ============ -->
+<div class="section" id="text">
+  <div class="sechead">
+    <h2>🔤 Text Functions</h2>
+    <span class="badge high">HIGH WEIGHTAGE</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>Common Text Functions</h3>
+    <table class="fn">
+      <tr><th>Function</th><th>Syntax</th><th>Kaam kya karta hai</th></tr>
+      <tr><td><code>CONCATENATE() / CONCAT() / &amp;</code></td><td><code>=CONCATENATE(A1," ",B1)</code></td><td>Multiple text strings ko jodta hai</td></tr>
+      <tr><td><code>LEFT()</code></td><td><code>=LEFT(A1,3)</code></td><td>String ke shuru se n characters nikalta hai</td></tr>
+      <tr><td><code>RIGHT()</code></td><td><code>=RIGHT(A1,3)</code></td><td>String ke end se n characters nikalta hai</td></tr>
+      <tr><td><code>MID()</code></td><td><code>=MID(A1,2,4)</code></td><td>Beech se, position 2 se shuru karke 4 characters</td></tr>
+      <tr><td><code>UPPER() / LOWER() / PROPER()</code></td><td><code>=UPPER(A1)</code></td><td>CAPITAL / small / Har-Word-Capital case</td></tr>
+      <tr><td><code>TRIM()</code></td><td><code>=TRIM(A1)</code></td><td>Extra spaces (leading/trailing/multiple) hata deta hai</td></tr>
+      <tr><td><code>LEN()</code></td><td><code>=LEN(A1)</code></td><td>Text string ki total length (characters count)</td></tr>
+      <tr><td><code>SUBSTITUTE()</code></td><td><code>=SUBSTITUTE(A1,"old","new")</code></td><td>Ek text ko doosre text se replace karta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="qline"><span class="qtext">Q23. =MID("COMPUTER",3,4) will return –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) COMP</button>
+      <button data-letter="B" onclick="ans(this)">B) MPUT</button>
+      <button data-letter="C" onclick="ans(this)">C) UTER</button>
+      <button data-letter="D" onclick="ans(this)">D) OMPU</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Position 3 se shuru (M is 3rd char), 4 characters: M-P-U-T → "MPUT".</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="qline"><span class="qtext">Q24. Which function removes extra/unwanted spaces from a text string?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) LEN()</button>
+      <button data-letter="B" onclick="ans(this)">B) LEFT()</button>
+      <button data-letter="C" onclick="ans(this)">C) PROPER()</button>
+      <button data-letter="D" onclick="ans(this)">D) TRIM()</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> TRIM() leading, trailing aur beech ke extra spaces (single space chhodkar) hata deta hai.</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION: DATE & TIME FUNCTIONS ============ -->
+<div class="section" id="date">
+  <div class="sechead">
+    <h2>📅 Date &amp; Time Functions</h2>
+    <span class="badge high">MEDIUM-HIGH WEIGHTAGE</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>Common Date/Time Functions</h3>
+    <table class="fn">
+      <tr><th>Function</th><th>Syntax</th><th>Kaam kya karta hai</th></tr>
+      <tr><td><code>TODAY()</code></td><td><code>=TODAY()</code></td><td>Aaj ki date deta hai (no arguments)</td></tr>
+      <tr><td><code>NOW()</code></td><td><code>=NOW()</code></td><td>Current date + time deta hai</td></tr>
+      <tr><td><code>DATE()</code></td><td><code>=DATE(2026,8,22)</code></td><td>Year, Month, Day se ek valid date banata hai</td></tr>
+      <tr><td><code>DAY()/MONTH()/YEAR()</code></td><td><code>=YEAR(A1)</code></td><td>Kisi date se sirf din/mahina/saal nikalta hai</td></tr>
+      <tr><td><code>NETWORKDAYS()</code></td><td><code>=NETWORKDAYS(A1,B1)</code></td><td>Do dates ke beech working days (Sat/Sun excl.) count</td></tr>
+      <tr><td><code>DATEDIF()</code></td><td><code>=DATEDIF(A1,B1,"D")</code></td><td>Do dates ka difference (days/months/years me)</td></tr>
+    </table>
+    <div class="def" style="background:var(--red-soft);border-color:var(--red);"><b>Exam Trap:</b> <code>TODAY()</code> aur <code>NOW()</code> dono <b>koi argument nahi</b> lete, lekin bracket <code>()</code> khali zaroor likhna padta hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="qline"><span class="qtext">Q25. Which function returns both current date and time?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) NOW()</button>
+      <button data-letter="B" onclick="ans(this)">B) TODAY()</button>
+      <button data-letter="C" onclick="ans(this)">C) TIME()</button>
+      <button data-letter="D" onclick="ans(this)">D) DATE()</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> TODAY() sirf date deta hai; NOW() date + time dono deta hai.</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION: SORTING, FILTERING, CF, DATA VALIDATION ============ -->
+<div class="section" id="tools">
+  <div class="sechead">
+    <h2>🧰 Sorting, Filtering, Conditional Formatting &amp; Data Validation</h2>
+    <span class="badge high">HIGH WEIGHTAGE</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>Definitions</h3>
+    <div class="def"><b>Sorting:</b> Data ko kisi column ke basis pe ascending ya descending order me arrange karna (A-Z / Z-A / smallest-largest).</div>
+    <div class="def"><b>Filtering (AutoFilter):</b> Sirf woh rows dikhana jo ek ya zyada conditions match karti hain, baaki rows temporarily hide ho jaati hain (data delete nahi hota).</div>
+    <div class="def"><b>Conditional Formatting:</b> Cells ko unki value ke basis pe automatically format (color/icon/data bar) karna — jaise "value &gt;50 ho toh cell green ho jaye."</div>
+    <div class="def"><b>Data Validation:</b> Kisi cell me kya type of data enter ho sakta hai uspe restriction lagana (jaise sirf 1-100 ke beech numbers, ya ek dropdown list se hi selection).</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="qline"><span class="qtext">Q26. When AutoFilter is applied and criteria selected, the rows that don't match are –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Permanently deleted</button>
+      <button data-letter="B" onclick="ans(this)">B) Moved to a new sheet</button>
+      <button data-letter="C" onclick="ans(this)">C) Temporarily hidden</button>
+      <button data-letter="D" onclick="ans(this)">D) Converted to comments</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Filter sirf display se hide karta hai, data underlying rows me safe rehta hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="qline"><span class="qtext">Q27. Restricting a cell to accept only values between 1 and 100 is done using –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Conditional Formatting</button>
+      <button data-letter="B" onclick="ans(this)">B) AutoFilter</button>
+      <button data-letter="C" onclick="ans(this)">C) Freeze Panes</button>
+      <button data-letter="D" onclick="ans(this)">D) Data Validation</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Data Validation cell input pe rules/restrictions lagata hai (range, list, length, custom formula).</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION: CHARTS & PIVOT TABLES ============ -->
+<div class="section" id="charts">
+  <div class="sechead">
+    <h2>📈 Charts &amp; PivotTables</h2>
+    <span class="badge high">MEDIUM-HIGH WEIGHTAGE</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>Chart Types &amp; PivotTable</h3>
+    <div class="def"><b>Column/Bar Chart:</b> Categories ke beech comparison ke liye best.</div>
+    <div class="def"><b>Line Chart:</b> Time ke saath trend dikhane ke liye best.</div>
+    <div class="def"><b>Pie Chart:</b> Ek whole ke andar proportions/percentage dikhane ke liye (single data series).</div>
+    <div class="def"><b>PivotTable:</b> Bade dataset ko summarize, group aur analyse karne ka interactive tool — bina formula likhe rows/columns ko drag-drop karke totals, averages nikal sakte ho.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="qline"><span class="qtext">Q28. Which chart type is best suited to show proportion of parts to a whole?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Line Chart</button>
+      <button data-letter="B" onclick="ans(this)">B) Pie Chart</button>
+      <button data-letter="C" onclick="ans(this)">C) Scatter Chart</button>
+      <button data-letter="D" onclick="ans(this)">D) Column Chart</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Pie chart ek single series ke parts-to-whole percentage ke liye best hota hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="qline"><span class="qtext">Q29. A PivotTable is primarily used to –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Summarize and analyze large datasets interactively</button>
+      <button data-letter="B" onclick="ans(this)">B) Protect a worksheet with a password</button>
+      <button data-letter="C" onclick="ans(this)">C) Insert images into cells</button>
+      <button data-letter="D" onclick="ans(this)">D) Check spelling errors</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> PivotTable drag-drop se data ko group/summarize karta hai — sum, average, count etc. bina manual formula ke.</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION: WHAT-IF ANALYSIS ============ -->
+<div class="section" id="whatif">
+  <div class="sechead">
+    <h2>🎛️ What-If Analysis — Goal Seek, Scenario Manager, Data Table</h2>
+    <span class="badge vhigh">VERIFIED PYQ TOPIC</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>Teeno What-If Analysis Tools (Data tab → What-If Analysis)</h3>
+    <div class="def"><b>Goal Seek:</b> Jab tumhe pata ho <i>result kya chahiye</i> lekin nahi pata ki input kya ho — Goal Seek reverse-calculate karke bata deta hai ki target result paane ke liye input value kya honi chahiye. (Ek formula cell, ek target value, ek changing cell.)</div>
+    <div class="def"><b>Scenario Manager:</b> Multiple sets of input values ("scenarios") save karke unke results ko compare karne ke liye — jaise "Best Case", "Worst Case", "Most Likely" scenarios ek hi model pe.</div>
+    <div class="def"><b>Data Table:</b> Ek formula ke output ko multiple input values ke against ek saath dekhne ke liye (one-variable ya two-variable table) — bina baar-baar manually input change kiye.</div>
+    <div class="def" style="background:var(--red-soft);border-color:var(--red);"><b>⚠️ Exam Trap (verified PYQ):</b> <b>Portrait</b> ek page-orientation setting hai (Page Layout), <b>Scenario Manager, Goal Seek aur Data Table</b> teeno What-If Analysis tools hain — inme se "odd one out" hamesha Portrait hi hoga.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="qline"><span class="qtext">Q30 (PYQ). In context of MS-Excel, find the odd one out –</span><span class="tagpyq">PYQ 2022 · Q81</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Portrait</button>
+      <button data-letter="B" onclick="ans(this)">B) Scenario Manager</button>
+      <button data-letter="C" onclick="ans(this)">C) Goal Seek</button>
+      <button data-letter="D" onclick="ans(this)">D) Data Table</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Official answer = <b>A) Portrait</b>. Baaki teeno (Scenario Manager, Goal Seek, Data Table) What-If Analysis ke tools hain; Portrait unrelated hai — yeh page orientation option hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="qline"><span class="qtext">Q31. You know the desired result of a formula but not the input value needed to get it. Which tool helps?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Scenario Manager</button>
+      <button data-letter="B" onclick="ans(this)">B) Data Table</button>
+      <button data-letter="C" onclick="ans(this)">C) Goal Seek</button>
+      <button data-letter="D" onclick="ans(this)">D) PivotTable</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Goal Seek exactly is scenario ke liye bana hai — target output se reverse-calculate karke required input batata hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="qline"><span class="qtext">Q32. To compare "Best Case" vs "Worst Case" input sets on the same model, you would use –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Goal Seek</button>
+      <button data-letter="B" onclick="ans(this)">B) Scenario Manager</button>
+      <button data-letter="C" onclick="ans(this)">C) Freeze Panes</button>
+      <button data-letter="D" onclick="ans(this)">D) Data Validation</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Scenario Manager multiple named input-sets save karke unke results side-by-side compare karta hai.</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION: FREEZE PANES, SPLIT, PROTECT ============ -->
+<div class="section" id="view">
+  <div class="sechead">
+    <h2>🧊 Freeze Panes, Split &amp; Protect Sheet/Workbook</h2>
+    <span class="badge high">MEDIUM WEIGHTAGE</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>Definitions</h3>
+    <div class="def"><b>Freeze Panes:</b> Header rows/columns ko fixed rakhta hai jab tum scroll karte ho, taaki bade sheet me headings hamesha visible rahe.</div>
+    <div class="def"><b>Split:</b> Window ko multiple panes me todta hai jo <i>independently</i> scroll ho sakte hain — Freeze se alag, yeh scrollable hota hai dono taraf.</div>
+    <div class="def"><b>Protect Sheet:</b> Ek worksheet ko lock karta hai taaki users cells edit na kar sakein (password optional).</div>
+    <div class="def"><b>Protect Workbook:</b> Poori workbook ki structure (sheets add/delete/rename/hide karna) ko lock karta hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="qline"><span class="qtext">Q33. Which feature keeps header row visible at the top while scrolling through a large sheet?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Freeze Panes</button>
+      <button data-letter="B" onclick="ans(this)">B) Protect Sheet</button>
+      <button data-letter="C" onclick="ans(this)">C) Data Validation</button>
+      <button data-letter="D" onclick="ans(this)">D) AutoFilter</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Freeze Panes selected rows/columns ko fixed rakhta hai jab baaki sheet scroll hoti hai.</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION: FILE FORMATS ============ -->
+<div class="section" id="format">
+  <div class="sechead">
+    <h2>💾 File Formats &amp; Extensions</h2>
+    <span class="badge high">MEDIUM WEIGHTAGE</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>Excel File Extensions</h3>
+    <table class="fn">
+      <tr><th>Extension</th><th>Kya hai</th></tr>
+      <tr><td><code>.xlsx</code></td><td>Default modern Excel workbook format (2007+), XML-based, macros nahi</td></tr>
+      <tr><td><code>.xls</code></td><td>Purana (97-2003) binary Excel workbook format</td></tr>
+      <tr><td><code>.xlsm</code></td><td>Macro-enabled Excel workbook</td></tr>
+      <tr><td><code>.xltx</code></td><td>Excel Template file</td></tr>
+      <tr><td><code>.csv</code></td><td>Comma-Separated Values — plain text, sirf ek sheet, no formatting/formulas</td></tr>
+    </table>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="qline"><span class="qtext">Q34. Which file format does NOT support formulas, multiple sheets, or formatting?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) .xlsx</button>
+      <button data-letter="B" onclick="ans(this)">B) .xlsm</button>
+      <button data-letter="C" onclick="ans(this)">C) .xltx</button>
+      <button data-letter="D" onclick="ans(this)">D) .csv</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> CSV plain text hai — sirf raw data (comma-separated), koi formula/formatting/multiple-sheet support nahi.</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION: KEYBOARD SHORTCUTS ============ -->
+<div class="section" id="shortcuts">
+  <div class="sechead">
+    <h2>⌨️ Important Keyboard Shortcuts</h2>
+    <span class="badge high">HIGH WEIGHTAGE</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>Frequently Asked Shortcuts</h3>
+    <table class="fn">
+      <tr><th>Shortcut</th><th>Kaam</th></tr>
+      <tr><td><code>Ctrl + D</code></td><td>Upar wale cell ki value/formula neeche fill karta hai</td></tr>
+      <tr><td><code>Ctrl + R</code></td><td>Left wale cell ki value/formula right me fill karta hai</td></tr>
+      <tr><td><code>F2</code></td><td>Selected cell ko edit mode me kholta hai</td></tr>
+      <tr><td><code>F4</code></td><td>Last action repeat / reference type ($ toggle) cycle karta hai</td></tr>
+      <tr><td><code>Ctrl + ;</code></td><td>Aaj ki date insert karta hai (static)</td></tr>
+      <tr><td><code>Ctrl + Shift + ;</code></td><td>Current time insert karta hai (static)</td></tr>
+      <tr><td><code>Ctrl + 1</code></td><td>Format Cells dialog box kholta hai</td></tr>
+      <tr><td><code>Alt + =</code></td><td>AutoSum shortcut — SUM formula turant insert</td></tr>
+      <tr><td><code>Ctrl + Arrow Key</code></td><td>Data ke last non-empty cell tak turant jump karta hai</td></tr>
+    </table>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="qline"><span class="qtext">Q35. Which shortcut instantly inserts a SUM formula for the selected range?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Ctrl + D</button>
+      <button data-letter="B" onclick="ans(this)">B) Ctrl + 1</button>
+      <button data-letter="C" onclick="ans(this)">C) Alt + =</button>
+      <button data-letter="D" onclick="ans(this)">D) F2</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Alt + = AutoSum ka shortcut hai jo turant SUM() formula insert karta hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="qline"><span class="qtext">Q36. Ctrl + ; (semicolon) inserts –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Today's static date</button>
+      <button data-letter="B" onclick="ans(this)">B) Current live time</button>
+      <button data-letter="C" onclick="ans(this)">C) A comment</button>
+      <button data-letter="D" onclick="ans(this)">D) A hyperlink</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Ctrl+; static (fixed) date insert karta hai — TODAY() ki tarah live update nahi hota.</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION B: SQL AGGREGATE ============ -->
+<div class="section" id="sql">
+  <div class="sechead">
+    <h2>🗄️ SECTION B — SQL Aggregate Functions (DBMS)</h2>
+    <span class="badge vhigh">VERY HIGH WEIGHTAGE</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>Aggregate Function kya hota hai?</h3>
+    <div class="def"><b>Aggregate Function:</b> Ek function jo <b>multiple rows ke set of values</b> par calculation karke <b>single summary value</b> return karta hai. Yeh usually <code>GROUP BY</code> ke saath use hote hain.</div>
+    <div class="svgwrap">
+      <svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="15" width="55" height="28" fill="#161f2e" stroke="#22304a"/><text x="37" y="34" fill="#dbe4ee" font-family="Consolas" font-size="11" text-anchor="middle">45</text>
+        <rect x="75" y="15" width="55" height="28" fill="#161f2e" stroke="#22304a"/><text x="102" y="34" fill="#dbe4ee" font-family="Consolas" font-size="11" text-anchor="middle">60</text>
+        <rect x="140" y="15" width="55" height="28" fill="#161f2e" stroke="#22304a"/><text x="167" y="34" fill="#dbe4ee" font-family="Consolas" font-size="11" text-anchor="middle">75</text>
+        <rect x="205" y="15" width="55" height="28" fill="#161f2e" stroke="#22304a"/><text x="232" y="34" fill="#dbe4ee" font-family="Consolas" font-size="11" text-anchor="middle">90</text>
+        <path d="M37 43 L235 90 M102 43 L235 90 M167 43 L235 90 M232 43 L235 90" stroke="#b18cf0" stroke-width="1.3" fill="none"/>
+        <rect x="180" y="90" width="110" height="32" rx="8" fill="#f2c14e22" stroke="#f2c14e"/>
+        <text x="235" y="111" fill="#f2c14e" font-family="Consolas" font-size="12" text-anchor="middle">AVG = 67.5</text>
+      </svg>
+      <div class="svgcap">Multiple row values → ek hi aggregate function call → single summary output</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">⚙️</span>Five Core Aggregate Functions</h3>
+    <table class="fn">
+      <tr><th>Function</th><th>Kaam</th><th>Example</th></tr>
+      <tr><td><code>COUNT()</code></td><td>Rows/non-null values ginti karta hai</td><td><code>SELECT COUNT(*) FROM students;</code></td></tr>
+      <tr><td><code>SUM()</code></td><td>Numeric column ka total</td><td><code>SELECT SUM(marks) FROM students;</code></td></tr>
+      <tr><td><code>AVG()</code></td><td>Average (arithmetic mean)</td><td><code>SELECT AVG(salary) FROM emp;</code></td></tr>
+      <tr><td><code>MAX()</code></td><td>Sabse badi value</td><td><code>SELECT MAX(salary) FROM emp;</code></td></tr>
+      <tr><td><code>MIN()</code></td><td>Sabse choti value</td><td><code>SELECT MIN(salary) FROM emp;</code></td></tr>
+    </table>
+    <div class="def" style="background:var(--red-soft);border-color:var(--red);"><b>⚠️ Exam Trap (verified PYQ):</b> <code>SELECT</code> ek <b>DML keyword</b> hai jo data retrieve karta hai — yeh aggregate function <u>NAHI</u> hai. Sirf <b>AVG, SUM, COUNT, MAX, MIN</b> hi aggregate functions hain. Yeh distinction exam me directly poocha gaya tha.</div>
+    <div class="def"><b>NULL Handling:</b> Sab aggregate functions NULL values ko <i>ignore</i> karte hain, sirf <code>COUNT(*)</code> NULL rows ko bhi count karta hai (because it counts rows, not column values).</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="qline"><span class="qtext">Q13 (PYQ). In SQL, ........ is an aggregate function.</span><span class="tagpyq">PYQ 2022 · Q90</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) SELECT</button>
+      <button data-letter="B" onclick="ans(this)">B) CREATE</button>
+      <button data-letter="C" onclick="ans(this)">C) AVG</button>
+      <button data-letter="D" onclick="ans(this)">D) MODIFY</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> Official answer = <b>C) AVG</b>. SELECT/CREATE/MODIFY DML/DDL keywords hain, AVG hi yahan ka aggregate function hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="qline"><span class="qtext">Q14. Which aggregate function counts rows even where the specified column has NULL values?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) COUNT(column_name)</button>
+      <button data-letter="B" onclick="ans(this)">B) COUNT(*)</button>
+      <button data-letter="C" onclick="ans(this)">C) SUM(column_name)</button>
+      <button data-letter="D" onclick="ans(this)">D) AVG(column_name)</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> COUNT(*) total rows count karta hai (NULL sahit), jabki COUNT(column) sirf non-NULL values count karta hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="qline"><span class="qtext">Q15. SELECT MAX(salary) FROM employee; will return –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) All salaries sorted descending</button>
+      <button data-letter="B" onclick="ans(this)">B) Average salary</button>
+      <button data-letter="C" onclick="ans(this)">C) Count of employees</button>
+      <button data-letter="D" onclick="ans(this)">D) The single highest salary value</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> MAX() hamesha ek hi (single) summary value return karta hai — yahan sabse zyada salary.</div>
+  </div>
+
+</div>
+
+<!-- ============ SECTION: GROUP BY / HAVING ============ -->
+<div class="section" id="groupby">
+  <div class="sechead">
+    <h2>🗂️ GROUP BY, HAVING &amp; DISTINCT</h2>
+    <span class="badge vhigh">VERY HIGH WEIGHTAGE</span>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">📌</span>GROUP BY Clause</h3>
+    <div class="def"><b>GROUP BY</b> rows ko same column-value ke basis pe groups me todta hai, taaki aggregate function har group pe alag-alag apply ho sake.<br>Example: <code>SELECT dept, AVG(salary) FROM employee GROUP BY dept;</code> — har department ka alag average salary dega.</div>
+    <div class="svgwrap">
+      <svg viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="120" height="55" rx="8" fill="#1a2a1f" stroke="#5fd576"/>
+        <text x="70" y="28" fill="#5fd576" font-family="Consolas" font-size="11" text-anchor="middle">Dept: IT</text>
+        <text x="70" y="44" fill="#dbe4ee" font-family="Consolas" font-size="10" text-anchor="middle">25k, 30k, 35k</text>
+        <text x="70" y="58" fill="#f2c14e" font-family="Consolas" font-size="10" text-anchor="middle">AVG = 30k</text>
+
+        <rect x="150" y="10" width="120" height="55" rx="8" fill="#1e1a2f" stroke="#b18cf0"/>
+        <text x="210" y="28" fill="#b18cf0" font-family="Consolas" font-size="11" text-anchor="middle">Dept: HR</text>
+        <text x="210" y="44" fill="#dbe4ee" font-family="Consolas" font-size="10" text-anchor="middle">20k, 22k</text>
+        <text x="210" y="58" fill="#f2c14e" font-family="Consolas" font-size="10" text-anchor="middle">AVG = 21k</text>
+
+        <rect x="290" y="10" width="120" height="55" rx="8" fill="#16242f" stroke="#5eead4"/>
+        <text x="350" y="28" fill="#5eead4" font-family="Consolas" font-size="11" text-anchor="middle">Dept: Sales</text>
+        <text x="350" y="44" fill="#dbe4ee" font-family="Consolas" font-size="10" text-anchor="middle">40k, 50k</text>
+        <text x="350" y="58" fill="#f2c14e" font-family="Consolas" font-size="10" text-anchor="middle">AVG = 45k</text>
+
+        <text x="210" y="100" fill="#7e8da3" font-family="Consolas" font-size="10" text-anchor="middle">GROUP BY dept → har group pe AVG(salary) alag se</text>
+      </svg>
+      <div class="svgcap">GROUP BY pehle rows ko categories me todta hai, fir har category pe aggregate function chalta hai</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">⚖️</span>WHERE vs HAVING</h3>
+    <table class="fn">
+      <tr><th>WHERE</th><th>HAVING</th></tr>
+      <tr><td>Rows ko <b>grouping se PEHLE</b> filter karta hai</td><td>Groups ko <b>aggregation ke BAAD</b> filter karta hai</td></tr>
+      <tr><td>Aggregate function use NAHI kar sakta</td><td>Aggregate function use kar sakta hai</td></tr>
+      <tr><td>Har individual row pe condition</td><td>Har group (summary) pe condition</td></tr>
+      <tr><td colspan="2"><code>SELECT dept, COUNT(*) FROM emp WHERE salary&gt;20000 GROUP BY dept HAVING COUNT(*)&gt;5;</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico">🔁</span>DISTINCT with Aggregate</h3>
+    <div class="def"><code>COUNT(DISTINCT column)</code> — sirf unique (non-repeating) non-null values count karta hai, duplicates ek baar hi gine jaate hain.</div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <div class="qline"><span class="qtext">Q16. Which clause is used to filter groups AFTER an aggregate function has been applied?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) WHERE</button>
+      <button data-letter="B" onclick="ans(this)">B) HAVING</button>
+      <button data-letter="C" onclick="ans(this)">C) ORDER BY</button>
+      <button data-letter="D" onclick="ans(this)">D) GROUP BY</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> HAVING groups bann jane ke BAAD unko filter karta hai, isliye yeh aggregate functions ke saath use ho sakta hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <div class="qline"><span class="qtext">Q17. Why can't WHERE clause directly use an aggregate function like SUM()?</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) WHERE only works with text columns</button>
+      <button data-letter="B" onclick="ans(this)">B) SUM() is not a valid SQL function</button>
+      <button data-letter="C" onclick="ans(this)">C) WHERE always runs after GROUP BY</button>
+      <button data-letter="D" onclick="ans(this)">D) WHERE filters individual rows before groups/aggregates exist</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> WHERE row-level filtering hai, jo grouping/aggregation se PEHLE chalta hai — isliye us waqt tak koi group summary value exist hi nahi karti.</div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <div class="qline"><span class="qtext">Q18. SELECT COUNT(DISTINCT city) FROM customers; will return –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Count of unique cities only</button>
+      <button data-letter="B" onclick="ans(this)">B) Count of all rows including duplicates</button>
+      <button data-letter="C" onclick="ans(this)">C) Sum of city name lengths</button>
+      <button data-letter="D" onclick="ans(this)">D) Always returns 1</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> DISTINCT duplicate values ko hata kar sirf unique values count karta hai.</div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <div class="qline"><span class="qtext">Q19. SELECT dept, COUNT(*) FROM emp GROUP BY dept HAVING COUNT(*) &gt; 3; selects departments with –</span><span class="tagnew">NEW PATTERN</span></div>
+    <div class="opts">
+      <button data-letter="A" onclick="ans(this)">A) Exactly 3 employees</button>
+      <button data-letter="B" onclick="ans(this)">B) Less than 3 employees</button>
+      <button data-letter="C" onclick="ans(this)">C) More than 3 employees</button>
+      <button data-letter="D" onclick="ans(this)">D) All departments unconditionally</button>
+    </div>
+    <div class="explain"><b>Explanation:</b> HAVING COUNT(*)&gt;3 sirf un groups (departments) ko rakhta hai jinme 3 se zyada employees hain.</div>
+  </div>
+
+</div>
+
+<!-- ============ CHEATSHEET ============ -->
+<div class="cheat" id="cheat">
+  <h3>⚡ Last-Minute Cheatsheet</h3>
+  <ul>
+    <li><b>=LCM(5,7,35) = 35</b> | <b>=GCD(12,18) = 6</b></li>
+    <li><b>VLOOKUP</b> → first <u>column</u> me search, <b>HLOOKUP</b> → first <u>row</u> me search</li>
+    <li><b>VLOOKUP/HLOOKUP</b>: range_lookup <b>FALSE/0 = exact match</b>, TRUE/1 = approximate</li>
+    <li>Insert column G–H ke beech 3 cols → select <b>H</b> (not G) → Insert ×3 (naya column LEFT of selected aata hai)</li>
+    <li><b>$A$1</b> = Absolute (fully locked) | <b>A1</b> = Relative (fully changes) | <b>$A1/A$1</b> = Mixed | <b>F4</b> = cycle toggle</li>
+    <li><b>MID("COMPUTER",3,4) = "MPUT"</b> | <b>TRIM()</b> = extra spaces hatao | <b>LEN()</b> = character count</li>
+    <li><b>TODAY()</b> = date only | <b>NOW()</b> = date+time | Dono me argument nahi hota</li>
+    <li>AutoFilter = rows <u>hide</u> karta hai, delete NAHI karta | Data Validation = cell input pe restriction</li>
+    <li>Pie Chart = parts-to-whole | PivotTable = drag-drop summarize/analyze</li>
+    <li><b>What-If Analysis PYQ:</b> Odd one out = <b>Portrait</b> (rest: Goal Seek, Scenario Manager, Data Table)</li>
+    <li><b>Goal Seek</b> = result se input reverse-nikalna | <b>Scenario Manager</b> = multiple input-sets compare | <b>Data Table</b> = ek formula, multiple inputs ka output grid</li>
+    <li><b>Freeze Panes</b> = headers fixed | <b>Split</b> = independently scrollable panes</li>
+    <li><b>.csv</b> = no formulas/formatting/multi-sheet | <b>.xlsm</b> = macro-enabled</li>
+    <li><b>Alt + =</b> AutoSum | <b>Ctrl+;</b> static date | <b>Ctrl+D</b> fill down | <b>Ctrl+R</b> fill right | <b>F4</b> repeat/toggle ref</li>
+    <li>SQL Aggregate Functions: <b>COUNT, SUM, AVG, MAX, MIN</b> — <u>SELECT aggregate function NAHI hai</u></li>
+    <li><b>WHERE</b> = row filter BEFORE grouping | <b>HAVING</b> = group filter AFTER aggregation</li>
+    <li><b>COUNT(*)</b> = sab rows (NULL incl.) | <b>COUNT(column)</b> = sirf non-NULL values</li>
+    <li><b>COUNT(DISTINCT col)</b> = sirf unique non-null values</li>
+  </ul>
+</div>
+
+</div><!-- /wrap -->
+
+<div class="float-score">
+  <div class="lbl">SCORE TRACKER</div>
+  <div class="val"><span id="sc">0</span> / <span id="tot">0</span></div>
+  <button onclick="resetScore()">↺ Reset</button>
+</div>
+
+<button class="dlbtn" onclick="window.print()">⬇ Download / Print PDF</button>
+
+<footer>RSSB Computer Anudeshak 2026 · MS Excel Complete + SQL Aggregate Deck · Verified against official 18 June 2022 (Paper-2, 118B) answer key</footer>
+
+<script>
+let score=0, total=0;
+function ans(btn){
+  const mcq = btn.closest('.mcq');
+  if(mcq.classList.contains('answered')) return;
+  mcq.classList.add('answered');
+  const correct = mcq.dataset.answer;
+  const letter = btn.dataset.letter;
+  total++;
+  if(letter===correct){
+    btn.classList.add('correct');
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    mcq.querySelectorAll('button').forEach(b=>{
+      if(b.dataset.letter===correct) b.classList.add('correct');
+    });
+  }
+  mcq.querySelector('.explain').style.display='block';
+  document.getElementById('sc').textContent=score;
+  document.getElementById('tot').textContent=total;
+}
+function resetScore(){
+  score=0; total=0;
+  document.getElementById('sc').textContent=0;
+  document.getElementById('tot').textContent=0;
+  document.querySelectorAll('.mcq').forEach(m=>{
+    m.classList.remove('answered');
+    m.querySelectorAll('button').forEach(b=>b.classList.remove('correct','wrong'));
+    m.querySelector('.explain').style.display='none';
+  });
+}
+</script>
+</body>
+</html>

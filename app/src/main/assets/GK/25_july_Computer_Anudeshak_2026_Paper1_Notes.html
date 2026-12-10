@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Anudeshak 2026 - Paper 1 Notes (History+Culture+Geo+Economy)</title>
+<style>
+:root{
+  --bg:#0f1220; --card:#171b30; --card2:#1e2340; --accent:#ff9f43; --accent2:#4fc3f7;
+  --text:#eef0f8; --muted:#9aa0c3; --good:#4caf50; --bad:#ef5350; --border:#2c3156;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; font-family:'Segoe UI',Arial,sans-serif; background:linear-gradient(180deg,#0f1220,#151931);
+  color:var(--text); line-height:1.6;
+}
+header{
+  position:sticky; top:0; z-index:50; background:#0b0e1c; padding:14px 20px;
+  display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid var(--accent);
+  flex-wrap:wrap; gap:10px;
+}
+header h1{font-size:1.05rem; margin:0; color:var(--accent);}
+header .sub{color:var(--muted); font-size:.75rem;}
+.btns{display:flex; gap:10px; flex-wrap:wrap;}
+button.dl, .navbtn{
+  background:var(--accent); color:#141414; border:none; padding:9px 16px; border-radius:8px;
+  font-weight:700; cursor:pointer; font-size:.85rem;
+}
+.navbtn{background:var(--card2); color:var(--text); border:1px solid var(--border);}
+.navbtn.active{background:var(--accent2); color:#001; }
+nav.topnav{display:flex; gap:8px; flex-wrap:wrap; padding:12px 20px; background:#10142a; position:sticky; top:64px; z-index:40; border-bottom:1px solid var(--border);}
+main{max-width:980px; margin:0 auto; padding:20px;}
+section{display:none; animation:fade .3s ease;}
+section.active{display:block;}
+@keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+h2.section-title{
+  color:var(--accent); border-left:5px solid var(--accent); padding-left:12px; margin-top:30px; font-size:1.4rem;
+}
+h3{color:var(--accent2); margin-top:26px; border-bottom:1px dashed var(--border); padding-bottom:6px;}
+.card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:14px 0;}
+.def{background:var(--card2); border-left:4px solid var(--accent2); padding:10px 14px; border-radius:8px; margin:10px 0; font-size:.95rem;}
+.def b{color:var(--accent2);}
+table{width:100%; border-collapse:collapse; margin:10px 0; font-size:.9rem;}
+th,td{border:1px solid var(--border); padding:7px 9px; text-align:left;}
+th{background:#232852; color:var(--accent);}
+tr:nth-child(even){background:#191d38;}
+.weightbar-wrap{margin:6px 0;}
+.weightbar-label{display:flex; justify-content:space-between; font-size:.85rem; margin-bottom:3px;}
+.weightbar{background:#232852; border-radius:6px; height:14px; overflow:hidden;}
+.weightbar-fill{height:100%; background:linear-gradient(90deg,var(--accent2),var(--accent)); border-radius:6px;}
+ul{padding-left:20px;}
+li{margin:4px 0;}
+.tag{display:inline-block; background:#2c3156; color:var(--accent2); font-size:.7rem; padding:2px 8px; border-radius:10px; margin-left:6px;}
+.mcq-box{background:var(--card2); border-radius:10px; padding:14px; margin:12px 0; border:1px solid var(--border);}
+.mcq-q{font-weight:600; margin-bottom:8px;}
+.mcq-opts{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+.opt{
+  background:#232852; padding:7px 10px; border-radius:6px; cursor:pointer; font-size:.87rem; border:1px solid transparent;
+  transition:.15s;
+}
+.opt:hover{border-color:var(--accent2);}
+.opt.correct{background:rgba(76,175,80,.25); border-color:var(--good); color:#c8f7c5;}
+.opt.wrong{background:rgba(239,83,80,.25); border-color:var(--bad); color:#ffc9c7;}
+.mcq-tag{float:right; font-size:.65rem; color:var(--muted);}
+.mcq-explain{display:none; margin-top:8px; font-size:.82rem; color:var(--muted); border-top:1px dashed var(--border); padding-top:6px;}
+.diagram{background:#10142a; border:1px dashed var(--border); border-radius:10px; padding:14px; text-align:center; margin:14px 0;}
+.footer{text-align:center; color:var(--muted); font-size:.8rem; margin:40px 0 20px;}
+.pill-row{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;}
+.pill{background:#232852; padding:4px 10px; border-radius:14px; font-size:.75rem; color:var(--accent2);}
+@media print{
+  header,nav,.btns{display:none;}
+  section{display:block !important;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>📘 Computer Anudeshak 2026 — Paper 1 Notes</h1>
+    <div class="sub">History + Art&Culture + Geography + Economy (Rajasthan) — Hinglish</div>
+  </div>
+  <div class="btns">
+    <button class="dl" onclick="downloadPage()">⬇ Download Page</button>
+    <button class="dl" style="background:var(--accent2)" onclick="window.print()">🖨 Print / PDF</button>
+  </div>
+</header>
+
+<nav class="topnav" id="topnav"></nav>
+
+<main>
+
+<section id="overview" class="active">
+  <h2 class="section-title">📊 Weightage Overview (RSMSSB Pattern-based)</h2>
+  <div class="card">
+    <p>Computer Anudeshak 2026 Paper-1 (100 Q, 100 Marks, 1/3 negative marking) mainly test karta hai <b>Rajasthan GK</b> — jisme Art-Culture, History, Geography, General Science, Current Affairs, Reasoning aata hai. Neeche wala weightage <u>previous RSMSSB/similar exams ke pattern (jaise attached 2022 paper)</u> se derive kiya gaya hai — approx guide ke liye use karo, exact weightage board decide karta hai.</p>
+    <div class="weightbar-wrap"><div class="weightbar-label"><span>Rajasthan History (Battles, Rulers, Forts, Treaties)</span><span>~15%</span></div><div class="weightbar"><div class="weightbar-fill" style="width:15%"></div></div></div>
+    <div class="weightbar-wrap"><div class="weightbar-label"><span>Art & Culture (Painting, Folk Art, Music, Fairs)</span><span>~15%</span></div><div class="weightbar"><div class="weightbar-fill" style="width:15%"></div></div></div>
+    <div class="weightbar-wrap"><div class="weightbar-label"><span>Geography (Physical, Climate, Projects, Resources)</span><span>~12%</span></div><div class="weightbar"><div class="weightbar-fill" style="width:12%"></div></div></div>
+    <div class="weightbar-wrap"><div class="weightbar-label"><span>Economy + Govt. Schemes</span><span>~10%</span></div><div class="weightbar"><div class="weightbar-fill" style="width:10%"></div></div></div>
+    <div class="weightbar-wrap"><div class="weightbar-label"><span>General Science (Biology/Physics/Chem basics)</span><span>~12%</span></div><div class="weightbar"><div class="weightbar-fill" style="width:12%"></div></div></div>
+    <div class="weightbar-wrap"><div class="weightbar-label"><span>Reasoning & Mental Ability</span><span>~26%</span></div><div class="weightbar"><div class="weightbar-fill" style="width:26%"></div></div></div>
+    <div class="weightbar-wrap"><div class="weightbar-label"><span>Current Affairs (Rajasthan focused)</span><span>~10%</span></div><div class="weightbar"><div class="weightbar-fill" style="width:10%"></div></div></div>
+    <p style="color:var(--accent2); margin-top:12px;">👉 Is file me hum History+Culture+Geo+Economy (~52% weightage) ko deeply cover karenge, kyunki yahi tumne maanga hai. Reasoning aur pure Science alag se prepare karna.</p>
+    <p style="color:var(--muted); font-size:.85rem;">⚠️ Reasoning & Mental Ability (~26%) aur General Science (~12%) is deck me nahi hain. Current affairs ab 2023-2026 tak update kar diya gaya hai (naya CM/Governor/districts/schemes) — current affairs roz badalta hai, exam se pehle ek baar official Rajasthan GK site se cross-check zaroor karna.</p>
+    <div class="pill-row">
+      <span class="pill">100 Questions</span><span class="pill">100 Marks</span><span class="pill">2 Hours</span>
+      <span class="pill">-1/3 Negative Marking</span><span class="pill">OMR Based</span><span class="pill">40% Qualifying</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HISTORY ============ -->
+<section id="history">
+  <h2 class="section-title">🏰 Rajasthan History — Battles, Rulers, Forts, Treaties</h2>
+
+  <h3>1. Important Definitions</h3>
+  <div class="def"><b>Sandhi/Treaty:</b> Do rajyon/shakti ke beech ka aisa samjhauta jisme sharten (terms) tay hoti hain — e.g. <b>"Gentlemen's Agreement" (17 September 1942)</b> Jaipur Praja Mandal ke adhyaksh <b>Hiralal Shastri</b> aur Jaipur ke Prime Minister <b>Mirza Ismail</b> ke beech hua samjhauta tha (Jaipur riyasat, Jhalawar nahi). Sharten: (1) Praja Mandal shanti se apne adhikaron ke liye andolan kar sakta hai, (2) Jaipur Praja Mandal Bharat Chhodo Andolan me bhaag nahi lega.</div>
+  <div class="def"><b>Durg/Fort:</b> Suraksha ke liye banai gayi pathhar/mitti ki mazboot rakshaatmak imarat, jisme raja apni sena aur khazana surakshit rakhta tha. Rajasthan me forts ko unke sthaan (hill fort, desert fort, water fort) ke aadhar par classify kiya jata hai.</div>
+  <div class="def"><b>Sandhi vs Yudh:</b> Yudh (battle) sena ke beech hone wala sangharsh hai; Sandhi (treaty) yudh ke baad ya bina yudh ke bhi ho sakti hai, taaki shanti ya gathbandhan sthapit ho.</div>
+
+  <h3>2. Important Battles & Chronology</h3>
+  <table>
+    <tr><th>Battle</th><th>Year</th><th>Key Point</th></tr>
+    <tr><td>First Battle of Tarain</td><td>1191</td><td>Prithviraj Chauhan ne Muhammad Ghori ko haraya</td></tr>
+    <tr><td>Second Battle of Tarain</td><td>1192</td><td>Muhammad Ghori vs Prithviraj Chauhan</td></tr>
+    <tr><td>Tarain ka Dwitiya Yudh</td><td>1192</td><td>Chauhan shasan ka ant, Ghori ki jeet</td></tr>
+    <tr><td>Battle of Khatoli</td><td>1518</td><td>Rana Sanga (Mewar) ne Ibrahim Lodi ko haraya</td></tr>
+    <tr><td>Battle of Gagron</td><td>1519</td><td>Rana Sanga ne Mahmud Khilji II (Malwa) ko haraya</td></tr>
+    <tr><td>Khanwa ka Yudh</td><td>1527</td><td>Babur vs Rana Sanga</td></tr>
+    <tr><td>Sammel/Giri Sumel ka Yudh</td><td>1544</td><td>Sher Shah Suri vs Maldeo Rathore (Marwar) — Sher Shah ki costly jeet</td></tr>
+    <tr><td>Harmada ka Yudh</td><td>1557</td><td>Maldeo Rathore ne Udai Singh II ko haraya, Merta jeeta</td></tr>
+    <tr><td>Merta ka Yudh</td><td>1562</td><td>Akbar (Bikaner-Amer sena ke saath) vs Chandrasen Rathore</td></tr>
+    <tr><td>Chittorgarh ka teesra Saka</td><td>1567-68</td><td>Akbar ne Chittor par vijay payi</td></tr>
+    <tr><td>Haldighati ka Yudh</td><td>1576</td><td>Akbar (Man Singh) vs Maharana Pratap</td></tr>
+    <tr><td>Dewair ka Yudh</td><td>1582</td><td>Maharana Pratap ne Mughal chowki par vijay payi (Mewar recovery)</td></tr>
+  </table>
+  <p class="tag">Note: Chronology order (oldest→newest) yaad rakho: Tarain-I(1191) → Tarain-II(1192) → Khatoli(1518) → Gagron(1519) → Khanwa(1527) → Sammel(1544) → Harmada(1557) → Merta(1562) → Chittor Saka(1567-68) → Haldighati(1576) → Dewair(1582).</p>
+
+  <h3>3. Rulers / Dynasties Timeline</h3>
+  <table>
+    <tr><th>Dynasty/Event</th><th>Ruler</th><th>Century</th></tr>
+    <tr><td>Sisodia-Rathore Alliance (rural Mewar)</td><td>Maharana Amar Singh - II</td><td>18th century (reign 1698-1710)</td></tr>
+    <tr><td>Mewar ka shasak (Sisodiya-Rathore gathbandhan)</td><td>Maharana Sangram Singh - II</td><td>18th century (reign 1710-1734)</td></tr>
+    <tr><td>Maharana Pratap - nai rajdhani sthapit</td><td>Chavand</td><td>1585 AD</td></tr>
+  </table>
+
+  <h3>3b. Major Dynasties & Key Rulers (Complete List)</h3>
+  <table>
+    <tr><th>Dynasty</th><th>Region/Capital</th><th>Prasiddh Shasak</th></tr>
+    <tr><td>Guhilot / Sisodia</td><td>Mewar (Chittorgarh → Udaipur)</td><td>Bappa Rawal (sansthapak), Rana Kumbha, Rana Sanga, Maharana Pratap, Rana Udai Singh II (Udaipur basaya)</td></tr>
+    <tr><td>Rathore</td><td>Marwar (Jodhpur)</td><td>Rao Jodha (Jodhpur basaya, 1459), Rao Maldeo, Jaswant Singh II, Ajit Singh</td></tr>
+    <tr><td>Rathore</td><td>Bikaner</td><td>Rao Bika (Bikaner basaya, 1488)</td></tr>
+    <tr><td>Kachwaha</td><td>Dhundhar/Amer → Jaipur</td><td>Dulha Rai (sansthapak), Man Singh I, Sawai Jai Singh II (Jaipur basaya, 1727)</td></tr>
+    <tr><td>Chauhan</td><td>Ajmer / Ranthambore</td><td>Vigraharaja IV, Prithviraj III (Rai Pithora), Hammir Dev</td></tr>
+    <tr><td>Bhati</td><td>Jaisalmer</td><td>Rawal Jaisal (Jaisalmer basaya, 1156)</td></tr>
+    <tr><td>Hada Chauhan</td><td>Bundi → Kota</td><td>Rao Deva (Bundi basaya), Rao Madho Singh (Kota alag riyasat 1631)</td></tr>
+  </table>
+  <div class="def"><b>Chauhan Shasakon Ka Kaalkram:</b> Vigraharaja IV → Prithviraj II → Someshwar → Prithviraj III (Rai Pithora) — yeh sequence PYQ me common hai.</div>
+
+  <h3>4. Important Forts (matching-type common)</h3>
+  <table>
+    <tr><th>Fort</th><th>Location/Fact</th></tr>
+    <tr><td>Mehrangarh Fort</td><td>Jodhpur — Rao Jodha (1459)</td></tr>
+    <tr><td>Sonargarh Fort</td><td>Jaisalmer — Rawal Jaisal (1156); peele baluka patthar se bana</td></tr>
+    <tr><td>Jalore Fort</td><td>Jalore — "Sonagiri" bhi kehte hain</td></tr>
+    <tr><td>Bala Quila</td><td>Alwar — Alwar rajya ka mukhya durg</td></tr>
+    <tr><td>Chittorgarh Fort</td><td>Chittorgarh — Rajasthan ka sabse bada fort; Bappa Rawal; 3 Saka (jauhar) yahi hue</td></tr>
+    <tr><td>Kumbhalgarh Fort</td><td>Rajsamand — Rana Kumbha; duniya ki doosri sabse lambi deewar</td></tr>
+    <tr><td>Ranthambore Fort</td><td>Sawai Madhopur — Chauhan shasakon se sambandhit; Hammir Dev</td></tr>
+    <tr><td>Amber Fort</td><td>Jaipur — Kachwaha shasakon ki purani rajdhani</td></tr>
+    <tr><td>Taragarh Fort</td><td>Bundi — Hada shasakon se sambandhit</td></tr>
+    <tr><td>Nahargarh Fort</td><td>Jaipur — Sawai Jai Singh II; Amber-Jaigarh-Nahargarh triangle</td></tr>
+  </table>
+  <div class="def"><b>Yaad rakhne ka trick:</b> Fort ka naam - City same hoti hai kai baar (Jaisalmer Fort-Jaisalmer, Jalore Fort-Jalore), exceptions yaad karo: Sonargarh=Jaisalmer, Mehrangarh=Jodhpur.</div>
+  <div class="def"><b>UNESCO World Heritage — Hill Forts of Rajasthan (2013):</b> Chittorgarh, Kumbhalgarh, Ranthambore, Jaisalmer, Amber, Gagron (Jhalawar) — total 6 forts.</div>
+
+  <h3>5. Archaeological Sites & Districts</h3>
+  <table>
+    <tr><th>Site</th><th>District</th><th>Fact</th></tr>
+    <tr><td>Sunari</td><td>Jhunjhunu</td><td>Lohe ke pramaan (iron age)</td></tr>
+    <tr><td>Gilund</td><td>Rajsamand</td><td>Chalcolithic, Ahar sanskriti se sambandhit</td></tr>
+    <tr><td>Ojhiyana</td><td>Bhilwara (not Chittorgarh)</td><td>Ahar-Banas sanskriti site</td></tr>
+    <tr><td>Jodhpura</td><td>Jaipur</td><td>Painted grey ware culture, loha-nirmaan ke pramaan</td></tr>
+    <tr><td>Kalibanga</td><td>Hanumangarh</td><td>Harappan site, world ka pehla ploughed field, wooden furrow, 7 fires-altars</td></tr>
+    <tr><td>Ahar (Tambavati Nagari)</td><td>Udaipur</td><td>Chalcolithic, taamba (copper) yug ki sabhyata</td></tr>
+    <tr><td>Ganeshwar</td><td>Sikar</td><td>"Taamba yug ka palna" (cradle of copper age)</td></tr>
+    <tr><td>Bagor</td><td>Bhilwara (Kothari nadi)</td><td>Mesolithic site, microliths mile</td></tr>
+    <tr><td>Bairath</td><td>Jaipur</td><td>Ashoka Minor Rock Edict; Buddhist stupa</td></tr>
+  </table>
+
+  <h3>6. Founders & Sects</h3>
+  <ul>
+    <li><b>Ren Branch of Ram Snehi Sect ke founder:</b> Saint Dariyav Ji (Ram Charan Ji Shahpura branch ke founder the, Ren branch ke nahi)</li>
+    <li><b>Lok Kala Mandir</b> located in <b>Udaipur</b></li>
+  </ul>
+  <div class="def"><b>Subsidiary Alliance:</b> Karauli, Rajasthan ka pehla rajya tha jisne British East India Company se sahayak sandhi ki (1817).</div>
+
+  <h3>7. British Period — Revolt of 1857 & Praja Mandal Movement</h3>
+  <table>
+    <tr><th>1857 Revolt Center</th><th>Fact</th></tr>
+    <tr><td>Nasirabad (Ajmer)</td><td>Rajasthan me 1857 ki shuruaat yahin se hui (28 May 1857)</td></tr>
+    <tr><td>Neemuch</td><td>Sena ne revolt kiya</td></tr>
+    <tr><td>Auwa (Pali)</td><td>Thakur Kushal Singh ke netritva me vidroh</td></tr>
+    <tr><td>Kota</td><td>Jaidayal aur Mehrab Khan ke netritva me</td></tr>
+  </table>
+
+  <h3>8. Monuments Built By (PYQ Trap Questions)</h3>
+  <table>
+    <tr><th>Monument</th><th>Nirmata (Builder)</th></tr>
+    <tr><td>Jaswant Thada (Jodhpur)</td><td>Maharaja Sardar Singh (1899) — apne pita Maharaja Jaswant Singh II ki yaad me (spot the trap: khud Jaswant Singh ne nahi banaya)</td></tr>
+  </table>
+
+  <h3>9. P. Satyanarayan Rao Committee (1958) — Capital/High Court Enquiry</h3>
+  <div class="def">Sifarishein: (1) Rajasthan ki rajdhani <b>Jaipur hi rahegi</b> (shift nahi hogi), (2) High Court ki principal seat <b>Jodhpur</b> rahegi, (3) Jaipur me High Court ki bench <b>abolish</b> ki jaaye (1958 me hua, 1977 me punah sthapit), (4) RPSC (Public Service Commission) ka HQ Jaipur se <b>Ajmer</b> shift kiya jaaye.</div>
+
+  <h3>10. Currency Issuers (Mudra) of Princely States</h3>
+  <table>
+    <tr><th>Mudra</th><th>Rajya</th></tr>
+    <tr><td>Akhaishahi</td><td>Jaisalmer</td></tr>
+    <tr><td>Jhadshahi</td><td>Jaipur</td></tr>
+    <tr><td>Vijaishahi</td><td>Bikaner</td></tr>
+    <tr><td>Gajshahi</td><td>Jodhpur</td></tr>
+  </table>
+
+  <h3>11. Ghatiyala Inscription (Abhilekh)</h3>
+  <div class="def">Ghatiyala (Jodhpur ke paas) me mile <b>4 abhilekhon ka samuh</b> hai (861 AD), Pratihar shasak <b>Kakkuka</b> (Mandore shakha) dwara sthapit; inme Pratihar vansh ke sansthapak <b>Harishchandra Brahman</b> se lekar vanshavali ka varnan hai. Inhi se pata chalta hai ki Nagabhatta ne apni rajdhani <b>Mandor (Mandavyapura) se hatakar Medantaka (aaj ka Merta)</b> sthanantarit ki thi (Mandor se Merta — ulta nahi).</div>
+  <div class="def"><b>Adivaraha</b> ki upadhi dharan karne wala Pratihar shasak: <b>Mihirbhoja</b>.</div>
+
+  <h3>🎯 Practice MCQs — History</h3>
+  <div id="mcq-history"></div>
+</section>
+
+<!-- ============ CULTURE ============ -->
+<section id="culture">
+  <h2 class="section-title">🎨 Rajasthan Art & Culture — Paintings, Folk Art, Music, Traditions</h2>
+
+  <h3>1. Key Definitions</h3>
+  <div class="def"><b>Miniature/Wall Painting Schools:</b> Rajasthan me chitrakala (painting) alag-alag "gharano" (schools) me vikasit hui — jaise Mewar, Marwar, Bundi, Kishangarh school — har ek ki apni rang-yojana aur shaili hoti hai.</div>
+  <div class="def"><b>Haveli Painting:</b> Haveli (mansion) ki deewaron par ki gayi chitrakari, jo generally 19th century me lokpriya hui — dharmik/samajik jeevan darshati hai.</div>
+  <div class="def"><b>Lok Kala (Folk Art):</b> Aam janta dwara vikasit kala jaise Bewan (lakdi se nirmit chhota mandirnuma singhasan, jispar Thakurji ki murti sajakar baithayi jaati hai), Phad painting (khadi/rejai ke kapde par lok devta ka jeevan/katha chitran).</div>
+
+  <h3>1b. Painting Schools (Chitrakala Gharane)</h3>
+  <table>
+    <tr><th>School</th><th>Vishesh Baat</th></tr>
+    <tr><td>Mewar School</td><td>Sabse purani; lal-peela background common; Nathdwara "Pichwai" painting isi se nikli</td></tr>
+    <tr><td>Bundi School</td><td>Hari-neeli (green-blue) rang-yojana; shikar drishya, raat ke drishya; Uniara shaili bhi isi se sambandhit</td></tr>
+    <tr><td>Kishangarh School</td><td>"Bani-Thani" chitra prasiddh (Nihal Chand ne banaya); lambi aankhein; Erich Dickson isko "Monalisa of India" kehte hain</td></tr>
+    <tr><td>Marwar (Jodhpur) School</td><td>Bold rang; Rajput jeevan-shaili; Bikaner shaili bhi isi group me</td></tr>
+    <tr><td>Dhundhar (Jaipur/Amer) School</td><td>Mughal shaili se prabhavit; Sawai Pratap Singh ke daur me utkarsh; chitrakaar — Sahibram, Lachhiram</td></tr>
+    <tr><td>Bikaner School</td><td>Anup Singh ke daur me utkarsh; Mughal-Deccani-desi mishran; chitrakaar — <b>Ruknuddin, Asir Khan (Ali Raza), Chandulal</b> (Matherana/Usta art)</td></tr>
+    <tr><td>Alwar School</td><td>Sabse baad me vikasit; Mughal-Rajput mishran</td></tr>
+  </table>
+
+  <h3>2. Important Folk Arts</h3>
+  <table>
+    <tr><th>Folk Art</th><th>Description</th></tr>
+    <tr><td>Bewan (Bewaan)</td><td>Lakdi se nirmit chhota mandirnuma singhasan — Thakurji ki murti sajakar baithayi jaati hai; Jal-Jhulni Ekadashi par isi me murti jalashay tak le jaayi jaati hai. Ise "Vimaan" bhi kehte hain.</td></tr>
+    <tr><td>Phad Painting</td><td>Khadi/rejai ke kapde par lok devta ke jeevan/katha ka chitran (Bhilwara ka Shahpura is kala ke liye prasiddh)</td></tr>
+    <tr><td>Haveli Painting</td><td>19th century — havelis ki deewaron par</td></tr>
+  </table>
+
+  <h3>3. Craft & Artists</h3>
+  <ul>
+    <li><b>Hisamuddin</b> — famous artist of <b>Usta craft</b> (gold work on leather/wood), Bikaner</li>
+    <li><b>Jatt Patti craft</b> — Rajasthan ki ek prasiddh craft form</li>
+  </ul>
+  <table>
+    <tr><th>Craft</th><th>Kshetra / Kalaakar</th></tr>
+    <tr><td>Blue Pottery</td><td>Jaipur — Persian/Mughal prabhav</td></tr>
+    <tr><td>Bandhej (Bandhani)</td><td>Sikar, Jodhpur, Jaipur</td></tr>
+    <tr><td>Meenakari</td><td>Jaipur — sona/chandi par rang-kaam</td></tr>
+    <tr><td>Thewa Craft</td><td>Pratapgarh — sone ki nakkashi kaanch par</td></tr>
+    <tr><td>Molela Mitti Kaam</td><td>Rajsamand — mitti ki murtiyan (terracotta)</td></tr>
+    <tr><td>Kathputli</td><td>Rajasthan ki traditional kathputli-natya kala</td></tr>
+  </table>
+
+  <h3>4. Music & Singing Traditions</h3>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Batool Begum</td><td>Related to <b>Mand singing</b> tradition</td></tr>
+    <tr><td>Gandharva Gaan / Qawwali / Mand / Phad singing</td><td>Rajasthan ki alag-alag gaayan parampara</td></tr>
+    <tr><td>Manganiyar / Langa</td><td>Jaisalmer-Barmer kshetra ke traditional Muslim lok-gaayak samuday</td></tr>
+    <tr><td>Phad Gaayan</td><td>Devnarayan/Pabuji ki katha Phad ke saamne gaayi jaati hai</td></tr>
+  </table>
+
+  <h3>4b. Musical Instruments</h3>
+  <table>
+    <tr><th>Vaadya</th><th>Prakar</th><th>Vishesh</th></tr>
+    <tr><td>Morchang</td><td>Ghan vaadya (idiophone)</td><td>Lohe/dhatu se bana, mooh se bajaya jaata hai</td></tr>
+    <tr><td>Ravanhatta</td><td>Tantu vaadya (bowed string)</td><td>Bhopa gaayakon dwara Pabuji ki katha ke saath bajaya jaata hai</td></tr>
+    <tr><td>Kamayacha</td><td>Tantu vaadya</td><td>Manganiyar jaati se sambandhit</td></tr>
+    <tr><td>Algoza</td><td>Sushir vaadya (wind)</td><td>Do bansuri saath me bajayi jaati hain</td></tr>
+    <tr><td>Sarangi</td><td>Tantu vaadya</td><td>Langa-Manganiyar gaayakon ka pramukh vaadya</td></tr>
+    <tr><td>Nagara/Dhol</td><td>Avanaddh vaadya (percussion)</td><td>Utsavon me common</td></tr>
+  </table>
+
+  <h3>4c. Folk Dances (Lok Nritya)</h3>
+  <table>
+    <tr><th>Nritya</th><th>Sambandh</th></tr>
+    <tr><td>Ghoomar</td><td>Mewar ka sabse prasiddh mahila nritya; Rajasthan ka "official dance" — <b>UNESCO list me nahi hai</b> (sirf Kalbeliya UNESCO ICH me hai, Ghoomar nahi — common confusion, dhyan rakhna)</td></tr>
+    <tr><td>Kalbeliya</td><td>Kalbeliya (saperon ki) jaati; UNESCO Intangible Cultural Heritage of Humanity list me shamil</td></tr>
+    <tr><td>Terahtaali</td><td>Kamad jaati; 13 manjeeron (cymbals) ka prayog, baithe-baithe</td></tr>
+    <tr><td>Chari Nritya</td><td>Kishangarh (Ajmer); sir par jalte deepak ke saath matke (chari)</td></tr>
+    <tr><td>Gair Nritya</td><td>Holi ke aas-paas; Mewar-Marwar ke Bhil/Rajput purush karte hain, lathiyon ke saath</td></tr>
+    <tr><td>Bhavai Nritya</td><td>Kalbeliya/Bhopa jaati; sir par matke rakhkar santulan dikhaya jata hai</td></tr>
+    <tr><td>Gavri (Rai)</td><td>Bhil janjaati (Mewar kshetra) ka dharmik lok-natya, Shiv-Parvati theme</td></tr>
+    <tr><td>Kachhi Ghodi</td><td>Shekhawati; dulhe ki baraat ke swaang me nakli ghode par nritya</td></tr>
+    <tr><td>Dwichakri, Bichhwa, Jhela, Shikari</td><td>Sahariya janjaati (Hadoti) ke pramukh nritya (Dwichakri Sahariya nahi karte — PYQ trick)</td></tr>
+  </table>
+
+  <h3>4d. Folk Deities (Lok Devta)</h3>
+  <table>
+    <tr><th>Lok Devta</th><th>Vishesh</th></tr>
+    <tr><td>Pabuji</td><td>"Rathore Veer" (Dhandal Rathore ke putra); unth (camel) ke rakshak maane jaate hain; "Plague/Mahamari Rakshak" aur Lakshman ka Avtar maana jaata hai; Phad Pabuji prasiddh</td></tr>
+    <tr><td>Tejaji</td><td>"Dholiyavir" (Dhaulya/Dholiya Jat vansh me janam hua tha, Kharnal-Nagaur); Saanp-devta ke roop me pujit; Parbatsar (Nagaur) mela prasiddh</td></tr>
+    <tr><td>Gogaji</td><td>Saanp-devta; Gogamedi (Hanumangarh) mela; Hindu-Muslim dono pujte hain</td></tr>
+    <tr><td>Ramdevji</td><td>Runicha (Pokaran, Jaisalmer) mein samadhi; "Rajasthan ke Kabir" bhi kehte hain kuch context me</td></tr>
+    <tr><td>Devnarayan Ji</td><td>Gurjar samaj ke lok devta; Phad shaili me katha gaayi jaati hai</td></tr>
+    <tr><td>Hadbuji</td><td>Charan samaj se sambandhit</td></tr>
+  </table>
+
+  <h3>4e. Major Melas (Fairs)</h3>
+  <table>
+    <tr><th>Mela</th><th>Sthaan</th></tr>
+    <tr><td>Pushkar Mela</td><td>Ajmer — Kartik Poornima; unth vyapaar ke liye prasiddh</td></tr>
+    <tr><td>Ramdevji Mela</td><td>Runicha, Pokaran (Jaisalmer)</td></tr>
+    <tr><td>Gogaji Mela</td><td>Gogamedi (Hanumangarh)</td></tr>
+    <tr><td>Kailadevi Mela</td><td>Karauli</td></tr>
+    <tr><td>Gangaur</td><td>Poore Rajasthan me — Shiv-Parvati poojan, mahilaon ka tyohar</td></tr>
+    <tr><td>Teej</td><td>Jaipur me sawan me manaya jaata hai</td></tr>
+    <tr><td>Baneshwar Mela</td><td>Dungarpur — Bhil janjaati ka mukhya mela</td></tr>
+    <tr><td>Jeen Mata Mela</td><td>Sikar</td></tr>
+    <tr><td>Sheetla Mata Mela</td><td>Chaksu (Jaipur) — "Languriya geet" iska aakarshan hai</td></tr>
+  </table>
+
+  <h3>5. Wedding & Social Customs</h3>
+  <div class="def"><b>Damana:</b> Aabhushan (ornament) jo mahilayen haath ki <b>ungliyon (fingers)</b> me pehanti hain. <b>Bulak:</b> Naak (nose) ka aabhushan.</div>
+  <div class="def"><b>Aano:</b> Vivah ke doosre din <b>var (groom) paksh</b> dwara aayojit kiya jaane wala reception/priti-bhoj (feast) samaroh — Rajasthani shaadi ki ek riwaaz hai. (Options Ku, Aulandi, Badhar isi topic ke doosre distractor naam hain — PYQ me sahi jawaab Aano hai.)</div>
+  <div class="tag" style="display:block; margin:6px 0;">⚠️ Dhyan rakhna: yeh <b>var paksh (groom's side)</b> ki taraf se hota hai, vadhu paksh (bride's side) nahi — yeh common confusion point hai.</div>
+
+  <h3>6. Baori/Stepwell — District Matching (PYQ common)</h3>
+  <table>
+    <tr><th>Baori</th><th>Sthaan</th></tr>
+    <tr><td>Rani ji ki Baori</td><td>Bundi</td></tr>
+    <tr><td>Harshnath Baori</td><td>Sikar</td></tr>
+    <tr><td>Chand Baori</td><td>Abhaneri, Dausa</td></tr>
+    <tr><td>Mandakini Baori/Temple</td><td>Bijolia, Bhilwara</td></tr>
+  </table>
+
+  <h3>7. Book & Author Pairs (Common Matching MCQs)</h3>
+  <table>
+    <tr><th>Book</th><th>Author</th></tr>
+    <tr><td>Rajput Painting (1916)</td><td>Ananda Coomaraswamy — pehli baar Rajasthani chitrakala ka scientific classification kiya (Dr. Faiyaz Ali ko Kishangarh school ke research ke liye jaana jaata hai, is book ke author nahi hain)</td></tr>
+    <tr><td>Desh Darpan</td><td>Shankardan Samaur</td></tr>
+    <tr><td>Suraj Prakash</td><td>Karnidan</td></tr>
+    <tr><td>Kirtar Bavni</td><td>Dursa Adha (Akbar ke daur ke prasiddh charan kavi; "Virud Chhatehari" bhi unhi ki rachna hai, jisme Maharana Pratap ki shaurya-gatha hai) — <b>NOT Kavi Isardas</b> (yeh common exam trap hai — "Kirtar Bavni - Kavi Isardas" pair aksar galat option ke roop me diya jaata hai)</td></tr>
+  </table>
+
+  <h3>7. Institutions & Founders (Reform Movements)</h3>
+  <table>
+    <tr><th>Institution</th><th>Founder</th></tr>
+    <tr><td>Rajasthan Seva Sangh</td><td>Vijay Singh Pathik, Ram Narayan Choudhary, Hari Bhai Kinker</td></tr>
+    <tr><td>Desh Hitaishini Sabha</td><td>Kesari Singh Barhath</td></tr>
+    <tr><td>Veer Bharat Sabha</td><td>Swami Gopaldas</td></tr>
+    <tr><td>Sarv Hitaishini Sabha</td><td>Maharana Sajjan Singh</td></tr>
+    <tr><td>Jaipur Praja Mandal</td><td>1931, Jamuna Lal Bajaj</td></tr>
+    <tr><td>Marwar Praja Mandal</td><td>1934, Jai Narayan Vyas</td></tr>
+  </table>
+
+  <h3>8. Beti Bachao Beti Padhao — Rajasthan Campaign</h3>
+  <div class="def"><b>Brand Ambassador (Rajasthan):</b> Avani Lekhara. Rajasthan me "Beti Bachao Beti Padhao" ke tehat "Beti ke Sapno ko Udaan" jaisi schemes chalti hain.</div>
+
+  <h3>9. Sports Personalities from Rajasthan</h3>
+  <div class="def"><b>Vivaan Kapoor</b> associated with <b>Rifle Shooting</b>.</div>
+
+  <h3>🎯 Practice MCQs — Art & Culture</h3>
+  <div id="mcq-culture"></div>
+</section>
+
+<!-- ============ GEOGRAPHY ============ -->
+<section id="geography">
+  <h2 class="section-title">🗺️ Rajasthan Geography — Physical Features, Climate, Resources</h2>
+
+  <h3>1. Key Definitions</h3>
+  <div class="def"><b>Thermal Power Station:</b> Aisa vidyut grah jo koyle/gas ko jalakar bhap (steam) banata hai jo turbine ghumakar bijli utpann karti hai.</div>
+  <div class="def"><b>Canal Project:</b> Nadi ke pani ko nehron (canals) dwara sinchai ke liye kheton tak pahunchane ki yojana.</div>
+  <div class="def"><b>Climate Region:</b> Rajasthan ko temperature-rainfall pattern ke aadhar par alag-alag jalvayu pradeshon me baanta gaya hai — jaise EA'd, DB'w, DA'w, CA'w (Koeppen classification adapted).</div>
+
+  <h3>1b. Physical Divisions</h3>
+  <table>
+    <tr><th>Region</th><th>Vishesh</th></tr>
+    <tr><td>Western Desert (Thar)</td><td>Aravalli ke paschim me; Barmer, Jaisalmer, Bikaner, Ganganagar aadi</td></tr>
+    <tr><td>Aravalli Hill Range</td><td>Duniya ki sabse purani parvat shrinkhala (fold mountains); Guru Shikhar (Mt Abu, 1722m) sabse ooncha shikhar</td></tr>
+    <tr><td>Eastern Plain</td><td>Banas basin — sabse upjaau (fertile) kshetra</td></tr>
+    <tr><td>Hadoti Plateau (South-East)</td><td>Kota, Bundi, Baran, Jhalawar — lava se bani mitti</td></tr>
+  </table>
+  <div id="mcq-geo-physical"></div>
+
+  <h3>1c. Nadiyaan (Rivers)</h3>
+  <table>
+    <tr><th>Nadi</th><th>Type</th><th>Fact</th></tr>
+    <tr><td>Chambal</td><td>Bahyapravah (external, Bay of Bengal system)</td><td>Rajasthan ki sabse badi nadi; Madhya Pradesh se nikalti hai; Rana Pratap Sagar, Jawahar Sagar, Kota Barrage isi par</td></tr>
+    <tr><td>Banas</td><td>Bahyapravah</td><td>Kumbhalgarh (Rajsamand) se nikalti hai; Chambal ki sahayak</td></tr>
+    <tr><td>Luni</td><td>Antahpravah (internal, Rann of Kachchh me viliin)</td><td>Ajmer ke Naga Pahar se nikalti hai; "Lavan Nadi" bhi kehte hain (namkeen pani)</td></tr>
+    <tr><td>Mahi</td><td>Bahyapravah</td><td>MP se nikalti hai; Banswara-Dungarpur se hoti hui Gujarat jaati hai; Mahi Bajaj Sagar Dam</td></tr>
+    <tr><td>Ghaggar</td><td>Antahpravah / Lupt nadi</td><td>"Naali" bhi kehte hain; Hanumangarh-Ganganagar se hoti hui registan me lupt ho jaati hai; kabhi Saraswati mani jaati thi</td></tr>
+  </table>
+  <div id="mcq-geo-rivers"></div>
+
+  <h3>2. Thermal Power Stations</h3>
+  <div class="def">Rajasthan ka <b>sabse bada thermal power station</b> — <b>Suratgarh Thermal</b> (Sriganganagar).</div>
+  <div id="mcq-geo-thermal"></div>
+
+  <h3>3. Major Canal & Irrigation Projects</h3>
+  <div class="def">Note: <b>Rajiv Gandhi Fintech Digital Institute</b> Jodhpur me sthapit hai — yeh ek finance-tech sansthan hai, canal/dam pariyojana nahi (isse alag rakho, exam me confuse na hona).</div>
+  <table>
+    <tr><th>Project</th><th>Fact</th></tr>
+    <tr><td>Bhakra Canal Project</td><td>Punjab-Haryana-Rajasthan ki sanyukt pariyojana; Hanumangarh district ko sinchai suvidha deti hai; Rajasthan ka hissa 17.22% hai; 2.3 lakh hectare krishi bhoomi sinchit karti hai</td></tr>
+    <tr><td>Rana Pratap Sagar Dam</td><td>Chambal, Chittorgarh — Chambal Valley Project ka hissa</td></tr>
+    <tr><td>Jawahar Sagar Dam</td><td>Chambal, Kota — Chambal Valley Project</td></tr>
+    <tr><td>Gandhi Sagar Dam</td><td>Chambal (Madhya Pradesh me) — Chambal Valley Project ka pehla dam</td></tr>
+    <tr><td>Mahi Bajaj Sagar Dam</td><td>Mahi, Banswara — Rajasthan ka sabse lamba (longest) dam</td></tr>
+    <tr><td>Jawai Dam</td><td>Jawai nadi, Pali — "Marwar ki jeevan-rekha" kehte hain</td></tr>
+    <tr><td>Bisalpur Dam</td><td>Banas, Tonk — Jaipur-Ajmer-Tonk ko peene ka paani deta hai</td></tr>
+    <tr><td>Indira Gandhi Nahar Pariyojana (IGNP)</td><td>Harike Barrage (Punjab, Satluj-Beas sangam) se shuru; Bharat ki sabse badi nahar pariyojana; 204km feeder canal; Hanumangarh se Rajasthan me pravesh</td></tr>
+    <tr><td>Chambal Valley Project</td><td>Chambal nadi (Rajasthan-MP sanyukt) — Gandhi Sagar → Rana Pratap Sagar → Jawahar Sagar → Kota Barrage (kram me)</td></tr>
+  </table>
+  <div id="mcq-geo-canal"></div>
+
+  <h3>4. Soil Types</h3>
+  <div class="def"><b>Laal aur Peeli Mitti (Red-Yellow Soil):</b> Sirohi-Ajmer-Tonk-Jaipur jile me paayi jaati hai.</div>
+  <table>
+    <tr><th>Mitti</th><th>Kshetra</th></tr>
+    <tr><td>Jipsiferous (Gypsiferous) mitti</td><td>Bikaner</td></tr>
+    <tr><td>Registani (Desert sandy) mitti</td><td>Paschimi Rajasthan (Jaisalmer, Barmer, Bikaner)</td></tr>
+    <tr><td>Kaali mitti (Black/Regur)</td><td>Kota, Jhalawar (Hadoti) — cotton/soyabean ke liye achhi</td></tr>
+    <tr><td>Jalodh mitti (Alluvial)</td><td>Eastern plains (Banas basin)</td></tr>
+  </table>
+  <div id="mcq-geo-soil"></div>
+
+  <h3>4b. Khanij (Minerals) & Khaneejwaad</h3>
+  <table>
+    <tr><th>Khanij</th><th>Kshetra</th></tr>
+    <tr><td>Zinc-Lead</td><td>Zawar (Udaipur), Rampura-Agucha (Bhilwara) — Asia ki sabse badi zinc khaan</td></tr>
+    <tr><td>Taamba (Copper)</td><td>Khetri (Jhunjhunu)</td></tr>
+    <tr><td>Sangmarmar (Marble)</td><td>Makrana (Nagaur) — Taj Mahal ka sangmarmar yahi se</td></tr>
+    <tr><td>Jipsam (Gypsum)</td><td>Bikaner, Nagaur</td></tr>
+    <tr><td>Namak (Salt)</td><td>Sambhar Jheel (Jaipur), Didwana (Nagaur), Pachpadra (Barmer) — inhe "Salt City" kaha jaata hai</td></tr>
+  </table>
+
+  <h3>4b2. Mine — Mineral Matching (PYQ common)</h3>
+  <table>
+    <tr><th>Khaan (Mine)</th><th>Khanij (Mineral)</th></tr>
+    <tr><td>Degana</td><td>Tungsten</td></tr>
+    <tr><td>Mando-ki-Pal</td><td>Florspar (Fluorspar)</td></tr>
+    <tr><td>Jhamar Kotra (Udaipur)</td><td>Rock Phosphate</td></tr>
+    <tr><td>Goth-Manglod (Nagaur)</td><td>Gypsum</td></tr>
+    <tr><td>Kalaguman (Rajsamand)</td><td>Emerald (Panna)</td></tr>
+    <tr><td>Birmania (Jaisalmer)</td><td>Rock Phosphate</td></tr>
+    <tr><td>Saladipur/Saladipura (Sikar)</td><td>Pyrite</td></tr>
+    <tr><td>Rajmahal (Tonk)</td><td>Garnet</td></tr>
+  </table>
+  <div id="mcq-geo-khanij"></div>
+
+  <h3>4c. Wildlife Sanctuaries & National Parks</h3>
+  <table>
+    <tr><th>Park/Sanctuary</th><th>Jila</th><th>Vishesh</th></tr>
+    <tr><td>Ranthambore National Park</td><td>Sawai Madhopur</td><td>Bagh (tiger) reserve, prasiddh</td></tr>
+    <tr><td>Sariska Tiger Reserve</td><td>Alwar</td><td>Tiger relocation project</td></tr>
+    <tr><td>Keoladeo Ghana National Park</td><td>Bharatpur</td><td>UNESCO World Heritage; pakshi vihar (bird sanctuary)</td></tr>
+    <tr><td>Desert National Park</td><td>Jaisalmer</td><td>Godawan (Great Indian Bustard) ke liye prasiddh</td></tr>
+    <tr><td>Mukundra Hills Tiger Reserve</td><td>Kota</td><td>Rajasthan ka teesra tiger reserve</td></tr>
+    <tr><td>Sitamata Wildlife Sanctuary</td><td>Pratapgarh/Udaipur</td><td>Udan Gilhari (flying squirrel)</td></tr>
+  </table>
+  <div id="mcq-geo-wildlife"></div>
+
+  <h3>5. Climate Regions (Match type)</h3>
+  <table>
+    <tr><th>Code</th><th>Region</th></tr>
+    <tr><td>EA'd</td><td>Eastern Rajasthan</td></tr>
+    <tr><td>DB'w</td><td>Northern Rajasthan</td></tr>
+    <tr><td>DA'w</td><td>Mid-Rajasthan</td></tr>
+    <tr><td>CA'w</td><td>South-Eastern Rajasthan</td></tr>
+  </table>
+
+  <div class="diagram">
+    <svg viewBox="0 0 480 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="220" height="80" fill="#232852" stroke="#4fc3f7"/>
+      <text x="120" y="45" fill="#eef0f8" font-size="13" text-anchor="middle">DB'w Region</text>
+      <text x="120" y="65" fill="#9aa0c3" font-size="11" text-anchor="middle">Northern Rajasthan</text>
+      <rect x="250" y="10" width="220" height="80" fill="#232852" stroke="#ff9f43"/>
+      <text x="360" y="45" fill="#eef0f8" font-size="13" text-anchor="middle">EA'd Region</text>
+      <text x="360" y="65" fill="#9aa0c3" font-size="11" text-anchor="middle">Eastern Rajasthan</text>
+      <rect x="10" y="110" width="220" height="80" fill="#232852" stroke="#4caf50"/>
+      <text x="120" y="145" fill="#eef0f8" font-size="13" text-anchor="middle">DA'w Region</text>
+      <text x="120" y="165" fill="#9aa0c3" font-size="11" text-anchor="middle">Mid Rajasthan</text>
+      <rect x="250" y="110" width="220" height="80" fill="#232852" stroke="#ef5350"/>
+      <text x="360" y="145" fill="#eef0f8" font-size="13" text-anchor="middle">CA'w Region</text>
+      <text x="360" y="165" fill="#9aa0c3" font-size="11" text-anchor="middle">South-Eastern Rajasthan</text>
+    </svg>
+    <p style="color:var(--muted); font-size:.8rem;">Rajasthan ke 4 major climate zones — quick visual yaad karne ke liye</p>
+  </div>
+  <div id="mcq-geo-climate"></div>
+
+  <h3>6. Agriculture Facts</h3>
+  <ul>
+    <li>Sriganganagar district — Gang Canal (Maharaja Ganga Singh) ki wajah se <b>mechanized/canal-irrigated agriculture</b> ke liye prasiddh hai — ise "Rajasthan ka anaaj bhandar (food basket)" bhi kehte hain</li>
+    <li>Mahi-Kanchan — chawal (rice) ki high yielding variety</li>
+    <li>Suratgarh krishi farm — Russia ki sahayata se sthapit</li>
+  </ul>
+  <div id="mcq-geo-agri"></div>
+
+  <h3>6b. Census 2011 — Key Rajasthan Facts (Confusion Alert!)</h3>
+  <div class="def"><b>Overall Sex Ratio</b> (sabhi umra) — sabse kam: <b>Dholpur</b> (846/1000); sabse zyada: <b>Dungarpur</b> (994/1000).<br><b>Child Sex Ratio (0-6 umra)</b> — sabse kam: <b>Jhunjhunu</b> (837/1000 lagbhag); sabse zyada: <b>Pratapgarh/Banswara</b> kshetra. <span class="tag">Dhyan rakho: "overall sex ratio" aur "0-6 age group sex ratio" alag-alag jile dikhate hain — exam me yeh common trap hai!</span></div>
+  <div class="def">Rajasthan ka overall sex ratio (2011): <b>928</b> females/1000 males (rashtriya average 943 se kam).</div>
+
+  <h3>7. Pre-Cambrian Rocks — Geology Basics</h3>
+  <div class="def">Rajasthan ke Pre-Cambrian rocks ka varnan <b>A.M. Heron</b> ne kiya tha (C.A. Hacket ek common galat option hota hai — dhyan rakhein).</div>
+  <div class="def">Green Energy Corridor <b>Bikaner, Nagaur, Jodhpur</b> jilon se gujarta hai.</div>
+  <div id="mcq-geo-geology"></div>
+
+  <h3>8. Misc / Cross-topic (History-Economy overlap)</h3>
+  <div class="def">Kuch geography-adjacent MCQs jo directly kisi ek upar-diye topic se match nahi karte (history/economy overlap) — inhe yahan rakha gaya hai.</div>
+  <div id="mcq-geo-misc"></div>
+</section>
+
+<!-- ============ ECONOMY & POLITY ============ -->
+<section id="economy">
+  <h2 class="section-title">💰 Rajasthan Economy & Govt. Schemes</h2>
+
+  <h3>1. Key Definitions</h3>
+  <div class="def"><b>Yojana (Scheme):</b> Sarkar dwara janta ke kalyan ke liye chalayi jaane wali yojanaen, jaise mahila-bal vikas, awaas yojana etc.</div>
+  <div class="def"><b>Sahitya Akademi Award:</b> Bhartiya Sahitya Akademi dwara bhasha-wise diya jaane wala sahitya ka sarvocch samman.</div>
+
+  <h3>2. Current Government & Key People (2023-2026)</h3>
+  <table>
+    <tr><th>Post</th><th>Naam</th><th>Fact</th></tr>
+    <tr><td>Mukhyamantri (CM)</td><td>Bhajan Lal Sharma</td><td>14th CM, 15 Dec 2023 se — Sanganer seat se BJP MLA</td></tr>
+    <tr><td>Deputy CM</td><td>Diya Kumari</td><td>Finance, Tourism, PWD minister bhi; Budget 2025-26 aur 2026-27 dono usi ne pesh kiye</td></tr>
+    <tr><td>Deputy CM</td><td>Prem Chand Bairwa</td><td>Doosre Deputy CM (15 Dec 2023 se)</td></tr>
+    <tr><td>Rajyapal (Governor)</td><td>Haribhau Kisanrao Bagade</td><td>Current Governor (Kalraj Mishra ke baad)</td></tr>
+    <tr><td>Vidhan Sabha Speaker</td><td>Vasudev Devnani</td><td>16th Rajasthan Vidhan Sabha ke Speaker</td></tr>
+    <tr><td>Leader of Opposition</td><td>Tika Ram Jully</td><td>19 Jan 2024 se</td></tr>
+  </table>
+
+  <h3>2b. Districts — Big Reorganization (Important!)</h3>
+  <div class="def"><b>2023 se pehle:</b> Rajasthan me <b>33 jile</b> the.<br><b>Aug 2023 (Gehlot govt):</b> 19 naye jile bana kar total <b>50 jile</b> kar diye gaye (3 naye divisions bhi banaye — Banswara, Pali, Sikar).<br><b>28-30 Dec 2024 (Bhajan Lal govt):</b> Cabinet Sub-Committee (chairman: Deputy CM Prem Chand Bairwa) ki sifarish par 9 naye jile aur 3 naye divisions <b>radd (annul)</b> kar diye gaye.<br>👉 <b>Current: 41 jile, 7 divisions</b> (Ajmer, Bharatpur, Bikaner, Jaipur, Jodhpur, Kota, Udaipur).</div>
+  <div class="def">Jo 8 naye jile <b>retain</b> hue (final list): Beawar, Balotra, Deeg, Didwana-Kuchaman, Kotputli-Behror, Khairthal-Tijara, Phalodi, <b>Salumber</b>.<br>Jo 9 jile <b>radd (abolish)</b> hue: Anupgarh, Dudu, Gangapur City, Jaipur Rural, Jodhpur Rural, Kekri, Neem Ka Thana, Sanchore, Shahpura (+ 3 divisions bhi radd — Pali, Banswara, Sikar).</div>
+
+  <h3>3. Important Govt. Schemes & Policies (2023-2026)</h3>
+  <table>
+    <tr><th>Scheme/Policy</th><th>Fact</th></tr>
+    <tr><td>Mukhyamantri Ayushman Arogya Yojana (MAA)</td><td>Purana naam — Mukhyamantri Chiranjeevi Yojana; cashless ilaaj ki suvidha</td></tr>
+    <tr><td>MSME Policy 2024</td><td>Chhote-madhyam udyogon ko badhava; stone-cement-hydrocarbon production me Rajasthan agrani</td></tr>
+    <tr><td>Green Hydrogen Policy</td><td>Renewable energy transition ka hissa; PM-KUSUM scheme ke saath</td></tr>
+    <tr><td>Rajasthan Employment Policy 2025</td><td>Naye rozgar ke avsar; "Vivekananda Employment Assistance Fund" (₹500 crore) sthapit</td></tr>
+    <tr><td>Rajasthan Industrial Park Promotion Policy 2026</td><td>Naye industrial parks ko badhava dene ke liye</td></tr>
+    <tr><td>Global Capability Centre (GCC) Policy</td><td>Service sector investment ke liye (Budget 2025-26)</td></tr>
+    <tr><td>Vande Ganga Jal Sanrakshan-Jan Abhiyan</td><td>5 June 2025 (World Environment Day) se shuru; jal sanrakshan jan andolan</td></tr>
+    <tr><td>Rajasthan Data Center Policy 2025</td><td>Data center industry ko badhava</td></tr>
+    <tr><td>Rajasthan Journalist Health Scheme (RJHS)</td><td>Patrakaron ke liye health cover scheme</td></tr>
+    <tr><td>Bartan Bank Yojana</td><td>Panchayati Raj Minister Madan Dilawar dwara shuru — utensil bank</td></tr>
+  </table>
+  <div class="def">Rajasthan Economic Review 2025-26 ke anusar: Renewable Energy installed capacity <b>31,500+ MW</b> — Bharat me sabse aage; Agriculture GSVA me ~25.7% hissedari; Foodgrain production 283.98 lakh MT.</div>
+
+  <h3>4. Older Reference Schemes (PYQ 2022 context — pehle asked ho chuke)</h3>
+  <table>
+    <tr><th>Scheme</th><th>Fact</th></tr>
+    <tr><td>I Am Shakti Udaan Yojana</td><td>19 Dec 2021 ko Women & Child Development dept dwara shuru (muft sanitary napkins)</td></tr>
+    <tr><td>Pradhanmantri Awas Yojana (June 2021)</td><td>Rajasthan me doosra sthaan — Dungarpur district</td></tr>
+    <tr><td>Rajasthan Water Sector Livelihood Improvement Project (RWSLIP)</td><td>JICA dwara vitt-poshit (JICA 85% + Rajasthan sarkar 15%)</td></tr>
+    <tr><td>Rajiveeka (Rajasthan Gramin Ajivika Parishad)</td><td>State Brand Ambassador (Dec 2021) — Ruma Devi</td></tr>
+  </table>
+
+  <h3>5. Awards</h3>
+  <div class="def"><b>Sahitya Akademi Award 2021 (Rajasthani bhasha):</b> Meethesh Nirmohi (kavya sangrah "Mugtee" ke liye).</div>
+  <div class="def"><b>Dr. Komal Kothari Smriti Lok Kala Puraskar (Feb 2022):</b> Vijay Verma.</div>
+  <div class="def"><b>Beti Bachao Beti Padhao Rajasthan Brand Ambassador:</b> Avani Lekhara.</div>
+
+  <h3>6. Sports & Infrastructure (2023-2026)</h3>
+  <div class="def">Rajasthan ko <b>10 major sports events</b> ki hosting rights mili hain (Nov 2025 - Jan 2026 ke beech) — Volleyball, Judo, Kho-Kho, Netball aadi shamil.</div>
+  <div class="def">77th Republic Day parade (Jan 2026) me Rajasthan ki jhaanki ko "Popular Choice" category me <b>teesra (3rd) puraskar</b> mila (Gujarat 1st, UP 2nd).</div>
+  <div class="def">Vishwa ka teesra sabse bada cricket stadium — <b>Jaipur</b> me shilanyas (5 Feb 2022) hua.</div>
+  <div class="def">108th Indian Science Congress — <b>Nagpur (Maharashtra)</b> me aayojit hua tha, Rajasthan me nahi (original question ka premise galat tha).</div>
+
+  <h3>7. Blood Group / Biology GK cross-topic (common in these papers)</h3>
+  <div class="def">AB+ blood group ko <b>Universal Recipient</b> kaha jaata hai (Universal Donor nahi — yeh galat option hota hai MCQ me).</div>
+
+  <h3>🎯 Practice MCQs — Economy/Current Affairs</h3>
+  <div id="mcq-eco"></div>
+</section>
+
+<div class="footer">Made for Computer Anudeshak 2026 preparation • Har section ke MCQ khatam karne ke baad revise karo • All the best! 🎯</div>
+</main>
+
+<script>
+const sections = [
+  {id:'overview', label:'📊 Overview'},
+  {id:'history', label:'🏰 History'},
+  {id:'culture', label:'🎨 Art & Culture'},
+  {id:'geography', label:'🗺️ Geography'},
+  {id:'economy', label:'💰 Economy'}
+];
+const nav = document.getElementById('topnav');
+sections.forEach((s,i)=>{
+  const b = document.createElement('button');
+  b.className='navbtn'+(i===0?' active':'');
+  b.textContent=s.label;
+  b.onclick=()=>showSection(s.id,b);
+  nav.appendChild(b);
+});
+function showSection(id, btn){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderMCQ(containerId, list, startIndex){
+  const c = document.getElementById(containerId);
+  const base = startIndex || 0;
+  list.forEach((q,idx)=>{
+    const box = document.createElement('div');
+    box.className='mcq-box';
+    box.innerHTML = `<div class="mcq-q">Q${base+idx+1}. ${q.q} <span class="mcq-tag">${q.tag||''}</span></div>
+      <div class="mcq-opts">${q.opts.map((o,i)=>`<div class="opt" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</div>`).join('')}</div>
+      <div class="mcq-explain">✅ Answer: ${String.fromCharCode(65+q.ans)}. ${q.opts[q.ans]}${q.exp? ' — '+q.exp:''}</div>`;
+    box.querySelectorAll('.opt').forEach(opt=>{
+      opt.addEventListener('click', ()=>{
+        if(box.dataset.done) return;
+        box.dataset.done='1';
+        const i = parseInt(opt.dataset.i);
+        box.querySelectorAll('.opt').forEach(o=>{
+          const oi = parseInt(o.dataset.i);
+          if(oi===q.ans) o.classList.add('correct');
+          else if(oi===i) o.classList.add('wrong');
+        });
+        box.querySelector('.mcq-explain').style.display='block';
+      });
+    });
+    c.appendChild(box);
+  });
+}
+
+renderMCQ('mcq-history',[
+  {q:"'Gentlemen's Agreement' ke sambandh me kaunsa kathan sahi nahi hai?", opts:["Yeh agreement 1942 me hua","Yeh Jhalawar riyasat se sambandhit hai","Isme Hiralal Shastri aur Mirza Ismail shamil the","Jaipur Praja Mandal is samjhaute ke baad Bharat Chhodo Andolan me shamil nahi hua"], ans:1, tag:"Correction", exp:"Yeh samjhauta Jaipur riyasat se sambandhit hai, Jhalawar se nahi — 17 September 1942 ko Jaipur Praja Mandal adhyaksh Hiralal Shastri aur Jaipur PM Mirza Ismail ke beech hua tha."},
+  {q:"Haldighati ka yudh kab lada gaya?", opts:["1527","1576","1192","1615"], ans:1, tag:"Practice", exp:"1576 AD me Akbar (Man Singh) vs Maharana Pratap."},
+  {q:"Mehrangarh Fort kis jile me sthit hai?", opts:["Jaisalmer","Jodhpur","Jalore","Alwar"], ans:1, tag:"PYQ 2022"},
+  {q:"17th century ke 'Sisodia-Rathore gathbandhan' me Mewar ka shasak kaun tha?", opts:["Maharana Jagat Singh-I","Maharana Raj Singh-I","Maharana Amar Singh-II","Maharana Sangram Singh-II"], ans:2, tag:"PYQ 2022"},
+  {q:"Maharana Pratap ne apni nai rajdhani kab Chavand me sthapit ki?", opts:["1576 AD","1582 AD","1585 AD","1594 AD"], ans:2, tag:"PYQ 2022"},
+  {q:"Ren Branch of Ram Snehi Sect ke founder kaun the?", opts:["Saint Ram Charan Ji","Saint Dariyav Ji","Saint Hariram Das Ji","Saint Haridas Ji"], ans:1, tag:"PYQ 2022"},
+  {q:"'Marwar ka bhula-bisra nayak' kise kaha jaata hai?", opts:["Rao Chandrasen","Rao Gangdev","Maharaja Ajit Singh","Sur Singh"], ans:0, tag:"PYQ 2022"},
+  {q:"Second Battle of Tarain (1192) me Prithviraj Chauhan ko kisne haraya?", opts:["Babur","Akbar","Muhammad Ghori","Mahmud Ghazni"], ans:2, tag:"Practice"},
+  {q:"1923 me Ajmer se prakashit 'Rajasthan Seva Sangh' ke samachar patra ka naam kya tha?", opts:["Young Rajasthan","Tyagbhoomi","Navjyoti","Tarun Rajasthan"], ans:3, tag:"PYQ 2022", exp:"Rajasthan Seva Sangh ne pehle 'Naveen Rajasthan' patra nikala tha, jo British sarkar ne ban kar diya; 1923 me isi ka naam badalkar 'Tarun Rajasthan' rakha gaya."},
+  {q:"P. Satyanarayana Rao Committee ke sambandh me kaunsa kathan asatya hai?", opts:["Is samiti ne Jaipur ko Rajasthan ki rajdhani banane ki sifarish ki","Is samiti ne Lok Sewa Aayog ka mukhyalay Ajmer rakhne ki sifarish ki","Is samiti ne High Court Jodhpur rakhne ki sifarish ki","Is samiti ne Krishi Vibhag ka mukhyalay Udaipur rakhne ki sifarish ki"], ans:3, tag:"Correction", exp:"Samiti ne Krishi Vibhag Udaipur me nahi, balki Bharatpur me kholne ki sifarish ki thi — Jaipur ko rajdhani, RPSC ka HQ Ajmer, aur High Court Jodhpur rakhne wale kathan sahi hain."},
+  {q:"Chauhan shasakon ko kaalkramanusar vyavasthit karein — Prithviraj Rai Pithora, Prithviraj II, Vigraharaja IV, Someshwar", opts:["1,2,3,4","4,3,2,1","3,2,4,1","1,4,2,3"], ans:2, tag:"PYQ 2022"},
+  {q:"Jodhpur ke 'Jaswant Thada' ka nirmata kaun tha?", opts:["Maharaja Bakhat Singh","Maharaja Sardar Singh","Maharaja Umaid Singh","Maharaja Vijay Singh"], ans:1, tag:"PYQ 2022"},
+  {q:"Asir Khan, Ruknuddin, Chandulal kis shaili ki painting se sambandhit hain?", opts:["Dhundhar shaili","Bundi shaili","Uniara shaili","Bikaner shaili"], ans:3, tag:"PYQ 2022"},
+  {q:"Ghatiyala abhilekh se sambandhit kaunsa kathan asatya hai?", opts:["Abhilekh me Pratihar shasak Harishchandra aur unke vanshajon ka varnan hai","Abhilekh me 'Maga' jaati Brahmno ka ullekh hai","Abhilekh me Nagbhatta-I ki rajdhani Mandor sthanantrit karne ka varnan hai","Yeh abhilekh 4 abhilekhiya lekhon ka ek samooh hai"], ans:2, tag:"PYQ 2022"},
+  {q:"Tulja Bhawani ka mandir kahan sthit hai?", opts:["Nadol","Baran","Chittorgarh","Rajsamand"], ans:2, tag:"PYQ 2022"},
+  {q:"Kis Pratihar shasak ne 'Adivaraha' ki upadhi dharan ki?", opts:["Nagabhatta I","Nagabhatta II","Vatsaraja","Mihirbhoja"], ans:3, tag:"PYQ 2022"},
+  {q:"Jaipur shahar ki sthapna kab hui thi?", opts:["1734 AD","1868 AD","1727 AD","1714 AD"], ans:2, tag:"PYQ 2022"},
+  {q:"Akbar dwara Shamshabad aur Nurpur ke jagir aur 'Rai' ki upadhi kise di gayi?", opts:["Mota Raja Udaisingh (Marwar)","Mansingh (Amer)","Rai Singh (Bikaner)","Rai Mukund Singh"], ans:2, tag:"PYQ 2022", exp:"1604 AD me Akbar ne Rai Singh (Bikaner) ko Shamshabad aur Nurpur ke jagir diye aur 'Rai' ki upadhi pradaan ki thi — Mota Raja Udai Singh (Marwar) ko nahi."},
+  {q:"'Buddhivilas' pustak kisne likhi?", opts:["Balmukund","Bakhatram","Buddhiprakash","Balchand"], ans:1, tag:"PYQ 2022"},
+  {q:"[New Pattern] Kumbhalgarh ke durg ka nirman kisne karwaya tha?", opts:["Rana Kumbha","Rana Sanga","Rana Pratap","Rana Hammir"], ans:0, tag:"New Pattern"},
+  {q:"[New Pattern] Jaisalmer durg kis prakar ke patthar se bana hai?", opts:["Marble","Peela Baluka Patthar (Yellow Sandstone)","Granite","Red Sandstone"], ans:1, tag:"New Pattern"},
+  {q:"Mehrangarh Fort kisne banwaya?", opts:["Rao Bika","Rao Jodha","Rana Kumbha","Rawal Jaisal"], ans:1, tag:"Practice"},
+  {q:"UNESCO World Heritage 'Hill Forts of Rajasthan' list me kaunsa fort SHAMIL NAHI hai?", opts:["Chittorgarh","Kumbhalgarh","Mehrangarh","Gagron"], ans:2, tag:"Practice", exp:"Mehrangarh is list me shamil nahi hai; Chittorgarh, Kumbhalgarh, Ranthambore, Jaisalmer, Amber, Gagron shamil hain."},
+  {q:"Sammel (Giri Sumel) ka yudh kiske beech hua?", opts:["Akbar vs Pratap","Sher Shah Suri vs Maldeo Rathore","Babur vs Sanga","Ghori vs Prithviraj"], ans:1, tag:"Practice"},
+  {q:"Jodhpur shahar ki sthapna kisne ki?", opts:["Rao Bika","Rao Jodha","Rao Chandrasen","Rao Maldeo"], ans:1, tag:"Practice"},
+  {q:"1857 ki kranti Rajasthan me sabse pehle kahan se shuru hui?", opts:["Kota","Auwa","Nasirabad","Neemuch"], ans:2, tag:"Practice"}
+]);
+
+renderMCQ('mcq-culture',[
+  {q:"Rajasthan ki prasiddh lok kala 'Bewan' kya hai?", opts:["Khadi kapde par lok devta ke jeevan ka chitran","Lakdi se nirmit chhota mandirnuma singhasan jispar Thakurji ki murti baithayi jaati hai","Lakdi se banayi gayi talwarnuma aakriti (Ramleela me prayukt)", "Kapaton (doors) yukt lakdi se nirmit mandirnuma aakriti"], ans:1, tag:"PYQ 2022", exp:"Bewan asal me lakdi ka mini mandirnuma singhasan hai, jispar Thakurji ki murti sthapit hoti hai — khadi kapde par devta ka jeevan-chitran wali kala 'Phad' kehlati hai, Bewan nahi."},
+  {q:"Haveli painting kis shatabdi ki dain hai?", opts:["17th","18th","19th","20th"], ans:2, tag:"PYQ 2022"},
+  {q:"Late Hisamuddin kis handicraft ke kalaakar the?", opts:["Thewa craft","Usta craft","Jatt Patti craft","Meenakari"], ans:1, tag:"PYQ 2022"},
+  {q:"Batool Begum kis gayan parampara se sambandhit hain?", opts:["Gandharva Gaan","Qawwali gayan","Mand gayan","Phad gayan"], ans:2, tag:"PYQ 2022"},
+  {q:"'Damana' aabhushan mahilaen sharir ke kis bhaag par pehenti hain?", opts:["Ungli","Naak","Kaan","Paanv"], ans:0, tag:"PYQ 2022", exp:"Damana haath ki ungliyon (fingers) ka aabhushan hai — Paanv (feet) galat option hai, dhyan rakhna."},
+  {q:"Vivah ke doosre din var (groom) paksh dwara diye jaane wale samaroh ko kya kehte hain?", opts:["Ku","Aulandi","Badhar","Aano"], ans:3, tag:"PYQ 2022"},
+  {q:"'Rajasthan Seva Sangh' ke sansthapak kaun the?", opts:["Kesari Singh Barhath","Vijay Singh Pathik, Ram Narayan Choudhary, Hari Bhai Kinker","Swami Gopaldas","Maharana Sajjan Singh"], ans:1, tag:"PYQ 2022"},
+  {q:"'Beti Bachao Beti Padhao' campaign ki Rajasthan brand ambassador kaun hain?", opts:["Sarika Gupta","Avani Lekhara","Mithali Raj","Gulabo Sapera"], ans:1, tag:"PYQ 2022"},
+  {q:"Rajasthani bhasha ka Sahitya Akademi Award 2021 kisko mila?", opts:["Anuradha Sharma","Namita Gokhale","Meethesh Nirmohi","Raj Rahi"], ans:2, tag:"PYQ 2022", exp:"Meethesh Nirmohi ko unke kavya sangrah 'Mugtee' ke liye 2021 me Sahitya Akademi Award mila tha."},
+  {q:"Vivaan Kapoor kis khel se sambandhit hain?", opts:["Boxing","Rifle Shooting","Kabaddi","Kho-Kho"], ans:1, tag:"PYQ 2022"},
+  {q:"Sahariya janjaati dwara kaunsa nritya nahi kiya jaata?", opts:["Bichhwa nritya","Jhela nritya","Shikari nritya","Dwichakri nritya"], ans:3, tag:"PYQ 2022"},
+  {q:"'Bulak' aabhushan mahilayen sharir ke kis bhag par pehenti hain?", opts:["Kaan","Naak","Gardan","Kamar"], ans:1, tag:"PYQ 2022"},
+  {q:"Rajavati aur Nagarchol kis boli ki upa-boliyaan hain?", opts:["Mewari","Dhundhari","Rangadi","Bagdi"], ans:1, tag:"PYQ 2022", exp:"Dhundhari (Jaipur-Tonk-Kishangarh kshetra) ki upa-boliyaan hain: Torawati, Rajawati, Nagarchol, Chaurasi, Kathedi."},
+  {q:"Inme se kaunsa yugm (pustak-lekhak) sahi sumelit nahi hai?", opts:["Desh Darpan — Shankardan Samaur","Suraj Prakash — Karnidan","Kirtar Bavni — Kavi Isardas","Raghunath Rupak — Mancharam Sevag"], ans:2, tag:"PYQ 2022", exp:"Kirtar Bavni ke asli lekhak Dursa Adha hain, Kavi Isardas nahi — yeh galat/asangat pair hai."},
+  {q:"Morchang kya hai?", opts:["Ek Aerophone vaadya","Ghan vaadya (dhatu se bana, non-membranous percussion)","Ek tantu vaadya (plucked stringed)","Ek avanaddh vaadya"], ans:1, tag:"PYQ 2022", exp:"Morchang lohe/dhatu se bana hota hai aur ise 'Ghan Vadya' (idiophone/non-membranous percussion) shreni me rakha jaata hai — yeh tantu (stringed) vaadya nahi hai."},
+  {q:"'Languria' geet kis mele ka aakarshan hai?", opts:["Jeen Mata ka mela","Ramdevji ka mela","Sheetla Mata ka mela","Kailadevi ka mela"], ans:2, tag:"PYQ 2022"},
+  {q:"Rajasthan ke kaunse lok devta ko 'Dholiyavir' bhi kaha jaata hai?", opts:["Pabuji","Kabir","Gogaji","Tejaji"], ans:3, tag:"Correction", exp:"Tejaji ka janam Kharnal (Nagaur) me Dhaulya/Dholiya Jat parivar me hua tha, isliye unhe 'Dholiyavir' kaha jaata hai. Pabuji ko 'Rathore Veer', 'Plague Rakshak' aur Lakshman ka Avtar maana jaata hai — dono ko confuse na karein."},
+  {q:"Dulia Rana aur Nanuram (lok natyakar) kis Khyal se sambandhit hain?", opts:["Jaipuri","Kuchamani","Hela Khyal","Shekhawati khyal"], ans:3, tag:"PYQ 2022", exp:"Nanuram (Chidawa) aur unke shishya Dulia Rana Shekhawati Khyal (Chidawa Khyal) se sambandhit hain, Kuchamani Khyal se nahi — yeh common confusion point hai."},
+  {q:"'Heartbeat of Rajasthan-Rahis Bharti and Dhood' pustak ke lekhak hain -", opts:["Martine Le Coz","Francis Le Coz","Govind Prasad Sharma","H. E. Emmanuel Sharma"], ans:0, tag:"PYQ 2022", exp:"Prix Renaudot vijeta French lekhika Martine Le Coz ne yeh pustak likhi (Rahis Bharti aur unke band Dhoad par); Govind Prasad Sharma (NBT Chairman) ne Paris Book Fair 2022 me isse release kiya tha, par woh lekhak nahi hain — 'Francis Le Coz' ek distractor naam hai."},
+  {q:"[New Pattern] Rajasthan ka 'Kalbeliya' nritya UNESCO ki kis suchi me shamil hai?", opts:["World Heritage Sites","Intangible Cultural Heritage of Humanity","Biosphere Reserve","Ramsar Sites"], ans:1, tag:"New Pattern"},
+  {q:"[New Pattern] 'Gavri' lok natya mukhyatah kis janjaati/kshetra se sambandhit hai?", opts:["Bhil (Mewar kshetra)","Meena (Shekhawati)","Garasia (Marwar)","Sahariya (Hadoti)"], ans:0, tag:"New Pattern"},
+  {q:"'Bani-Thani' chitra kis painting school se sambandhit hai?", opts:["Bundi","Kishangarh","Mewar","Marwar"], ans:1, tag:"Practice", exp:"Nihal Chand ne 'Bani-Thani' chitra Kishangarh shaili me banaya."},
+  {q:"Terahtaali nritya kis jaati se sambandhit hai?", opts:["Bhopa","Kamad","Kalbeliya","Sahariya"], ans:1, tag:"Practice"},
+  {q:"Chari nritya kahan ka prasiddh hai?", opts:["Kishangarh (Ajmer)","Barmer","Bikaner","Kota"], ans:0, tag:"Practice"}
+]);
+
+// Geography MCQs — ab topic ke turant neeche arrange kiye gaye hain (last me neeche nahi)
+let geoIdx = 0;
+
+const geoPhysical = [
+  {q:"Nimnlikhit me se kaunsi (sthalakriti – avasthiti) jodi sahi sumelit NAHI hai?", opts:["Bhoraath Pathar – Kumbhalgarh se Gogunda","Bhakar – Purvi Sirohi","Ramgarh Pahadi – Rajsamand","Girwa – Udaipur"], ans:2, tag:"PYQ (VDO Exam, 27 Dec 2021)", exp:"Ramgarh ki vrittakar pahadi Baran jile (Hadoti pathar) me sthit hai, Rajsamand me nahi — isliye yeh jodi galat hai."},
+  {q:"Guru Shikhar shikhar kahan sthit hai?", opts:["Kumbhalgarh","Mount Abu","Ranthambore","Jaisalmer"], ans:1, tag:"Practice"}
+];
+renderMCQ('mcq-geo-physical', geoPhysical, geoIdx); geoIdx += geoPhysical.length;
+
+const geoRivers = [
+  {q:"Rajasthan ki sabse badi nadi kaunsi hai?", opts:["Luni","Banas","Chambal","Mahi"], ans:2, tag:"Practice"},
+  {q:"Luni nadi kis category me aati hai?", opts:["Bahyapravah","Antahpravah","Barhamasi", "Hiimnadi-poshit"], ans:1, tag:"Practice", exp:"Luni antahpravah (internal drainage) nadi hai — Rann of Kachchh me lupt ho jaati hai."}
+];
+renderMCQ('mcq-geo-rivers', geoRivers, geoIdx); geoIdx += geoRivers.length;
+
+const geoThermal = [
+  {q:"Rajasthan ka sabse bada thermal power station kaunsa hai?", opts:["Suratgarh Thermal","Kota Thermal","Giral Thermal","Barsingsar Thermal"], ans:0, tag:"PYQ 2022"}
+];
+renderMCQ('mcq-geo-thermal', geoThermal, geoIdx); geoIdx += geoThermal.length;
+
+const geoCanal = [
+  {q:"Bhakra Canal Project ke baare me kaunsa kathan sahi hai?", opts:["Yeh Punjab-Haryana-Rajasthan ki sanyukt pariyojana hai","Hanumangarh jile ko sinchai suvidha deti hai","Rajasthan ka hissa 17.22% hai","Upar sabhi sahi hain"], ans:3, tag:"PYQ 2022"},
+  {q:"'Rajiv Gandhi Fintech Digital Institute' kahan sthapit kiya jayega?", opts:["Jaipur","Jodhpur","Kota","Udaipur"], ans:1, tag:"PYQ 2022"},
+  {q:"Indira Gandhi Nahar Pariyojana ke baare me kaunsa kathan sahi nahi hai?", opts:["Yeh Bharat ki sabse badi nahar pariyojana hai","Isme saat lift nahren hain jisse vibhinn jilon me paani diya jaata hai","Isme 204 km lambi feeder nahar hai","Yeh Pong baandh se prarambh hoti hai jo Satluj aur Byas ke sangam par sthit hai"], ans:3, tag:"PYQ 2022", exp:"Yeh Harike barrage (Satluj-Byas sangam) se shuru hoti hai, Pong dam se nahi."},
+  {q:"[New Pattern] Rajasthan ka sabse lamba (longest) baandh (dam) kaunsa hai?", opts:["Jawai Bandh","Rana Pratap Sagar Bandh","Mahi Bajaj Sagar Bandh","Bisalpur Bandh"], ans:2, tag:"New Pattern"}
+];
+renderMCQ('mcq-geo-canal', geoCanal, geoIdx); geoIdx += geoCanal.length;
+
+const geoSoil = [
+  {q:"Laal aur peeli mitti (Red-Yellow soil) kis jile me paayi jaati hai?", opts:["Sirohi-Ajmer-Tonk-Jaipur","Sawai Madhopur-Kota-Bhundi-Bhilwara","Ajmer-Sirohi-Dungarpur-Banswara","Sawai Madhopur-Sirohi-Bhilwara-Ajmer"], ans:0, tag:"PYQ 2022"},
+  {q:"Jipsiferous (Gypsiferous) mitti Rajasthan ke kis jile me paayi jaati hai?", opts:["Bikaner","Kota","Karauli","Dungarpur"], ans:0, tag:"PYQ 2022"}
+];
+renderMCQ('mcq-geo-soil', geoSoil, geoIdx); geoIdx += geoSoil.length;
+
+const geoKhanij = [
+  {q:"[New Pattern] Rajasthan ka kaunsa jila 'salt city' ke naam se prasiddh hai?", opts:["Sambhar (Jaipur)","Didwana (Nagaur)","Pachpadra (Barmer)","Sabhi upyukt"], ans:3, tag:"New Pattern"},
+  {q:"Zinc-Lead ki Asia ki sabse badi khaan kahan hai?", opts:["Zawar (Udaipur)","Rampura-Agucha (Bhilwara)","Khetri (Jhunjhunu)","Makrana (Nagaur)"], ans:1, tag:"Practice"}
+];
+renderMCQ('mcq-geo-khanij', geoKhanij, geoIdx); geoIdx += geoKhanij.length;
+
+const geoWildlife = [
+  {q:"Keoladeo Ghana National Park kis jile me hai?", opts:["Bharatpur","Alwar","Sawai Madhopur","Kota"], ans:0, tag:"Practice"},
+  {q:"Godawan pakshi kahan sabse zyada dikhta hai?", opts:["Desert National Park (Jaisalmer)","Sariska (Alwar)","Ranthambore","Keoladeo"], ans:0, tag:"Practice"}
+];
+renderMCQ('mcq-geo-wildlife', geoWildlife, geoIdx); geoIdx += geoWildlife.length;
+
+const geoClimate = [
+  {q:"DB'w climate region kis kshetra ko darshata hai?", opts:["Eastern Rajasthan","Northern Rajasthan","Mid-Rajasthan","South-Eastern Rajasthan"], ans:1, tag:"Practice"}
+];
+renderMCQ('mcq-geo-climate', geoClimate, geoIdx); geoIdx += geoClimate.length;
+
+const geoAgri = [
+  {q:"Suratgarh krishi farm kis desh ki sahayata se sthapit hua?", opts:["USA","Russia","Japan","Israel"], ans:1, tag:"PYQ 2022"}
+];
+renderMCQ('mcq-geo-agri', geoAgri, geoIdx); geoIdx += geoAgri.length;
+
+const geoGeology = [
+  {q:"Rajasthan ke Pre-Cambrian rocks ka varnan kisne kiya?", opts:["C.A. Hacket","M.S. Khurana","La Touche","A.M. Heron"], ans:3, tag:"PYQ 2022", exp:"Sahi uttar A.M. Heron hai — C.A. Hacket ek common trap option hota hai."},
+  {q:"Green Energy Corridor Rajasthan ke kaunse jilon se gujrega?", opts:["Bikaner, Nagaur, Jodhpur","Alwar, Bharatpur, Jaipur","Jaipur, Tonk, Kota","Kota, Baran, Jhalawar"], ans:0, tag:"PYQ 2022"}
+];
+renderMCQ('mcq-geo-geology', geoGeology, geoIdx); geoIdx += geoGeology.length;
+
+const geoMisc = [
+  {q:"British East India Company ke saath sahayak sandhi (subsidiary alliance) karne wala pehla Rajasthan rajya kaunsa tha?", opts:["Kota","Karauli","Jodhpur","Udaipur"], ans:1, tag:"PYQ 2022"},
+  {q:"Modified Area Development Approach programme kis varsh shuru kiya gaya?", opts:["1970-71","1972-73","1978-79","1980-81"], ans:2, tag:"PYQ 2022"}
+];
+renderMCQ('mcq-geo-misc', geoMisc, geoIdx); geoIdx += geoMisc.length;
+
+renderMCQ('mcq-eco',[
+  {q:"Balika Vikas Yojana kis vibhag dwara 19 December 2021 ko shuru ki gayi?", opts:["Jagriti Bal Vikas Yojana","I Am Shakti Udaan Yojana","Udaan ke Sath Shakti Yojana","Balika Vikas Yojana (Mahila evam Bal Vikas Vibhag)"], ans:1, tag:"PYQ 2022", exp:"19 Dec 2021 ko 'I Am Shakti Udaan Yojana' shuru hui, jisme Women & Child Development Vibhag dwara chhatra chhatra chhatraon ko muft sanitary napkins di jaati hain."},
+  {q:"June 2021 me Pradhan Mantri Awas Yojana ke tehat Rajasthan ka koun sa jila desh me dusre sthan par raha?", opts:["Jaipur","Dungarpur","Ajmer","Jodhpur"], ans:1, tag:"PYQ 2022"},
+  {q:"'Jaipur Theater Fest' 2022 kab aayojit hua?", opts:["January 2022","March 2022","April 2022","May 2022"], ans:2, tag:"PYQ 2022", exp:"Jaipur Theater Fest (Taramani Foundation, JKK sahyog) ka grishm (summer) sanskaran 25-29 April 2022 ko aayojit hua tha."},
+  {q:"Vishwa ka teesra sabse bada cricket stadium kis jile me shilanyas hua?", opts:["Jaipur","Jodhpur","Kishangarh","Sanganer"], ans:0, tag:"PYQ 2022", exp:"5 Feb 2022 ko Jaipur (Chomp gaon, Jaipur-Delhi highway) me shilanyas hua tha; ye Motera (Ahmedabad) aur MCG (Melbourne) ke baad vishwa ka teesra sabse bada stadium hoga."},
+  {q:"AB+ blood group ko kya kaha jaata hai?", opts:["Universal Donor","Universal Recipient","Rare group","O group"], ans:1, tag:"PYQ 2022", exp:"O- Universal Donor hota hai, AB+ Universal Recipient."},
+  {q:"[CORRECTED] 108th Indian Science Congress kaha aayojit hua tha?", opts:["Jaipur (Rajasthan)","Nagpur (Maharashtra)","Bangalore (Karnataka)","Delhi"], ans:1, tag:"Corrected", exp:"Original file me galat premise ke sath 'Rajasthan ke kis shahar me' pucha gaya tha — 108th ISC actually Nagpur, Maharashtra me (3-7 Jan 2023) hua tha, Rajasthan me nahi."},
+  {q:"Airport Authority of India ke anusar, vittiya varsh 2021-22 me sabse vyast hawai-addon me Jaipur ka sthan hai -", opts:["10th","12th","14th","15th"], ans:3, tag:"PYQ 2022", exp:"AAI data ke anusar FY 2021-22 me Jaipur Airport ne 29,43,171 passengers handle kiye the, jo isse 15th busiest airport banata hai."},
+  {q:"Dr. Komal Kothari Smriti Life Time Achievement Lok Kala Puraskar February 2022 me kisko diya gaya?", opts:["Vijay Verma","Alok Tripathi","Murliya Sharma","Deepika Shah"], ans:0, tag:"PYQ 2022", exp:"West Zone Cultural Centre dwara ye puraskar Jaipur ke lok kala visheshagya Vijay Verma ko unke nivas sthan par (swasthya karano se) diya gaya."},
+  {q:"Rajasthan Water Sector Livelihood Improvement Project (RWSLIP) kis sanstha dwara vitt poshit hai?", opts:["JICA","JICA aur ADB","Kewal ADB","Self Help Groups aur ADB"], ans:0, tag:"PYQ 2022", exp:"RWSLIP JICA (85%) aur Rajasthan sarkar (15%) dwara vitt-poshit hai; ADB ka isme koi role nahi hai."},
+  {q:"14 December 2021 ko Rajasthan Gramin Ajivika Parishad (Rajiveeka) ka State Brand Ambassador kise banaya gaya?", opts:["Mamta Bhardwaj","Seema Sharma","Ruma Devi","Poonam Jain"], ans:2, tag:"PYQ 2022"},
+  {q:"26 Jan 2022 ko Rajasthan ke Rajyapal Shri Kalraj Mishra ne Constitution Park ka shilanyas kahan kiya?", opts:["Ummed Palace (Jodhpur)","Raj Bhavan (Jaipur)","City Palace (Udaipur)","Brij Vilas Palace (Kota)"], ans:1, tag:"PYQ 2022"},
+  {q:"[New Pattern] Rajasthan ka pehla 'Solar Energy Policy' kis varsh laagu hui thi?", opts:["2011","2014","2019","2021"], ans:0, tag:"New Pattern", exp:"Rajasthan ki pehli Solar Energy Policy 2011 me aayi thi; iske baad revised policies 2014 aur 2019 me aayi."},
+  {q:"[New Pattern] Dr. Komal Kothari Smriti Puraskar kis kshetra ke liye diya jaata hai?", opts:["Sports","Lok Kala (Folk Art)","Science","Agriculture"], ans:1, tag:"New Pattern"},
+  {q:"[Current] Rajasthan ke current Mukhyamantri (CM) kaun hain?", opts:["Ashok Gehlot","Vasundhara Raje","Bhajan Lal Sharma","Sachin Pilot"], ans:2, tag:"Current Affairs", exp:"Bhajan Lal Sharma 15 December 2023 se Rajasthan ke 14th CM hain."},
+  {q:"[Current] Rajasthan me abhi (Dec 2024 ke baad) kul kitne jile hain?", opts:["33","50","41","19"], ans:2, tag:"Current Affairs", exp:"33 (pre-2023) → 50 (Aug 2023, 19 naye jile) → 41 (Dec 2024, 9 jile radd kiye gaye)."},
+  {q:"[Current] Rajasthan me 2023 me 19 naye jile banakar total kitne kar diye gaye the?", opts:["41","45","50","55"], ans:2, tag:"Current Affairs"},
+  {q:"[Current] Dec 2024 me naye banaye gaye jilon me se kitne jile radd (annul) kiye gaye?", opts:["5","9","12","17"], ans:1, tag:"Current Affairs"},
+  {q:"[Current] Rajasthan ke Deputy CM (Finance Minister bhi) kaun hain jinhone Budget 2025-26 aur 2026-27 dono pesh kiye?", opts:["Prem Chand Bairwa","Diya Kumari","Rajyavardhan Rathore","Kiran Maheshwari"], ans:1, tag:"Current Affairs"},
+  {q:"[Current] Rajasthan ke current Rajyapal (Governor) kaun hain?", opts:["Kalraj Mishra","Kalyan Singh","Haribhau Bagade","Margaret Alva"], ans:2, tag:"Current Affairs"},
+  {q:"[Current] 'Vande Ganga Jal Sanrakshan-Jan Abhiyan' kab shuru kiya gaya?", opts:["26 January", "5 June (World Environment Day)","2 October","15 August"], ans:1, tag:"Current Affairs"},
+  {q:"[Current] Rajasthan Economic Review 2025-26 ke anusar renewable energy ki installed capacity kitni hai?", opts:["~15,000 MW","~22,000 MW","31,500+ MW","~5,000 MW"], ans:2, tag:"Current Affairs"},
+  {q:"[Current] Mukhyamantri Chiranjeevi Yojana ka naya naam kya rakha gaya hai?", opts:["MAA – Mukhyamantri Ayushman Arogya Yojana","Ayushman Bharat Yojana","Chiranjeevi Swasthya Bima","Swasthya Suraksha Yojana"], ans:0, tag:"Current Affairs"},
+  {q:"[Current] 77th Republic Day parade (Jan 2026) me Rajasthan ki jhaanki ko 'Popular Choice' category me kaunsa sthaan mila?", opts:["1st","2nd","3rd","Koi nahi"], ans:2, tag:"Current Affairs"}
+]);
+</script>
+
+<script>
+function downloadPage(){
+  const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Computer_Anudeshak_2026_Paper1_Notes.html';
+  a.click();
+}
+</script>
+
+</body>
+</html>

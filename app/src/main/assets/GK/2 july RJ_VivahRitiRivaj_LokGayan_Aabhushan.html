@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajasthan GK :: Vivah Riti-Rivaj + Lok Gayan + Aabhushan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e16;
+  --panel:#10151f;
+  --panel2:#161d2b;
+  --panel3:#1c2436;
+  --border:#243044;
+  --text:#cfd8e8;
+  --text-dim:#8a96ab;
+  --cyan:#34e0f0;
+  --cyan-soft:rgba(52,224,240,0.12);
+  --gold:#f3c14b;
+  --gold-soft:rgba(243,193,75,0.14);
+  --violet:#b18cff;
+  --violet-soft:rgba(177,140,255,0.14);
+  --green:#5ee69b;
+  --green-soft:rgba(94,230,155,0.14);
+  --red:#ff7b7b;
+  --red-soft:rgba(255,123,123,0.14);
+  --mono:'JetBrains Mono','Consolas',monospace;
+  --sans:'Noto Sans Devanagari','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(52,224,240,0.06), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(177,140,255,0.06), transparent 40%);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.65;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+  padding-bottom:90px;
+}
+a{color:var(--cyan);}
+::selection{background:var(--gold-soft);}
+
+/* ---------- IDE TOP BAR ---------- */
+.idebar{
+  position:sticky; top:0; z-index:50;
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:14px;
+  padding:10px 18px;
+  flex-wrap:wrap;
+}
+.dots{display:flex; gap:6px;}
+.dot{width:11px;height:11px;border-radius:50%;}
+.dot.red{background:#ff5f56;} .dot.yellow{background:#ffbd2e;} .dot.green{background:#27c93f;}
+.filename{
+  font-family:var(--mono); font-size:13px; color:var(--cyan);
+  background:var(--panel2); padding:4px 10px; border-radius:6px;
+  border:1px solid var(--border);
+}
+.idebar .spacer{flex:1;}
+.btn{
+  font-family:var(--mono); font-size:12.5px; font-weight:700;
+  color:var(--bg); background:var(--gold);
+  border:none; padding:8px 14px; border-radius:7px;
+  cursor:pointer; letter-spacing:.3px;
+  display:inline-flex; align-items:center; gap:6px;
+}
+.btn.outline{
+  background:transparent; color:var(--cyan); border:1px solid var(--cyan);
+}
+.btn:hover{filter:brightness(1.1);}
+
+/* ---------- HERO / INTRO ---------- */
+.wrap{max-width:980px; margin:0 auto; padding:0 18px;}
+.hero{padding:30px 0 10px;}
+.eyebrow{
+  font-family:var(--mono); font-size:12px; color:var(--violet);
+  letter-spacing:1.5px; text-transform:uppercase; margin-bottom:8px;
+}
+h1.title{
+  font-size:28px; margin:0 0 10px; color:#fff; line-height:1.35;
+}
+h1.title span{color:var(--gold);}
+.subtitle{color:var(--text-dim); font-size:15px; max-width:760px;}
+.weight-badge{
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--mono); font-size:12px; font-weight:700;
+  padding:5px 10px; border-radius:20px; margin-top:12px;
+  background:var(--red-soft); color:var(--red); border:1px solid rgba(255,123,123,0.4);
+}
+.intro-box{
+  background:var(--panel); border:1px solid var(--border); border-radius:10px;
+  padding:16px 18px; margin:18px 0 28px; font-size:14.5px;
+}
+.intro-box b{color:var(--gold);}
+.intro-box .pyq-inline{color:var(--cyan); font-family:var(--mono); font-size:12.5px;}
+
+/* ---------- SECTION HEADER ---------- */
+.section{margin:46px 0 56px;}
+.sec-eyebrow{
+  font-family:var(--mono); font-size:12px; color:var(--cyan);
+  letter-spacing:1.5px; text-transform:uppercase;
+}
+.sec-title{font-size:23px; color:#fff; margin:6px 0 10px;}
+.weight-meter{
+  display:flex; align-items:center; gap:10px; margin:10px 0 18px;
+  background:var(--panel); border:1px solid var(--border); border-radius:9px;
+  padding:10px 14px; font-size:13px; flex-wrap:wrap;
+}
+.weight-pill{
+  font-family:var(--mono); font-weight:800; font-size:11.5px;
+  padding:3px 10px; border-radius:20px; letter-spacing:.5px;
+}
+.weight-pill.high{background:linear-gradient(90deg,#ff7b7b,#f3c14b); color:#1a1006;}
+.weight-meter .wnote{color:var(--text-dim);}
+
+/* ---------- THEORY ---------- */
+.theory-h{font-size:16.5px; color:var(--gold); margin:22px 0 10px; font-weight:700;}
+.term-card{
+  background:var(--panel2); border-left:3px solid var(--gold);
+  border-radius:0 8px 8px 0; padding:12px 16px; margin:10px 0;
+}
+.term-card .term{font-weight:800; color:var(--gold); font-size:15.5px;}
+.term-card .translit{font-style:italic; color:var(--cyan); font-size:12.5px; margin-left:6px;}
+.term-card .desc{margin-top:4px; font-size:14px; color:var(--text);}
+.term-card.key{border-left-color:var(--cyan);}
+.term-card.key .term{color:var(--cyan);}
+
+.note-box{
+  background:var(--violet-soft); border:1px solid rgba(177,140,255,0.35);
+  border-radius:9px; padding:13px 16px; margin:16px 0; font-size:13.7px;
+}
+.note-box .nb-title{font-family:var(--mono); color:var(--violet); font-weight:700; font-size:12px; margin-bottom:5px; text-transform:uppercase; letter-spacing:.5px;}
+
+.correction-box{
+  background:var(--red-soft); border:1px solid rgba(255,123,123,0.4);
+  border-radius:9px; padding:13px 16px; margin:16px 0; font-size:13.7px;
+}
+.correction-box .cb-title{font-family:var(--mono); color:var(--red); font-weight:700; font-size:12px; margin-bottom:5px; text-transform:uppercase; letter-spacing:.5px;}
+
+/* ---------- TABLE ---------- */
+table.gktable{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.7px;}
+table.gktable th{
+  background:var(--panel3); color:var(--gold); text-align:left;
+  padding:8px 10px; font-family:var(--mono); font-size:12px; border:1px solid var(--border);
+}
+table.gktable td{padding:8px 10px; border:1px solid var(--border); background:var(--panel);}
+table.gktable td b{color:var(--cyan);}
+
+/* ---------- DIAGRAM: WEDDING TIMELINE ---------- */
+.diagram-wrap{
+  background:var(--panel); border:1px solid var(--border); border-radius:12px;
+  padding:18px; margin:20px 0; overflow-x:auto;
+}
+.diagram-label{font-family:var(--mono); font-size:11.5px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-bottom:12px;}
+.timeline{display:flex; align-items:center; gap:4px; min-width:760px;}
+.tl-step{
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  width:110px; flex-shrink:0;
+}
+.tl-num{
+  width:30px; height:30px; border-radius:50%; background:var(--panel3);
+  border:2px solid var(--cyan); color:var(--cyan); font-family:var(--mono); font-weight:700;
+  display:flex; align-items:center; justify-content:center; font-size:13px; margin-bottom:6px;
+}
+.tl-step.key .tl-num{border-color:var(--gold); color:var(--gold);}
+.tl-label{font-size:12px; color:var(--text);}
+.tl-step.key .tl-label{color:var(--gold); font-weight:700;}
+.tl-arrow{color:var(--text-dim); font-size:18px; flex-shrink:0;}
+
+/* ---------- DIAGRAM: SINGING STYLE CARDS ---------- */
+.singing-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0;}
+.style-card{
+  background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:14px 16px;
+  border-top:3px solid var(--cyan);
+}
+.style-card.c2{border-top-color:var(--gold);}
+.style-card.c3{border-top-color:var(--violet);}
+.style-card.c4{border-top-color:var(--green);}
+.style-card .sname{font-size:16px; font-weight:800; color:#fff; margin-bottom:4px;}
+.style-card .region-pill{
+  display:inline-block; font-family:var(--mono); font-size:11px; color:var(--cyan);
+  background:var(--cyan-soft); padding:2px 8px; border-radius:12px; margin-bottom:8px;
+}
+.style-card ul{margin:6px 0 0; padding-left:18px; font-size:13.3px;}
+.style-card li{margin-bottom:3px;}
+.style-card b{color:var(--gold);}
+
+/* ---------- MCQ BLOCK ---------- */
+.mcq{
+  background:var(--panel); border:1px solid var(--border); border-radius:11px;
+  padding:16px 18px; margin:14px 0;
+}
+.mcq-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;}
+.tag{
+  font-family:var(--mono); font-size:10.8px; font-weight:800; letter-spacing:.4px;
+  padding:3px 9px; border-radius:20px; text-transform:uppercase;
+}
+.tag.pyq{background:var(--green-soft); color:var(--green); border:1px solid rgba(94,230,155,0.4);}
+.tag.new{background:var(--violet-soft); color:var(--violet); border:1px solid rgba(177,140,255,0.4);}
+.qid{font-family:var(--mono); font-size:11px; color:var(--text-dim);}
+.mcq-q{font-size:14.7px; font-weight:600; color:#fff; margin-bottom:11px;}
+.mcq-opts{display:flex; flex-direction:column; gap:7px;}
+.opt-btn{
+  text-align:left; background:var(--panel2); border:1px solid var(--border);
+  color:var(--text); padding:9px 13px; border-radius:8px; cursor:pointer;
+  font-size:13.6px; font-family:var(--sans);
+  transition:background .15s, border-color .15s;
+}
+.opt-btn:hover:not(:disabled){border-color:var(--cyan);}
+.opt-btn:disabled{cursor:default;}
+.opt-btn .optkey{font-family:var(--mono); color:var(--cyan); margin-right:8px; font-weight:700;}
+.opt-btn.opt-correct{background:var(--green-soft); border-color:var(--green); color:#eafff3;}
+.opt-btn.opt-correct .optkey{color:var(--green);}
+.opt-btn.opt-wrong{background:var(--red-soft); border-color:var(--red); color:#ffeaea;}
+.opt-btn.opt-wrong .optkey{color:var(--red);}
+.mcq-explain{
+  display:none; margin-top:11px; background:var(--cyan-soft); border-left:3px solid var(--cyan);
+  padding:9px 13px; border-radius:0 8px 8px 0; font-size:12.8px; color:var(--text);
+}
+.mcq-explain b{color:var(--cyan);}
+.mcq-source{font-family:var(--mono); font-size:10.5px; color:var(--text-dim); margin-top:6px;}
+
+/* ---------- ORNAMENT SVG ---------- */
+.ornament-svg-wrap{display:flex; justify-content:center;}
+.ornament-svg-wrap svg{width:100%; max-width:560px; height:auto;}
+
+/* ---------- SCORE TRACKER ---------- */
+.score-tracker{
+  position:fixed; bottom:18px; right:18px; z-index:60;
+  background:var(--panel); border:1px solid var(--border); border-radius:14px;
+  padding:12px 16px; box-shadow:0 10px 30px rgba(0,0,0,0.5);
+  font-family:var(--mono); min-width:170px;
+}
+.score-tracker .st-title{font-size:10.5px; color:var(--text-dim); letter-spacing:.5px; text-transform:uppercase; margin-bottom:4px;}
+.score-tracker .st-score{font-size:19px; font-weight:800; color:var(--gold);}
+.score-tracker .st-progress{font-size:11px; color:var(--cyan); margin-top:2px;}
+.st-bar-bg{height:6px; background:var(--panel3); border-radius:4px; margin-top:8px; overflow:hidden;}
+.st-bar-fill{height:100%; background:linear-gradient(90deg,var(--cyan),var(--violet)); width:0%; transition:width .3s;}
+.st-reset{
+  margin-top:8px; width:100%; background:none; border:1px solid var(--border); color:var(--text-dim);
+  font-family:var(--mono); font-size:10.5px; padding:5px; border-radius:6px; cursor:pointer;
+}
+.st-reset:hover{border-color:var(--red); color:var(--red);}
+
+/* ---------- REVISION CAPSULE ---------- */
+.capsule{
+  background:linear-gradient(135deg, var(--panel2), var(--panel));
+  border:1px solid var(--border); border-radius:12px; padding:20px 22px; margin-top:10px;
+}
+.capsule h3{margin-top:0; color:var(--gold); font-size:17px;}
+.capsule-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;}
+.capsule-item{background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:13px;}
+.capsule-item b{color:var(--cyan); display:block; margin-bottom:3px; font-size:12.5px;}
+
+footer{text-align:center; color:var(--text-dim); font-size:12px; margin:40px 0 10px; font-family:var(--mono);}
+
+@media (max-width:680px){
+  .singing-grid{grid-template-columns:1fr;}
+  .capsule-grid{grid-template-columns:1fr;}
+  h1.title{font-size:22px;}
+}
+
+@media print{
+  .idebar, .score-tracker{display:none !important;}
+  body{padding-bottom:0;}
+  .mcq{break-inside:avoid;}
+  .opt-btn{cursor:default;}
+}
+</style>
+</head>
+<body>
+
+<div class="idebar">
+  <div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+  <div class="filename">rajasthan_lok_sanskriti.html</div>
+  <div class="spacer"></div>
+  <button class="btn outline" id="resetBtnTop">↺ Reset Progress</button>
+  <button class="btn" id="downloadBtn">⬇ Download / Print PDF</button>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">RSSB Computer Anudeshak 2026 · Paper-1 · Rajasthan GK — Kala &amp; Sanskriti</div>
+    <h1 class="title">Vivah Riti-Rivaj, <span>Lok Gayan Shailiyan</span> aur Aabhushan</h1>
+    <p class="subtitle">Teen topic ek saath — kyunki teeno tumhare 18 June 2022 wale actual paper mein seedhe poochhe gaye the (Q.8, Q.9, Q.42), aur yeh "Rajasthan Sanskriti" ka woh hissa hai jo RSSB, RPSC, Patwari, VDO, Forest Guard — har exam mein ghoom-ghoom kar aata hai.</p>
+    <span class="weight-badge">🔥 WEIGHTAGE: ATI MAHATVAPURNA (HIGH)</span>
+  </div>
+
+  <div class="intro-box">
+    Tumhare actual paper se direct connection: <span class="pyq-inline">Q.8 (Damana aabhushan)</span>, <span class="pyq-inline">Q.9 (Batool Begum — Mand gayan)</span>, aur <span class="pyq-inline">Q.42 (Badhar — vivah rasm)</span> — teeno isi deck mein neeche cover honge, with verified answers (na ki scanned paper ki pen-marking se).<br><br>
+    <b>Kaise use karein:</b> Har topic ke theory ke turant baad usi topic ke MCQs hain — pehle theory padho, phir wahi neeche attempt karo. <span style="color:var(--green)">Green tag</span> = verified previous year question (RSSB ya doosre Rajasthan exams se cross-checked). <span style="color:var(--violet)">Violet tag</span> = new pattern practice question, jo sirf upar wali theory pe based hai.
+  </div>
+
+  <!-- =========================================================
+       SECTION 1 — MARRIAGE CUSTOMS
+  ========================================================== -->
+  <div class="section">
+    <div class="sec-eyebrow">Section 01 // विवाह संबंधी रीति-रिवाज</div>
+    <h2 class="sec-title">Vivah Riti-Rivaj — Marriage Customs of Rajasthan</h2>
+    <div class="weight-meter">
+      <span class="weight-pill high">HIGH</span>
+      <span class="wnote">Tumhare paper ka Q.42 isi se tha. Yeh topic Patwari, VDO, Forest Guard, RAS Pre mein bhi repeat hota hai kyunki har baar sirf naam badal kar wahi rasme poochhi jaati hain.</span>
+    </div>
+
+    <p>Rajasthan mein shaadi ek lambi prakriya hai jisme har rasm ka apna khaas naam hai. Exam mein "kaun-si rasm kab hoti hai aur kya kehlati hai" match karwaya jaata hai — isliye sirf naam yaad karne se kaam nahi chalega, <b style="color:var(--gold)">samay (kab) + karta (kaun) + matlab (kya)</b> teeno clear hone chahiye.</p>
+
+    <div class="theory-h">1.1 — Vivah-Purv ki Rasme (Before the Wedding Day)</div>
+
+    <div class="term-card">
+      <span class="term">सगाई</span><span class="translit">Sagai</span>
+      <div class="desc">Ladka-ladki ka rishta bhaat/charan/purohit ke through tय hota hai. Vagad region mein ise <b>"Tevaliya"</b> ya <b>"Sagpan"</b> bhi kehte hain.</div>
+    </div>
+    <div class="term-card">
+      <span class="term">टीका</span><span class="translit">Tika</span>
+      <div class="desc">Sagai ke baad vadhu paksh var ko chowki par baithakar tilak karta hai aur bhent deta hai. Aaj-kal sagai+tika ek saath ho jaata hai.</div>
+    </div>
+    <div class="term-card">
+      <span class="term">पीली चिट्ठी / सावा / लग्न पत्रिका</span><span class="translit">Pili Chitthi / Sava</span>
+      <div class="desc">Vivah-tithi tय hone ke baad kanya paksh dwara likhi gayi jaankari, ek nariyal ke saath var ke pita ko bheji jaati hai.</div>
+    </div>
+    <div class="term-card">
+      <span class="term">कांकन डोर बांधना</span><span class="translit">Kankan Dor</span>
+      <div class="desc">Vivah se pehle var-vadhu ke haath mein laal mauli ka dhaaga bandha jaata hai jisme morphali, laakh aur lohe ke chhalle pirote jaate hain.</div>
+    </div>
+    <div class="term-card">
+      <span class="term">बान बैठना</span><span class="translit">Baan Baithna</span>
+      <div class="desc">Lagna-patra aane ke baad var-vadhu ko chowki par baitha kar gehu-aata-ghee-haldi ka ghol unke badan par malte hain (ise <b>"Pithi karna"</b> kehte hain). Mehman jo paisa dete hain use <b>"Baan dena"</b> kehte hain.</div>
+    </div>
+
+    <div class="theory-h">1.2 — Baraat aur Vivah ke Din ki Rasme</div>
+
+    <div class="term-card">
+      <span class="term">निकासी / बिन्दोरी</span><span class="translit">Nikasi / Bindori</span>
+      <div class="desc">Vivah se ek din pehle var ko ghodi par baitha kar gaaje-baaje ke saath gaon/mohalle mein ghumaya jaata hai.</div>
+    </div>
+    <div class="term-card">
+      <span class="term">तोरण मारना</span><span class="translit">Toran Marna</span>
+      <div class="desc">Var dulhan ke ghar ke mukhya dwar par latke "Toran" par chhadi maarta hai — yeh var ki <b>"veerta ki pareeksha"</b> mana jaata hai, aur is rasm ke baad <b>aadha vivah ho gaya</b> mana jaata hai.</div>
+    </div>
+    <div class="term-card">
+      <span class="term">सामेला / मधुपर्क</span><span class="translit">Samela</span>
+      <div class="desc">Baraat aane par vadhu paksh dwara uski agwaani (welcome) karna.</div>
+    </div>
+    <div class="term-card key">
+      <span class="term">फेरे (सप्तपदी)</span><span class="translit">Phere</span>
+      <div class="desc">Agni ke chaaron taraf saat baar ghoomna — vivah ki <b>sabse mahatvapurna</b> rasm. Isi ke saath <b>कन्यादान</b> (vadhu ke maa-baap uska haath var ke haath mein dete hain) bhi hota hai.</div>
+    </div>
+
+    <div class="theory-h">1.3 — Vivah ke BAAD ki Rasme ⭐ (Sabse Exam-Important)</div>
+
+    <div class="term-card key">
+      <span class="term">बधार / बादर</span><span class="translit">Badhar / Badar</span>
+      <div class="desc">Vivah ke <b>doosre din</b> var paksh (groom's side) ki taraf se diya jaane wala bhoj/feast. <span style="color:var(--green)">— yeh tumhare actual paper ka Q.42 hai.</span></div>
+    </div>
+    <div class="term-card">
+      <span class="term">जानोंटण</span><span class="translit">Janotan</span>
+      <div class="desc">Var paksh ki taraf se diya jaane wala bhoj (general term) — Badhar se related, par isme specifically "doosre din" wala restriction nahi hota, yeh thoda wider concept hai.</div>
+    </div>
+    <div class="term-card">
+      <span class="term">पहरावणी / रंगबरी / समठणी</span><span class="translit">Pahrawani / Rangbari</span>
+      <div class="desc">Baraat vida karte samay har baraati aur var-vadhu ko diya jaane wala dhan. Pehle sabhi baraatiyon ko pagdi pehnaayi jaati thi isliye "Pahrawani" naam pada. Vida ke time log ek-dusre ko rang/gulaal lagate hain isliye "Rangbari" bhi kehte hain. Yeh vadhu ke ghar ki <b>AAKHRI</b> vaivahik rasm hoti hai.</div>
+    </div>
+    <div class="term-card">
+      <span class="term">ऊझणौ / ओझण</span><span class="translit">Ojhano</span>
+      <div class="desc">Vadhu paksh dwara var paksh ko diya jaane wala raashi/upahaar.</div>
+    </div>
+    <div class="term-card">
+      <span class="term">मांमाटा</span><span class="translit">Mamata</span>
+      <div class="desc">Kanya ki saas ke liye bheji jaane wali bhent — nagad + mishthaan + sona/chandi ki katori.</div>
+    </div>
+    <div class="term-card key">
+      <span class="term">मुकलावा / गौना / आनो (आणौ)</span><span class="translit">Mukalava / Gauna / Aano</span>
+      <div class="desc">Vivahit <b>avyask</b> (minor) kanya ko vayask hone par sasural bhejna. <span style="color:var(--green)">— Q.42 ka ek distractor option.</span> Aaj-kal vivah hi vayask umar mein hota hai, isliye Gauna usi waqt ho jaata hai.</div>
+    </div>
+    <div class="term-card key">
+      <span class="term">औलांदी (औलोंदी)</span><span class="translit">Aulandi / Aulondi</span>
+      <div class="desc">Var-vadhu ke saath jaane waali/wala stree ya purush sahchar (companion). <span style="color:var(--green)">— Q.42 ka doosra distractor option.</span></div>
+    </div>
+
+    <div class="note-box">
+      <div class="nb-title">⚠ "कू" (Ku) wala distractor</div>
+      Tumhare paper ke Q.42 mein chautha option <b>"Ku"</b> tha. Kisi bhi verified Rajasthani lok-sanskriti reference mein "Ku" ek standard vivah-rasm-naam ke roop mein documented nahi milta — yeh sirf ek galat option (distractor) tha. Agar future paper mein "Ku" repeat ho to elimination use karo: Badhar, Aano, Aulandi teeno confirmed/verified hain, jo bacha wahi galat hai.
+    </div>
+
+    <div class="diagram-wrap">
+      <div class="diagram-label">📍 Vivah Rasmo ka Timeline (Sequence)</div>
+      <div class="timeline">
+        <div class="tl-step"><div class="tl-num">1</div><div class="tl-label">Sagai</div></div>
+        <div class="tl-arrow">→</div>
+        <div class="tl-step"><div class="tl-num">2</div><div class="tl-label">Tika</div></div>
+        <div class="tl-arrow">→</div>
+        <div class="tl-step"><div class="tl-num">3</div><div class="tl-label">Baan Baithna</div></div>
+        <div class="tl-arrow">→</div>
+        <div class="tl-step"><div class="tl-num">4</div><div class="tl-label">Nikasi/Bindori</div></div>
+        <div class="tl-arrow">→</div>
+        <div class="tl-step"><div class="tl-num">5</div><div class="tl-label">Toran Marna</div></div>
+        <div class="tl-arrow">→</div>
+        <div class="tl-step"><div class="tl-num">6</div><div class="tl-label">Phere + Kanyadan</div></div>
+        <div class="tl-arrow">→</div>
+        <div class="tl-step key"><div class="tl-num">7</div><div class="tl-label">Badhar (2nd day)</div></div>
+        <div class="tl-arrow">→</div>
+        <div class="tl-step"><div class="tl-num">8</div><div class="tl-label">Pahrawani/Rangbari</div></div>
+        <div class="tl-arrow">→</div>
+        <div class="tl-step"><div class="tl-num">9</div><div class="tl-label">Mukalava/Gauna</div></div>
+      </div>
+    </div>
+
+    <!-- MCQs Section 1 -->
+    <div class="mcq" data-qid="s1q1" data-answer="A">
+      <div class="mcq-top"><span class="tag pyq">PYQ — Verified</span><span class="qid">S1-Q1</span></div>
+      <div class="mcq-q">वर पक्ष द्वारा विवाह के दूसरे दिन वधू-वर हेतु आयोजित स्वागत व भोज को क्या कहते हैं?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>बधार</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>कू</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>औलांदी</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>आनो</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: बधार।</b> Vivah ke doosre din var paksh ki taraf se diya jaane wala bhoj "Badhar" kehlaata hai.
+        <div class="mcq-source">Source: RSSB Computer Anudeshak Paper-1, 18 June 2022, Q.42 — answer cross-verified independently (not from candidate's pen-marking).</div>
+      </div>
+    </div>
+
+    <div class="mcq" data-qid="s1q2" data-answer="A">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S1-Q2</span></div>
+      <div class="mcq-q">"जानोंटण" शब्द का सही अर्थ है —</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>वर पक्ष की ओर से दिया जाने वाला भोज</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>वधू पक्ष की ओर से दिया जाने वाला भोज</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>ससुराल पक्ष को भेजा जाने वाला उपहार</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>बारात की अगवानी</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: A.</b> Janotan = var paksh ki taraf se diya jaane wala bhoj.</div>
+    </div>
+
+    <div class="mcq" data-qid="s1q3" data-answer="B">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S1-Q3</span></div>
+      <div class="mcq-q">किसी अवयस्क विवाहित कन्या को वयस्क होने पर ससुराल भेजने की रस्म कहलाती है —</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>निकासी</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>मुकलावा / गौना</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>टीका</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>सिंझारा</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: B.</b> Mukalava/Gauna (jise "Aano/Aanau" bhi kehte hain) isi rasm ka naam hai.</div>
+    </div>
+
+    <div class="mcq" data-qid="s1q4" data-answer="A">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S1-Q4</span></div>
+      <div class="mcq-q">"औलांदी" (Aulandi) किसे कहा जाता है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>वर-वधू के साथ जाने वाली स्त्री / सहचर</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>विवाह का शुभ मुहूर्त</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>वर पक्ष द्वारा दिया गया उपहार</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>कन्या की सास के लिए भेजी गई भेंट</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: A.</b> Aulandi = var-vadhu ke saath jaane wali ladki/stree (companion).</div>
+    </div>
+
+    <div class="mcq" data-qid="s1q5" data-answer="B">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S1-Q5</span></div>
+      <div class="mcq-q">"पहरावणी" को किस अन्य नाम से भी जाना जाता है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>सिंझारा</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>रंगबरी / समठणी</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>तोरण</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>कांकन डोर</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: B.</b> Vidaai ke samay rang/gulaal lagane ki rasm hone ki wajah se ise "Rangbari" bhi kehte hain.</div>
+    </div>
+
+    <div class="mcq" data-qid="s1q6" data-answer="A">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S1-Q6</span></div>
+      <div class="mcq-q">तोरण मारने की रस्म मुख्यतः किससे संबंधित मानी जाती है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>वर की शूरवीरता की परीक्षा</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>कन्यादान की पूर्णता</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>मायरा देना</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>बारात की अगवानी</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: A.</b> Pehle ek hi vadhu ke liye kayi var aate the; jo pehle uncha bandha toran maarne mein safal hota, usi se vivah hota tha — isliye yeh "veerta ki pareeksha" maana jaata hai.</div>
+    </div>
+
+    <div class="mcq" data-qid="s1q7" data-answer="D">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S1-Q7</span></div>
+      <div class="mcq-q">कांकन डोर बांधते समय धागे में निम्न में से क्या नहीं पिरोया जाता?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>मोरफली</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>लाख</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>लोहे के छल्ले</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>चांदी का सिक्का</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: D.</b> Kankan Dor mein laal mauli dhaage mein morphali, laakh aur lohe ke chhalle pirote jaate hain — chandi ka sikka iska hissa nahi hai.</div>
+    </div>
+
+    <div class="mcq" data-qid="s1q8" data-answer="C">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S1-Q8</span></div>
+      <div class="mcq-q">निम्नलिखित में से कौन सी रस्म विवाह के "बाद" की है, "पहले" की नहीं?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>सिंझारा</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>टीका</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>पहरावणी</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>बान बैठना</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: C.</b> Pahrawani vidaai ke samay (vivah ke baad) hoti hai; baaki teen vivah-purv rasme hain.</div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 2 — FOLK SINGING STYLES
+  ========================================================== -->
+  <div class="section">
+    <div class="sec-eyebrow">Section 02 // राजस्थान की लोक गायन शैलियाँ</div>
+    <h2 class="sec-title">Lok Gayan Shailiyan — Folk Singing Styles</h2>
+    <div class="weight-meter">
+      <span class="weight-pill high">HIGH</span>
+      <span class="wnote">Tumhare paper ka Q.9 (Batool Begum) isi se tha. Maand, Manganiyar, Langa, Talbandi — yeh 4 naam har Rajasthan GK paper mein kisi na kisi form mein aate hain.</span>
+    </div>
+
+    <p>Rajasthan mein 4 main "lok gayan shaili" exam ke liye important hain. Inka <b style="color:var(--gold)">region</b>, <b style="color:var(--gold)">samudaay (community)</b>, aur <b style="color:var(--gold)">khaas geet/kalakar</b> poochha jaata hai.</p>
+
+    <div class="diagram-wrap">
+      <div class="diagram-label">📍 4 Pramukh Gayan Shailiyan — Tulna (Comparison)</div>
+      <div class="singing-grid">
+        <div class="style-card">
+          <div class="sname">मांड (Maand) ⭐</div>
+          <span class="region-pill">Origin: Jaisalmer</span>
+          <ul>
+            <li><b>Raag prakar:</b> Shringar-rasaatmak (romantic), gharana parampara nahi hoti</li>
+            <li><b>Mukhya geet:</b> "केसरिया बालम आओ नी पधारो म्हारे देश" (Rajasthan ka State Song)</li>
+            <li><b>Kalakaar:</b> Allah Jilai Bai (Bikaner — "Marubhoomi ki Koyal"), Gavri Devi, Mangi Bai, <b>Batool Begum</b> (Jaipur — Padma Shri 2025)</li>
+          </ul>
+        </div>
+        <div class="style-card c2">
+          <div class="sname">मांगणियार (Manganiyar)</div>
+          <span class="region-pill">Region: Barmer, Jaisalmer, Jodhpur</span>
+          <ul>
+            <li><b>Samudaay:</b> Manganiyar jaati, mool roop se Sindh prant ke Muslim</li>
+            <li><b>Raag:</b> 6 raag + 36 raaginiyaan</li>
+            <li><b>Vaadya:</b> Kamaicha, Khartal</li>
+            <li><b>Kalakaar:</b> Sakar Khan (Kamaicha, Padma Shri)</li>
+          </ul>
+        </div>
+        <div class="style-card c3">
+          <div class="sname">लंगा (Langa)</div>
+          <span class="region-pill">Region: Jaisalmer, Barmer (Barwana gaon)</span>
+          <ul>
+            <li><b>Samudaay:</b> Langa jaati, Muslim hote hue bhi Hindu tyohaar manate hain, Jogmaya ko maanate hain</li>
+            <li><b>Mukhya geet:</b> "निम्बुड़ा"</li>
+            <li><b>Vaadya:</b> Sarangi</li>
+          </ul>
+        </div>
+        <div class="style-card c4">
+          <div class="sname">तालबंदी (Talbandi)</div>
+          <span class="region-pill">Region: Poorvi Rajasthan</span>
+          <ul>
+            <li><b>Itihaas:</b> Aurangzeb ke sangeet-pratibandh ki wajah se Mathura (UP) ke sadhu-sanyasi poorvi Rajasthan aaye, unhone yeh shaili develop ki</li>
+            <li><b>Khaasiyat:</b> Taal (rhythm) ka khaas mahatva</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="theory-h">2.1 — Confusable Terms (Distractors clear karna zaroori)</div>
+    <p>Q.9 mein yeh chaar options the — sirf "Mand" sahi tha, baaki teen alag hi concepts hain:</p>
+
+    <div class="term-card">
+      <span class="term">कव्वाली</span><span class="translit">Qawwali</span>
+      <div class="desc">Sufi-Islamic devotional singing tradition, mool roop se dargaah/Sufi sangeet se associated — Rajasthan ki "lok" gayan shaili nahi maani jaati, ek alag musical genre hai.</div>
+    </div>
+    <div class="term-card">
+      <span class="term">गंधर्व गान</span><span class="translit">Gandharva Gaan</span>
+      <div class="desc">Shaastriya sangeet (classical music) se sambandhit ek parampara — Rajasthan ki specific lok-shaili nahi.</div>
+    </div>
+    <div class="term-card">
+      <span class="term">फड़ गायन</span><span class="translit">Phad Gaan</span>
+      <div class="desc">"Bhopa-Bhopi" dwara Pabuji/Devnarayan jaise lok-devताओं ki gaatha, ek lambe chitrit kapde (Phad) ke saamne gaate hue sunaane ki parampara — yeh narrative-performance style hai, Maand jaisi shringaarik gayan shaili se alag.</div>
+    </div>
+
+    <div class="theory-h">2.2 — Kuch Pramukh Lokgeet (Theory-linked)</div>
+    <table class="gktable">
+      <tr><th>Geet</th><th>Kab gaaya jaata hai</th></tr>
+      <tr><td><b>पावणा</b> (Pawna)</td><td>Naye damaad ke sasural aane par, bhojan karaate samay</td></tr>
+      <tr><td><b>कामण</b> (Kaman)</td><td>Var ko jaadu-tone se bachaane ke liye</td></tr>
+      <tr><td><b>कुरजां</b> (Kurjan)</td><td>Maand shaili mein gaaya jaata virah-geet (kurjan pakshi ke through pati ko sandesh)</td></tr>
+      <tr><td><b>घूमर</b> (Ghoomar)</td><td>Gangaur tyohar par, Marwar/Shekhawati mein ghoomar nritya ke saath</td></tr>
+    </table>
+
+    <!-- MCQs Section 2 -->
+    <div class="mcq" data-qid="s2q1" data-answer="C">
+      <div class="mcq-top"><span class="tag pyq">PYQ — Verified</span><span class="qid">S2-Q1</span></div>
+      <div class="mcq-q">बतूल बेगम का संबंध राजस्थान की किस गायन परंपरा से है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>कव्वाली गायन</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>गंधर्व गान</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>मांड गायन</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>फड़ गायन</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: मांड गायन।</b> Batool Begum (Jaipur, Mirasi samudaay) Maand aur Bhajan dono gaati hain; January 2025 mein Padma Shri mila.
+        <div class="mcq-source">Source: RSSB Computer Anudeshak Paper-1, 18 June 2022, Q.9</div>
+      </div>
+    </div>
+
+    <div class="mcq" data-qid="s2q2" data-answer="B">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S2-Q2</span></div>
+      <div class="mcq-q">मांड गायन शैली का उद्गम क्षेत्र (प्राचीन नाम) क्या था?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>मेवाड़</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>जैसलमेर</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>हाड़ौती</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>ढूंढाड़</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: B.</b> 10वीं सदी में Jaisalmer क्षेत्र को "Maand" kaha jaata tha.</div>
+    </div>
+
+    <div class="mcq" data-qid="s2q3" data-answer="B">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S2-Q3</span></div>
+      <div class="mcq-q">"केसरिया बालम आओ नी पधारो म्हारे देश" गीत को राष्ट्रीय स्तर पर सर्वाधिक प्रसिद्धि किसने दिलाई?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>सकर खां</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>अल्लाह जिलाई बाई</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>गवरी देवी</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>लालचंद यादव</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: B.</b> Allah Jilai Bai (Bikaner) ko "Marubhoomi ki Koyal" kaha jaata hai.</div>
+    </div>
+
+    <div class="mcq" data-qid="s2q4" data-answer="B">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S2-Q4</span></div>
+      <div class="mcq-q">मांगणियार गायन शैली में कितने राग व रागिनियाँ होती हैं?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>4 राग, 24 रागिनी</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>6 राग, 36 रागिनी</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>8 राग, 16 रागिनी</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>12 राग, 12 रागिनी</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: B.</b></div>
+    </div>
+
+    <div class="mcq" data-qid="s2q5" data-answer="A">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S2-Q5</span></div>
+      <div class="mcq-q">तालबंदी गायन शैली के विकास का मुख्य कारण क्या था?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>औरंगजेब का संगीत-प्रतिबंध</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>अकबर का दीन-ए-इलाही</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>राणा सांगा का युद्ध</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>मेवाड़ का विभाजन</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: A.</b> Mathura ke sadhu-sanyasi poorvi Rajasthan aa gaye the.</div>
+    </div>
+
+    <div class="mcq" data-qid="s2q6" data-answer="B">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S2-Q6</span></div>
+      <div class="mcq-q">लंगा गायन शैली का मुख्य वाद्य यंत्र कौन सा है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>कमायचा</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>सारंगी</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>मोरचंग</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>खड़ताल</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: B.</b> Kamaicha aur Khartal Manganiyar shaili se judhe hain, Langa shaili Sarangi se.</div>
+    </div>
+
+    <div class="mcq" data-qid="s2q7" data-answer="B">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S2-Q7</span></div>
+      <div class="mcq-q">फड़ गायन शैली मुख्यतः किससे संबंधित है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>शृंगार रस के गीत</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>पाबूजी/देवनारायण की गाथा का चित्रित वर्णन</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>सूफी भक्ति संगीत</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>शास्त्रीय रागों की प्रस्तुति</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: B.</b> Bhopa-Bhopi chitrit Phad (kapda) ke saamne gaatha sunaate hain.</div>
+    </div>
+
+    <div class="mcq" data-qid="s2q8" data-answer="A">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S2-Q8</span></div>
+      <div class="mcq-q">"पावणा" गीत किस अवसर पर गाया जाता है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>नए दामाद के ससुराल आगमन पर</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>फसल कटाई पर</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>गणगौर पर</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>होली पर</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: A.</b></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 3 — ORNAMENTS
+  ========================================================== -->
+  <div class="section">
+    <div class="sec-eyebrow">Section 03 // राजस्थानी आभूषण</div>
+    <h2 class="sec-title">Aabhushan — Traditional Ornaments</h2>
+    <div class="weight-meter">
+      <span class="weight-pill high">HIGH</span>
+      <span class="wnote">Tumhare paper ka Q.8 (Damana) isi se tha. Yeh topic RAS, RPSC, Patwari, Forest Guard, VDO, School Lecturer — sab mein repeat hota hai. Trick: "kaunsa aabhushan kis ang par" sahi match karna.</span>
+    </div>
+
+    <div class="theory-h">3.1 — Sir se Pair tak Classification</div>
+    <table class="gktable">
+      <tr><th>Body Part</th><th>Pramukh Aabhushan</th></tr>
+      <tr><td><b>सिर</b> (Head)</td><td>शीशफूल, रखड़ी, बोर, टिकड़ा, मेमंद</td></tr>
+      <tr><td><b>माथा</b> (Forehead)</td><td>बोरला, टीका, मांग टीका, सांकली, फीणी, बिन्दी</td></tr>
+      <tr><td><b>नाक</b> (Nose)</td><td>नथ/नथनी, बेसरि, चोप, लौंग</td></tr>
+      <tr><td><b>कान</b> (Ear)</td><td>झुमका, सुरलिया, ओगनिया, मुरकी, बाली, झेला</td></tr>
+      <tr><td><b>गला</b> (Neck)</td><td>कंठी, हांसली, तिमणिया/आड़, रानी हार, चंद्रहार</td></tr>
+      <tr><td><b>बाजू</b> (Upper Arm)</td><td>बाजूबंद, भुजबंध, टड्डा, अणत</td></tr>
+      <tr><td><b>कलाई</b> (Wrist)</td><td>गोखरू, चूड़ा/चूड़ियाँ, हथफूल, कड़ा, पौंची</td></tr>
+      <tr style="outline:2px solid var(--gold);"><td><b style="color:var(--gold);">अंगुली</b> (Finger) ⭐</td><td><b style="color:var(--gold);">दामणा</b>, हथपान, छड़ा, मुंदड़ी, बींटी, अरसी</td></tr>
+      <tr><td><b>कमर</b> (Waist)</td><td>कंदोरा / करधनी, तगड़ी</td></tr>
+      <tr><td><b>पैर</b> (Feet/Ankle)</td><td>पायल/पायजेब, नूपुर, झांझर, नेवरी, रमझोल, कड़ा</td></tr>
+      <tr><td><b>पैर की अंगुली</b> (Toe)</td><td>बिछिया / बिछुड़ी</td></tr>
+    </table>
+
+    <div class="diagram-wrap">
+      <div class="diagram-label">📍 Sharir ke Ang aur Aabhushan — Visual Map</div>
+      <div class="ornament-svg-wrap">
+        <svg viewBox="0 0 640 740" xmlns="http://www.w3.org/2000/svg">
+          <!-- figure wireframe -->
+          <circle cx="320" cy="70" r="40" fill="none" stroke="#34e0f0" stroke-width="3"></circle>
+          <line x1="320" y1="110" x2="320" y2="330" stroke="#34e0f0" stroke-width="3"></line>
+          <line x1="250" y1="140" x2="390" y2="140" stroke="#34e0f0" stroke-width="3"></line>
+          <polyline points="250,140 200,230 175,320" fill="none" stroke="#34e0f0" stroke-width="3" stroke-linecap="round"></polyline>
+          <polyline points="390,140 440,230 465,320" fill="none" stroke="#34e0f0" stroke-width="3" stroke-linecap="round"></polyline>
+          <circle cx="175" cy="320" r="7" fill="#8a96ab"></circle>
+          <circle cx="465" cy="320" r="9" fill="#f3c14b"></circle>
+          <line x1="270" y1="330" x2="370" y2="330" stroke="#34e0f0" stroke-width="3"></line>
+          <polyline points="285,330 270,520 260,690" fill="none" stroke="#34e0f0" stroke-width="3" stroke-linecap="round"></polyline>
+          <polyline points="355,330 370,520 380,690" fill="none" stroke="#34e0f0" stroke-width="3" stroke-linecap="round"></polyline>
+          <circle cx="260" cy="690" r="7" fill="#8a96ab"></circle>
+          <circle cx="380" cy="690" r="7" fill="#8a96ab"></circle>
+
+          <!-- left labels -->
+          <line x1="155" y1="40" x2="288" y2="42" stroke="#b18cff" stroke-width="1.4" stroke-dasharray="3,3"></line>
+          <text x="150" y="44" fill="#cfd8e8" font-size="15" text-anchor="end" font-family="Noto Sans Devanagari, sans-serif">सिर — शीशफूल, रखड़ी</text>
+
+          <line x1="155" y1="80" x2="292" y2="80" stroke="#b18cff" stroke-width="1.4" stroke-dasharray="3,3"></line>
+          <text x="150" y="84" fill="#cfd8e8" font-size="15" text-anchor="end" font-family="Noto Sans Devanagari, sans-serif">नाक/कान — नथ, झुमका</text>
+
+          <line x1="155" y1="120" x2="308" y2="118" stroke="#b18cff" stroke-width="1.4" stroke-dasharray="3,3"></line>
+          <text x="150" y="124" fill="#cfd8e8" font-size="15" text-anchor="end" font-family="Noto Sans Devanagari, sans-serif">गला — कंठी, हार</text>
+
+          <line x1="155" y1="320" x2="170" y2="320" stroke="#b18cff" stroke-width="1.4" stroke-dasharray="3,3"></line>
+          <text x="150" y="324" fill="#cfd8e8" font-size="15" text-anchor="end" font-family="Noto Sans Devanagari, sans-serif">कलाई — गोखरू, चूड़ा</text>
+
+          <line x1="155" y1="690" x2="255" y2="690" stroke="#b18cff" stroke-width="1.4" stroke-dasharray="3,3"></line>
+          <text x="150" y="694" fill="#cfd8e8" font-size="15" text-anchor="end" font-family="Noto Sans Devanagari, sans-serif">पैर की अंगुली — बिछिया</text>
+
+          <!-- right labels -->
+          <line x1="485" y1="55" x2="338" y2="55" stroke="#b18cff" stroke-width="1.4" stroke-dasharray="3,3"></line>
+          <text x="490" y="59" fill="#cfd8e8" font-size="15" text-anchor="start" font-family="Noto Sans Devanagari, sans-serif">माथा — बोरला, टीका</text>
+
+          <line x1="485" y1="230" x2="442" y2="230" stroke="#b18cff" stroke-width="1.4" stroke-dasharray="3,3"></line>
+          <text x="490" y="234" fill="#cfd8e8" font-size="15" text-anchor="start" font-family="Noto Sans Devanagari, sans-serif">बाजू — बाजूबंद, टड्डा</text>
+
+          <line x1="485" y1="320" x2="467" y2="320" stroke="#f3c14b" stroke-width="2.2" stroke-dasharray="3,3"></line>
+          <text x="490" y="324" fill="#f3c14b" font-size="16" font-weight="700" text-anchor="start" font-family="Noto Sans Devanagari, sans-serif">⭐ अंगुली — दामणा (Damana)</text>
+
+          <line x1="485" y1="370" x2="373" y2="332" stroke="#b18cff" stroke-width="1.4" stroke-dasharray="3,3"></line>
+          <text x="490" y="374" fill="#cfd8e8" font-size="15" text-anchor="start" font-family="Noto Sans Devanagari, sans-serif">कमर — कंदोरा / करधनी</text>
+
+          <line x1="485" y1="520" x2="373" y2="520" stroke="#b18cff" stroke-width="1.4" stroke-dasharray="3,3"></line>
+          <text x="490" y="524" fill="#cfd8e8" font-size="15" text-anchor="start" font-family="Noto Sans Devanagari, sans-serif">पैर — पायल, नेवरी, रमझोल</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="correction-box">
+      <div class="cb-title">⚠ Pen-Marking Correction — important</div>
+      Tumhare actual 18 June 2022 paper ke scan mein Q.8 par candidate ne option <b>(A) पैर</b> circle kiya tha — lekin yeh ek <b>candidate ka guess tha, official answer key nahi</b>. Multiple independent verified sources (RAS Pre-2013, JEN Ele.Mech. 20 May 2022, ARO Agri.Che. 24 Nov 2020 — sab cross-checked) confirm karte hain ki <b style="color:var(--gold)">"दामणा" = अंगुली (Finger)</b> ka aabhushan hai, "पैर" nahi. Iska matlab hai 2022 ke paper ka Q.8 sahi jawab <b>(D) अंगुली</b> hai. Hamesha pen-marking ko answer mat maano — independently verify karo (jaisa tumhe pehle se yaad hai).
+    </div>
+
+    <div class="theory-h">3.2 — Confusable Pairs (Exam ke Traps)</div>
+    <table class="gktable">
+      <tr><th>Aabhushan</th><th>Sahi Ang</th><th>Common Confusion</th></tr>
+      <tr><td>रमझोल</td><td><b>पैर</b></td><td>Kabhi-kabhi "kamar" se confuse karte hain</td></tr>
+      <tr><td>कंदोरा</td><td><b>कमर</b></td><td>"Karधनी" naam se bhi jaana jaata hai</td></tr>
+      <tr><td>गोखरू</td><td><b>कलाई</b></td><td>Choodiyon ke saath confuse hota hai</td></tr>
+      <tr><td>टड्डा</td><td><b>बाजू</b></td><td>"Bajuband" se alag samjho — dono baju ke hi hain par alag naam</td></tr>
+      <tr><td>चोप</td><td><b>नाक</b></td><td>Kabhi "kalai" maan lete hain — galat</td></tr>
+    </table>
+
+    <!-- MCQs Section 3 -->
+    <div class="mcq" data-qid="s3q1" data-answer="D">
+      <div class="mcq-top"><span class="tag pyq">PYQ — Verified (corrected)</span><span class="qid">S3-Q1</span></div>
+      <div class="mcq-q">"दामणा" आभूषण स्त्रियाँ शरीर के किस भाग में पहनती हैं?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>पैर</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>कान</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>नाक</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>अंगुली</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: अंगुली (D).</b> Damana haath ki do anguliyon par ek saath pehna jaane wala aabhushan hai (ise "Beenti" ya "Mundadi" bhi kehte hain).
+        <div class="mcq-source">Source: RSSB Computer Anudeshak Paper-1, 18 June 2022, Q.8 — note: scan par pen-marking "A" thi, jo galat hai; D independently verified.</div>
+      </div>
+    </div>
+
+    <div class="mcq" data-qid="s3q2" data-answer="A">
+      <div class="mcq-top"><span class="tag pyq">PYQ — RAS Pre 2013</span><span class="qid">S3-Q2</span></div>
+      <div class="mcq-q">'दामणा' नामक आभूषण कहाँ पहना जाता है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>अंगुली</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>हाथ (कलाई)</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>कान</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>नाक</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: A.</b> Yeh question RAS Pre-2013 mein bhi aaya tha — same concept, alag exam.</div>
+    </div>
+
+    <div class="mcq" data-qid="s3q3" data-answer="C">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S3-Q3</span></div>
+      <div class="mcq-q">निम्नलिखित में से अंगुली का आभूषण नहीं है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>दामणा</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>हथपान</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>बाजूबंद</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>मूंदड़ी</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: C.</b> Bajuband baju (upper arm) ka aabhushan hai, anguli ka nahi.</div>
+    </div>
+
+    <div class="mcq" data-qid="s3q4" data-answer="B">
+      <div class="mcq-top"><span class="tag pyq">PYQ — Jail Prahari 2017 / JEn 2022</span><span class="qid">S3-Q4</span></div>
+      <div class="mcq-q">'कंदोरा' अथवा 'करधनी' शरीर के किस भाग का आभूषण है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>गला</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>कमर</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>कलाई</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>पैर</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: B.</b> Yeh dono naam ek hi kamar-aabhushan ke liye use hote hain.</div>
+    </div>
+
+    <div class="mcq" data-qid="s3q5" data-answer="A">
+      <div class="mcq-top"><span class="tag pyq">PYQ — AARO (Entomology) 2022</span><span class="qid">S3-Q5</span></div>
+      <div class="mcq-q">'गोखरू' आभूषण किस अंग पर पहना जाता है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>कलाई</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>माथा</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>अंगुली</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>कान</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: A.</b> Gokhru choodiyon ke saath pehna jaane wala kalai ka aabhushan hai.</div>
+    </div>
+
+    <div class="mcq" data-qid="s3q6" data-answer="C">
+      <div class="mcq-top"><span class="tag pyq">PYQ — VDO 28 Dec 2021</span><span class="qid">S3-Q6</span></div>
+      <div class="mcq-q">निम्न युग्मों में से कौनसा सही सुमेलित नहीं है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>मूंदरी – अंगुली</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>टड्डा – बाजू</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>रमझोल – कमर</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>नेवर – पैर</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: C.</b> Ramjhol vaastav mein payjeb ka prakar hai, jo paron mein pehna jaata hai — kamar mein nahi.</div>
+    </div>
+
+    <div class="mcq" data-qid="s3q7" data-answer="A">
+      <div class="mcq-top"><span class="tag new">New Pattern</span><span class="qid">S3-Q7</span></div>
+      <div class="mcq-q">'तिमणिया' (आड़) आभूषण शरीर के किस भाग में पहना जाता है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>गला</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>सिर</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>कमर</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>अंगुली</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: A.</b> Timaniya/Aad ek choker-style gale ka aabhushan hai, jo aksar var paksh dwara vadhu ko diya jaata hai.</div>
+    </div>
+
+    <div class="mcq" data-qid="s3q8" data-answer="D">
+      <div class="mcq-top"><span class="tag pyq">PYQ — II Gr. Teacher 2017</span><span class="qid">S3-Q8</span></div>
+      <div class="mcq-q">'चोप' नामक आभूषण शरीर के किस अंग पर पहना जाता है?</div>
+      <div class="mcq-opts">
+        <button class="opt-btn" data-opt="A"><span class="optkey">A.</span>गर्दन</button>
+        <button class="opt-btn" data-opt="B"><span class="optkey">B.</span>कलाई</button>
+        <button class="opt-btn" data-opt="C"><span class="optkey">C.</span>सिर</button>
+        <button class="opt-btn" data-opt="D"><span class="optkey">D.</span>नाक</button>
+      </div>
+      <div class="mcq-explain"><b>Sahi jawab: D.</b></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       REVISION CAPSULE
+  ========================================================== -->
+  <div class="section">
+    <div class="capsule">
+      <h3>⚡ 60-Second Revision Capsule</h3>
+      <div class="capsule-grid">
+        <div class="capsule-item"><b>Badhar</b>Vivah ke 2nd din var paksh ka bhoj</div>
+        <div class="capsule-item"><b>Aano/Gauna</b>Avyask vadhu ko vayask hone par sasural bhejna</div>
+        <div class="capsule-item"><b>Aulandi</b>Var-vadhu ke saath jaane wali sahchar</div>
+        <div class="capsule-item"><b>Pahrawani/Rangbari</b>Akhri vidaai rasm, baraatiyon ko dhan</div>
+        <div class="capsule-item"><b>Maand</b>Jaisalmer-origin, Kesariya Balam, Batool Begum/Allah Jilai Bai</div>
+        <div class="capsule-item"><b>Manganiyar</b>Barmer-Jaisalmer-Jodhpur, 6 raag 36 raagini, Kamaicha</div>
+        <div class="capsule-item"><b>Langa</b>Jaisalmer-Barmer, Nimbuda geet, Sarangi</div>
+        <div class="capsule-item"><b>Talbandi</b>Aurangzeb ke pratibandh se janmi, taal-pradhan</div>
+        <div class="capsule-item"><b>Damana</b>⭐ ANGULI ka aabhushan (NOT pair/feet)</div>
+        <div class="capsule-item"><b>Kandora</b>Kamar ka aabhushan (= Kardhani)</div>
+        <div class="capsule-item"><b>Gokhru</b>Kalai ka aabhushan</div>
+        <div class="capsule-item"><b>Ramjhol</b>Pair ka aabhushan (kamar nahi!)</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>RJ_VivahRitiRivaj_LokGayan_Aabhushan.html — RSSB Computer Anudeshak 2026 Study Deck · Sources cross-verified independently, not from candidate pen-markings</footer>
+</div>
+
+<div class="score-tracker">
+  <div class="st-title">Score Tracker</div>
+  <div class="st-score" id="scoreVal">0 / 0</div>
+  <div class="st-progress" id="progressLabel">Attempted: 0 / 24</div>
+  <div class="st-bar-bg"><div class="st-bar-fill" id="scoreBar"></div></div>
+  <button class="st-reset" id="resetBtn">↺ Reset Progress</button>
+</div>
+
+<script>
+const STORAGE_KEY = 'rj_lokSanskriti_score_v1';
+
+function loadScore(){
+  try{
+    const d = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(d && typeof d === 'object' && d.answered) return d;
+  }catch(e){}
+  return {correct:0, answered:{}};
+}
+function saveScore(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(scoreData));
+}
+
+let scoreData = loadScore();
+let totalQuestions = 0;
+
+function updateScoreUI(){
+  const answeredCount = Object.keys(scoreData.answered).length;
+  document.getElementById('scoreVal').textContent = scoreData.correct + ' / ' + answeredCount;
+  document.getElementById('progressLabel').textContent = 'Attempted: ' + answeredCount + ' / ' + totalQuestions;
+  const pct = totalQuestions ? Math.round((answeredCount/totalQuestions)*100) : 0;
+  document.getElementById('scoreBar').style.width = pct + '%';
+}
+
+function restoreAnsweredState(mcq){
+  const qid = mcq.dataset.qid;
+  if(!scoreData.answered[qid]) return;
+  mcq.classList.add('answered');
+  const correctOpt = mcq.dataset.answer;
+  const wasCorrect = scoreData.answered[qid].correct;
+  const chosen = scoreData.answered[qid].chosen;
+  mcq.querySelectorAll('.opt-btn').forEach(b=>{
+    b.disabled = true;
+    if(b.dataset.opt === correctOpt) b.classList.add('opt-correct');
+    if(!wasCorrect && b.dataset.opt === chosen) b.classList.add('opt-wrong');
+  });
+  const exp = mcq.querySelector('.mcq-explain');
+  if(exp) exp.style.display = 'block';
+}
+
+function handleOptionClick(btn){
+  const mcq = btn.closest('.mcq');
+  if(mcq.classList.contains('answered')) return;
+  mcq.classList.add('answered');
+  const qid = mcq.dataset.qid;
+  const correctOpt = mcq.dataset.answer;
+  const chosen = btn.dataset.opt;
+  mcq.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+
+  if(chosen === correctOpt){
+    btn.classList.add('opt-correct');
+  } else {
+    btn.classList.add('opt-wrong');
+    const correctBtn = mcq.querySelector('.opt-btn[data-opt="'+correctOpt+'"]');
+    if(correctBtn) correctBtn.classList.add('opt-correct');
+  }
+  const exp = mcq.querySelector('.mcq-explain');
+  if(exp) exp.style.display = 'block';
+
+  if(!scoreData.answered[qid]){
+    const isCorrect = (chosen === correctOpt);
+    scoreData.answered[qid] = {chosen: chosen, correct: isCorrect};
+    if(isCorrect) scoreData.correct++;
+    saveScore();
+  }
+  updateScoreUI();
+}
+
+function resetProgress(){
+  if(confirm('Pura progress reset karna hai? Yeh undo nahi ho sakega.')){
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  const mcqs = document.querySelectorAll('.mcq');
+  totalQuestions = mcqs.length;
+  mcqs.forEach(restoreAnsweredState);
+  document.querySelectorAll('.opt-btn').forEach(b=>{
+    if(!b.disabled) b.addEventListener('click', ()=>handleOptionClick(b));
+  });
+  updateScoreUI();
+  document.getElementById('resetBtn').addEventListener('click', resetProgress);
+  document.getElementById('resetBtnTop').addEventListener('click', resetProgress);
+  document.getElementById('downloadBtn').addEventListener('click', ()=> window.print());
+});
+</script>
+
+</body>
+</html>

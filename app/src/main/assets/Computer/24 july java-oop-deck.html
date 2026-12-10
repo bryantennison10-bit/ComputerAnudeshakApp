@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java OOP — Computer Anudeshak 2026</title>
+<style>
+:root{
+  --bg:#0a0e14; --panel:#111826; --panel2:#0d1420;
+  --cyan:#22d3ee; --gold:#eab308; --violet:#a78bfa;
+  --text:#dbe4f0; --muted:#8b98ad; --border:#1e2a3d;
+  --green:#34d399; --red:#f87171;
+}
+*{box-sizing:border-box;}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'JetBrains Mono', 'Consolas', monospace;
+  margin:0; padding:0 0 80px 0; line-height:1.6;
+}
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+
+header{
+  padding:28px 20px; text-align:center;
+  background:linear-gradient(135deg,#0d1420,#131b2e);
+  border-bottom:2px solid var(--cyan);
+  position:relative;
+}
+header h1{ color:var(--cyan); margin:0 0 6px 0; font-size:1.6em; letter-spacing:1px;}
+header p{ color:var(--muted); margin:4px 0; font-size:0.9em;}
+.badge-row{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px;}
+.badge{padding:4px 12px; border-radius:20px; font-size:0.75em; border:1px solid var(--border); color:var(--gold);}
+
+#download-btn{
+  position:fixed; top:16px; right:16px; z-index:100;
+  background:var(--cyan); color:#04202b; border:none;
+  padding:10px 16px; border-radius:8px; font-weight:700;
+  font-family:inherit; cursor:pointer; font-size:0.85em;
+  box-shadow:0 4px 12px rgba(34,211,238,0.3);
+}
+#download-btn:hover{background:#0ec5e0;}
+
+#score-tracker{
+  position:fixed; bottom:16px; right:16px; z-index:100;
+  background:var(--panel); border:1px solid var(--gold);
+  border-radius:10px; padding:10px 16px; font-size:0.8em;
+  box-shadow:0 4px 16px rgba(0,0,0,0.5); color:var(--gold);
+  min-width:150px;
+}
+#score-tracker b{color:var(--cyan); font-size:1.1em;}
+
+.container{max-width:920px; margin:0 auto; padding:0 18px;}
+
+.weightage-box{
+  background:var(--panel); border:1px solid var(--border);
+  border-radius:10px; padding:16px 20px; margin:24px 0;
+}
+.weightage-box h3{color:var(--gold); margin-top:0; font-size:1em;}
+.wbar-row{display:flex; align-items:center; gap:10px; margin:8px 0; font-size:0.85em;}
+.wbar-label{width:140px; color:var(--text); flex-shrink:0;}
+.wbar-track{flex:1; background:#182236; border-radius:6px; height:14px; overflow:hidden;}
+.wbar-fill{height:100%; background:linear-gradient(90deg,var(--cyan),var(--violet));}
+.wbar-pct{width:40px; text-align:right; color:var(--muted);}
+
+.topic{
+  background:var(--panel); border:1px solid var(--border);
+  border-radius:12px; margin:26px 0; padding:22px 24px;
+}
+.topic h2{
+  color:var(--cyan); border-bottom:2px solid var(--border);
+  padding-bottom:10px; margin-top:0; font-size:1.25em;
+  display:flex; align-items:center; gap:10px;
+}
+.topic h2 .tag{font-size:0.55em; background:var(--violet); color:#1a1030; padding:3px 8px; border-radius:6px; font-weight:700;}
+
+.def-box{
+  background:var(--panel2); border-left:3px solid var(--gold);
+  padding:12px 16px; margin:14px 0; border-radius:0 8px 8px 0;
+}
+.def-box b{color:var(--gold);}
+
+h3.sub{color:var(--violet); font-size:1.02em; margin:20px 0 8px 0;}
+
+table.cmp{width:100%; border-collapse:collapse; margin:14px 0; font-size:0.85em;}
+table.cmp th{background:#182236; color:var(--cyan); padding:8px 10px; text-align:left; border:1px solid var(--border);}
+table.cmp td{padding:8px 10px; border:1px solid var(--border); color:var(--text);}
+
+pre{
+  background:#0a1220; border:1px solid var(--border); border-radius:8px;
+  padding:14px 16px; overflow-x:auto; font-size:0.82em; color:#c9e5ff;
+  border-left:3px solid var(--cyan);
+}
+code{color:var(--gold); font-size:0.9em;}
+
+.svg-wrap{text-align:center; margin:18px 0; background:var(--panel2); border-radius:10px; padding:14px;}
+.svg-wrap svg{max-width:100%; height:auto;}
+
+.mcq{
+  background:var(--panel2); border:1px solid var(--border);
+  border-radius:10px; padding:14px 16px; margin:12px 0;
+}
+.mcq .qhead{display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;}
+.mcq .qtext{font-weight:500; color:var(--text); font-size:0.92em;}
+.pyq-tag{background:var(--gold); color:#3a2b00; font-size:0.65em; padding:2px 7px; border-radius:5px; font-weight:700; white-space:nowrap;}
+.new-tag{background:var(--violet); color:#1a1030; font-size:0.65em; padding:2px 7px; border-radius:5px; font-weight:700; white-space:nowrap;}
+.opts{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
+@media(max-width:600px){.opts{grid-template-columns:1fr;}}
+.opt{
+  background:#0d1524; border:1px solid var(--border); border-radius:6px;
+  padding:8px 10px; font-size:0.85em; cursor:pointer; transition:0.15s;
+}
+.opt:hover{border-color:var(--cyan);}
+.opt.correct{background:rgba(52,211,153,0.15); border-color:var(--green); color:var(--green);}
+.opt.wrong{background:rgba(248,113,113,0.15); border-color:var(--red); color:var(--red);}
+.explain{margin-top:8px; font-size:0.82em; color:var(--muted); display:none; padding-top:8px; border-top:1px dashed var(--border);}
+
+.section-divider{text-align:center; color:var(--muted); margin:34px 0 10px 0; font-size:0.8em; letter-spacing:2px;}
+</style>
+</head>
+<body>
+
+<button id="download-btn" onclick="downloadPage()">⬇ Download HTML</button>
+
+<div id="score-tracker">Score: <b><span id="sc">0</span>/<span id="tot">0</span></b><br>Attempted: <span id="att">0</span></div>
+
+<header>
+  <h1>☕ JAVA — OOP CORE CONCEPTS</h1>
+  <p>Abstract Class · Final · Interface · Exception Handling · String Methods</p>
+  <p>Computer Anudeshak 2026 — Programming Fundamentals (Paper-2)</p>
+  <div class="badge-row">
+    <span class="badge">Hinglish Notes</span>
+    <span class="badge">PYQ + New Pattern MCQs</span>
+    <span class="badge">RSSB 2026</span>
+  </div>
+</header>
+
+<div class="container">
+
+<div class="weightage-box">
+  <h3>📊 Topic Weightage (Java/OOP within Programming Fundamentals)</h3>
+  <div class="wbar-row"><div class="wbar-label">Abstract Class</div><div class="wbar-track"><div class="wbar-fill" style="width:75%"></div></div><div class="wbar-pct">High</div></div>
+  <div class="wbar-row"><div class="wbar-label">Final Keyword</div><div class="wbar-track"><div class="wbar-fill" style="width:60%"></div></div><div class="wbar-pct">Med</div></div>
+  <div class="wbar-row"><div class="wbar-label">Interface</div><div class="wbar-track"><div class="wbar-fill" style="width:80%"></div></div><div class="wbar-pct">High</div></div>
+  <div class="wbar-row"><div class="wbar-label">Exception Handling</div><div class="wbar-track"><div class="wbar-fill" style="width:90%"></div></div><div class="wbar-pct">V.High</div></div>
+  <div class="wbar-row"><div class="wbar-label">String Methods</div><div class="wbar-track"><div class="wbar-fill" style="width:70%"></div></div><div class="wbar-pct">High</div></div>
+  <p style="color:var(--muted); font-size:0.75em; margin-top:10px;">Note: RSSB Senior Computer Instructor 2022 paper (119B) confirms OOP/Java questions har paper me aate hain — matching/direct MCQ dono pattern common hai. 2026 syllabus me Programming Fundamentals section OOP concepts explicitly list karta hai.</p>
+</div>
+
+<!-- ============ ABSTRACT CLASS ============ -->
+<div class="topic">
+<h2>1. Abstract Class <span class="tag">OOP</span></h2>
+
+<div class="def-box">
+<b>Definition:</b> Abstract class ek aisi class hai jise directly instantiate (object banana) nahi kar sakte. Ye <code>abstract</code> keyword se declare hoti hai aur incomplete (partially implemented) class hoti hai — kuch methods define hote hain, kuch sirf declare (abstract methods, bina body ke).
+</div>
+
+<h3 class="sub">Key Rules</h3>
+<ul>
+<li>Abstract class ka <b>direct object nahi ban sakta</b> — sirf reference bana sakte ho (via subclass object).</li>
+<li>Abstract method ki koi body nahi hoti: <code>abstract void draw();</code></li>
+<li>Jo subclass abstract class ko extend karti hai, use <b>saare abstract methods ko mandatory override/redefine</b> karna hota hai — warna wo subclass bhi abstract banani padegi.</li>
+<li>Abstract class me normal (concrete) methods, constructors, variables sab ho sakte hain.</li>
+<li>Agar class me kam se kam ek abstract method hai, toh class ko abstract declare karna zaroori hai.</li>
+</ul>
+
+<div class="svg-wrap">
+<svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="20" width="220" height="110" rx="8" fill="#0d1524" stroke="#eab308" stroke-width="2"/>
+<text x="130" y="42" fill="#eab308" font-size="13" text-anchor="middle" font-weight="bold">abstract class Shape</text>
+<text x="35" y="65" fill="#dbe4f0" font-size="11">abstract void draw();</text>
+<text x="35" y="82" fill="#dbe4f0" font-size="11">void info() { ... } (concrete)</text>
+<text x="35" y="105" fill="#8b98ad" font-size="10">✗ new Shape() → ERROR</text>
+<path d="M240 75 L 340 75" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="290" y="65" fill="#22d3ee" font-size="10" text-anchor="middle">extends</text>
+<rect x="340" y="20" width="200" height="110" rx="8" fill="#0d1524" stroke="#22d3ee" stroke-width="2"/>
+<text x="440" y="42" fill="#22d3ee" font-size="13" text-anchor="middle" font-weight="bold">class Circle</text>
+<text x="355" y="65" fill="#dbe4f0" font-size="11">void draw() { ... } ✓</text>
+<text x="355" y="85" fill="#8b98ad" font-size="10">(must override draw)</text>
+<text x="355" y="105" fill="#34d399" font-size="10">✓ new Circle() OK</text>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#22d3ee"/></marker></defs>
+</svg>
+</div>
+
+<pre>abstract class Shape {
+    abstract void draw();        // no body
+    void info() {                // concrete method allowed
+        System.out.println("Shape banayi ja rahi hai");
+    }
+}
+class Circle extends Shape {
+    void draw() {                // mandatory override
+        System.out.println("Circle drawn");
+    }
+}
+public class Main {
+    public static void main(String[] a) {
+        Shape s = new Circle();  // reference type abstract, object concrete
+        s.draw();
+    }
+}</pre>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q1. Abstract class ke baare me kaunsa statement sahi hai?</span><span class="new-tag">NEW</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">Abstract class ka object seedha ban sakta hai</div>
+<div class="opt" data-correct="true">Abstract class ka direct object nahi ban sakta</div>
+<div class="opt" data-correct="false">Abstract class me koi concrete method nahi ho sakta</div>
+<div class="opt" data-correct="false">Abstract class ko final hona zaroori hai</div>
+</div>
+<div class="explain">Abstract class incomplete hoti hai isliye directly instantiate nahi ho sakti; concrete methods allowed hain.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q2. Agar subclass abstract class ke saare abstract methods ko override nahi karti, toh kya hoga?</span><span class="new-tag">NEW</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">Compile ho jayega normally</div>
+<div class="opt" data-correct="true">Subclass ko bhi abstract declare karna padega</div>
+<div class="opt" data-correct="false">Runtime error aayega</div>
+<div class="opt" data-correct="false">Java automatically default implementation deta hai</div>
+</div>
+<div class="explain">Agar sab abstract methods define nahi kiye, toh subclass bhi incomplete rehti hai — usse abstract banana padta hai.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q3. Kya ek abstract class me constructor ho sakta hai?</span><span class="new-tag">NEW</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">Haan, abstract class ka constructor ho sakta hai (subclass object banate waqt call hota hai)</div>
+<div class="opt" data-correct="false">Nahi, abstract class me constructor allowed nahi hai</div>
+<div class="opt" data-correct="false">Sirf static constructor allowed hai</div>
+<div class="opt" data-correct="false">Constructor sirf final class me hota hai</div>
+</div>
+<div class="explain">Abstract class ka apna object nahi banta, lekin constructor hota hai jo subclass instantiation ke time <code>super()</code> se call hota hai.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q4. Java me abstract method ko kaunsa keyword define karta hai, aur uska body kaisa hota hai?</span><span class="new-tag">2026 Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">abstract keyword; body nahi hoti (sirf semicolon se end)</div>
+<div class="opt" data-correct="false">final keyword; body compulsory hoti hai</div>
+<div class="opt" data-correct="false">static keyword; body optional hoti hai</div>
+<div class="opt" data-correct="false">interface keyword; body hamesha empty {} hoti hai</div>
+</div>
+<div class="explain">Syntax: <code>abstract void draw();</code> — koi curly braces {} nahi, sirf declaration.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q5. Kya ek abstract class me koi bhi abstract method na ho, phir bhi wo abstract declare ho sakti hai?</span><span class="new-tag">2026 Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">Haan, class ko abstract mark kiya ja sakta hai bina kisi abstract method ke bhi</div>
+<div class="opt" data-correct="false">Nahi, abstract class me kam se kam ek abstract method zaroori hai</div>
+<div class="opt" data-correct="false">Nahi, ye compile error deta hai</div>
+<div class="opt" data-correct="false">Sirf interfaces ke liye ye rule apply hota hai</div>
+</div>
+<div class="explain">Reverse rule opposite se strict nahi hai: agar class me ek bhi abstract method hai toh class ko abstract hona zaroori hai, lekin abstract class me abstract method hona zaroori nahi — sirf design choice se object creation rokne ke liye bhi class abstract ban sakti hai.</div>
+</div>
+</div>
+
+<!-- ============ FINAL KEYWORD ============ -->
+<div class="topic">
+<h2>2. Final Keyword <span class="tag">OOP</span></h2>
+
+<div class="def-box">
+<b>Definition:</b> <code>final</code> keyword restriction lagane ke liye use hota hai — teen jagah use hota hai: variable, method, class.
+</div>
+
+<table class="cmp">
+<tr><th>Use</th><th>Effect</th></tr>
+<tr><td><b>final variable</b></td><td>Value ek baar assign hone ke baad <b>change nahi</b> ho sakti (constant ban jaati hai)</td></tr>
+<tr><td><b>final method</b></td><td>Subclass me is method ko <b>override nahi</b> kar sakte</td></tr>
+<tr><td><b>final class</b></td><td>Is class ko <b>extend (inherit) nahi</b> kar sakte — koi subclass nahi ban sakti</td></tr>
+</table>
+
+<div class="svg-wrap">
+<svg viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="20" width="160" height="90" rx="8" fill="#0d1524" stroke="#a78bfa" stroke-width="2"/>
+<text x="90" y="45" fill="#a78bfa" font-size="12" text-anchor="middle" font-weight="bold">final variable</text>
+<text x="90" y="70" fill="#dbe4f0" font-size="10" text-anchor="middle">value fix</text>
+<text x="90" y="90" fill="#f87171" font-size="10" text-anchor="middle">re-assign ✗</text>
+<rect x="200" y="20" width="160" height="90" rx="8" fill="#0d1524" stroke="#22d3ee" stroke-width="2"/>
+<text x="280" y="45" fill="#22d3ee" font-size="12" text-anchor="middle" font-weight="bold">final method</text>
+<text x="280" y="70" fill="#dbe4f0" font-size="10" text-anchor="middle">inherit ho sakta</text>
+<text x="280" y="90" fill="#f87171" font-size="10" text-anchor="middle">override ✗</text>
+<rect x="390" y="20" width="160" height="90" rx="8" fill="#0d1524" stroke="#eab308" stroke-width="2"/>
+<text x="470" y="45" fill="#eab308" font-size="12" text-anchor="middle" font-weight="bold">final class</text>
+<text x="470" y="70" fill="#dbe4f0" font-size="10" text-anchor="middle">e.g. String class</text>
+<text x="470" y="90" fill="#f87171" font-size="10" text-anchor="middle">extend ✗</text>
+</svg>
+</div>
+
+<pre>final int MAX = 100;      // MAX ko dobara assign nahi kar sakte
+class A {
+    final void show() { }   // subclass override nahi kar sakti
+}
+final class B { }          // B ko koi extend nahi kar sakta
+// class C extends B { }   // ERROR</pre>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q4. Java me <code>final</code> class ke baare me sahi statement kaunsa hai?</span><span class="new-tag">NEW</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">Final class ke multiple objects nahi ban sakte</div>
+<div class="opt" data-correct="true">Final class ko extend (inherit) nahi kiya ja sakta</div>
+<div class="opt" data-correct="false">Final class me koi method nahi ho sakta</div>
+<div class="opt" data-correct="false">Final class abstract hoti hai</div>
+</div>
+<div class="explain">final class inheritance ko block karti hai; String class isi ka example hai.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q5. Ek variable ko final banane ka matlab kya hai?</span><span class="new-tag">NEW</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">Uski value ek baar set hone ke baad change nahi ki ja sakti</div>
+<div class="opt" data-correct="false">Uska data type change ho sakta hai</div>
+<div class="opt" data-correct="false">Wo sirf static ho sakta hai</div>
+<div class="opt" data-correct="false">Uski scope global ho jaati hai</div>
+</div>
+<div class="explain">final variable ek constant ki tarah kaam karta hai.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q6. Agar ek method final hai, toh subclass usme kya kar sakti hai?</span><span class="new-tag">2026 Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">Subclass method ko as-it-is inherit karke use kar sakti hai, override nahi</div>
+<div class="opt" data-correct="false">Subclass method ko override kar sakti hai</div>
+<div class="opt" data-correct="false">Subclass method ko delete kar sakti hai</div>
+<div class="opt" data-correct="false">Subclass ko wo method inherit hi nahi hota</div>
+</div>
+<div class="explain">final method inherit hoti hai (use ho sakti hai) lekin uski definition subclass me change (override) nahi ho sakti.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q7. final aur static dono keywords ek saath ek variable par lagane ka kya matlab hai?</span><span class="new-tag">2026 Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">Wo class-level constant ban jaata hai — sab objects me shared aur non-changeable</div>
+<div class="opt" data-correct="false">Compile error aayega</div>
+<div class="opt" data-correct="false">Variable sirf method ke andar accessible hoga</div>
+<div class="opt" data-correct="false">Variable automatically private ho jaayega</div>
+</div>
+<div class="explain"><code>static final</code> combination se true constant banta hai — jaise <code>static final int MAX_LIMIT = 100;</code></div>
+</div>
+</div>
+
+<!-- ============ INTERFACE ============ -->
+<div class="topic">
+<h2>3. Interface <span class="tag">OOP</span></h2>
+
+<div class="def-box">
+<b>Definition:</b> Interface ek blueprint hai jisme sirf abstract methods (Java 8 se pehle) hote the — ab default/static methods bhi allowed hain. Interface se <b>multiple inheritance</b> possible hoti hai jo normal class inheritance me nahi milti.
+</div>
+
+<h3 class="sub">Key Points</h3>
+<ul>
+<li>Interface ke saare variables by default <code>public static final</code> hote hain.</li>
+<li>Class interface ko <code>implements</code> keyword se implement karti hai (extends nahi).</li>
+<li>Ek class <b>multiple interfaces implement</b> kar sakti hai — <code>class A implements X, Y, Z</code></li>
+<li>Interface methods by default <code>public abstract</code> hote hain (jab tak default/static na ho).</li>
+</ul>
+
+<div class="svg-wrap">
+<svg viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="15" width="150" height="70" rx="8" fill="#0d1524" stroke="#a78bfa" stroke-width="2"/>
+<text x="95" y="38" fill="#a78bfa" font-size="12" text-anchor="middle" font-weight="bold">interface X</text>
+<text x="95" y="58" fill="#dbe4f0" font-size="10" text-anchor="middle">method1()</text>
+<rect x="200" y="15" width="150" height="70" rx="8" fill="#0d1524" stroke="#a78bfa" stroke-width="2"/>
+<text x="275" y="38" fill="#a78bfa" font-size="12" text-anchor="middle" font-weight="bold">interface Y</text>
+<text x="275" y="58" fill="#dbe4f0" font-size="10" text-anchor="middle">method2()</text>
+<rect x="380" y="15" width="150" height="70" rx="8" fill="#0d1524" stroke="#a78bfa" stroke-width="2"/>
+<text x="455" y="38" fill="#a78bfa" font-size="12" text-anchor="middle" font-weight="bold">interface Z</text>
+<text x="455" y="58" fill="#dbe4f0" font-size="10" text-anchor="middle">method3()</text>
+<path d="M95 85 L250 130" stroke="#22d3ee" stroke-width="2"/>
+<path d="M275 85 L250 130" stroke="#22d3ee" stroke-width="2"/>
+<path d="M455 85 L250 130" stroke="#22d3ee" stroke-width="2"/>
+<rect x="160" y="130" width="180" height="40" rx="8" fill="#0d1524" stroke="#22d3ee" stroke-width="2"/>
+<text x="250" y="155" fill="#22d3ee" font-size="12" text-anchor="middle" font-weight="bold">class A implements X,Y,Z</text>
+</svg>
+</div>
+
+<pre>interface Animal {
+    void sound();          // public abstract by default
+}
+interface Pet {
+    void name();
+}
+class Dog implements Animal, Pet {   // multiple interface implementation
+    public void sound() { System.out.println("Bhow"); }
+    public void name()  { System.out.println("Tommy"); }
+}</pre>
+
+<h3 class="sub">Interface vs Abstract Class</h3>
+<table class="cmp">
+<tr><th>Point</th><th>Interface</th><th>Abstract Class</th></tr>
+<tr><td>Multiple inheritance</td><td>Allowed (multiple implement)</td><td>Not allowed (single extends)</td></tr>
+<tr><td>Methods</td><td>Default abstract (+default/static)</td><td>Abstract + concrete dono</td></tr>
+<tr><td>Variables</td><td>public static final only</td><td>Kisi bhi type ke</td></tr>
+<tr><td>Keyword</td><td>implements</td><td>extends</td></tr>
+</table>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q6. Interface se related sahi statement kaunsa hai?</span><span class="new-tag">NEW</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">Ek class sirf ek interface implement kar sakti hai</div>
+<div class="opt" data-correct="true">Ek class multiple interfaces implement kar sakti hai</div>
+<div class="opt" data-correct="false">Interface me constructor hota hai</div>
+<div class="opt" data-correct="false">Interface class extend karta hai</div>
+</div>
+<div class="explain">Multiple interface implementation se Java multiple inheritance ki limitation solve karta hai.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q7. Interface ke variables by default kaunse type ke hote hain?</span><span class="new-tag">NEW</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">public static final</div>
+<div class="opt" data-correct="false">private final</div>
+<div class="opt" data-correct="false">protected static</div>
+<div class="opt" data-correct="false">default volatile</div>
+</div>
+<div class="explain">Interface variables hamesha constant (public static final) hote hain.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q8. Interfaces ke sandarbh me sahi statement chuniye — (i) Java "multiple inheritance" directly support nahi karta, lekin interfaces se achieve ho sakta hai. (ii) Jab tak implementing class abstract nahi hai, interface ke saare methods class me define hone chahiye. (iii) Multiple interfaces implement karne ke liye unhe comma (,) se separate karte hain.</span><span class="pyq-tag">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">Only (i)</div>
+<div class="opt" data-correct="false">(i) and (ii)</div>
+<div class="opt" data-correct="false">(ii) and (iii)</div>
+<div class="opt" data-correct="true">(i), (ii) and (iii)</div>
+</div>
+<div class="explain">Teeno statements sahi hain — ye RSSB Senior Computer Instructor 2022 (Booklet 119B) ka verified PYQ hai.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q9. Kya ek interface doosre interface ko extend kar sakta hai?</span><span class="new-tag">NEW</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">Haan, interface dusre interface(s) ko extends kar sakta hai (multiple bhi)</div>
+<div class="opt" data-correct="false">Nahi, interface kabhi extend nahi hota</div>
+<div class="opt" data-correct="false">Sirf ek hi interface extend ho sakta hai</div>
+<div class="opt" data-correct="false">Interface sirf class ko extend karta hai</div>
+</div>
+<div class="explain">Interface-to-interface inheritance <code>extends</code> se hoti hai, aur ek interface multiple interfaces ko bhi extend kar sakta hai — ye class-to-class inheritance se alag hai.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q10. Java 8+ me interface ke andar kaunse do naye method types add kiye gaye jinme body ho sakti hai?</span><span class="new-tag">2026 Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">default methods aur static methods</div>
+<div class="opt" data-correct="false">private methods aur final methods</div>
+<div class="opt" data-correct="false">abstract methods aur native methods</div>
+<div class="opt" data-correct="false">synchronized methods aur volatile methods</div>
+</div>
+<div class="explain">Java 8 se pehle interface ke saare methods abstract hote the; Java 8 ke baad <code>default</code> aur <code>static</code> methods me body allow ho gayi.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q11. Ek class jo interface implement karti hai, agar wo saare abstract methods define nahi karti, toh kya hoga?</span><span class="new-tag">2026 Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">Us class ko abstract declare karna padega</div>
+<div class="opt" data-correct="false">Compile ho jaayega bina kisi issue ke</div>
+<div class="opt" data-correct="false">Interface automatically remaining methods implement kar deta hai</div>
+<div class="opt" data-correct="false">Runtime exception aayegi</div>
+</div>
+<div class="explain">Bilkul abstract class ki tarah — agar concrete class saare interface methods implement nahi karti, use abstract banana zaroori hai.</div>
+</div>
+</div>
+
+<!-- ============ EXCEPTION HANDLING ============ -->
+<div class="topic">
+<h2>4. Exception Handling <span class="tag">Core</span></h2>
+
+<div class="def-box">
+<b>Definition:</b> Exception ek unwanted/unexpected event hai jo program ke normal flow ko disturb karta hai (runtime error jaisa). Java me exceptions ko <code>try / catch / finally</code> blocks se handle karte hain taaki program crash na ho.
+</div>
+
+<h3 class="sub">Block Structure</h3>
+<table class="cmp">
+<tr><th>Block</th><th>Kaam</th></tr>
+<tr><td><code>try</code></td><td>Jis code me exception aane ki possibility hai, use yahan rakhte hain</td></tr>
+<tr><td><code>catch</code></td><td>Exception ko pakadta (handle karta) hai — multiple catch blocks bhi ho sakte hain</td></tr>
+<tr><td><code>finally</code></td><td>Ye block <b>hamesha execute</b> hota hai — exception aaye ya na aaye</td></tr>
+<tr><td><code>throw</code></td><td>Manually exception generate/throw karne ke liye</td></tr>
+<tr><td><code>throws</code></td><td>Method signature me declare karna ki ye method exception throw kar sakta hai</td></tr>
+</table>
+
+<div class="svg-wrap">
+<svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="20" width="180" height="50" rx="6" fill="#0d1524" stroke="#22d3ee" stroke-width="2"/>
+<text x="110" y="50" fill="#22d3ee" font-size="12" text-anchor="middle">try { risky code }</text>
+<path d="M110 70 L110 90" stroke="#8b98ad" stroke-width="2" marker-end="url(#a2)"/>
+<text x="150" y="85" fill="#8b98ad" font-size="9">exception?</text>
+<rect x="20" y="95" width="180" height="50" rx="6" fill="#0d1524" stroke="#f87171" stroke-width="2"/>
+<text x="110" y="125" fill="#f87171" font-size="12" text-anchor="middle">catch(Exception e)</text>
+<rect x="220" y="55" width="180" height="50" rx="6" fill="#0d1524" stroke="#eab308" stroke-width="2"/>
+<text x="310" y="85" fill="#eab308" font-size="12" text-anchor="middle">finally { always runs }</text>
+<path d="M200 45 L220 80" stroke="#8b98ad" stroke-width="1.5"/>
+<path d="M200 120 L220 80" stroke="#8b98ad" stroke-width="1.5"/>
+<defs><marker id="a2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#8b98ad"/></marker></defs>
+</svg>
+</div>
+
+<pre>try {
+    int a = 10/0;                 // ArithmeticException
+} catch (ArithmeticException e) {
+    System.out.println("Divide by zero!");
+} finally {
+    System.out.println("Ye hamesha chalega");
+}</pre>
+
+<h3 class="sub">Common Built-in Exceptions (important for MCQ)</h3>
+<table class="cmp">
+<tr><th>Exception</th><th>Kab aati hai</th></tr>
+<tr><td>ArithmeticException</td><td>0 se divide karne par</td></tr>
+<tr><td>ArrayIndexOutOfBoundsException</td><td>Array ki invalid index access karne par</td></tr>
+<tr><td>NullPointerException</td><td>Null reference par method call karne par</td></tr>
+<tr><td>NumberFormatException</td><td>Invalid string ko number me convert karne par</td></tr>
+<tr><td>ClassNotFoundException</td><td>Class load na ho paaye</td></tr>
+</table>
+
+<h3 class="sub">Checked vs Unchecked</h3>
+<table class="cmp">
+<tr><th>Checked Exception</th><th>Unchecked Exception</th></tr>
+<tr><td>Compile time par check hoti hai</td><td>Runtime par hoti hai</td></tr>
+<tr><td>e.g. IOException, SQLException</td><td>e.g. ArithmeticException, NullPointerException</td></tr>
+<tr><td>handle karna mandatory</td><td>handle karna optional</td></tr>
+</table>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q10. Java me kaunsa block <b>hamesha</b> execute hota hai, chahe exception aaye ya na aaye?</span><span class="pyq-tag">PYQ Style</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">try</div>
+<div class="opt" data-correct="false">catch</div>
+<div class="opt" data-correct="true">finally</div>
+<div class="opt" data-correct="false">throw</div>
+</div>
+<div class="explain">finally block cleanup code ke liye guaranteed execute hota hai.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q11. Array ki galat index access karne par kaunsa exception aata hai?</span><span class="new-tag">NEW</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">NullPointerException</div>
+<div class="opt" data-correct="true">ArrayIndexOutOfBoundsException</div>
+<div class="opt" data-correct="false">ArithmeticException</div>
+<div class="opt" data-correct="false">NumberFormatException</div>
+</div>
+<div class="explain">Array bounds ke bahar index access karne par ye exception throw hoti hai.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q12. Ek method me manually exception generate karne ke liye kaunsa keyword use hota hai?</span><span class="new-tag">NEW</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">throw</div>
+<div class="opt" data-correct="false">throws</div>
+<div class="opt" data-correct="false">catch</div>
+<div class="opt" data-correct="false">try</div>
+</div>
+<div class="explain"><code>throw</code> se exception explicitly generate karte hain; <code>throws</code> method signature me declare karne ke liye hota hai.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q13. Ek try block ke saath multiple catch blocks likhte waqt, kaunsa order sahi hai?</span><span class="new-tag">2026 Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">Specific (child) exception pehle, general (parent) exception baad me</div>
+<div class="opt" data-correct="false">General exception pehle, specific exception baad me</div>
+<div class="opt" data-correct="false">Order koi matter nahi karta</div>
+<div class="opt" data-correct="false">Sirf ek hi catch block allowed hai</div>
+</div>
+<div class="explain">Agar parent (general) exception jaise <code>Exception</code> pehle likh diya, toh usके baad ka specific catch (jaise ArithmeticException) kabhi reach hi nahi hoga — compile error aata hai.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q14. Java me saare exceptions kis class se derive (inherit) hote hain?</span><span class="new-tag">2026 Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">java.lang.Throwable</div>
+<div class="opt" data-correct="false">java.lang.Object</div>
+<div class="opt" data-correct="false">java.lang.Error</div>
+<div class="opt" data-correct="false">java.util.Exception</div>
+</div>
+<div class="explain">Throwable class ke do main subclasses hain — Exception aur Error; dono se sab exceptions/errors derive hote hain.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q15. Custom (user-defined) exception banane ke liye kis class ko extend karte hain?</span><span class="new-tag">2026 Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">Exception class</div>
+<div class="opt" data-correct="false">Throwable class directly hamesha</div>
+<div class="opt" data-correct="false">Error class</div>
+<div class="opt" data-correct="false">RuntimeError class</div>
+</div>
+<div class="explain">Custom checked exception banane ke liye: <code>class MyException extends Exception { }</code></div>
+</div>
+</div>
+
+<!-- ============ STRING METHODS ============ -->
+<div class="topic">
+<h2>5. String Methods <span class="tag">Core</span></h2>
+
+<div class="def-box">
+<b>Definition:</b> Java me <code>String</code> ek final class hai (immutable — ek baar bane string ki value change nahi hoti, naya object banta hai). String class ke andar bahut se built-in methods hote hain string manipulation ke liye.
+</div>
+
+<table class="cmp">
+<tr><th>Method</th><th>Kaam</th><th>Example</th></tr>
+<tr><td>length()</td><td>String ki lambai batata hai</td><td>"Hello".length() → 5</td></tr>
+<tr><td>charAt(i)</td><td>index i par character return karta hai</td><td>"Hello".charAt(1) → 'e'</td></tr>
+<tr><td>substring(a,b)</td><td>a se b-1 tak ka part</td><td>"Hello".substring(1,3) → "el"</td></tr>
+<tr><td>toUpperCase()/toLowerCase()</td><td>case convert karta hai</td><td>"abc".toUpperCase() → "ABC"</td></tr>
+<tr><td>equals()</td><td>content compare karta hai (case-sensitive)</td><td>"a".equals("a") → true</td></tr>
+<tr><td>equalsIgnoreCase()</td><td>case ignore karke compare</td><td>"A".equalsIgnoreCase("a") → true</td></tr>
+<tr><td>concat()</td><td>do strings jodta hai</td><td>"Hi".concat("!") → "Hi!"</td></tr>
+<tr><td>trim()</td><td>leading/trailing spaces hataata hai</td><td>" hi ".trim() → "hi"</td></tr>
+<tr><td>indexOf()</td><td>character/substring ka first index</td><td>"Hello".indexOf('l') → 2</td></tr>
+<tr><td>replace()</td><td>character/substring replace karta hai</td><td>"bat".replace('b','c') → "cat"</td></tr>
+<tr><td>split()</td><td>string ko array me todta hai</td><td>"a,b".split(",") → [a,b]</td></tr>
+<tr><td>compareTo()</td><td>lexicographic (dictionary order) compare</td><td>"a".compareTo("b") → negative</td></tr>
+</table>
+
+<h3 class="sub">StringBuffer / StringBuilder (Mutable String)</h3>
+<div class="def-box">
+<code>StringBuffer</code> aur <code>StringBuilder</code> <b>mutable</b> hote hain — inki value directly modify ho sakti hai, naya object nahi banta. <code>setCharAt(index, char)</code> se ek particular index ka character change kar sakte hain. StringBuffer thread-safe (synchronized) hai, StringBuilder fast hai (not synchronized).
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q13. Program ka output kya hoga? <br><code>StringBuffer S1 = new StringBuffer("Complete");<br>S1.setCharAt(1,'i');<br>S1.setCharAt(7,'d');<br>System.out.println(S1);</code></span><span class="pyq-tag">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">Complete</div>
+<div class="opt" data-correct="false">lomplede</div>
+<div class="opt" data-correct="true">Cimpletd</div>
+<div class="opt" data-correct="false">Coipletd</div>
+</div>
+<div class="explain">"Complete" → index1 'o'→'i' = "Cimplete" → index7 'e'→'d' = "Cimpletd". Ye RSSB Senior Computer Instructor 2022 (Booklet 119B) ka verified PYQ hai — StringBuffer mutable hone ki wajah se setCharAt() directly value change karta hai.</div>
+</div>
+
+<div class="def-box">
+<b>Important:</b> String <b>immutable</b> hai — matlab ek baar string object ban gaya toh uski value modify nahi hoti; koi bhi method (jaise concat/replace) <b>naya string object</b> return karta hai, original change nahi hota. Isiliye String class <code>final</code> hai.
+</div>
+
+<div class="svg-wrap">
+<svg viewBox="0 0 500 130" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="20" width="180" height="45" rx="6" fill="#0d1524" stroke="#eab308" stroke-width="2"/>
+<text x="110" y="47" fill="#eab308" font-size="12" text-anchor="middle">String s = "Hi";</text>
+<path d="M200 42 L300 42" stroke="#22d3ee" stroke-width="2" marker-end="url(#a3)"/>
+<text x="250" y="32" fill="#22d3ee" font-size="9" text-anchor="middle">s.concat("!")</text>
+<rect x="300" y="20" width="180" height="45" rx="6" fill="#0d1524" stroke="#34d399" stroke-width="2"/>
+<text x="390" y="47" fill="#34d399" font-size="12" text-anchor="middle">new String "Hi!"</text>
+<text x="110" y="95" fill="#8b98ad" font-size="10" text-anchor="middle">original "Hi" unchanged (immutable)</text>
+<defs><marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#22d3ee"/></marker></defs>
+</svg>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q14. Java me String class kaisi hoti hai?</span><span class="pyq-tag">PYQ Style</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">Immutable (value change nahi hoti)</div>
+<div class="opt" data-correct="false">Mutable (value directly change hoti hai)</div>
+<div class="opt" data-correct="false">Abstract</div>
+<div class="opt" data-correct="false">Interface</div>
+</div>
+<div class="explain">String immutable hai isliye har modification par naya object banta hai; StringBuffer/StringBuilder mutable hote hain.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q15. "Hello".substring(1,4) ka output kya hoga?</span><span class="new-tag">NEW</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">ell</div>
+<div class="opt" data-correct="false">Hell</div>
+<div class="opt" data-correct="false">ello</div>
+<div class="opt" data-correct="false">Hel</div>
+</div>
+<div class="explain">substring(1,4) index 1 se 3 tak characters leta hai (4 exclusive) → 'e','l','l' → "ell"</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q16. Do strings ka content case-sensitive compare karne ke liye kaunsa method use hota hai?</span><span class="new-tag">NEW</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">==</div>
+<div class="opt" data-correct="true">equals()</div>
+<div class="opt" data-correct="false">equalsIgnoreCase()</div>
+<div class="opt" data-correct="false">compareTo()</div>
+</div>
+<div class="explain">equals() content compare karta hai (case-sensitive); == reference compare karta hai.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q17. "Programming".length() ka output kya hoga?</span><span class="new-tag">2026 Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">10</div>
+<div class="opt" data-correct="true">11</div>
+<div class="opt" data-correct="false">12</div>
+<div class="opt" data-correct="false">9</div>
+</div>
+<div class="explain">P-r-o-g-r-a-m-m-i-n-g = 11 characters.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q18. "abc" == "abc" (dono literal strings) — Java me ye comparison kya result dega?</span><span class="new-tag">2026 Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">true — dono string literals String Pool me same reference share karte hain</div>
+<div class="opt" data-correct="false">false — hamesha alag object hote hain</div>
+<div class="opt" data-correct="false">Compile error aayega</div>
+<div class="opt" data-correct="false">NullPointerException aayegi</div>
+</div>
+<div class="explain">Java String Pool (constant pool) me same value ke literals ek hi object reuse karte hain, isliye == bhi true deta hai — lekin <code>new String("abc")</code> se banaya object alag reference hoga.</div>
+</div>
+
+<div class="mcq" data-mcq>
+<div class="qhead"><span class="qtext">Q19. "Hello".indexOf('l') ka output kya hoga?</span><span class="new-tag">2026 Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">2</div>
+<div class="opt" data-correct="false">3</div>
+<div class="opt" data-correct="false">1</div>
+<div class="opt" data-correct="false">-1</div>
+</div>
+<div class="explain">H(0)-e(1)-l(2)-l(3)-o(4). indexOf() pehla match return karta hai → index 2.</div>
+</div>
+
+<div class="section-divider">— END OF DECK —</div>
+
+</div>
+
+<script>
+let score=0, attempted=0, total=document.querySelectorAll('.mcq').length;
+document.getElementById('tot').innerText=total;
+
+document.querySelectorAll('.mcq').forEach(mcq=>{
+  const opts = mcq.querySelectorAll('.opt');
+  let answered=false;
+  opts.forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(answered) return;
+      answered=true; attempted++;
+      const isCorrect = opt.getAttribute('data-correct')==='true';
+      if(isCorrect){ opt.classList.add('correct'); score++; }
+      else{
+        opt.classList.add('wrong');
+        mcq.querySelectorAll('.opt').forEach(o=>{ if(o.getAttribute('data-correct')==='true') o.classList.add('correct'); });
+      }
+      mcq.querySelector('.explain').style.display='block';
+      document.getElementById('sc').innerText=score;
+      document.getElementById('att').innerText=attempted;
+    });
+  });
+});
+
+function downloadPage(){
+  const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'java-oop-deck.html';
+  a.click();
+}
+</script>
+</body>
+</html>

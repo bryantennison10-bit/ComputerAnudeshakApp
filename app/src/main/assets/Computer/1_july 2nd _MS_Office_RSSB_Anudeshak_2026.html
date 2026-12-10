@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS Office — RSSB Computer Anudeshak 2026</title>
+<style>
+:root{
+  --bg:#0a0e16; --panel:#111827; --panel2:#161f2e; --border:#22304a;
+  --cyan:#5eead4; --cyan-dim:#1f6f66; --gold:#f2c14e; --violet:#b18cf0;
+  --green:#5fd576; --red:#f06464; --text:#dbe4ee; --muted:#7e8da3;
+  --mono:'Consolas','JetBrains Mono','Courier New',monospace;
+  --sans:'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;padding-bottom:60px;}
+h1,h2,h3,h4{font-family:var(--mono);letter-spacing:.3px;margin:0 0 8px;}
+a{color:var(--cyan);}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px;}
+
+/* ===== Top Header ===== */
+.hero{background:linear-gradient(160deg,#0d1422,#0a0e16 60%);border-bottom:1px solid var(--border);padding:28px 0 18px;}
+.hero h1{font-size:1.5rem;color:var(--cyan);}
+.hero .sub{color:var(--muted);font-size:.92rem;margin-bottom:14px;}
+.badgebar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.badge{font-family:var(--mono);font-size:.72rem;padding:4px 10px;border-radius:20px;border:1px solid var(--border);color:var(--gold);background:#1a1306;}
+.badge.v{color:var(--violet);background:#1a1428;border-color:#3a2d54;}
+.badge.c{color:var(--cyan);background:#0c1f1d;border-color:#1f4a44;}
+
+/* ===== Sticky nav ===== */
+.topnav{position:sticky;top:0;z-index:30;background:#0c111c;border-bottom:1px solid var(--border);overflow-x:auto;white-space:nowrap;}
+.topnav .wrap{display:flex;gap:4px;padding:8px 16px;}
+.topnav a{font-family:var(--mono);font-size:.75rem;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px;border:1px solid transparent;}
+.topnav a:hover{color:var(--cyan);border-color:var(--border);background:var(--panel);}
+
+/* ===== Floating toolbar ===== */
+.floatbar{position:fixed;top:14px;right:14px;z-index:50;display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
+.scorechip{font-family:var(--mono);font-size:.78rem;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:8px 12px;color:var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.4);}
+.dlbtn{font-family:var(--mono);font-size:.78rem;background:var(--cyan-dim);color:#eafffb;border:1px solid var(--cyan);border-radius:10px;padding:8px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);}
+.dlbtn:hover{background:var(--cyan);color:#04201d;}
+
+/* ===== Sections ===== */
+section{padding:30px 0;border-bottom:1px dashed var(--border);}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:6px;}
+.sechead h2{color:var(--gold);font-size:1.18rem;}
+.stars{font-family:var(--mono);font-size:.78rem;color:var(--violet);white-space:nowrap;}
+.weightnote{color:var(--muted);font-size:.82rem;margin-bottom:14px;}
+p{margin:8px 0;}
+.theory{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:14px 0;}
+.theory h4{color:var(--cyan);font-size:.95rem;margin-bottom:6px;}
+ul{margin:8px 0 8px 18px;padding:0;}
+li{margin:4px 0;}
+.term{color:var(--gold);font-weight:600;}
+table.deftable{width:100%;border-collapse:collapse;margin:10px 0;font-size:.88rem;}
+table.deftable th,table.deftable td{border:1px solid var(--border);padding:7px 10px;text-align:left;}
+table.deftable th{color:var(--cyan);background:#0d1422;}
+
+/* ===== Diagram box ===== */
+.diagbox{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px;margin:14px 0;text-align:center;}
+.diagbox svg{max-width:100%;height:auto;}
+.diagcap{color:var(--muted);font-size:.76rem;margin-top:6px;font-family:var(--mono);}
+
+/* ===== MCQ ===== */
+.qbox{background:#0d1320;border:1px solid var(--border);border-left:3px solid var(--cyan);border-radius:8px;padding:14px 16px;margin:14px 0;}
+.qtag{display:inline-block;font-family:var(--mono);font-size:.68rem;padding:2px 9px;border-radius:14px;margin-bottom:8px;}
+.qtag.pyq{background:#0c2414;color:var(--green);border:1px solid #1f5c33;}
+.qtag.new{background:#1d1530;color:var(--violet);border:1px solid #3a2d54;}
+.qtext{font-weight:600;margin:4px 0 10px;}
+.opts{display:flex;flex-direction:column;gap:6px;}
+.opt{font-family:var(--sans);text-align:left;background:#131c2c;border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:6px;cursor:pointer;font-size:.9rem;}
+.opt:hover{border-color:var(--cyan);}
+.opts.done .opt{cursor:default;pointer-events:none;opacity:.85;}
+.opt.right{background:#0e2a17;border-color:var(--green);color:#d8ffe2;}
+.opt.wrong{background:#2a1010;border-color:var(--red);color:#ffd9d9;}
+.expl{display:none;margin-top:10px;background:#0a1812;border:1px solid #1f4a35;border-radius:6px;padding:10px 12px;font-size:.87rem;color:#cdeed9;}
+.expl.show{display:block;}
+
+/* ===== Footer ===== */
+footer{padding:26px 0 50px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:.78rem;}
+
+/* ===== Print ===== */
+@media print{
+  body{background:#fff;color:#000;}
+  .topnav,.floatbar,.hero{display:none !important;}
+  section{border-bottom:1px solid #999;page-break-inside:avoid;}
+  .theory,.diagbox,.qbox{border:1px solid #999;background:#fff;}
+  .sechead h2,.theory h4{color:#000;}
+  .term{color:#000;text-decoration:underline;}
+  .opt{background:#fff;border:1px solid #999;color:#000;}
+  .opt[data-correct="true"]{outline:2px solid #1a7a36;font-weight:700;}
+  .expl{display:block !important;background:#f3f3f3;color:#000;border:1px solid #999;}
+  .qtag.pyq{background:#eaf7ec;color:#1a7a36;border:1px solid #1a7a36;}
+  .qtag.new{background:#f1ecfb;color:#6b3fa0;border:1px solid #6b3fa0;}
+  .diagcap,.weightnote{color:#444;}
+  table.deftable th{background:#eee;color:#000;}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>📁 MS OFFICE SUITE — Word · Excel · PowerPoint</h1>
+    <div class="sub">RSSB Computer Anudeshak 2026 (Advt. 07/2026) · Paper-2 · "Office Tools" topic · Aaj ka deck</div>
+    <div class="badgebar">
+      <span class="badge c">Paper-2 Topic: Office Tools (MS Office + LibreOffice)</span>
+      <span class="badge">Official 2026 syllabus confirms: MS Office (Word, Excel, PowerPoint) unchanged from 2022 pattern</span>
+      <span class="badge v">Pattern: 100 Q · 2 Hrs · 1/3 Negative Marking</span>
+    </div>
+  </div>
+</div>
+
+<div class="topnav">
+  <div class="wrap">
+    <a href="#weightage">📊 Weightage</a>
+    <a href="#word1">Word: Insert Tab</a>
+    <a href="#word2">Word: Layout & Merge</a>
+    <a href="#word3">Word: Review</a>
+    <a href="#word4">Word: Home & Shortcuts</a>
+    <a href="#excel1">Excel: Formulas</a>
+    <a href="#excel2">Excel: Rows/Cols & What-If</a>
+    <a href="#ppt1">PPT: Views</a>
+    <a href="#ppt2">PPT: Master & Shortcuts</a>
+    <a href="#hw">Office Hardware</a>
+    <a href="#win">Windows Tools</a>
+    <a href="#practice">🎯 Speed Round</a>
+  </div>
+</div>
+
+<div class="floatbar">
+  <div class="scorechip" id="scoreBadge">Score: 0 / 0 (0%)</div>
+  <button class="dlbtn" onclick="window.print()">⬇ Download / Print PDF</button>
+</div>
+
+<div class="wrap">
+
+<!-- ================= WEIGHTAGE ================= -->
+<section id="weightage">
+  <div class="sechead"><h2>📊 Weightage Kitna Important Hai Yeh Topic?</h2></div>
+  <p>Official RSSB syllabus (2026) mein Paper-2 ke andar <span class="term">"Office Tools"</span> ek alag se line-item hai — seedha bola gaya hai: <i>"MS Office (Word, Excel, PowerPoint), LibreOffice"</i>. 2026 ka pattern 2022 jaisa hi hai (100 Q, 2 ghante, 1/3 negative marking) — koi naya pattern change confirm nahi hua, toh purane PYQs 100% trustworthy hain.</p>
+
+  <div class="diagbox">
+    <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+      <text x="320" y="22" text-anchor="middle" fill="#f2c14e" font-family="Consolas,monospace" font-size="14" font-weight="bold">18 June 2022 Paper-2 (118B) — MS Office cluster vs Baaki Paper</text>
+      <!-- donut -->
+      <g transform="translate(120,125)">
+        <circle r="78" fill="none" stroke="#22304a" stroke-width="26"/>
+        <circle r="78" fill="none" stroke="#5eead4" stroke-width="26" stroke-dasharray="63 440" transform="rotate(-90)"/>
+        <text x="0" y="6" text-anchor="middle" fill="#5eead4" font-family="Consolas,monospace" font-size="22" font-weight="bold">13%</text>
+        <text x="0" y="24" text-anchor="middle" fill="#7e8da3" font-family="Consolas,monospace" font-size="10">13 / 100 Q</text>
+      </g>
+      <g font-family="Consolas,monospace" font-size="11">
+        <rect x="280" y="60" width="12" height="12" fill="#5eead4"/><text x="298" y="70" fill="#dbe4ee">MS Office + Office-hardware (13 Q)</text>
+        <rect x="280" y="84" width="12" height="12" fill="#22304a"/><text x="298" y="94" fill="#dbe4ee">Baaki Paper-2 topics (87 Q)</text>
+        <text x="280" y="125" fill="#b18cf0">Word: 3 Q  •  Excel: 3 Q</text>
+        <text x="280" y="143" fill="#b18cf0">PowerPoint: 3 Q  •  Hardware/Peripherals: 4 Q</text>
+        <text x="280" y="170" fill="#7e8da3">(MICR, Digitizer, SD/MMC, Snipping tool — yeh saare</text>
+        <text x="280" y="186" fill="#7e8da3">office-adjacent hardware Office Tools ke saath aate hain)</text>
+      </g>
+    </svg>
+    <div class="diagcap">13% ek single topic ke liye bahut accha return hai — DSA/Networking jaisa hi priority do isko</div>
+  </div>
+
+  <table class="deftable">
+    <tr><th>Sub-topic</th><th>Importance</th><th>Kyun</th></tr>
+    <tr><td>MS Word — Insert tab (Bookmark, WordArt, SmartArt, Hyperlink)</td><td>★★★ High</td><td>3 direct PYQ + almost every year repeat hota hai</td></tr>
+    <tr><td>MS Word — Page Layout, Gutter, Mail Merge</td><td>★★★ High</td><td>Gutter jaisa "trap" question har baar aata hai</td></tr>
+    <tr><td>MS Word — References &amp; Review tools</td><td>★★ Medium</td><td>Is paper mein direct nahi, par dusre RSSB/RSMSSB papers mein common</td></tr>
+    <tr><td>MS Word — Home Tab, Formatting Shortcuts &amp; File Ops</td><td>★★★ High</td><td>Save-As/Print/Undo jaise shortcuts har RSSB-family paper mein 1-2 sure-shot Q dete hain</td></tr>
+    <tr><td>MS Excel — Formulas (LCM/GCD/IF/Referencing)</td><td>★★★ High</td><td>Calculation-based Excel Q har attempt mein guaranteed</td></tr>
+    <tr><td>MS Excel — Rows/Cols, What-If Analysis</td><td>★★★ High</td><td>2 direct PYQ (insert columns + odd-one-out)</td></tr>
+    <tr><td>MS PowerPoint — Views</td><td>★★ Medium-High</td><td>1 direct PYQ, views confuse karte hain isliye scoring</td></tr>
+    <tr><td>MS PowerPoint — Master views &amp; shortcuts</td><td>★★★ High</td><td>2 direct PYQ, F5/Shift+F5 type trap har saal</td></tr>
+    <tr><td>Office-relevant Hardware (MICR, Digitizer, SD/MMC)</td><td>★★★ High</td><td>3 direct PYQ — yeh "easy marks" category hai</td></tr>
+    <tr><td>Windows Utility (Snipping Tool)</td><td>★★ Medium</td><td>1 direct PYQ, naye pattern mein bhi possible</td></tr>
+  </table>
+</section>
+
+<!-- ================= WORD : INSERT TAB ================= -->
+<section id="word1">
+  <div class="sechead"><h2>📝 MS Word — Insert Tab (Bookmark, WordArt, SmartArt, Hyperlink, Cross-reference)</h2><span class="stars">★★★ High</span></div>
+  <p class="weightnote">3 direct PYQ is paper se (Q.41, 42, 43) — yeh sabse zyada "guaranteed" sub-topic hai.</p>
+
+  <div class="theory">
+    <h4>Ribbon ka basic structure samajh lo pehle</h4>
+    <p>MS Word ki Ribbon mein har Tab ke andar "Groups" hote hain, aur har group ke andar related commands. Insert Tab ke 3 important groups jo exam mein puche jaate hain:</p>
+    <ul>
+      <li><span class="term">Links group</span> → Hyperlink, Bookmark, Cross-reference</li>
+      <li><span class="term">Illustrations group</span> → Pictures, Shapes, SmartArt, Chart, Icons (ClipArt ka modern replacement)</li>
+      <li><span class="term">Text group</span> → WordArt, Drop Cap, Text Box, Date &amp; Time</li>
+    </ul>
+  </div>
+
+  <div class="diagbox">
+    <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">
+      <text x="320" y="20" text-anchor="middle" fill="#f2c14e" font-family="Consolas,monospace" font-size="13" font-weight="bold">Insert Tab — 3 Groups jo exam mein puche jaate hain</text>
+      <g font-family="Consolas,monospace" font-size="11">
+        <rect x="20" y="40" width="180" height="130" rx="8" fill="#0d1422" stroke="#5eead4"/>
+        <text x="110" y="58" text-anchor="middle" fill="#5eead4" font-weight="bold">Links</text>
+        <text x="110" y="82" text-anchor="middle" fill="#dbe4ee">Hyperlink</text>
+        <text x="110" y="104" text-anchor="middle" fill="#dbe4ee">Bookmark</text>
+        <text x="110" y="126" text-anchor="middle" fill="#dbe4ee">Cross-reference</text>
+
+        <rect x="230" y="40" width="180" height="130" rx="8" fill="#0d1422" stroke="#f2c14e"/>
+        <text x="320" y="58" text-anchor="middle" fill="#f2c14e" font-weight="bold">Illustrations</text>
+        <text x="320" y="82" text-anchor="middle" fill="#dbe4ee">SmartArt</text>
+        <text x="320" y="104" text-anchor="middle" fill="#dbe4ee">Icons (old: ClipArt)</text>
+        <text x="320" y="126" text-anchor="middle" fill="#dbe4ee">Pictures / Shapes</text>
+
+        <rect x="440" y="40" width="180" height="130" rx="8" fill="#0d1422" stroke="#b18cf0"/>
+        <text x="530" y="58" text-anchor="middle" fill="#b18cf0" font-weight="bold">Text</text>
+        <text x="530" y="82" text-anchor="middle" fill="#dbe4ee">WordArt</text>
+        <text x="530" y="104" text-anchor="middle" fill="#dbe4ee">Text Box</text>
+        <text x="530" y="126" text-anchor="middle" fill="#dbe4ee">Drop Cap</text>
+      </g>
+    </svg>
+    <div class="diagcap">Yeh teen groups confuse karne ke liye options mix kar dete hain — group yaad rakho, answer easy ho jata hai</div>
+  </div>
+
+  <div class="theory">
+    <h4>Definitions (ek-ek line mein)</h4>
+    <ul>
+      <li><span class="term">Hyperlink</span> — text/image ko kisi doc, webpage ya file location se link karna, click karne par navigate hota hai. (Shortcut: <b>Ctrl+K</b>)</li>
+      <li><span class="term">Bookmark</span> — document ke ek specific point ko ek naam dena, taaki baad mein seedha wahan jump kar sako. <i>("Create a ... to assign a name to a specific point in a document")</i></li>
+      <li><span class="term">Cross-reference</span> — document ke kisi element (heading, figure, table, footnote) ko refer karna jo source change hone par <b>automatically update</b> hota hai.</li>
+      <li><span class="term">WordArt</span> — decorative/stylized text effect (shadow, outline, 3D) banane ka tool.</li>
+      <li><span class="term">SmartArt</span> — process, hierarchy, cycle, relationship ko visually diagram ke form mein dikhane ka tool.</li>
+      <li><span class="term">ClipArt</span> — pre-made images/icons ki library (purane Word versions mein; naye versions mein "Icons" / "Stock Images" naam se hai).</li>
+    </ul>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.42 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. In context of MS-Word, fill in the blank — "Create a ………… to assign a name to a specific point in a document".</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) ClipArt</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Cross-reference</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Hyperlink</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">D) Bookmark</button>
+    </div>
+    <div class="expl">✅ <b>Answer: D) Bookmark.</b> Bookmark ek specific point ko naam deta hai jisse future mein directly jump kar sakein — yeh exact official RSSB definition hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.43 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. Decorative text in MS-Word document is called –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Bookmark</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) WordArt</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) SmartArt</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) ClipArt</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) WordArt.</b> WordArt hi specifically stylized/decorative text effects ke liye banaya gaya tool hai (Insert → Text group).</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Which feature automatically updates itself if you change the heading/figure number it refers to?</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Bookmark</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Cross-reference</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) WordArt</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Hyperlink</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Cross-reference.</b> Cross-reference ka sabse important property hi yeh hai ki source change hone par auto-update ho jata hai — yahi Bookmark se isko differentiate karta hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. SmartArt graphics are best used to represent –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Decorative text only</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Processes, hierarchies and relationships visually</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Audio files</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Spelling errors</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B.</b> SmartArt diagrams banane ke liye hai — org charts, process flows, cycles waghera.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. The keyboard shortcut to insert a Hyperlink in MS-Word is –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Ctrl+H</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Ctrl+K</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Ctrl+L</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Ctrl+B</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Ctrl+K.</b> Ctrl+H = Find &amp; Replace; Ctrl+L = Left align; Ctrl+B = Bold. Yaad rakho: "K for linK".</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. In modern MS-Word versions, the old "ClipArt" feature has largely been replaced by –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Cross-reference</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Bookmark</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">C) Icons / Stock Images</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Mail Merge</button>
+    </div>
+    <div class="expl">✅ <b>Answer: C.</b> Office 2016 ke baad "ClipArt" hata kar "Icons" aur "Stock Images" add kiya gaya — exam mein dono naam puche ja sakte hain.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Which Insert-tab group contains "Header, Footer &amp; Page Number" commands?</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Links</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Illustrations</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">C) Header &amp; Footer</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Text</button>
+    </div>
+    <div class="expl">✅ <b>Answer: C) Header &amp; Footer.</b> Yeh apna alag group hai Insert tab mein — Links, Illustrations, Text se separate.</div>
+  </div>
+</section>
+
+<!-- ================= WORD: LAYOUT & MAIL MERGE ================= -->
+<section id="word2">
+  <div class="sechead"><h2>📐 MS Word — Page Layout, Gutter &amp; Mail Merge</h2><span class="stars">★★★ High</span></div>
+  <p class="weightnote">1 direct PYQ (Gutter — Q.41), aur Mail Merge bahut common topic hai dusre RSSB/RSMSSB papers mein.</p>
+
+  <div class="theory">
+    <h4>Gutter — yeh ek classic "trap" hai</h4>
+    <p><span class="term">Gutter</span> ek extra space hai jo binding side (left ya top) par margin ke saath add hota hai — taaki spiral-binding/stapling mein text na cat jaaye. Isliye Gutter <b>Margins</b> ke under aata hai, "Page Setup" group mein.</p>
+  </div>
+
+  <div class="diagbox">
+    <svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+      <text x="210" y="20" text-anchor="middle" fill="#f2c14e" font-family="Consolas,monospace" font-size="13" font-weight="bold">Page Margins + Gutter</text>
+      <rect x="60" y="40" width="300" height="190" fill="#0d1422" stroke="#22304a" stroke-width="2"/>
+      <rect x="90" y="40" width="8" height="190" fill="#b18cf0"/>
+      <rect x="98" y="40" width="222" height="190" fill="none" stroke="#5eead4" stroke-dasharray="4 3"/>
+      <text x="69" y="135" fill="#b18cf0" font-family="Consolas,monospace" font-size="10" transform="rotate(-90 69 135)">GUTTER (binding)</text>
+      <text x="210" y="138" text-anchor="middle" fill="#dbe4ee" font-family="Consolas,monospace" font-size="11">Text Area</text>
+      <text x="210" y="250" text-anchor="middle" fill="#7e8da3" font-family="Consolas,monospace" font-size="10">Left margin = Normal margin + Gutter</text>
+    </svg>
+    <div class="diagcap">Gutter = binding ke liye reserved EXTRA margin space</div>
+  </div>
+
+  <div class="theory">
+    <h4>Mail Merge — kaise kaam karta hai</h4>
+    <p><span class="term">Mail Merge</span> (Mailings tab) ek hi main document (jaise letter template) ko ek <span class="term">Data Source</span> (Excel sheet ya Access list ki list of names/addresses) ke saath combine karke <b>multiple personalized copies</b> banata hai — ek-ek letter alag se type nahi karna padta.</p>
+    <p>Steps: <i>Select document type → Select recipients (data source) → Write &amp; insert merge fields → Preview results → Finish &amp; Merge.</i></p>
+  </div>
+
+  <div class="diagbox">
+    <svg viewBox="0 0 560 160" xmlns="http://www.w3.org/2000/svg">
+      <text x="280" y="20" text-anchor="middle" fill="#f2c14e" font-family="Consolas,monospace" font-size="13" font-weight="bold">Mail Merge — Process Flow</text>
+      <rect x="20" y="50" width="140" height="60" rx="8" fill="#0d1422" stroke="#5eead4"/>
+      <text x="90" y="75" text-anchor="middle" fill="#5eead4" font-family="Consolas,monospace" font-size="10">Main Document</text>
+      <text x="90" y="92" text-anchor="middle" fill="#dbe4ee" font-family="Consolas,monospace" font-size="9">(Letter Template)</text>
+
+      <rect x="20" y="120" width="140" height="0" fill="none"/>
+      <text x="90" y="130" text-anchor="middle" fill="#7e8da3" font-family="Consolas,monospace" font-size="9">+</text>
+
+      <rect x="20" y="135" width="140" height="0" fill="none"/>
+
+      <rect x="200" y="50" width="140" height="60" rx="8" fill="#0d1422" stroke="#f2c14e"/>
+      <text x="270" y="75" text-anchor="middle" fill="#f2c14e" font-family="Consolas,monospace" font-size="10">Data Source</text>
+      <text x="270" y="92" text-anchor="middle" fill="#dbe4ee" font-family="Consolas,monospace" font-size="9">(Excel / Access list)</text>
+
+      <path d="M160 80 L195 80" stroke="#7e8da3" stroke-width="2" marker-end="url(#arrow)"/>
+      <path d="M270 110 L270 130 L420 130 L420 95" stroke="#7e8da3" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M90 110 L90 130 L420 130" stroke="#7e8da3" stroke-width="2" fill="none"/>
+
+      <rect x="400" y="40" width="140" height="60" rx="8" fill="#0d1422" stroke="#b18cf0"/>
+      <text x="470" y="65" text-anchor="middle" fill="#b18cf0" font-family="Consolas,monospace" font-size="10">Merged Output</text>
+      <text x="470" y="82" text-anchor="middle" fill="#dbe4ee" font-family="Consolas,monospace" font-size="9">N personalized letters</text>
+      <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7e8da3"/></marker></defs>
+    </svg>
+    <div class="diagcap">Main Document + Data Source → Merge Fields → Multiple personalized outputs</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.41 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. In MS-Word, 'Gutter' is related to –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Orientation</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Page size</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">C) Margins</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Equation</button>
+    </div>
+    <div class="expl">✅ <b>Answer: C) Margins.</b> Gutter binding ke liye extra margin-space add karta hai — Page Setup → Margins dialog mein hota hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. In Mail Merge, the file containing the list of names and addresses is called the –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Main Document</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Data Source</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Merge Field</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Template</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Data Source.</b> Yahi list Excel/Access se import hoti hai jisme se naam/address fields nikal kar letter mein bharte hain.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Mail Merge option is found under which Ribbon tab in MS-Word?</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) References</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Review</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">C) Mailings</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Insert</button>
+    </div>
+    <div class="expl">✅ <b>Answer: C) Mailings.</b> Naam se hi clear hai — pura Mail Merge wizard isi tab mein hota hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Which of the following is NOT a standard MS-Word margin preset?</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Normal</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Narrow</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">C) Extended</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Mirrored</button>
+    </div>
+    <div class="expl">✅ <b>Answer: C) Extended.</b> Standard presets: Normal, Narrow, Moderate, Wide, Mirrored — "Extended" exist nahi karta.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. To change page orientation from Portrait to Landscape in MS-Word, you go to –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Insert → Orientation</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Layout → Orientation</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Review → Orientation</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Home → Orientation</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Layout.</b> Page Setup group (Layout tab) mein Margins, Orientation, Size, Columns, Gutter — sab yahin milte hain.</div>
+  </div>
+</section>
+
+<!-- ================= WORD: REVIEW ================= -->
+<section id="word3">
+  <div class="sechead"><h2>🔍 MS Word — References &amp; Review Tools</h2><span class="stars">★★ Medium</span></div>
+  <p class="weightnote">Is specific paper mein direct PYQ nahi mila, par dusre RSSB-family papers mein common hai — skip mat karo.</p>
+
+  <div class="theory">
+    <h4>Quick definitions</h4>
+    <ul>
+      <li><span class="term">Table of Contents (TOC)</span> — Heading styles se automatically generate hota hai (References tab); page number change hone par "Update Table" se refresh ho jata hai.</li>
+      <li><span class="term">Footnote</span> — note <b>current page ke neeche</b> dikhta hai. <span class="term">Endnote</span> — note <b>document/section ke end</b> mein dikhta hai.</li>
+      <li><span class="term">Track Changes</span> (Review tab, shortcut <b>Ctrl+Shift+E</b>) — editing ko markup ke roop mein record karta hai (insert/delete underline-strikethrough).</li>
+      <li><span class="term">Comments</span> — margin mein review note insert karna, bina actual text change kiye.</li>
+      <li><span class="term">Spelling &amp; Grammar check</span> — shortcut <b>F7</b>.</li>
+    </ul>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. A note that appears at the bottom of the same page it is referenced on is called a –</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Footnote</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Endnote</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Bookmark</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Comment</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) Footnote.</b> "Foot" = page ke neeche; Endnote document/section ke end mein hota hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. The shortcut key to toggle Track Changes ON/OFF in MS-Word is –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Ctrl+Shift+T</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Ctrl+Shift+E</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Ctrl+Alt+T</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Ctrl+E</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Ctrl+Shift+E.</b> "E" for Edit-tracking — yaad rakhne ka trick.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Table of Contents in MS-Word is automatically generated from –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Bookmarks only</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Heading styles applied to text</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) WordArt objects</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Hyperlinks</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B.</b> Heading 1, Heading 2 styles use karke TOC build hota hai aur "Update Table" se refresh hota hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. The keyboard shortcut to open the Spelling &amp; Grammar checker in MS-Word is –</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) F7</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) F5</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Shift+F7</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Ctrl+F7</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) F7.</b> Shift+F7 se confuse mat hona — woh Thesaurus (synonyms) kholta hai, plain F7 spelling/grammar check karta hai.</div>
+  </div>
+</section>
+
+<!-- ================= WORD: HOME TAB, FORMATTING & FILE OPS ================= -->
+<section id="word4">
+  <div class="sechead"><h2>🏠 MS Word — Home Tab, Formatting Shortcuts &amp; File Operations</h2><span class="stars">★★★ High</span></div>
+  <p class="weightnote">Isse pehle deck mein Word ka sabse "roz-use-hone-wala" hissa cover nahi tha — Home tab ke groups, format painter, aur basic file/keyboard shortcuts. Yeh RSSB-family papers mein ghoom-ghoom kar aate hain, aur ratne mein sabse asaan hai.</p>
+
+  <div class="theory">
+    <h4>Home Tab ke 5 groups</h4>
+    <ul>
+      <li><span class="term">Clipboard</span> → Cut, Copy, Paste, Format Painter</li>
+      <li><span class="term">Font</span> → Font name/size, Bold/Italic/Underline, Font Color, Text Highlight</li>
+      <li><span class="term">Paragraph</span> → Alignment, Line/Paragraph spacing, Bullets &amp; Numbering, Indent, Borders/Shading</li>
+      <li><span class="term">Styles</span> → Heading 1/2, Title, Normal — Style Gallery se ek-click formatting</li>
+      <li><span class="term">Editing</span> → Find, Replace, Select (Select All / Select Objects)</li>
+    </ul>
+  </div>
+
+  <div class="diagbox">
+    <svg viewBox="0 0 640 190" xmlns="http://www.w3.org/2000/svg">
+      <text x="320" y="18" text-anchor="middle" fill="#f2c14e" font-family="Consolas,monospace" font-size="13" font-weight="bold">Home Tab — 5 Groups</text>
+      <g font-family="Consolas,monospace" font-size="10">
+        <rect x="10" y="35" width="118" height="120" rx="8" fill="#0d1422" stroke="#5eead4"/>
+        <text x="69" y="53" text-anchor="middle" fill="#5eead4" font-weight="bold">Clipboard</text>
+        <text x="69" y="75" text-anchor="middle" fill="#dbe4ee">Cut</text>
+        <text x="69" y="93" text-anchor="middle" fill="#dbe4ee">Copy</text>
+        <text x="69" y="111" text-anchor="middle" fill="#dbe4ee">Paste</text>
+        <text x="69" y="129" text-anchor="middle" fill="#dbe4ee">Format Painter</text>
+
+        <rect x="136" y="35" width="118" height="120" rx="8" fill="#0d1422" stroke="#f2c14e"/>
+        <text x="195" y="53" text-anchor="middle" fill="#f2c14e" font-weight="bold">Font</text>
+        <text x="195" y="75" text-anchor="middle" fill="#dbe4ee">Bold/Italic/U</text>
+        <text x="195" y="93" text-anchor="middle" fill="#dbe4ee">Font Size</text>
+        <text x="195" y="111" text-anchor="middle" fill="#dbe4ee">Font Color</text>
+        <text x="195" y="129" text-anchor="middle" fill="#dbe4ee">Highlight</text>
+
+        <rect x="262" y="35" width="118" height="120" rx="8" fill="#0d1422" stroke="#b18cf0"/>
+        <text x="321" y="53" text-anchor="middle" fill="#b18cf0" font-weight="bold">Paragraph</text>
+        <text x="321" y="75" text-anchor="middle" fill="#dbe4ee">Alignment</text>
+        <text x="321" y="93" text-anchor="middle" fill="#dbe4ee">Bullets/Numbering</text>
+        <text x="321" y="111" text-anchor="middle" fill="#dbe4ee">Line Spacing</text>
+        <text x="321" y="129" text-anchor="middle" fill="#dbe4ee">Borders</text>
+
+        <rect x="388" y="35" width="118" height="120" rx="8" fill="#0d1422" stroke="#5fd576"/>
+        <text x="447" y="53" text-anchor="middle" fill="#5fd576" font-weight="bold">Styles</text>
+        <text x="447" y="75" text-anchor="middle" fill="#dbe4ee">Heading 1/2</text>
+        <text x="447" y="93" text-anchor="middle" fill="#dbe4ee">Title</text>
+        <text x="447" y="111" text-anchor="middle" fill="#dbe4ee">Normal</text>
+
+        <rect x="514" y="35" width="118" height="120" rx="8" fill="#0d1422" stroke="#f06464"/>
+        <text x="573" y="53" text-anchor="middle" fill="#f06464" font-weight="bold">Editing</text>
+        <text x="573" y="75" text-anchor="middle" fill="#dbe4ee">Find</text>
+        <text x="573" y="93" text-anchor="middle" fill="#dbe4ee">Replace</text>
+        <text x="573" y="111" text-anchor="middle" fill="#dbe4ee">Select All</text>
+      </g>
+    </svg>
+    <div class="diagcap">In 5 groups ke naam yaad ho jaayein toh "which group is X in" type questions seconds mein solve honge</div>
+  </div>
+
+  <div class="theory">
+    <h4>Format Painter — trap wala point</h4>
+    <p><span class="term">Format Painter</span> ek selection ki formatting copy karke doosri jagah "paint" karta hai. <b>Single-click</b> = ek hi baar apply hota hai. <b>Double-click</b> = jab tak Esc na dabao, baar-baar apply hota rehta hai. Shortcut: copy formatting = <b>Ctrl+Shift+C</b>, paste formatting = <b>Ctrl+Shift+V</b>.</p>
+  </div>
+
+  <div class="theory">
+    <h4>Essential keyboard shortcuts (File &amp; Editing)</h4>
+    <table class="deftable">
+      <tr><th>Shortcut</th><th>Kaam</th></tr>
+      <tr><td>Ctrl+N</td><td>New blank document</td></tr>
+      <tr><td>Ctrl+O</td><td>Open existing document</td></tr>
+      <tr><td>Ctrl+S</td><td>Save</td></tr>
+      <tr><td>F12</td><td>Save As (naya naam/location/format)</td></tr>
+      <tr><td>Ctrl+P</td><td>Print</td></tr>
+      <tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / Redo</td></tr>
+      <tr><td>Ctrl+A</td><td>Select entire document</td></tr>
+      <tr><td>Ctrl+Home / Ctrl+End</td><td>Document ke start / end mein jump</td></tr>
+      <tr><td>Ctrl+Enter</td><td>Manual Page Break insert karta hai</td></tr>
+      <tr><td>Shift+F7</td><td>Thesaurus (synonyms)</td></tr>
+    </table>
+  </div>
+
+  <div class="theory">
+    <h4>File formats — konsa kya hai</h4>
+    <ul>
+      <li><span class="term">.docx</span> — Word 2007 se aage ka default format (XML-based, chhota file size)</li>
+      <li><span class="term">.doc</span> — purana Word 97–2003 format</li>
+      <li><span class="term">.dotx</span> — Word <b>Template</b> file (naye docs isi se base hote hain)</li>
+      <li><span class="term">.rtf</span> — Rich Text Format, almost sabhi word processors mein khulta hai (cross-compatible)</li>
+      <li><span class="term">.pdf</span> — Save/Export kar sakte ho, par yeh directly editable Word format nahi hai</li>
+    </ul>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Which Home-tab group contains "Bullets" and "Numbering" options?</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Font</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Paragraph</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Styles</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Editing</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Paragraph.</b> Bullets/Numbering paragraph-level formatting hai, isliye Paragraph group mein rehta hai, Font group mein nahi.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. To apply the same formatting to multiple different pieces of text one after another without reselecting the tool each time, you should –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Single-click Format Painter</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Double-click Format Painter</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Press Ctrl+C repeatedly</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Use Track Changes</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B.</b> Double-click Format Painter ko "locked on" rakhta hai — jab tak Esc na dabao ya doobara click na karo, baar-baar apply hota rehta hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. The shortcut key F12 in MS-Word opens –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Save</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Save As</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Print Preview</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Open dialog</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Save As.</b> Plain Ctrl+S = quick Save (same name/location); F12 hamesha "Save As" dialog kholta hai naya naam/format/location choose karne ke liye.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Which file extension represents a Word Template (used as a starting base for new documents)?</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) .docx</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) .doc</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">C) .dotx</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) .rtf</button>
+    </div>
+    <div class="expl">✅ <b>Answer: C) .dotx.</b> Template file — naya document isi se "based on" ban ke khulta hai, template khud change nahi hota.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Pressing Ctrl+Enter in MS-Word inserts a –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Line break</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Page break</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Section break</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Column break</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Page Break.</b> Shift+Enter = line break (same paragraph); Ctrl+Enter = forced page break, agla content nayi page par shift ho jaata hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. RTF file format is popular mainly because –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) It has the smallest file size of all formats</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) It is compatible across almost all word processors</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) It supports Track Changes only</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) It cannot be opened in MS-Word</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B.</b> RTF (Rich Text Format) universal-compatibility ke liye design hua tha — almost har word processor (WordPad, LibreOffice, Word) isse khol sakta hai.</div>
+  </div>
+</section>
+
+<!-- ================= EXCEL: FORMULAS ================= -->
+<section id="excel1">
+  <div class="sechead"><h2>📊 MS Excel — Formulas &amp; Functions</h2><span class="stars">★★★ High</span></div>
+  <p class="weightnote">1 direct PYQ (LCM formula — Q.37); calculation-based Excel question har attempt mein guaranteed hota hai.</p>
+
+  <div class="theory">
+    <h4>Cell Referencing</h4>
+    <ul>
+      <li><span class="term">Relative reference</span> — <code>A1</code> — copy karne par row/column ke saath change hota hai.</li>
+      <li><span class="term">Absolute reference</span> — <code>$A$1</code> — copy karne par fix rehta hai ($ sign lock karta hai).</li>
+      <li><span class="term">Mixed reference</span> — <code>$A1</code> ya <code>A$1</code> — sirf column ya sirf row lock.</li>
+    </ul>
+    <h4>Common functions</h4>
+    <table class="deftable">
+      <tr><th>Function</th><th>Kaam</th></tr>
+      <tr><td>=SUM(range)</td><td>Total add karta hai</td></tr>
+      <tr><td>=AVERAGE(range)</td><td>Mean nikalta hai</td></tr>
+      <tr><td>=LCM(n1,n2,...)</td><td>Lowest Common Multiple</td></tr>
+      <tr><td>=GCD(n1,n2,...)</td><td>Greatest Common Divisor</td></tr>
+      <tr><td>=IF(condition,true,false)</td><td>Conditional logic</td></tr>
+      <tr><td>=COUNTIF(range,criteria)</td><td>Condition match karne wale cells count</td></tr>
+    </table>
+  </div>
+
+  <div class="diagbox">
+    <svg viewBox="0 0 420 110" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="10" width="400" height="30" rx="4" fill="#0d1422" stroke="#22304a"/>
+      <text x="20" y="30" fill="#5eead4" font-family="Consolas,monospace" font-size="13">fx</text>
+      <text x="55" y="30" fill="#dbe4ee" font-family="Consolas,monospace" font-size="13">=LCM(5, 7, 35)</text>
+      <path d="M210 50 L210 65" stroke="#7e8da3" marker-end="url(#a2)"/>
+      <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7e8da3"/></marker></defs>
+      <rect x="160" y="70" width="100" height="28" rx="4" fill="#0d2418" stroke="#5fd576"/>
+      <text x="210" y="89" text-anchor="middle" fill="#5fd576" font-family="Consolas,monospace" font-size="13" font-weight="bold">= 35</text>
+    </svg>
+    <div class="diagcap">35 khud 5 aur 7 ka multiple hai — isliye LCM(5,7,35) = 35, koi bada number nahi banta</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.37 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. What will be the output of the following in MS-Excel? =LCM(5, 7, 35)</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) 70</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) 1225</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) 12</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">D) 35</button>
+    </div>
+    <div class="expl">✅ <b>Answer: D) 35.</b> 35 already 5 aur 7 dono se divisible hai (35÷5=7, 35÷7=5), toh LCM khud 35 hi hoga.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. What will be the output of =GCD(12, 18, 24) in MS-Excel?</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) 6</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) 12</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) 36</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) 72</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) 6.</b> 12, 18, 24 ka greatest common divisor 6 hai (12=6×2, 18=6×3, 24=6×4).</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. To keep a cell reference fixed when copying a formula across cells, you should use –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) A1</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) $A$1</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) A:1</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) #A1</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) $A$1.</b> $ sign row aur column dono ko lock kar deta hai — yeh Absolute Reference hai (F4 key se toggle karte hain).</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. =IF(10>5, "Pass", "Fail") will return –</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Pass</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Fail</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) TRUE</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) #VALUE!</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) Pass.</b> Condition 10&gt;5 sahi hai, toh IF function "true" wala value return karta hai.</div>
+  </div>
+</section>
+
+<!-- ================= EXCEL: ROWS/COLS + WHAT-IF ================= -->
+<section id="excel2">
+  <div class="sechead"><h2>🧮 MS Excel — Rows/Columns &amp; What-If Analysis</h2><span class="stars">★★★ High</span></div>
+  <p class="weightnote">2 direct PYQ is paper mein (Q.28 insert columns + Q.81 odd-one-out) — full marks zone.</p>
+
+  <div class="theory">
+    <h4>Insert multiple columns/rows ek baar mein</h4>
+    <p>Agar Column G aur H ke beech 3 nayi columns daalni hain, toh trick yeh hai: <span class="term">Column H ko select karo</span> (jis column ke pehle insert karna hai), right-click karo aur <b>"Insert" ko 3 baar repeat</b> karo — har insert ek nayi blank column H ke left mein bana deta hai, aur H aage shift ho jata hai. (Column G ko select karna galat hoga — usse columns G ke baad nahi, balki G se pehle ban jayengi.)</p>
+  </div>
+
+  <div class="diagbox">
+    <svg viewBox="0 0 480 130" xmlns="http://www.w3.org/2000/svg">
+      <text x="240" y="16" text-anchor="middle" fill="#f2c14e" font-family="Consolas,monospace" font-size="12" font-weight="bold">Select Column H → Right-click → Insert ×3</text>
+      <g font-family="Consolas,monospace" font-size="11" fill="#dbe4ee">
+        <rect x="30" y="35" width="36" height="30" fill="#0d1422" stroke="#22304a"/><text x="48" y="55" text-anchor="middle">G</text>
+        <rect x="66" y="35" width="36" height="30" fill="#1d1530" stroke="#b18cf0"/><text x="84" y="55" text-anchor="middle" fill="#b18cf0">H</text>
+        <text x="140" y="55" fill="#7e8da3">→ insert 3× →</text>
+        <rect x="240" y="35" width="36" height="30" fill="#0d1422" stroke="#22304a"/><text x="258" y="55" text-anchor="middle">G</text>
+        <rect x="276" y="35" width="36" height="30" fill="#0e2a17" stroke="#5fd576"/><text x="294" y="55" text-anchor="middle" fill="#5fd576">new</text>
+        <rect x="312" y="35" width="36" height="30" fill="#0e2a17" stroke="#5fd576"/><text x="330" y="55" text-anchor="middle" fill="#5fd576">new</text>
+        <rect x="348" y="35" width="36" height="30" fill="#0e2a17" stroke="#5fd576"/><text x="366" y="55" text-anchor="middle" fill="#5fd576">new</text>
+        <rect x="384" y="35" width="36" height="30" fill="#1d1530" stroke="#b18cf0"/><text x="402" y="55" text-anchor="middle" fill="#b18cf0">H</text>
+      </g>
+    </svg>
+    <div class="diagcap">H ko select karke 3 baar insert karne se G aur (shift hui) H ke beech 3 new columns ban jaati hain</div>
+  </div>
+
+  <div class="theory">
+    <h4>What-If Analysis tools (Data tab → Forecast group)</h4>
+    <ul>
+      <li><span class="term">Goal Seek</span> — desired output ke liye required input value find karta hai (reverse calculation, ek variable).</li>
+      <li><span class="term">Scenario Manager</span> — multiple sets of input values aur unke results compare karta hai (ek se zyada variables).</li>
+      <li><span class="term">Data Table</span> — ek formula ko multiple input values ke saath ek hi baar test karta hai.</li>
+    </ul>
+    <p><span class="term">Note:</span> "Portrait" page orientation hai, What-If tool nahi — common odd-one-out trap!</p>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.28 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. In Excel 2016, if you want to insert 3 columns between Column G and H you would –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Select column G and right click and select insert for 3 times</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Select column H and right click and select insert for three times</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Select column E, F and G and right click and select insert for three times</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Select column D, E and F and right click and select insert for three times</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B.</b> Inserted columns hamesha selected column ke <b>left</b> mein banti hain — toh H ko select karke 3 baar insert se G aur H ke beech 3 columns aa jaati hain.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.81 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. In context of MS-Excel, find the odd one out –</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Portrait</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Scenario Manager</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Goal Seek</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Data Table</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) Portrait.</b> B, C, D teen "What-If Analysis" tools hain (Data tab). Portrait sirf page orientation hai — page Layout group ki cheez, What-If se related nahi.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Which What-If Analysis tool helps you find the required input value to achieve a specific desired result in a formula?</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Goal Seek</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Scenario Manager</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Data Table</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Pivot Table</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) Goal Seek.</b> "Goal" word hi reverse-calculation ka hint deta hai — ek desired output se required input nikalna.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Comparing multiple different sets of input values (e.g. Best case, Worst case, Most likely) for the same formula is best done using –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Goal Seek</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Scenario Manager</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Freeze Panes</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Conditional Formatting</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Scenario Manager.</b> Multiple "scenarios" naam se hi clear hai.</div>
+  </div>
+</section>
+
+<!-- ================= PPT: VIEWS ================= -->
+<section id="ppt1">
+  <div class="sechead"><h2>🖥️ MS PowerPoint — Views</h2><span class="stars">★★ Medium-High</span></div>
+  <p class="weightnote">1 direct PYQ (Slide Sorter — Q.39); views ke naam confuse karte hain isliye easy scoring zone hai agar yaad ho.</p>
+
+  <div class="theory">
+    <ul>
+      <li><span class="term">Normal View</span> — default editing view, slide + thumbnail pane ek saath.</li>
+      <li><span class="term">Outline View</span> — sirf text/headings ki outline structure dikhata hai, design nahi.</li>
+      <li><span class="term">Slide Sorter View</span> — saari slides ko thumbnails ki tarah dikhata hai, <b>rearrange/reorder</b> karne ke liye best.</li>
+      <li><span class="term">Notes Page View</span> — har slide ke saath speaker notes edit karne ke liye.</li>
+      <li><span class="term">Slide Show / Reading View</span> — actual presentation mode, full screen.</li>
+    </ul>
+  </div>
+
+  <div class="diagbox">
+    <svg viewBox="0 0 560 130" xmlns="http://www.w3.org/2000/svg">
+      <text x="280" y="16" text-anchor="middle" fill="#f2c14e" font-family="Consolas,monospace" font-size="12" font-weight="bold">PowerPoint Views</text>
+      <g font-family="Consolas,monospace" font-size="9" fill="#dbe4ee">
+        <rect x="10" y="35" width="95" height="60" rx="6" fill="#0d1422" stroke="#5eead4"/><text x="57" y="60" text-anchor="middle" fill="#5eead4">Normal</text><text x="57" y="76" text-anchor="middle">editing</text>
+        <rect x="115" y="35" width="95" height="60" rx="6" fill="#0d1422" stroke="#f2c14e"/><text x="162" y="60" text-anchor="middle" fill="#f2c14e">Outline</text><text x="162" y="76" text-anchor="middle">text-only</text>
+        <rect x="220" y="35" width="105" height="60" rx="6" fill="#0d1422" stroke="#5fd576"/><text x="272" y="55" text-anchor="middle" fill="#5fd576">Slide Sorter</text><text x="272" y="71" text-anchor="middle">rearrange</text><text x="272" y="83" text-anchor="middle">★ PYQ</text>
+        <rect x="335" y="35" width="105" height="60" rx="6" fill="#0d1422" stroke="#b18cf0"/><text x="387" y="60" text-anchor="middle" fill="#b18cf0">Notes Page</text><text x="387" y="76" text-anchor="middle">speaker notes</text>
+        <rect x="450" y="35" width="100" height="60" rx="6" fill="#0d1422" stroke="#f06464"/><text x="500" y="60" text-anchor="middle" fill="#f06464">Slide Show</text><text x="500" y="76" text-anchor="middle">present</text>
+      </g>
+    </svg>
+    <div class="diagcap">Slide Sorter = rearrange ka home; Outline = text-only; Notes Page = speaker notes</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.39 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. Which of the following view is most suitable to rearrange slide in MS-PowerPoint?</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Slide Sorter</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Notes Page</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Normal</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Slide Show</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) Slide Sorter.</b> Thumbnail-grid layout drag-drop karke reorder karne ke liye banaya gaya hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Which view shows only the text content of slides in an outline format, without graphics?</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Outline View</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Slide Sorter View</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Notes Page View</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Reading View</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) Outline View.</b> Pure text/headings structure — content organize karne ke liye useful.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. To add or edit speaker notes for each slide, you should use –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Slide Sorter View</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Notes Page View</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Reading View</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Outline View</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Notes Page View.</b> Naam se hi clear hai — speaker notes editing ke liye dedicated view.</div>
+  </div>
+</section>
+
+<!-- ================= PPT: MASTER & SHORTCUTS ================= -->
+<section id="ppt2">
+  <div class="sechead"><h2>🎬 MS PowerPoint — Master Views &amp; Slideshow Shortcuts</h2><span class="stars">★★★ High</span></div>
+  <p class="weightnote">2 direct PYQ is paper mein (Q.27 master view + Q.38 shortcut keys) — yeh "trap" questions hain, dhyan se padho.</p>
+
+  <div class="theory">
+    <h4>Master Views — sirf 3 hote hain</h4>
+    <ul>
+      <li><span class="term">Slide Master</span> — saari slides ke liye overall theme, layout, fonts control karta hai (top-level).</li>
+      <li><span class="term">Handout Master</span> — printed handouts ka layout control karta hai (kitni slides per page etc.).</li>
+      <li><span class="term">Notes Master</span> — printed notes pages ka layout control karta hai.</li>
+    </ul>
+    <p style="color:#f06464"><b>⚠️ Trap:</b> "Outline Master" naam ka koi Master View EXIST NAHI karta — yeh hi PYQ ka answer hai.</p>
+  </div>
+
+  <div class="diagbox">
+    <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg">
+      <text x="240" y="16" text-anchor="middle" fill="#f2c14e" font-family="Consolas,monospace" font-size="12" font-weight="bold">PowerPoint Master Views — sirf yeh 3 valid hain</text>
+      <g font-family="Consolas,monospace" font-size="11">
+        <rect x="20" y="40" width="130" height="70" rx="8" fill="#0d1422" stroke="#5eead4"/><text x="85" y="65" text-anchor="middle" fill="#5eead4">Slide Master</text><text x="85" y="85" text-anchor="middle" fill="#dbe4ee" font-size="9">theme/layout</text>
+        <rect x="175" y="40" width="130" height="70" rx="8" fill="#0d1422" stroke="#f2c14e"/><text x="240" y="65" text-anchor="middle" fill="#f2c14e">Handout Master</text><text x="240" y="85" text-anchor="middle" fill="#dbe4ee" font-size="9">print layout</text>
+        <rect x="330" y="40" width="130" height="70" rx="8" fill="#0d1422" stroke="#b18cf0"/><text x="395" y="65" text-anchor="middle" fill="#b18cf0">Notes Master</text><text x="395" y="85" text-anchor="middle" fill="#dbe4ee" font-size="9">notes layout</text>
+      </g>
+      <rect x="150" y="125" width="180" height="26" rx="6" fill="#2a1010" stroke="#f06464"/>
+      <text x="240" y="142" text-anchor="middle" fill="#f06464" font-family="Consolas,monospace" font-size="10">❌ "Outline Master" exist nahi karta</text>
+    </svg>
+    <div class="diagcap">Q.27 ka answer yahi hai — "Outline master" ek invalid/fake option hai</div>
+  </div>
+
+  <div class="theory">
+    <h4>Slideshow shortcut keys</h4>
+    <table class="deftable">
+      <tr><th>Key</th><th>Kaam</th></tr>
+      <tr><td><b>F5</b></td><td>Slideshow ko <b>beginning</b> se start karta hai</td></tr>
+      <tr><td><b>Shift+F5</b></td><td>Slideshow ko <b>current slide</b> se start karta hai</td></tr>
+      <tr><td><b>F7</b></td><td>Spelling check</td></tr>
+      <tr><td><b>Shift+F7</b></td><td>Thesaurus</td></tr>
+    </table>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.27 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. Which of the following is not a valid Master view option in Microsoft PowerPoint 2016?</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Notes master</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Outline master</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Slide master</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Handout master</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Outline master.</b> Sirf 3 valid Master Views hain: Slide, Handout, Notes — "Outline Master" fake/invalid option hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.38 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. In MS-PowerPoint we can run slide show from beginning using ………… key and from current slide using ………… key.</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) F5, F7</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) F6, F8</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) F7, Shift + F7</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">D) F5, Shift + F5</button>
+    </div>
+    <div class="expl">✅ <b>Answer: D) F5, Shift+F5.</b> F5 = beginning se start; Shift+F5 = current slide se start. F7/Shift+F7 spelling/thesaurus ke liye hai, slideshow ke liye nahi.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Animation and Transition in PowerPoint differ in that –</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Animation applies to objects within a slide; Transition applies between two slides</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Animation applies between slides; Transition applies to objects</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Both are exactly the same</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Animation only works in Slide Master</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A.</b> Animation = ek slide ke andar objects move/appear hote hain. Transition = ek slide se doosri slide mein switch karne ka effect.</div>
+  </div>
+</section>
+
+<!-- ================= HARDWARE ================= -->
+<section id="hw">
+  <div class="sechead"><h2>🖨️ Office-Relevant Hardware &amp; General Terms</h2><span class="stars">★★★ High</span></div>
+  <p class="weightnote">3 direct PYQ (MICR, Terabyte, SD/MMC) — yeh "easy marks" category hai, ek line definition yaad rakhne se ban jaata hai.</p>
+
+  <div class="theory">
+    <ul>
+      <li><span class="term">MICR (Magnetic Ink Character Recognition)</span> — bank cheques ke neeche special magnetic-ink characters print hote hain, jisse banking industry <b>large volume of cheques</b> machine se fast process kar paati hai.</li>
+      <li><span class="term">Digitizer</span> — handwriting/drawing ko digital signal mein convert karne wala input device (graphic tablet jaisa).</li>
+      <li><span class="term">Barcode Reader</span> — barcode (lines pattern) scan karne wala input device, retail billing mein common.</li>
+      <li><span class="term">Captcha</span> — bot vs human verify karne ke liye security test (distorted text/images).</li>
+      <li><span class="term">Storage Units (chote se bade)</span> — Byte &lt; KB &lt; MB &lt; GB &lt; <b>TB (Terabyte)</b> — diye gaye options mein largest hota hai.</li>
+      <li><span class="term">SD &amp; MMC</span> — memory card standards: <b>SD = Secure Digital</b>, <b>MMC = MultiMedia Card</b>.</li>
+    </ul>
+  </div>
+
+  <div class="diagbox">
+    <svg viewBox="0 0 560 150" xmlns="http://www.w3.org/2000/svg">
+      <text x="280" y="16" text-anchor="middle" fill="#f2c14e" font-family="Consolas,monospace" font-size="12" font-weight="bold">Storage Units Ladder (chote → bade)</text>
+      <g font-family="Consolas,monospace" font-size="11">
+        <rect x="20" y="50" width="80" height="40" fill="#0d1422" stroke="#22304a"/><text x="60" y="74" text-anchor="middle" fill="#dbe4ee">Byte</text>
+        <rect x="110" y="50" width="80" height="40" fill="#0d1422" stroke="#5eead4"/><text x="150" y="74" text-anchor="middle" fill="#5eead4">KB</text>
+        <rect x="200" y="50" width="80" height="40" fill="#0d1422" stroke="#f2c14e"/><text x="240" y="74" text-anchor="middle" fill="#f2c14e">MB</text>
+        <rect x="290" y="50" width="80" height="40" fill="#0d1422" stroke="#b18cf0"/><text x="330" y="74" text-anchor="middle" fill="#b18cf0">GB</text>
+        <rect x="380" y="50" width="100" height="40" fill="#0e2a17" stroke="#5fd576" stroke-width="2"/><text x="430" y="74" text-anchor="middle" fill="#5fd576" font-weight="bold">TB ★largest</text>
+        <path d="M20 105 L480 105" stroke="#7e8da3" marker-end="url(#a3)"/>
+        <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7e8da3"/></marker></defs>
+        <text x="250" y="120" text-anchor="middle" fill="#7e8da3" font-size="10">badhta hua order →</text>
+      </g>
+    </svg>
+    <div class="diagcap">Q.45 mein diye gaye 4 options mein Terabyte sabse bada hai</div>
+  </div>
+
+  <div class="diagbox">
+    <svg viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg">
+      <text x="210" y="16" text-anchor="middle" fill="#f2c14e" font-family="Consolas,monospace" font-size="12" font-weight="bold">MICR Band on a Cheque</text>
+      <rect x="30" y="35" width="360" height="80" rx="6" fill="#0d1422" stroke="#22304a"/>
+      <text x="50" y="60" fill="#dbe4ee" font-family="Consolas,monospace" font-size="10">Pay: __________________</text>
+      <text x="50" y="78" fill="#dbe4ee" font-family="Consolas,monospace" font-size="10">Amount: ______________</text>
+      <rect x="40" y="95" width="340" height="14" fill="#0e2a17" stroke="#5fd576"/>
+      <text x="210" y="105" text-anchor="middle" fill="#5fd576" font-family="Consolas,monospace" font-size="9">⑈ 0123456789 ⑈ MICR band (magnetic ink) ⑈</text>
+    </svg>
+    <div class="diagcap">Yeh band machine ko fast cheque-reading allow karta hai — banking ka backbone</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.47 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. Which of the following is used by banking industry to handle large volume of cheques?</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Digitizer</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) MICR</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Barcode reader</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Captcha</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) MICR.</b> Magnetic Ink Character Recognition cheques ke neeche print hota hai — banking ka standard high-speed reading tech.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.45 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. Which is the largest unit of storage among the following?</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Terabyte</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Kilobyte</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Megabyte</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Gigabyte</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) Terabyte.</b> KB &lt; MB &lt; GB &lt; TB.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.40 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. In context of memory card, SD and MMC stands for –</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Secure Digital, Multimedia Card</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Secure Data, Memory Management Card</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Safe Data, Mega Memory Card</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Safe Digits, Multimedia Card</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A.</b> SD = Secure Digital; MMC = MultiMedia Card.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. A device used to convert handwritten or drawn input into digital signals is called a –</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Digitizer</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) MICR</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Captcha</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Spooler</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) Digitizer.</b> Graphic tablet jaisa device, drawing/handwriting ko digital data mein convert karta hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. CAPTCHA is primarily used to –</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Distinguish between human users and automated bots</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Encrypt cheque data</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Compress images</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Read barcodes</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A.</b> CAPTCHA = "Completely Automated Public Turing test to tell Computers and Humans Apart" — security ke liye bot block karta hai.</div>
+  </div>
+</section>
+
+<!-- ================= WINDOWS TOOLS ================= -->
+<section id="win">
+  <div class="sechead"><h2>🪟 Windows Utility Tools (Office Work Helpers)</h2><span class="stars">★★ Medium</span></div>
+  <p class="weightnote">1 direct PYQ (Snipping Tool — Q.93); naye pattern mein bhi aane ka chance hai.</p>
+
+  <div class="theory">
+    <ul>
+      <li><span class="term">Snipping Tool / Snip &amp; Sketch</span> — screen ka koi bhi section capture karne ka tool. Shortcut: <b>Window key + Shift + S</b>.</li>
+      <li><span class="term">Print Screen (PrtScn)</span> — pura screen capture karke clipboard mein copy karta hai.</li>
+      <li><span class="term">Window key + PrtScn</span> — pura screenshot directly file ke roop mein "Pictures → Screenshots" folder mein save karta hai.</li>
+    </ul>
+  </div>
+
+  <div class="diagbox">
+    <svg viewBox="0 0 380 90" xmlns="http://www.w3.org/2000/svg">
+      <g font-family="Consolas,monospace" font-size="12">
+        <rect x="10" y="15" width="40" height="34" rx="5" fill="#0d1422" stroke="#5eead4"/><text x="30" y="36" text-anchor="middle" fill="#5eead4">⊞</text>
+        <text x="60" y="36" fill="#7e8da3">+</text>
+        <rect x="75" y="15" width="60" height="34" rx="5" fill="#0d1422" stroke="#f2c14e"/><text x="105" y="36" text-anchor="middle" fill="#f2c14e">Shift</text>
+        <text x="143" y="36" fill="#7e8da3">+</text>
+        <rect x="155" y="15" width="40" height="34" rx="5" fill="#0d1422" stroke="#b18cf0"/><text x="175" y="36" text-anchor="middle" fill="#b18cf0">S</text>
+        <text x="230" y="36" fill="#dbe4ee">→ Region screenshot</text>
+      </g>
+    </svg>
+    <div class="diagcap">Win + Shift + S = Snipping Tool ka region-capture shortcut</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag pyq">PYQ • RSSB Paper-2 (118B), Q.93 — Verified, Official Answer Key</span>
+    <p class="qtext">Q. Command to open Snipping tool menu to take a screenshot of only a section of your screen –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Window key + Ctrl + S</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Window key + Shift + S</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Window key + Alt + X</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Ctrl + Shift + K</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Window key + Shift + S.</b> Yeh exact Snip &amp; Sketch region-capture shortcut hai Windows 10/11 mein.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Practice</span>
+    <p class="qtext">Q. Pressing plain "Print Screen (PrtScn)" key does what?</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Copies entire screen image to clipboard</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Opens Snipping Tool region selector</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Saves screenshot directly as a file automatically</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Opens Task Manager</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A.</b> Plain PrtScn clipboard mein copy karta hai; <b>Win+PrtScn</b> directly file save karta hai "Screenshots" folder mein.</div>
+  </div>
+</section>
+
+<!-- ================= PRACTICE / SPEED ROUND ================= -->
+<section id="practice">
+  <div class="sechead"><h2>🎯 Mixed Speed Round — Final Practice</h2><span class="stars">Real exam difficulty mix</span></div>
+  <p class="weightnote">Yeh saare topics mix karke real exam jaisa feel dene ke liye — sirf upar cover ki gayi theory pe based.</p>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Speed Round</span>
+    <p class="qtext">Q. Which Word feature lets you instantly jump back to a named point in a long document?</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Bookmark</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Cross-reference</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) SmartArt</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Mail Merge</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) Bookmark.</b> Direct revision — same as Q.42 concept.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Speed Round</span>
+    <p class="qtext">Q. =COUNTIF(A1:A10,">50") counts –</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Cells in A1:A10 with value greater than 50</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Sum of all values greater than 50</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Average of A1:A10</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Count of all cells regardless of value</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A.</b> COUNTIF condition match karne wale cells ki ginti karta hai, sum nahi karta.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Speed Round</span>
+    <p class="qtext">Q. To keep certain rows/columns visible while scrolling through a large Excel sheet, you use –</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Freeze Panes</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) Goal Seek</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Mail Merge</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Track Changes</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) Freeze Panes.</b> View tab mein milta hai — headers ko fix rakhta hai scroll karte waqt.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Speed Round</span>
+    <p class="qtext">Q. In MS-PowerPoint, which Master view controls how printed audience hand-outs look (slides per page, etc.)?</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Slide Master</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Handout Master</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Notes Master</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Outline Master (doesn't exist)</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Handout Master.</b> Print-handout layout specifically isi se control hota hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Speed Round</span>
+    <p class="qtext">Q. The shortcut to open Find &amp; Replace in MS-Word is –</p>
+    <div class="opts">
+      <button class="opt" data-correct="false" onclick="ans(this)">A) Ctrl+K</button>
+      <button class="opt" data-correct="true" onclick="ans(this)">B) Ctrl+H</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Ctrl+F2</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Ctrl+R</button>
+    </div>
+    <div class="expl">✅ <b>Answer: B) Ctrl+H.</b> Ctrl+F sirf "Find" kholta hai; Ctrl+H "Replace" tab ke saath Find &amp; Replace kholta hai.</div>
+  </div>
+
+  <div class="qbox">
+    <span class="qtag new">New Pattern • Speed Round</span>
+    <p class="qtext">Q. Which device reads parallel black/white lines printed on product packaging to identify items at billing counters?</p>
+    <div class="opts">
+      <button class="opt" data-correct="true" onclick="ans(this)">A) Barcode Reader</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">B) MICR</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">C) Digitizer</button>
+      <button class="opt" data-correct="false" onclick="ans(this)">D) Captcha</button>
+    </div>
+    <div class="expl">✅ <b>Answer: A) Barcode Reader.</b> Retail billing counters ka standard input device.</div>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+
+<footer>
+  Himanshu • RSSB Computer Anudeshak 2026 Prep • MS Office Deck<br>
+  PYQs verified from official RSSB Answer Key (118B, 18 June 2022) — pen-marks par bharosa nahi kiya gaya<br>
+  Score apna upar dikhega — Download button se PDF bana lo revision ke liye 📥
+</footer>
+
+<script>
+let score = {correct:0, total:0};
+function ans(el){
+  const wrap = el.parentElement;
+  if(wrap.classList.contains('done')) return;
+  wrap.classList.add('done');
+  const isCorrect = el.dataset.correct === 'true';
+  el.classList.add(isCorrect ? 'right' : 'wrong');
+  if(!isCorrect){
+    const correctBtn = wrap.querySelector('[data-correct="true"]');
+    if(correctBtn) correctBtn.classList.add('right');
+  }
+  const expl = wrap.parentElement.querySelector('.expl');
+  if(expl) expl.classList.add('show');
+  score.total++;
+  if(isCorrect) score.correct++;
+  renderScore();
+}
+function renderScore(){
+  const pct = score.total ? Math.round((score.correct/score.total)*100) : 0;
+  document.getElementById('scoreBadge').textContent = 'Score: ' + score.correct + ' / ' + score.total + ' (' + pct + '%)';
+}
+</script>
+</body>
+</html>

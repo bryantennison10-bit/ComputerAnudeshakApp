@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj History — Battles | Detailed Notes | Computer Anudeshak 2026</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#11161d; --panel2:#161c24; --border:#243042;
+    --ink:#d7e0ea; --muted:#8a97a6;
+    --cyan:#38e1d6; --gold:#ffc857; --violet:#b08cff;
+    --green:#4ade80; --red:#ff6b6b; --orange:#ff9e57;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Consolas,monospace;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(176,140,255,.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(56,225,214,.07), transparent 55%),
+      var(--bg);
+    color:var(--ink); font-family:var(--sans); line-height:1.68; padding-bottom:92px;
+  }
+  ::selection{background:rgba(255,200,87,.3)}
+
+  nav{position:sticky; top:0; z-index:50; backdrop-filter:blur(10px);
+    background:rgba(11,15,20,.82); border-bottom:1px solid var(--border);
+    display:flex; align-items:center; gap:6px; padding:10px 16px; overflow-x:auto}
+  nav .brand{font-family:var(--mono); font-size:13px; color:var(--gold); font-weight:700; white-space:nowrap; margin-right:8px}
+  nav a{font-family:var(--mono); font-size:12.5px; color:var(--muted); text-decoration:none;
+    padding:5px 10px; border-radius:7px; white-space:nowrap; border:1px solid transparent; transition:.15s}
+  nav a:hover{color:var(--cyan); border-color:var(--border); background:var(--panel)}
+
+  .wrap{max-width:920px; margin:0 auto; padding:0 18px}
+
+  header.hero{padding:46px 0 26px}
+  .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.18em; color:var(--cyan); text-transform:uppercase}
+  h1{font-size:38px; line-height:1.1; margin:10px 0 6px; letter-spacing:-.5px}
+  h1 .accent{color:var(--gold)}
+  .sub{color:var(--muted); font-size:15px; max-width:660px}
+  .pills{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .pill{font-family:var(--mono); font-size:11.5px; padding:5px 11px; border-radius:999px;
+    border:1px solid var(--border); background:var(--panel); color:var(--muted)}
+  .pill b{color:var(--ink)}
+
+  section{margin:36px 0; scroll-margin-top:64px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:18px}
+  .sec-num{font-family:var(--mono); color:var(--violet); font-size:14px; font-weight:700}
+  .sec-head h2{font-size:25px; margin:0; letter-spacing:-.3px}
+  .sec-tag{margin-left:auto; font-family:var(--mono); font-size:11px; padding:3px 9px; border-radius:6px;
+    border:1px solid var(--border); color:var(--muted); white-space:nowrap}
+  .tag-hot{color:var(--red); border-color:rgba(255,107,107,.4); background:rgba(255,107,107,.08)}
+  .tag-mid{color:var(--gold); border-color:rgba(255,200,87,.35); background:rgba(255,200,87,.07)}
+
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:20px 24px; margin:16px 0}
+  .card h3{margin:4px 0 10px; font-size:16px; color:var(--cyan); font-family:var(--mono); letter-spacing:.02em}
+  .card h3:not(:first-child){margin-top:26px; padding-top:18px; border-top:1px solid var(--border)}
+  .card h4{margin:18px 0 8px; font-size:13.5px; color:var(--gold); font-family:var(--mono); letter-spacing:.02em}
+  p{margin:10px 0}
+  .lead{font-size:15.5px}
+  strong{color:#fff}
+  .hl{color:var(--gold); font-weight:600}
+  .hlc{color:var(--cyan); font-weight:600}
+  .hlv{color:var(--violet); font-weight:600}
+  em{color:#cfe9ff; font-style:normal; border-bottom:1px dotted rgba(207,233,255,.4)}
+
+  ul.clean{list-style:none; padding:0; margin:10px 0}
+  ul.clean li{padding:7px 0 7px 24px; position:relative; border-bottom:1px dashed rgba(255,255,255,.05)}
+  ul.clean li:last-child{border-bottom:0}
+  ul.clean li::before{content:"▸"; position:absolute; left:4px; color:var(--cyan)}
+
+  /* numbered course-of-battle flow */
+  ol.flow{counter-reset:step; list-style:none; padding:0; margin:12px 0}
+  ol.flow li{position:relative; padding:9px 0 9px 42px; border-bottom:1px dashed rgba(255,255,255,.06); font-size:14px}
+  ol.flow li:last-child{border-bottom:0}
+  ol.flow li::before{counter-increment:step; content:counter(step); position:absolute; left:0; top:8px;
+    width:26px; height:26px; border-radius:50%; background:var(--panel2); border:1px solid var(--cyan);
+    color:var(--cyan); font-family:var(--mono); font-size:12px; font-weight:700;
+    display:flex; align-items:center; justify-content:center}
+
+  .facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0}
+  .fact{background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:11px 13px}
+  .fact .k{font-family:var(--mono); font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em}
+  .fact .v{font-size:14px; color:var(--ink); margin-top:3px; font-weight:600}
+
+  .tbl{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px}
+  .tbl th,.tbl td{text-align:left; padding:9px 11px; border-bottom:1px solid var(--border); vertical-align:top}
+  .tbl th{font-family:var(--mono); font-size:11.5px; color:var(--cyan); text-transform:uppercase; letter-spacing:.05em}
+  .tbl tr:hover td{background:rgba(56,225,214,.04)}
+  .tbl td b{color:var(--gold)}
+  .win{color:var(--green); font-weight:600}
+  .lose{color:var(--red)}
+
+  .note{background:rgba(176,140,255,.08); border-left:3px solid var(--violet); border-radius:0 8px 8px 0; padding:11px 14px; margin:14px 0; font-size:13.5px}
+  .note b{color:var(--violet)}
+  .trap{background:rgba(255,158,87,.08); border-left:3px solid var(--orange); border-radius:0 8px 8px 0; padding:11px 14px; margin:14px 0; font-size:13.5px}
+  .trap b{color:var(--orange)}
+  .exam{background:rgba(255,200,87,.07); border-left:3px solid var(--gold); border-radius:0 8px 8px 0; padding:12px 15px; margin:14px 0; font-size:13.5px}
+  .exam b{color:var(--gold)}
+  .exam ul{margin:6px 0 0; padding-left:18px}
+  .exam li{margin:4px 0}
+
+  .diagram{background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:16px; margin:16px 0; overflow-x:auto}
+  .diagram .cap{font-family:var(--mono); font-size:11px; color:var(--muted); text-align:center; margin-top:8px}
+  svg{display:block; margin:0 auto; max-width:100%; height:auto}
+
+  .mcq-wrap{margin-top:24px}
+  .mcq-head{font-family:var(--mono); font-size:12px; color:var(--violet); letter-spacing:.1em; text-transform:uppercase; margin-bottom:10px; display:flex; align-items:center; gap:8px}
+  .mcq-head::before{content:"❯"; color:var(--gold)}
+  .mcq{background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin:12px 0}
+  .mcq .q{font-weight:600; font-size:14.5px; margin-bottom:12px}
+  .mcq .q .qn{font-family:var(--mono); color:var(--cyan); margin-right:6px}
+  .opt{display:flex; gap:10px; align-items:flex-start; padding:9px 12px; margin:6px 0; border:1px solid var(--border);
+    border-radius:9px; cursor:pointer; transition:.13s; font-size:13.8px; background:var(--panel2)}
+  .opt:hover{border-color:var(--cyan)}
+  .opt .lab{font-family:var(--mono); color:var(--muted); font-weight:700}
+  .opt.correct{border-color:var(--green); background:rgba(74,222,128,.12)}
+  .opt.correct .lab{color:var(--green)}
+  .opt.wrong{border-color:var(--red); background:rgba(255,107,107,.1)}
+  .opt.wrong .lab{color:var(--red)}
+  .opt.disabled{cursor:default}
+  .opt.disabled:hover{border-color:var(--border)}
+  .opt.correct.disabled:hover{border-color:var(--green)}
+  .opt.wrong.disabled:hover{border-color:var(--red)}
+  .expl{display:none; margin-top:10px; padding:11px 13px; border-radius:9px;
+    background:rgba(56,225,214,.06); border:1px solid rgba(56,225,214,.2); font-size:13px}
+  .expl.show{display:block}
+  .expl b{color:var(--cyan)}
+
+  .mnem{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:14px 0}
+  .mnem .m{background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:13px 15px}
+  .mnem .m .t{font-family:var(--mono); color:var(--gold); font-size:12.5px; margin-bottom:5px}
+  .mnem .m .d{font-size:13px; color:var(--ink)}
+
+  #badge{position:fixed; right:16px; bottom:16px; z-index:60; font-family:var(--mono);
+    background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px 14px;
+    box-shadow:0 8px 30px rgba(0,0,0,.5); font-size:12.5px; min-width:128px}
+  #badge .row{display:flex; justify-content:space-between; gap:14px}
+  #badge .scorev{color:var(--gold); font-weight:700}
+  #badge .accv{color:var(--cyan)}
+  #badge .bar{height:5px; background:var(--panel2); border-radius:4px; margin-top:7px; overflow:hidden}
+  #badge .bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--cyan),var(--green)); transition:.4s}
+
+  #dl{position:fixed; left:16px; bottom:16px; z-index:60; font-family:var(--mono); cursor:pointer;
+    background:linear-gradient(135deg,var(--violet),#8b6cff); color:#0b0f14; font-weight:700; font-size:12.5px;
+    border:0; border-radius:12px; padding:11px 16px; box-shadow:0 8px 30px rgba(176,140,255,.35)}
+  #dl:hover{filter:brightness(1.08)}
+  #dl:active{transform:translateY(1px)}
+
+  footer{margin:40px 0 10px; text-align:center; color:var(--muted); font-family:var(--mono); font-size:11.5px}
+
+  @media(max-width:560px){
+    h1{font-size:30px}
+    .sec-head h2{font-size:20px}
+    .card{padding:18px 16px}
+    #dl{padding:9px 12px; font-size:11.5px}
+    #badge{padding:8px 11px; min-width:112px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">⚔ RAJ&nbsp;HISTORY · NOTES</span>
+  <a href="#how">How to read</a>
+  <a href="#tarain">Tarain</a>
+  <a href="#khanwa">Khanwa</a>
+  <a href="#haldighati">Haldighati</a>
+  <a href="#others">Other Battles</a>
+  <a href="#exampattern">Exam-Pattern Q's</a>
+  <a href="#revision">Quick Sheet</a>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Paper 1 · Rajasthan GK · Detailed Notes</div>
+    <h1>Battles of <span class="accent">Rajasthan</span> — Full Notes</h1>
+    <p class="sub">Padhne wale notes — har battle ka <strong>kyun, kya, kaun, parinaam</strong> poora samjhaaya gaya hai. Ek baar dhyaan se padh lo toh topic samajh bhi aayega aur exam ke saare facts bhi cover ho jaayenge. Diagrams + har topic ke neeche MCQs bhi hain. <strong>Computer Anudeshak 2026</strong> ke liye.</p>
+    <div class="pills">
+      <span class="pill">📖 Concept + facts dono</span>
+      <span class="pill"><b>~4 marks</b> ka zone</span>
+      <span class="pill"><b>42</b> Qs · standard + RSSB-pattern</span>
+      <span class="pill">Match · Assertion-Reason · Statement-based</span>
+      <span class="pill">⬇ Download &amp; offline padho</span>
+    </div>
+  </header>
+
+  <!-- HOW TO READ -->
+  <section id="how">
+    <div class="sec-head"><span class="sec-num">00</span><h2>In notes ko kaise padhein</h2><span class="sec-tag tag-mid">2 MIN</span></div>
+    <div class="card">
+      <p class="lead">Har bade battle ke notes 5 hisson mein hain — isi kram mein padhoge toh kahani bhi banegi aur yaad bhi rahegi:</p>
+      <ul class="clean">
+        <li><strong>Background (kyun hui)</strong> — bina iske facts ratta lagते hain aur bhool jaate hain.</li>
+        <li><strong>Combatants &amp; tayyari</strong> — kaun vs kaun, kis taraf kaun.</li>
+        <li><strong>Course (kya hua)</strong> — step-by-step ghatna.</li>
+        <li><strong>Parinaam &amp; mahatva</strong> — kisne jeeta aur uska asar.</li>
+        <li><strong>Exam facts box</strong> — jo seedha MCQ mein aata hai.</li>
+      </ul>
+      <div class="exam"><b>Padhne ka mantra:</b> Pehle theory samjho, phir neeche diye MCQ khud solve karo (score badge real exam jaisa — pehla click hi ginta hai). Galat aaye toh upar theory dobara padho. Yahi cycle topic ko "completely yaad" karwati hai.</div>
+      <div class="note"><b>Exam format reminder:</b> RSSB jaise papers mein sirf seedha "Battle X kab hui" nahi aata — <span class="hlc">Match the Following</span> (List I ↔ List II + codes), <span class="hlc">Assertion–Reason</span> (A/R sahi-galat), aur <span class="hlc">multi-statement</span> ("kaun se statement sahi hain") format bhi aate hain. Isi liye neeche <em>section 05 — Exam-Pattern Q's</em> alag se di gayi hai — wahan inhi formats ki practice hai.</div>
+      <table class="tbl">
+        <tr><th>Priority</th><th>Battle</th><th>Itna padho</th></tr>
+        <tr><td><span class="lose">🔴 Tier-1</span></td><td>Haldighati, Khanwa, Tarain</td><td>Poore notes — har character &amp; date</td></tr>
+        <tr><td><span class="hl">🟡 Tier-2</span></td><td>Sarangpur, Sammel, Dewair, Khilji sieges, Tunga</td><td>One-line: saal–kaun–winner–special fact</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ TARAIN ============ -->
+  <section id="tarain">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Battle of Tarain (1191 &amp; 1192)</h2><span class="sec-tag tag-hot">TIER-1</span></div>
+
+    <div class="card">
+      <h3>// Background — kyun hui</h3>
+      <p>12वीं sadi mein North India par alag-alag Rajput rajya the. <strong>Prithviraj Chauhan III</strong> (urf <em>Rai Pithora</em>) Chauhan vansh ka shaktishali raja tha — rajdhani <span class="hl">Ajmer</span> (Ajayameru), Delhi bhi uske control mein. Doosri taraf <strong>Muhammad Ghori</strong> (Shihabuddin / Muizzuddin Muhammad Ghori), Afghanistan ke <em>Ghor</em> ka shasak, Bharat mein apna rajya badhana chahta tha. Multan–Sindh–Punjab jeetne ke baad uska saamna Prithviraj Chauhan se hua — aur Tarain (aaj <span class="hlc">Taraori, Haryana</span>) ke maidan mein do baar ladai hui.</p>
+
+      <h3>// First Battle of Tarain — 1191</h3>
+      <p>Prithviraj Chauhan ne Ghori ko <span class="hlc">buri tarah haraya</span>. Ghori swayं ghayal hua aur ek sipahi use bachakar nikal le gaya. <strong>Rajput vijay.</strong> Lekin Prithviraj ne ek badi galti ki — usne bhaagti hui Ghori-sena ka <em>peechha nahi kiya</em>, na hi forts wapas liye. Isse Ghori ko sambhalne, sena jutaane ka poora mauka mil gaya.</p>
+
+      <h3>// Second Battle of Tarain — 1192</h3>
+      <p>Agle hi saal Ghori puri taiyari ke saath laut aaya — bada lashkar, behtar ranniti. Usne Rajputon ko thaka kar <span class="hl">subah achanak hamla</span> kiya. Is baar <strong>Prithviraj Chauhan haar gaya</strong>, bandi banaya gaya aur maara gaya. Yeh ladai bharatiya itihaas ka <span class="hlv">turning point</span> hai — North India mein sthaayi Turk/Muslim shasan ki neev yahin se padi.</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tarain timeline">
+          <defs><marker id="aT" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#8a97a6"/></marker></defs>
+          <line x1="60" y1="125" x2="640" y2="125" stroke="#243042" stroke-width="2" marker-end="url(#aT)"/>
+          <circle cx="180" cy="125" r="9" fill="#4ade80"/>
+          <text x="180" y="60" text-anchor="middle" fill="#ffc857" font-family="monospace" font-size="20" font-weight="700">1191</text>
+          <text x="180" y="82" text-anchor="middle" fill="#d7e0ea" font-family="monospace" font-size="12">First Tarain</text>
+          <text x="180" y="170" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="13" font-weight="700">Prithviraj WINS</text>
+          <text x="180" y="190" text-anchor="middle" fill="#8a97a6" font-family="sans-serif" font-size="11">Ghori ghayal, bhaaga</text>
+          <circle cx="500" cy="125" r="9" fill="#ff6b6b"/>
+          <text x="500" y="60" text-anchor="middle" fill="#ffc857" font-family="monospace" font-size="20" font-weight="700">1192</text>
+          <text x="500" y="82" text-anchor="middle" fill="#d7e0ea" font-family="monospace" font-size="12">Second Tarain</text>
+          <text x="500" y="170" text-anchor="middle" fill="#ff6b6b" font-family="monospace" font-size="13" font-weight="700">Ghori WINS</text>
+          <text x="500" y="190" text-anchor="middle" fill="#8a97a6" font-family="sans-serif" font-size="11">Prithviraj bandi → mृtyu</text>
+          <rect x="412" y="208" width="246" height="30" rx="6" fill="#161c24" stroke="#b08cff"/>
+          <text x="535" y="227" text-anchor="middle" fill="#b08cff" font-family="monospace" font-size="11">→ Delhi Sultanate ki neev (1206)</text>
+        </svg>
+        <div class="cap">Sirf 1 saal ke antar mein result ulta — yahi sabse common trap hai.</div>
+      </div>
+
+      <h3>// Aftermath — aage kya hua</h3>
+      <ul class="clean">
+        <li><strong>Battle of Chandawar (1194):</strong> Ghori ne Kannauj ke <em>Jaichand (Gahadavala)</em> ko bhi haraya → North India par pakad aur mazboot.</li>
+        <li>Ghori apne vishwaspaatra general <strong>Qutbuddin Aibak</strong> ko Bharat ka prabhari banakar wapas chala gaya.</li>
+        <li><strong>1206:</strong> Ghori ki mृtyu ke baad Qutbuddin Aibak ne <span class="hlv">Delhi Sultanate (Ghulam / Mamluk vansh)</span> ki sthapna ki.</li>
+        <li><strong>Sahitya:</strong> Prithviraj ke darbari kavi <span class="hl">Chand Bardai</span> ne "<em>Prithviraj Raso</em>" likhi. Prithviraj–Jaichand ki dushmani aur Sanyogita (Jaichand ki beti) ka prem-prasang prasiddh kissa hai.</li>
+      </ul>
+
+      <div class="trap"><b>Trap #1:</b> "Tarain Rajasthan mein hai" — <span class="hl">GALAT</span>. Tarain/Taraori aaj <em>Haryana</em> (Karnal/Thanesar ke paas) mein. Topic Raj-history mein sirf isliye ki Prithviraj <em>Ajmer</em> ka raja tha.</div>
+      <div class="exam"><b>Exam facts (ratta):</b>
+        <ul>
+          <li>1191 → <span class="win">Prithviraj jeeta</span> | 1192 → <span class="lose">Ghori jeeta</span></li>
+          <li>Prithviraj ki capital = Ajmer (+Delhi) | Kavi = Chand Bardai | Granth = Prithviraj Raso</li>
+          <li>Tarain-II ko "Bharat mein Muslim shasan ki neev" kaha jaata hai</li>
+          <li>1194 Chandawar = Ghori vs Jaichand | 1206 = Aibak → Delhi Sultanate</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mcq-wrap" data-section="Tarain">
+      <div class="mcq-head">Self-test — Tarain</div>
+      <div class="mcq"><div class="q"><span class="qn">Q1.</span>First Battle of Tarain (1191) kisne jeeti?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Muhammad Ghori</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Prithviraj Chauhan</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Qutbuddin Aibak</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Jaichand</span></div>
+        <div class="expl"><b>Ans: B.</b> 1191 mein Prithviraj jeeta; 1192 mein Ghori. Ek saal mein result palta.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q2.</span>Second Tarain (1192) ka parinaam kya mana jaata hai?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Maratha shakti ka uday</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>North India mein Turk/Muslim shasan ki neev</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Mughal samrajya ki sthapna</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Vijaynagar ka uday</span></div>
+        <div class="expl"><b>Ans: B.</b> Ghori ki jeet ke baad Aibak ne 1206 mein Delhi Sultanate khadi ki.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q3.</span>"Prithviraj Raso" ke rachayita kaun the?</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Chand Bardai</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Abul Fazl</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Kalhana</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Banabhatta</span></div>
+        <div class="expl"><b>Ans: A.</b> Chand Bardai, Prithviraj ke darbari kavi.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q4.</span>1194 ki Battle of Chandawar Ghori ke aur kis raja ke beech hui?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Rana Sanga</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Jaichand (Kannauj)</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Rana Kumbha</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Maldeo Rathore</span></div>
+        <div class="expl"><b>Ans: B.</b> Chandawar (1194) mein Ghori ne Kannauj ke Jaichand ko haraya.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q5.</span>Tarain (Taraori) aaj kis rajya mein hai?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Rajasthan</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Haryana</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Punjab</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Uttar Pradesh</span></div>
+        <div class="expl"><b>Ans: B.</b> Haryana (Karnal ke paas) — classic trap.</div></div>
+    </div>
+  </section>
+
+  <!-- ============ KHANWA ============ -->
+  <section id="khanwa">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Battle of Khanwa (1527)</h2><span class="sec-tag tag-hot">TIER-1</span></div>
+
+    <div class="card">
+      <h3>// Background — kyun hui</h3>
+      <p><strong>1526 mein Panipat-I</strong> mein Babur ne Ibrahim Lodi ko haraya — Delhi aur Agra Babur ke paas aa gaye, par poora Bharat nahi. Us samay uttar Bharat ka sabse shaktishali Hindu raja tha <strong>Rana Sanga</strong> (Maharana Sangram Singh, Mewar). Usne sabhi Rajput rajaon ko ekजुट kiya tha aur <em>Lodi</em> (Khatoli 1517, Bari 1518) aur <em>Malwa</em> (Gagron 1519) ko haraya tha.</p>
+      <p>Sanga ko laga ki Babur bhi Timur ki tarah Delhi-Agra loot kar wapas Kabul chala jayega — phir Delhi-Agra Sanga ko mil jayega. Lekin jab samjha ki Babur <em>rukne aaya hai</em>, tab Sanga ne ek bada <span class="hlv">Rajput–Afghan gathbandhan</span> banaya (Hasan Khan Mewati, Mahmud Lodi, Medini Rai, aur kai Rajput sardar). Feb 1527 mein <em>Bayana fort</em> ke paas Rajputon ne Babur ki ek tukdi ko haraya → Babur ki sena ka morale gir gaya, Afghan-Turk wapas Kabul jaana chahte the. Isi sankat se nikalne ke liye Babur ne Khanwa ki taiyari ki.</p>
+
+      <h3>// Babur ki ranniti (sabse important)</h3>
+      <ul class="clean">
+        <li><strong>Wagon-fort:</strong> bailgaadiyon (araba) ko rassiyon se baandh kar morcha banaya; beech mein <em>matchlock-bardar (tufangchi)</em> goli chalane ko.</li>
+        <li><strong>Artillery (topें):</strong> pramukh top-visheshagya <span class="hlc">Ustad Ali Quli</span> aur <span class="hlc">Mustafa Rumi</span> (Ottoman/Rumi expert). Is ilake mein gunpowder ka pehla bada istemal.</li>
+        <li><strong>Tulughma (taulqama):</strong> sena ko centre + dono flanks mein baant kar dushman ko <em>do taraf se gher kar</em> maarne wali Central Asian tactic.</li>
+        <li><strong>Morale/Jihad:</strong> Babur ne sharab tyaag di, sharab ke bartan tudwaye, <span class="hl">jihad ka elaan</span> kiya aur sainikon se kasam dilwayi.</li>
+      </ul>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Khanwa comparison">
+          <rect x="40" y="38" width="280" height="226" rx="12" fill="#161c24" stroke="#243042"/>
+          <text x="180" y="64" text-anchor="middle" fill="#ffc857" font-family="monospace" font-size="14" font-weight="700">BABUR (Mughal)</text>
+          <text x="180" y="83" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="12" font-weight="700">★ WINNER</text>
+          <g font-family="sans-serif" font-size="11" fill="#d7e0ea">
+            <rect x="60" y="100" width="240" height="24" rx="5" fill="#0b0f14" stroke="#38e1d6"/><text x="180" y="116" text-anchor="middle" fill="#38e1d6">🛒 Carts + matchlocks</text>
+            <rect x="60" y="130" width="240" height="24" rx="5" fill="#0b0f14" stroke="#38e1d6"/><text x="180" y="146" text-anchor="middle" fill="#38e1d6">💥 Top — Ustad Ali Quli</text>
+            <rect x="60" y="160" width="240" height="24" rx="5" fill="#0b0f14" stroke="#b08cff"/><text x="180" y="176" text-anchor="middle" fill="#b08cff">⟷ TULUGHMA (gherna)</text>
+            <rect x="60" y="190" width="240" height="24" rx="5" fill="#0b0f14" stroke="#ffc857"/><text x="180" y="206" text-anchor="middle" fill="#ffc857">🕌 Jihad → morale</text>
+          </g>
+          <text x="180" y="240" text-anchor="middle" fill="#8a97a6" font-family="monospace" font-size="11">Win ke baad title: GHAZI</text>
+          <text x="350" y="158" text-anchor="middle" fill="#ff6b6b" font-family="monospace" font-size="20" font-weight="700">VS</text>
+          <rect x="380" y="38" width="280" height="226" rx="12" fill="#161c24" stroke="#243042"/>
+          <text x="520" y="64" text-anchor="middle" fill="#ffc857" font-family="monospace" font-size="14" font-weight="700">RANA SANGA</text>
+          <text x="520" y="83" text-anchor="middle" fill="#ff6b6b" font-family="monospace" font-size="12" font-weight="700">✕ DEFEATED</text>
+          <g font-family="sans-serif" font-size="11" fill="#d7e0ea">
+            <rect x="400" y="100" width="240" height="24" rx="5" fill="#0b0f14" stroke="#243042"/><text x="520" y="116" text-anchor="middle">🐘 Hathi + ghudsavar (zyada)</text>
+            <rect x="400" y="130" width="240" height="24" rx="5" fill="#0b0f14" stroke="#243042"/><text x="520" y="146" text-anchor="middle">🗡 Sirf close-combat hathiyaar</text>
+            <rect x="400" y="160" width="240" height="24" rx="5" fill="#0b0f14" stroke="#ff6b6b"/><text x="520" y="176" text-anchor="middle" fill="#ff6b6b">⚠ Silhadi ka betrayal</text>
+            <rect x="400" y="190" width="240" height="24" rx="5" fill="#0b0f14" stroke="#ff6b6b"/><text x="520" y="206" text-anchor="middle" fill="#ff6b6b">🤕 Sanga ghayal → confusion</text>
+          </g>
+          <text x="520" y="240" text-anchor="middle" fill="#8a97a6" font-family="monospace" font-size="11">Jhala Ajja ne roop dharan kiya</text>
+        </svg>
+        <div class="cap">Sanga ke paas zyada sena thi — par top + tactics + treachery ne pasa palta.</div>
+      </div>
+
+      <h3>// Course — kya hua (16 March 1527)</h3>
+      <ol class="flow">
+        <li>Rana Sanga ne pehle hamla kiya — hathi aur ghudsavar Mughal centre par.</li>
+        <li>Babur ki topें/bandookें garjein — naya, anjaan hathiyaar. Hathi-ghode dar kar bhaage, apni hi sena ko kuchalne lage.</li>
+        <li>Rajputon ne flanks par ~3 ghante ghamasan yuddh kiya, par mazboot Mughal centre ko tod nahi paye.</li>
+        <li>Beech mein <span class="lose">Silhadi (Raisen)</span> ne paala badla (paramparik vivran).</li>
+        <li>Rana Sanga goli/teer se ghayal hokar behosh ho gaye → Rajput sena disha-heen.</li>
+        <li><span class="hlc">Jhala Ajja</span> ne Sanga ka roop dharan kar morcha sambhala; Prithviraj Kachwaha aur Maldeo Rathore Sanga ko behoshi mein battlefield se nikal le gaye.</li>
+      </ol>
+
+      <h3>// Parinaam &amp; mahatva</h3>
+      <ul class="clean">
+        <li>Babur ki <span class="win">nirnayak jeet</span>; usne <span class="hl">"Ghazi"</span> upadhi li aur (Timur ki tarah) <em>khopdiyon ka minar</em> banwaya — aatank failane ko.</li>
+        <li>Mughal satta uttar Bharat mein pakki; Rajput sangh toot gaya. Aage ke abhiyan: Chanderi (1528, Medini Rai), Ghaghra (1529, Afghan).</li>
+        <li>Rana Sanga ne kasam khayi — Babur ko haraye bina Chittor wapas nahi jayenge, pagdi tyaag di. Par doosri ladai ki taiyari ke beech apne hi sardaron ne (jo aur yuddh nahi chahte the) unhe <span class="lose">vish de diya — 1528 mein mृtyu</span>.</li>
+      </ul>
+
+      <div class="exam"><b>Exam facts (ratta):</b>
+        <ul>
+          <li><span class="hl">16 March 1527</span> · Khanwa = <em>Bharatpur</em> district · Agra se ~60 km paschim</li>
+          <li>Babur vs Rana Sanga → Babur jeeta → title <span class="hl">"Ghazi"</span></li>
+          <li>Tactic = <em>Tulughma</em> + topें (Ustad Ali Quli / Mustafa Rumi)</li>
+          <li>Betrayal = <em>Silhadi</em> | Roop dharan = <em>Jhala Ajja</em></li>
+          <li>⭐ Rana Sanga ke shareer par <span class="hl">80 ghaav</span>; ek aankh, ek haath khoya, ek pair se langde — isliye unhe "<em>sainik ka tukda / phauji ka tukda</em>" kaha jaata hai</li>
+          <li>Babur ki aatmkatha = <em>Baburnama (Tuzuk-i-Baburi)</em>, Chagatai Turki mein</li>
+        </ul>
+      </div>
+      <div class="note"><b>Yaad rakho:</b> Panipat-I (1526) ne <em>Lodi/Delhi Sultanate</em> khatam ki; Khanwa (1527) ne <em>Rajput shakti</em> todi. Dono Babur ne jeete — Mughal raj pakka.</div>
+    </div>
+
+    <div class="mcq-wrap" data-section="Khanwa">
+      <div class="mcq-head">Self-test — Khanwa</div>
+      <div class="mcq"><div class="q"><span class="qn">Q6.</span>Battle of Khanwa kis varsh hui?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>1526</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>1527</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>1556</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>1576</span></div>
+        <div class="expl"><b>Ans: B.</b> 16 March 1527. (1526 = Panipat-I, 1576 = Haldighati.)</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q7.</span>Khanwa mein Babur ke saamne kaun tha?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Maharana Pratap</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Ibrahim Lodi</span></div>
+        <div class="opt" data-correct="true"><span class="lab">C</span><span>Rana Sanga</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Rana Kumbha</span></div>
+        <div class="expl"><b>Ans: C.</b> Mewar ke Rana Sanga. Ibrahim Lodi to Panipat-I mein haar chuka tha.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q8.</span>Khanwa Rajasthan ke kis zile mein hai?</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Bharatpur</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Rajsamand</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Chittorgarh</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Alwar</span></div>
+        <div class="expl"><b>Ans: A.</b> Bharatpur district, Agra se ~60 km paschim.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q9.</span>Babur ne Khanwa mein kaun si pramukh tactic apnayi?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Guerrilla warfare</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Tulughma + artillery (top)</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Naval blockade</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Scorched earth</span></div>
+        <div class="expl"><b>Ans: B.</b> Tulughma (gherna) + carts/matchlocks/topें (Ustad Ali Quli).</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q10.</span>Khanwa jeetne ke baad Babur ne kaun si upadhi li?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Badshah</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Sultan-e-Hind</span></div>
+        <div class="opt" data-correct="true"><span class="lab">C</span><span>Ghazi</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Alamgir</span></div>
+        <div class="expl"><b>Ans: C.</b> "Ghazi" (jihad-vijeta) upadhi.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q11.</span>Rana Sanga ke baare mein kaun sa kathan sahi hai?</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Unke shareer par 80 ghaav the; ek aankh aur ek haath kho diya tha</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Ve kabhi yuddh mein ghayal nahi hue</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Unhone Babur ko Khanwa mein haraya</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Ve Akbar ke samकालीन the</span></div>
+        <div class="expl"><b>Ans: A.</b> Rana Sanga ko "sainik/phauji ka tukda" kaha jaata hai — 80 ghaav, ek aankh, ek haath, ek pair se langde.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q12.</span>Khanwa mein Rana Sanga ka roop dharan karke unhe bachane wala Jhala sardar kaun tha?</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Jhala Ajja</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Jhala Maan (Bida)</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Ram Shah Tomar</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Hakim Khan Sur</span></div>
+        <div class="expl"><b>Ans: A.</b> Khanwa = Jhala <em>Ajja</em>. Haldighati = Jhala <em>Maan/Bida</em>.</div></div>
+    </div>
+  </section>
+
+  <!-- ============ HALDIGHATI ============ -->
+  <section id="haldighati">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Battle of Haldighati (1576)</h2><span class="sec-tag tag-hot">TIER-1 · TOP</span></div>
+
+    <div class="card">
+      <h3>// Background — kyun hui</h3>
+      <p><strong>1568 mein</strong> Akbar ne <em>Chittorgarh</em> ka ghera dala (Udai Singh II ke samay). Chittor gira, veer <em>Jaimal aur Patta</em> shaheed hue, Udai Singh Udaipur (Girwa kshetra) chale gaye — Mewar ka upjau purvi hissa Mughalon ke paas chala gaya. <strong>1572 mein</strong> Udai Singh ki mृtyu ke baad <strong>Maharana Pratap</strong> (Mewar ke Sisodia; janm 9 May 1540, Kumbhalgarh) gaddi par baithe.</p>
+      <p>Akbar Gujarat tak surakshit vyapar-marg chahta tha, aur Mewar beech mein padta tha. Usne Pratap ko adhinta sweekar karwane ke liye <span class="hlv">4 shanti-doot</span> bheje — <em>Jalal Khan Qurchi, Raja Man Singh, Raja Bhagwant Das, Raja Todar Mal</em> — par Pratap ne kabhi Mughal darbar mein jhukna sweekar nahi kiya. Isliye yuddh anivary ho gaya.</p>
+
+      <h3>// Tayyari &amp; sthan</h3>
+      <p>Pratap ne <em>Gogunda</em> ko apna adhar banaya. <span class="hlc">Haldighati</span> Gogunda aur Khamnor ke beech Aravali ka ek <em>sankra darra</em> hai; iska naam <span class="hl">peeli (haldi-rang) chattan/mitti</span> se pada. Sankre darre se Pratap chahte the ki Mughalon ki badi sankhya ka faayda kam ho jaye. Mughal sena ka netृtva <strong>Raja Man Singh I (Amber)</strong> ne kiya (sahayak: Asaf Khan, Sayyid Hashim Barha aage, Madho Singh reserve). Itihaaskaar <em>Badauni</em> khud is yuddh mein maujood the (eyewitness).</p>
+
+      <div class="diagram">
+        <svg viewBox="0 0 700 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Haldighati formation">
+          <text x="350" y="26" text-anchor="middle" fill="#ffc857" font-family="monospace" font-size="14" font-weight="700">MEWAR VYUH — Maharana Pratap</text>
+          <rect x="280" y="118" width="140" height="64" rx="10" fill="#161c24" stroke="#ffc857" stroke-width="2"/>
+          <text x="350" y="143" text-anchor="middle" fill="#ffc857" font-family="monospace" font-size="12" font-weight="700">CENTRE</text>
+          <text x="350" y="161" text-anchor="middle" fill="#d7e0ea" font-family="sans-serif" font-size="11">Maharana Pratap</text>
+          <text x="350" y="175" text-anchor="middle" fill="#38e1d6" font-family="sans-serif" font-size="10.5">ghoda 🐎 CHETAK</text>
+          <rect x="280" y="46" width="140" height="52" rx="10" fill="#161c24" stroke="#38e1d6"/>
+          <text x="350" y="67" text-anchor="middle" fill="#38e1d6" font-family="monospace" font-size="11.5" font-weight="700">VAN (aage)</text>
+          <text x="350" y="84" text-anchor="middle" fill="#d7e0ea" font-family="sans-serif" font-size="10.5">Hakim Khan Sur (Afghan)</text>
+          <rect x="470" y="118" width="180" height="64" rx="10" fill="#161c24" stroke="#b08cff"/>
+          <text x="560" y="141" text-anchor="middle" fill="#b08cff" font-family="monospace" font-size="11" font-weight="700">RIGHT (dakshin)</text>
+          <text x="560" y="158" text-anchor="middle" fill="#d7e0ea" font-family="sans-serif" font-size="10.5">Ram Shah Tomar</text>
+          <text x="560" y="172" text-anchor="middle" fill="#8a97a6" font-family="sans-serif" font-size="9.5">(+ Bhama Shah, mantri)</text>
+          <rect x="50" y="118" width="180" height="64" rx="10" fill="#161c24" stroke="#4ade80"/>
+          <text x="140" y="141" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="11" font-weight="700">LEFT (vaam)</text>
+          <text x="140" y="158" text-anchor="middle" fill="#d7e0ea" font-family="sans-serif" font-size="10.5">Bida Jhala (Jhala Maan)</text>
+          <text x="140" y="172" text-anchor="middle" fill="#8a97a6" font-family="sans-serif" font-size="9.5">→ baad mein balidaan</text>
+          <rect x="280" y="202" width="140" height="46" rx="10" fill="#161c24" stroke="#ff9e57"/>
+          <text x="350" y="222" text-anchor="middle" fill="#ff9e57" font-family="monospace" font-size="11" font-weight="700">REAR</text>
+          <text x="350" y="238" text-anchor="middle" fill="#d7e0ea" font-family="sans-serif" font-size="10">Bhil dhanurdhar (Rao Punja)</text>
+          <line x1="350" y1="98" x2="350" y2="118" stroke="#243042" stroke-width="1.5"/>
+          <line x1="350" y1="182" x2="350" y2="202" stroke="#243042" stroke-width="1.5"/>
+          <line x1="420" y1="150" x2="470" y2="150" stroke="#243042" stroke-width="1.5"/>
+          <line x1="230" y1="150" x2="280" y2="150" stroke="#243042" stroke-width="1.5"/>
+          <rect x="50" y="280" width="600" height="34" rx="8" fill="#0b0f14" stroke="#ff6b6b"/>
+          <text x="350" y="302" text-anchor="middle" fill="#ff6b6b" font-family="monospace" font-size="12">⚔ MUGHAL SENA — Raja Man Singh I (Amber) · saath Asaf Khan</text>
+        </svg>
+        <div class="cap">Pratap = centre on Chetak · Van = Hakim Khan Sur · Bhil teerandaaz rear mein.</div>
+      </div>
+
+      <h3>// Course — kya hua (18 June 1576)</h3>
+      <ol class="flow">
+        <li>Suryoday ke ~3 ghante baad ladai shuru. Pratap ne achanak prachand hamla bola.</li>
+        <li>Sankre darre + Bhil teerandaazi se Mughal vaam-pakष bhaag khada hua — shuruaat mein Rajput haavi.</li>
+        <li>Phir Madho Singh ki reserve sena aayi; Mughal sankhya-bal bhaari padne laga. Hathi-yuddh hua (Pratap ke hathi <em>Ramprasad</em> aur <em>Lona</em>).</li>
+        <li>Pratap ne hathi par sawar Man Singh par <em>bhala</em> phenka — Man Singh bach gaya, bhala hathi/mahout ko laga.</li>
+        <li>Pratap chaaron taraf se ghir gaye aur ghayal hue.</li>
+        <li><span class="hlc">Bida/Mana Jhala</span> ne Pratap ka <em>rajchhatra</em> apne sar par le liya, khud ko "Rana" batakar lade aur shaheed hue — Pratap ko nikalne ka mauka mila.</li>
+        <li>Ghayal <span class="hl">Chetak</span> Pratap ko surakshit nala paar karwa kar dam tod gaya (Balicha ke paas Chetak ki chhatri). Bhai <em>Shakti Singh</em> ne (jo Mughal taraf the) bhai-prem mein Pratap ki jaan bachayi.</li>
+      </ol>
+
+      <h3>// Parinaam &amp; mahatva</h3>
+      <ul class="clean">
+        <li>Yuddh <span class="lose">aprabhavi / Mughal tactical jeet</span> raha — par Pratap pakde nahi gaye. Mewar ke ~1600 sainik mare.</li>
+        <li>Mughalon ne Gogunda liya par zyada der rok nahi paye. Man Singh ne Pratap ka peechha nahi kiya → Akbar ne naaraz hokar Man Singh ko kuch samay darbar se door rakha.</li>
+        <li><strong>Bhama Shah</strong> ne apni sampatti Pratap ko de di → nayi sena khadi hui. Pratap ne <span class="hlv">guerrilla yuddh</span> jaari rakha.</li>
+        <li><span class="hl">Battle of Dewair (1582)</span> mein Pratap ki nirnayak jeet — Mewar ka adhiktar hissa wapas, ~36 Mughal chaukiyan band.</li>
+        <li>Pratap ne <em>Chavand</em> ko nayi rajdhani banaya; mृtyu <span class="hl">1597, Chavand</span>.</li>
+      </ul>
+
+      <h4>Kaun kya tha (who's who)</h4>
+      <table class="tbl">
+        <tr><th>Mewar (Pratap) ki taraf</th><th>Mughal (Akbar) ki taraf</th></tr>
+        <tr><td><b>Maharana Pratap</b> — netृtva, centre, ghoda Chetak</td><td><b>Raja Man Singh I</b> — Mughal commander</td></tr>
+        <tr><td><b>Hakim Khan Sur</b> — van (Afghan, Sher Shah ka vanshaj)</td><td><b>Asaf Khan</b> — pramukh sardar</td></tr>
+        <tr><td><b>Bida/Mana Jhala</b> — rajchhatra lekar balidaan</td><td><b>Sayyid Hashim Barha</b> — front skirmishers</td></tr>
+        <tr><td><b>Ram Shah Tomar</b> (+putra) — Gwalior ke poorv raja</td><td><b>Madho Singh</b> — reserve</td></tr>
+        <tr><td><b>Bhama Shah</b> — mantri, baad mein dhan-daan</td><td><b>Badauni</b> — eyewitness historian</td></tr>
+        <tr><td><b>Rao Punja (Bhil)</b> — teerandaaz</td><td><b>Jagannath Kachhwa, Mulla Qazi Khan</b></td></tr>
+      </table>
+
+      <div class="trap"><b>Trap #2 (date):</b> Standard/most-common answer = <span class="hl">18 June 1576</span>. Eyewitness <em>Badauni</em> ne <em>21 June 1576</em> likha tha — agar option mein "Badauni ke anusaar" pucha jaye tabhi 21 June. Warna default <span class="hl">18 June 1576</span>.</div>
+      <div class="exam"><b>Exam facts (ratta):</b>
+        <ul>
+          <li><span class="hl">18 June 1576</span> · Haldighati = <em>Rajsamand</em> district (Gogunda/Khamnor)</li>
+          <li>Pratap vs <em>Raja Man Singh I</em> (Akbar khud nahi aaya)</li>
+          <li>Ghoda = <em>Chetak</em> | Van leader = <em>Hakim Khan Sur</em> | Balidaan = <em>Jhala Maan/Bida</em></li>
+          <li>Pratap ka hathi <em>Ramprasad</em> Mughalon ne pakda (naam "Pir Prasad")</li>
+          <li>Akbar ke 4 doot: Jalal Khan Qurchi, Man Singh, Bhagwant Das, Todar Mal</li>
+          <li>Parinaam = indecisive; aage <em>Dewair 1582</em> mein Pratap ki nirnayak jeet</li>
+        </ul>
+      </div>
+      <div class="note"><b>Ek line summary:</b> "Man Singh ne yuddh jeeta, par Pratap ne war (sangharsh) jeeta."</div>
+    </div>
+
+    <div class="mcq-wrap" data-section="Haldighati">
+      <div class="mcq-head">Self-test — Haldighati</div>
+      <div class="mcq"><div class="q"><span class="qn">Q13.</span>Battle of Haldighati kab hui?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>18 June 1556</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>18 June 1576</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>16 March 1527</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>1582</span></div>
+        <div class="expl"><b>Ans: B.</b> 18 June 1576. (1527 = Khanwa, 1582 = Dewair.)</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q14.</span>Haldighati mein Mughal sena ka commander kaun tha?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Akbar swayं</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Raja Man Singh I (Amber)</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Todar Mal</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Bhagwant Das</span></div>
+        <div class="expl"><b>Ans: B.</b> Akbar khud nahi aaya; Man Singh I ne lead kiya.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q15.</span>Maharana Pratap ke ghode ka naam?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Badal</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Chetak</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Mardana</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Lakha</span></div>
+        <div class="expl"><b>Ans: B.</b> Chetak — Balicha ke paas Chetak ki chhatri hai.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q16.</span>Haldighati Rajasthan ke kis zile mein hai?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Chittorgarh</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Bharatpur</span></div>
+        <div class="opt" data-correct="true"><span class="lab">C</span><span>Rajsamand</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Udaipur</span></div>
+        <div class="expl"><b>Ans: C.</b> Gogunda/Khamnor ke paas, Rajsamand mein.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q17.</span>Pratap ki van (vanguard) ka netृtva kisne kiya?</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Hakim Khan Sur</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Bhama Shah</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Ram Shah Tomar</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Rao Punja</span></div>
+        <div class="expl"><b>Ans: A.</b> Hakim Khan Sur (Sher Shah Suri ka vanshaj).</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q18.</span>Pratap ka rajchhatra lekar, khud ko Rana batakar balidaan dene wala kaun tha?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Jhala Ajja</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Jhala Maan (Bida Jhala)</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Maldeo Rathore</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Prithviraj Kachhwa</span></div>
+        <div class="expl"><b>Ans: B.</b> Haldighati = Jhala <em>Maan/Bida</em>; Khanwa = Jhala <em>Ajja</em>.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q19.</span>Akbar dwara Pratap ke paas bheje gaye dooton mein se kaun NAHI tha?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Man Singh</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Todar Mal</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Bhagwant Das</span></div>
+        <div class="opt" data-correct="true"><span class="lab">D</span><span>Birbal</span></div>
+        <div class="expl"><b>Ans: D.</b> Doot the — Jalal Khan Qurchi, Man Singh, Bhagwant Das, Todar Mal. Birbal nahi.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q20.</span>Haldighati ke baad 1582 mein Pratap ne kaun si ladai nirnayak roop se jeeti?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Khanwa</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Merta</span></div>
+        <div class="opt" data-correct="true"><span class="lab">C</span><span>Dewair (Diver)</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Gagron</span></div>
+        <div class="expl"><b>Ans: C.</b> Battle of Dewair (1582) — Mewar ka bada hissa wapas.</div></div>
+    </div>
+  </section>
+
+  <!-- ============ OTHER BATTLES ============ -->
+  <section id="others">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Other Important Battles</h2><span class="sec-tag tag-mid">TIER-2</span></div>
+
+    <div class="card">
+      <p class="lead">Inhe one-line format mein yaad karo: <span class="hl">saal — kaun vs kaun — winner — ek special fact</span>. Neeche table + zaroori extra detail.</p>
+      <table class="tbl">
+        <tr><th>Year</th><th>Battle</th><th>Between</th><th>Result / Special fact</th></tr>
+        <tr><td><b>1301/1303</b></td><td>Ranthambore / Chittor</td><td>Alauddin Khilji vs Hammir Dev / Ratan Singh</td><td><span class="win">Khilji</span> · Chittor 1303 — Rani Padmini ka <span class="hl">Jauhar</span></td></tr>
+        <tr><td><b>1437</b></td><td>Sarangpur</td><td>Rana Kumbha vs Mahmud Khilji (Malwa)</td><td><span class="win">Kumbha</span> · banwaya <span class="hl">Vijay Stambh</span></td></tr>
+        <tr><td><b>1517–19</b></td><td>Khatoli / Bari / Gagron</td><td>Rana Sanga vs Lodi / Malwa</td><td><span class="win">Sanga</span> ka uday</td></tr>
+        <tr><td><b>1544</b></td><td>Sammel / Giri-Sumel</td><td>Sher Shah Suri vs Maldeo Rathore</td><td><span class="win">Sher Shah</span> · "<span class="hl">mutthi bhar bajra</span>"</td></tr>
+        <tr><td><b>1567–68</b></td><td>Siege of Chittorgarh</td><td>Akbar vs Udai Singh II</td><td><span class="win">Akbar</span> · veer <span class="hl">Jaimal &amp; Patta</span></td></tr>
+        <tr><td><b>1576</b></td><td>Haldighati</td><td>Pratap vs Man Singh</td><td><span class="lose">Indecisive</span> · Chetak</td></tr>
+        <tr><td><b>1582</b></td><td>Dewair</td><td>Pratap vs Mughal</td><td><span class="win">Pratap</span> · 36 chaukiyan band</td></tr>
+        <tr><td><b>1787</b></td><td>Tunga</td><td>Rajput (Jaipur+Jodhpur) vs Maratha</td><td>Maratha = <span class="hl">Mahadji Scindia</span></td></tr>
+      </table>
+
+      <h4>Zaroori detail (jo MCQ mein aata hai)</h4>
+      <ul class="clean">
+        <li><strong>Rana Kumbha &amp; Vijay Stambh:</strong> Sarangpur (1437) mein Malwa ke Mahmud Khilji ko haraya, aur Chittor mein <span class="hl">9-manzila Vijay Stambh</span> banwaya. Kumbha ne kai durg banaye (jaise <em>Kumbhalgarh</em>). "Kumbha = Stambh" yaad rakho.</li>
+        <li><strong>Sammel/Giri-Sumel (1544):</strong> Sher Shah Suri ne Marwar ke <em>Maldeo Rathore</em> ko (chhal se) haraya — par bhaari nuksan hua. Usne kaha: "<em>ek mutthi bajre ke liye main Hindustan ki badshahat kho deta</em>." Maldeo ke do veer = <span class="hl">Jaita aur Kumpa</span>.</li>
+        <li><strong>Chittor 1567–68:</strong> Akbar ke khilaf <span class="hl">Jaimal aur Patta (Fatta)</span> veer-gati ko prapt hue; Udai Singh II Udaipur chale gaye. (Ye Haldighati ka turant background hai.)</li>
+        <li><strong>Khilji-kaal:</strong> Alauddin Khilji ne <em>Ranthambore (1301, Hammir Dev)</em> aur <em>Chittor (1303, Ratan Singh — Rani Padmini ka jauhar)</em> jeeta. Siwana (1308) aur Jalore (1311-12) bhi Khilji ne liye.</li>
+        <li><strong>Tunga (1787):</strong> Jaipur + Jodhpur ke Rajput sangh ne Maratha (<em>Mahadji Scindia</em>) ke khilaf ladai ladi.</li>
+      </ul>
+    </div>
+
+    <div class="mcq-wrap" data-section="Other">
+      <div class="mcq-head">Self-test — Other Battles</div>
+      <div class="mcq"><div class="q"><span class="qn">Q21.</span>Sarangpur (1437) mein Rana Kumbha ne kise haraya?</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Mahmud Khilji (Malwa)</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Babur</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Sher Shah Suri</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Alauddin Khilji</span></div>
+        <div class="expl"><b>Ans: A.</b> Malwa ke Mahmud Khilji ko haraya.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q22.</span>Chittorgarh ka "Vijay Stambh" kisne banwaya?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Rana Sanga</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Rana Kumbha</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Maharana Pratap</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Udai Singh II</span></div>
+        <div class="expl"><b>Ans: B.</b> Rana Kumbha ne Sarangpur vijay ke baad banwaya.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q23.</span>Sammel/Giri-Sumel (1544) kin ke beech ladi gayi?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Babur vs Sanga</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Sher Shah Suri vs Maldeo Rathore</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Akbar vs Pratap</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Khilji vs Ratan Singh</span></div>
+        <div class="expl"><b>Ans: B.</b> Sher Shah Suri vs Marwar ke Maldeo Rathore.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q24.</span>"Ek mutthi bajre ke liye Hindustan ki badshahat..." kathan kisse juda hai?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Babur — Khanwa</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Sher Shah Suri — Sammel</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Akbar — Chittor</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Man Singh — Haldighati</span></div>
+        <div class="expl"><b>Ans: B.</b> Sammel (1544) ki kathin jeet ke baad.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q25.</span>Sammel mein Maldeo ke do prasiddh veer sardar kaun the?</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Jaita aur Kumpa</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Jaimal aur Patta</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Hakim Khan aur Ram Shah</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Silhadi aur Medini Rai</span></div>
+        <div class="expl"><b>Ans: A.</b> Sammel = Jaita-Kumpa. Chittor 1568 = Jaimal-Patta. Mat uljho.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q26.</span>Chittor (1303) par aakraman aur Rani Padmini ke jauhar se juda Sultan kaun?</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Alauddin Khilji</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Muhammad Ghori</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Babur</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Akbar</span></div>
+        <div class="expl"><b>Ans: A.</b> 1303 mein Alauddin Khilji ne Chittor (Ratan Singh) par aakraman kiya.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q27.</span>Battle of Tunga (1787) kin ke beech ladi gayi?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Rajput vs Mughal</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Rajput (Jaipur+Jodhpur) vs Maratha</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Maratha vs Mughal</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Rajput vs Angrez</span></div>
+        <div class="expl"><b>Ans: B.</b> Rajput sangh vs Mahadji Scindia (Maratha).</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q28.</span>Battle of Dewair (1582) ka mahatva?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Pratap ki haar</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Pratap ki nirnayak jeet, Mewar ki ~36 Mughal chaukiyan band</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Akbar ne Chittor jeeta</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Babur ki entry</span></div>
+        <div class="expl"><b>Ans: B.</b> Pratap ki badi jeet — Mewar ka bada hissa wapas.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q29.</span>Gagron (1519) mein Rana Sanga ne kise haraya?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Babur</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Mahmud Khilji II (Malwa)</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Sher Shah Suri</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Akbar</span></div>
+        <div class="expl"><b>Ans: B.</b> Malwa ke Mahmud Khilji II ko haraya — Sanga ke uday ka daur.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q30.</span>Inhe sahi kaalkram mein lagao: Khanwa, Tarain-II, Haldighati, Sammel.</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Tarain-II → Khanwa → Sammel → Haldighati</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Khanwa → Tarain-II → Haldighati → Sammel</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Tarain-II → Sammel → Khanwa → Haldighati</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Haldighati → Khanwa → Sammel → Tarain-II</span></div>
+        <div class="expl"><b>Ans: A.</b> 1192 → 1527 → 1544 → 1576.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q31.</span>Haldighati ka turant (immediate) background kaun si ghatna thi?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Battle of Khanwa</span></div>
+        <div class="opt" data-correct="true"><span class="lab">B</span><span>Siege of Chittorgarh (1567–68)</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Battle of Sammel</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Battle of Tunga</span></div>
+        <div class="expl"><b>Ans: B.</b> 1568 mein Chittor girne ke baad Mewar Udaipur shift hua; phir Pratap-Akbar takkar → Haldighati.</div></div>
+
+      <div class="mcq"><div class="q"><span class="qn">Q32.</span>Rana Sanga ne kin do shaktiyon ko Khanwa se pehle haraya tha?</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Lodi (Delhi) aur Malwa</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Mughal aur Maratha</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Angrez aur Sikh</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Maratha aur Gujarat</span></div>
+        <div class="expl"><b>Ans: A.</b> Khatoli/Bari (Lodi) aur Gagron (Malwa) — isi se Sanga uttar Bharat ki badi shakti bane.</div></div>
+    </div>
+  </section>
+
+  <!-- ============ EXAM PATTERN PRACTICE ============ -->
+  <section id="exampattern">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Exam-Pattern Practice (RSSB Style)</h2><span class="sec-tag tag-hot">MOST IMPORTANT</span></div>
+
+    <div class="card">
+      <p class="lead">RSSB/competitive papers mein sirf seedha "kab hui" type sawal nahi aata. Neeche 4 real exam-formats hain — har ek mein <span class="hl">trap option</span> socha gaya hai. Inhe solve karke dekho ki kitna concept pakka hai, sirf date-ratta nahi.</p>
+
+      <table class="tbl">
+        <tr><th>Format</th><th>Kya hota hai</th><th>Kaise solve karein</th></tr>
+        <tr><td><b>Match the Following</b></td><td>List I (battle) ↔ List II (year/fact), neeche 4 "code" options</td><td>Pehle har row khud match karo, <em>phir</em> code dekho — guess mat karo</td></tr>
+        <tr><td><b>Assertion–Reason</b></td><td>A (assertion) aur R (reason) diye jaate hain</td><td>A ko alag check karo, R ko alag — phir dekho R, A ki <em>sahi vyakhya</em> hai ya nahi</td></tr>
+        <tr><td><b>Statement-based</b></td><td>2-3 statements diye, puchte hain "kaun sahi hain"</td><td>Har statement ko individually True/False maaro, phir combination match karo</td></tr>
+        <tr><td><b>Pair NOT matched</b></td><td>4 pairs diye, 3 sahi 1 galat — galat dhundo</td><td>Sabse confident pair se ulta socho — jo "alag" lage usi pe shaq karo</td></tr>
+      </table>
+
+      <h4>// Match the Following — Battle ↔ Year</h4>
+      <div class="mcq">
+        <div class="q"><span class="qn">Q33.</span>List I ko List II se match karo:<br>
+          <span class="hlc">List I (Battle)</span> — A. Tarain-II &nbsp; B. Khanwa &nbsp; C. Dewair &nbsp; D. Sammel<br>
+          <span class="hlc">List II (Year)</span> — 1. 1582 &nbsp; 2. 1192 &nbsp; 3. 1527 &nbsp; 4. 1544</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>A-2, B-3, C-1, D-4</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>A-1, B-2, C-3, D-4</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>A-3, B-1, C-2, D-4</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>A-4, B-3, C-2, D-1</span></div>
+        <div class="expl"><b>Ans: A.</b> Tarain-II=1192, Khanwa=1527, Dewair=1582, Sammel=1544. Har row alag se verify karo, sirf pattern guess mat karo.</div>
+      </div>
+
+      <h4>// Match the Following — Battle ↔ Special Fact</h4>
+      <div class="mcq">
+        <div class="q"><span class="qn">Q34.</span>List I ko List II se match karo:<br>
+          <span class="hlc">List I</span> — A. Sammel &nbsp; B. Sarangpur &nbsp; C. Khanwa &nbsp; D. Haldighati<br>
+          <span class="hlc">List II</span> — 1. Vijay Stambh &nbsp; 2. "Mutthi bhar bajra" &nbsp; 3. Title "Ghazi" &nbsp; 4. Ghoda Chetak</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>A-2, B-1, C-3, D-4</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>A-1, B-2, C-4, D-3</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>A-2, B-1, C-4, D-3</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>A-3, B-4, C-1, D-2</span></div>
+        <div class="expl"><b>Ans: A.</b> Sammel→bajra, Sarangpur→Vijay Stambh, Khanwa→Ghazi, Haldighati→Chetak.</div>
+      </div>
+
+      <h4>// Assertion–Reason</h4>
+      <div class="mcq">
+        <div class="q"><span class="qn">Q35.</span><b>Assertion (A):</b> Khanwa yuddh (1527) ke baad Babur ne "Ghazi" upadhi dharan ki.<br>
+        <b>Reason (R):</b> Babur ne is yuddh ko jihad ke roop mein lada aur sharab tyaag kar kasam khayi thi.</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>A aur R dono sahi hain, aur R, A ki sahi vyakhya hai</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>A aur R dono sahi hain, par R, A ki sahi vyakhya nahi hai</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>A sahi hai, R galat hai</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>A galat hai, R sahi hai</span></div>
+        <div class="expl"><b>Ans: A.</b> Babur ne jihad ka elaan karke, jeet ko dharmik vijay batate hue "Ghazi" upadhi li — R seedhe A ko explain karta hai.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="qn">Q36.</span><b>Assertion (A):</b> Prithviraj Chauhan First Battle of Tarain (1191) jeetne ke baad bhi 1192 mein haar gaye.<br>
+        <b>Reason (R):</b> Unhone 1191 ki jeet ke baad Ghori ki bhaagti sena ka peechha nahi kiya aur use sambhalne ka mauka diya.</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>A aur R dono sahi hain, aur R, A ki sahi vyakhya hai</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>A sahi hai, R galat hai</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>A galat hai, R sahi hai</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>A aur R dono galat hain</span></div>
+        <div class="expl"><b>Ans: A.</b> Prithviraj ne peechha nahi kiya → Ghori ne dobara taiyari karke 1192 mein jeet li. Dono statement sahi aur jude hue hain.</div>
+      </div>
+
+      <h4>// Statement-Based (multi-statement)</h4>
+      <div class="mcq">
+        <div class="q"><span class="qn">Q37.</span>Battle of Haldighati ke sambandh mein nimnlikhit statements par vichar karo:<br>
+        1. Maharana Pratap ne Mewar sena ka netृtva kiya.<br>
+        2. Raja Man Singh I ne Mughal sena ka netृtva kiya.<br>
+        3. Yuddh ka parinaam spasht roop se Mewar ke paksh mein raha.<br>
+        Upar diye gaye statements mein kaun sahi hain?</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Sirf 1 aur 2</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Sirf 2 aur 3</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>1, 2 aur 3</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Sirf 1</span></div>
+        <div class="expl"><b>Ans: A.</b> 1 aur 2 sahi. Statement 3 galat hai — parinaam <em>indecisive/Mughal-tactical-edge</em> tha, "spasht Mewar ke paksh mein" nahi.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="qn">Q38.</span>Battle of Khanwa ke sambandh mein nimnlikhit statements par vichar karo:<br>
+        1. Babur ne tulughma (pincer) tactic ka prayog kiya.<br>
+        2. Rana Sanga Mughal sena ke commander the.<br>
+        3. Silhadi ne ladai ke beech Babur ka saath de diya (paramparik vivran).<br>
+        Kaun se statement sahi hain?</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Sirf 1 aur 3</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Sirf 2 aur 3</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>1, 2 aur 3</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Sirf 2</span></div>
+        <div class="expl"><b>Ans: A.</b> 1 aur 3 sahi. Statement 2 galat — Rana Sanga <em>Rajput</em> sena ke commander the, Mughal nahi.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="qn">Q39.</span>Maharana Pratap ke sambandh mein nimnlikhit statements par vichar karo:<br>
+        1. Unka janm Kumbhalgarh mein hua tha.<br>
+        2. Unhone 1582 mein Battle of Dewair mein nirnayak jeet hasil ki.<br>
+        3. Unki mृtyu Chittorgarh mein hui.<br>
+        Kaun se statement sahi hain?</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>Sirf 1 aur 2</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>1, 2 aur 3</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>Sirf 2 aur 3</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Sirf 3</span></div>
+        <div class="expl"><b>Ans: A.</b> 1 aur 2 sahi. Statement 3 galat — Pratap ki mृtyu <em>Chavand</em> mein hui (Chittor unke control mein bhi nahi tha tab).</div>
+      </div>
+
+      <h4>// Pair NOT Correctly Matched</h4>
+      <div class="mcq">
+        <div class="q"><span class="qn">Q40.</span>Nimnlikhit yugmon (pairs) mein se kaun sa <strong>sahi sumelit NAHI</strong> hai?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Khanwa — Jhala Ajja</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Haldighati — Jhala Maan</span></div>
+        <div class="opt" data-correct="true"><span class="lab">C</span><span>Sammel — Jaimal aur Patta</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Chittor 1567-68 — Jaimal aur Patta</span></div>
+        <div class="expl"><b>Ans: C — yahi galat pair hai.</b> Sammel ke veer <em>Jaita aur Kumpa</em> the, Jaimal-Patta nahi. Jaimal-Patta Chittor siege (1567-68) se jude hain.</div>
+      </div>
+
+      <div class="mcq">
+        <div class="q"><span class="qn">Q41.</span>Nimnlikhit yugmon mein se kaun sa <strong>sahi sumelit NAHI</strong> hai?</div>
+        <div class="opt" data-correct="false"><span class="lab">A</span><span>Tarain-II (1192) — Muhammad Ghori jeeta</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>Khanwa (1527) — Babur jeeta</span></div>
+        <div class="opt" data-correct="true"><span class="lab">C</span><span>Haldighati (1576) — Maharana Pratap ki spasht jeet</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>Dewair (1582) — Maharana Pratap jeeta</span></div>
+        <div class="expl"><b>Ans: C.</b> Haldighati ka parinaam indecisive/Mughal-edge tha, "Pratap ki spasht jeet" nahi — yahi galat pairing hai.</div>
+      </div>
+
+      <h4>// Chronological / Sequence</h4>
+      <div class="mcq">
+        <div class="q"><span class="qn">Q42.</span>Nimnlikhit ko sahi kaalanukramik (chronological) order mein lagao:<br>
+        I. Siege of Chittorgarh &nbsp; II. Battle of Khanwa &nbsp; III. Battle of Dewair &nbsp; IV. First Battle of Tarain</div>
+        <div class="opt" data-correct="true"><span class="lab">A</span><span>IV → II → I → III</span></div>
+        <div class="opt" data-correct="false"><span class="lab">B</span><span>IV → I → II → III</span></div>
+        <div class="opt" data-correct="false"><span class="lab">C</span><span>II → IV → I → III</span></div>
+        <div class="opt" data-correct="false"><span class="lab">D</span><span>I → IV → II → III</span></div>
+        <div class="expl"><b>Ans: A.</b> Tarain-I (1191) → Khanwa (1527) → Chittor Siege (1567-68) → Dewair (1582).</div>
+      </div>
+
+      <div class="note"><b>RSSB tip:</b> Sequence/order wale sawalon mein sabse common galti — "topic ka naam famous hai isliye purana lagta hai" wali assumption. Hamesha <em>exact saal</em> se hi order banao, feeling se nahi.</div>
+    </div>
+  </section>
+
+  <!-- ============ QUICK SHEET ============ -->
+  <section id="revision">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Quick Revision Sheet</h2><span class="sec-tag tag-mid">EXAM SE PEHLE</span></div>
+    <div class="card">
+      <h4>One-liner stack</h4>
+      <ul class="clean">
+        <li><span class="hlc">Tarain-I (1191)</span> → Prithviraj jeeta · <span class="hl">Tarain-II (1192)</span> → Ghori jeeta → Turkish rule</li>
+        <li><span class="hlc">Khanwa (1527)</span> → Babur vs Rana Sanga → Babur jeeta → "Ghazi" · Bharatpur</li>
+        <li><span class="hlc">Haldighati (1576)</span> → Pratap vs Man Singh → indecisive · Chetak · Rajsamand</li>
+        <li><span class="hlc">Sarangpur (1437)</span> → Kumbha jeeta → Vijay Stambh</li>
+        <li><span class="hlc">Sammel (1544)</span> → Sher Shah vs Maldeo → "mutthi bhar bajra"</li>
+        <li><span class="hlc">Dewair (1582)</span> → Pratap jeeta → Mewar wapas</li>
+      </ul>
+      <h4>Trick / Mnemonic box</h4>
+      <div class="mnem">
+        <div class="m"><div class="t">🔁 Jhala twins</div><div class="d">Khanwa = Jhala <b>Ajja</b> (A se) · Haldighati = Jhala <b>Maan</b> (M se).</div></div>
+        <div class="m"><div class="t">🐎 Chetak = Haldighati</div><div class="d">Ghoda sirf Haldighati se. Pratap → Chetak → 1576.</div></div>
+        <div class="m"><div class="t">👑 Ghazi = Khanwa</div><div class="d">Babur ne "Ghazi" Khanwa (1527) ke baad liya.</div></div>
+        <div class="m"><div class="t">🏛 Kumbha = Stambh</div><div class="d">Rana Kumbha → Vijay Stambh. Tukbandi yaad rakho.</div></div>
+        <div class="m"><div class="t">🌾 Bajra = Sher Shah</div><div class="d">"Mutthi bhar bajra" → Sher Shah, Sammel 1544.</div></div>
+        <div class="m"><div class="t">🩹 80 ghaav = Sanga</div><div class="d">Rana Sanga "phauji ka tukda" — 80 ghaav, 1 aankh, 1 haath.</div></div>
+      </div>
+      <div class="exam"><b>4-column master:</b> har battle ke liye sirf <span class="hl">Battle ↔ Year ↔ Winner ↔ special tag</span> (ghoda/title/stambh/bajra) yaad rakho — itna hi 4 marks ke liye kaafi hai.</div>
+    </div>
+  </section>
+
+  <footer>
+    ⚔ Raj History · Battles — Detailed Notes &nbsp;|&nbsp; Computer Anudeshak 2026 · Paper 1<br>
+    Pehle theory padho → phir MCQ solve karo → galat aaye toh upar dobara. Yahi cycle topic pakka karwati hai.
+  </footer>
+</div>
+
+<button id="dl" onclick="downloadDeck()">⬇ Download</button>
+<div id="badge">
+  <div class="row"><span>Score</span><span class="scorev" id="sv">0 / 0</span></div>
+  <div class="row"><span>Accuracy</span><span class="accv" id="av">—</span></div>
+  <div class="bar"><i id="bi"></i></div>
+</div>
+
+<script>
+  let total=0, correct=0;
+  const totalQ=document.querySelectorAll('.mcq').length;
+  document.querySelectorAll('.mcq').forEach(mcq=>{
+    const opts=mcq.querySelectorAll('.opt');
+    const expl=mcq.querySelector('.expl');
+    opts.forEach(opt=>{
+      opt.addEventListener('click',()=>{
+        if(mcq.dataset.done) return;
+        mcq.dataset.done="1";
+        const right=opt.dataset.correct==="true";
+        opts.forEach(o=>{o.classList.add('disabled'); if(o.dataset.correct==="true") o.classList.add('correct');});
+        if(!right) opt.classList.add('wrong');
+        if(expl) expl.classList.add('show');
+        total++; if(right) correct++;
+        update();
+      });
+    });
+  });
+  function update(){
+    document.getElementById('sv').textContent=correct+' / '+total;
+    const acc=total?Math.round(correct/total*100):0;
+    document.getElementById('av').textContent=total?acc+'%':'—';
+    document.getElementById('bi').style.width=(total/totalQ*100)+'%';
+  }
+  function downloadDeck(){
+    const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+    const blob=new Blob([html],{type:'text/html'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download='Rajasthan_Battles_Notes.html';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>

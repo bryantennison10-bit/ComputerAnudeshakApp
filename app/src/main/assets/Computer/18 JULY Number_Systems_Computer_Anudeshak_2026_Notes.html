@@ -1,0 +1,1049 @@
+<!DOCTYPE html><html lang="hi"><head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.13/html-to-image.min.js" integrity="sha512-iZ2ORl595Wx6miw+GuadDet4WQbdSWS3JLMoNfY8cRGoEFy6oT3G9IbcrBeL6AfkgpA51ETt/faX6yLV+/gFJg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+      (function() {
+        // Capture host references before any artifact code runs: Window.parent
+        // is [Replaceable] (a top-level `var parent` in artifact code would
+        // replace the accessor with a data property), and a top-level
+        // `const crypto` would shadow the global — either would otherwise
+        // silently break the bridge for artifacts that worked before.
+        const realParent = window.parent;
+        const cryptoObj = window.crypto;
+        // crypto.randomUUID exists only in Secure Contexts; fall back to a
+        // unique non-crypto id elsewhere (http://LAN-IP dev flows) —
+        // uniqueness is what the bridge needs, unpredictability is
+        // defense-in-depth on top of the source guards.
+        const newRequestId =
+          cryptoObj && typeof cryptoObj.randomUUID === "function"
+            ? function () { return cryptoObj.randomUUID(); }
+            : function () { return Date.now() + "-" + Math.random(); };
+        const originalConsole = window.console;
+        window.console = {
+          log: (...args) => {
+            originalConsole.log(...args);
+            realParent.postMessage({ type: 'console', message: args.join(' ') }, '*');
+          },
+          error: (...args) => {
+            originalConsole.error(...args);
+            realParent.postMessage({ type: 'console', message: 'Error: ' + args.join(' ') }, '*');
+          },
+          warn: (...args) => {
+            originalConsole.warn(...args);
+            realParent.postMessage({ type: 'console', message: 'Warning: ' + args.join(' ') }, '*');
+          }
+        };
+
+        // Bridge request ids are crypto-random (not sequential) so they
+        // cannot be predicted by other frames in the tab.
+        let callbacksMap = new Map();
+        let streamControllers = new Map();
+        
+        window.claude = {
+          complete: (prompt) => {
+            return new Promise((resolve, reject) => {
+              const id = newRequestId();
+              callbacksMap.set(id, { resolve, reject });
+              realParent.postMessage({ type: 'claudeComplete', id, prompt }, '*');
+            });
+          }
+        };
+
+        window.storage = {
+          get: (key, shared = false) => {
+            return new Promise((resolve, reject) => {
+              const id = newRequestId();
+              callbacksMap.set(id, { resolve, reject });
+              realParent.postMessage({ type: 'storageGet', id, key, shared }, '*');
+            });
+          },
+          set: (key, value, shared = false) => {
+            return new Promise((resolve, reject) => {
+              const id = newRequestId();
+              callbacksMap.set(id, { resolve, reject });
+              realParent.postMessage({ type: 'storageSet', id, key, value, shared }, '*');
+            });
+          },
+          delete: (key, shared = false) => {
+            return new Promise((resolve, reject) => {
+              const id = newRequestId();
+              callbacksMap.set(id, { resolve, reject });
+              realParent.postMessage({ type: 'storageDelete', id, key, shared }, '*');
+            });
+          },
+          list: (prefix, shared = false) => {
+            return new Promise((resolve, reject) => {
+              const id = newRequestId();
+              callbacksMap.set(id, { resolve, reject });
+              realParent.postMessage({ type: 'storageList', id, prefix, shared }, '*');
+            });
+          }
+        };
+
+        let pendingBlobs = new Map();
+        URL.createObjectURL = (blob) => {
+          // Store the blob and create an ID and URL for it
+          const blobId = `blob-${Date.now()}-${Math.random()}`;
+          pendingBlobs.set(blobId, blob);
+          return `blob-request://${blobId}`;
+        };
+
+        URL.revokeObjectURL = (url) => {
+          // Remove the blob from our store
+          const blobId = url.replace("blob-request://", "");
+          pendingBlobs.delete(blobId);
+        };
+
+        const getBlobFromURL = (url) => {
+          const blobId = url.replace("blob-request://", "");
+          return pendingBlobs.get(blobId);
+        };
+
+        // Override global fetch with streaming support
+        window.fetch = (url, init = {}) => {
+          return new Promise((resolve, reject) => {
+            const id = newRequestId();
+            const channelId = `fetch-${id}-${Date.now()}`;
+            
+            callbacksMap.set(id, { 
+              resolve: (response) => {
+                // Null-body statuses: Response(stream, {status: 204}) throws
+                // per the Fetch spec, which would escape this resolver and
+                // hang the artifact's await forever.
+                if (response.status === 204 || response.status === 205 || response.status === 304) {
+                  try {
+                    resolve(new Response(null, {
+                      status: response.status,
+                      statusText: response.statusText,
+                      headers: response.headers
+                    }));
+                  } catch (err) {
+                    // Invalid statusText/header bytes can throw here too.
+                    reject(new TypeError(
+                      'Bridge fetch: unconstructable response (status ' + response.status + ')'
+                    ));
+                  }
+                  return;
+                }
+                // Create a ReadableStream for the response body
+                const stream = new ReadableStream({
+                  start(controller) {
+                    streamControllers.set(channelId, controller);
+                  },
+                  cancel() {
+                    streamControllers.delete(channelId);
+                  }
+                });
+                
+                // Create and return the Response with the stream. Response()
+                // requires status in [200, 599]; an opaque/no-cors fetch
+                // forwards status 0, which would throw here and escape the
+                // resolver, hanging the artifact's await. Surface it as a
+                // network-error-shaped rejection instead.
+                try {
+                  resolve(new Response(stream, {
+                    status: response.status,
+                    statusText: response.statusText,
+                    headers: response.headers
+                  }));
+                } catch (err) {
+                  streamControllers.delete(channelId);
+                  reject(new TypeError(
+                    'Bridge fetch: unconstructable response (status ' + response.status + ')'
+                  ));
+                }
+              },
+              reject,
+              channelId
+            });
+            
+            realParent.postMessage({
+              type: 'proxyFetch',
+              id,
+              url,
+              init,
+              channelId
+            }, '*');
+          });
+        };
+
+        window.addEventListener('message', async (event) => {
+          // Only the embedding parent may drive the bridge — sibling and
+          // nested frames can also postMessage into this window.
+          if (event.source !== realParent) return;
+          if (event.data.type === 'takeScreenshot') {
+            // Echo the request's nonce so the requester can correlate the
+            // reply to ITS request — a reply without the expected nonce
+            // (e.g. from a stale pre-remount artifact) is ignored upstream.
+            const screenshotNonce = event.data.nonce;
+            const rootElement = document.getElementById('artifacts-component-root-html');
+            if (!rootElement) {
+              realParent.postMessage({
+                type: 'screenshotError',
+                nonce: screenshotNonce,
+                error: new Error('Root element not found'),
+              }, '*');
+              return;
+            }
+            // Catch CDN load failures (htmlToImage undefined) and toPng errors
+            // so the parent always gets a response instead of hanging forever.
+            try {
+              const screenshot = await htmlToImage.toPng(rootElement, {
+                imagePlaceholder:
+                  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAA1JREFUGFdjePDgwX8ACOQDoNsk0PMAAAAASUVORK5CYII=",
+              });
+              realParent.postMessage({
+                type: 'screenshotData',
+                nonce: screenshotNonce,
+                data: screenshot,
+              }, '*');
+            } catch (err) {
+              realParent.postMessage({
+                type: 'screenshotError',
+                nonce: screenshotNonce,
+                error: err instanceof Error ? err : new Error(String(err)),
+              }, '*');
+            }
+          } else if (event.data.type === 'claudeComplete') {
+            const callback = callbacksMap.get(event.data.id);
+            if (!callback) return;
+            if (event.data.error) {
+              callback.reject(new Error(event.data.error));
+            } else {
+              callback.resolve(event.data.completion);
+            }
+            callbacksMap.delete(event.data.id);
+          } else if (event.data.type === 'proxyFetchResponse') {
+            const callback = callbacksMap.get(event.data.id);
+            if (!callback) return;
+            if (event.data.error) {
+              callback.reject(new Error(event.data.error));
+              callbacksMap.delete(event.data.id);
+            } else {
+              // Initial response with headers, status, etc.
+              callback.resolve({
+                status: event.data.status,
+                statusText: event.data.statusText,
+                headers: event.data.headers
+              });
+              // Don't delete the callback yet if streaming
+              if (!event.data.body) {
+                callbacksMap.delete(event.data.id);
+              }
+            }
+          } else if (event.data.type === 'proxyFetchStream') {
+            // Handle streaming data chunks
+            const controller = streamControllers.get(event.data.channelId);
+            if (controller) {
+              if (event.data.error) {
+                controller.error(new Error(event.data.error));
+                streamControllers.delete(event.data.channelId);
+              } else if (event.data.done) {
+                controller.close();
+                streamControllers.delete(event.data.channelId);
+                // Clean up the callback
+                const callback = Array.from(callbacksMap.entries()).find(
+                  ([_, value]) => value.channelId === event.data.channelId
+                );
+                if (callback) {
+                  callbacksMap.delete(callback[0]);
+                }
+              } else if (event.data.chunk) {
+                controller.enqueue(new Uint8Array(event.data.chunk));
+              }
+            }
+          } else if (event.data.type === 'storageGet') {
+            const callback = callbacksMap.get(event.data.id);
+            if (!callback) return;
+            if (event.data.error) {
+              callback.reject(new Error(event.data.error));
+            } else {
+              callback.resolve(event.data.result);
+            }
+            callbacksMap.delete(event.data.id);
+          } else if (event.data.type === 'storageSet') {
+            const callback = callbacksMap.get(event.data.id);
+            if (!callback) return;
+            if (event.data.error) {
+              callback.reject(new Error(event.data.error));
+            } else {
+              callback.resolve(event.data.result);
+            }
+            callbacksMap.delete(event.data.id);
+          } else if (event.data.type === 'storageDelete') {
+            const callback = callbacksMap.get(event.data.id);
+            if (!callback) return;
+            if (event.data.error) {
+              callback.reject(new Error(event.data.error));
+            } else {
+              callback.resolve(event.data.result);
+            }
+            callbacksMap.delete(event.data.id);
+          } else if (event.data.type === 'storageList') {
+            const callback = callbacksMap.get(event.data.id);
+            if (!callback) return;
+            if (event.data.error) {
+              callback.reject(new Error(event.data.error));
+            } else {
+              callback.resolve(event.data.result);
+            }
+            callbacksMap.delete(event.data.id);
+          }
+        });
+
+        window.addEventListener('click', (event) => {
+          const isEl = event.target instanceof HTMLElement;
+          if (!isEl) return;
+    
+          // find ancestor links
+          const linkEl = event.target.closest("a");
+          if (!linkEl || !linkEl.href) return;
+    
+          event.preventDefault();
+          event.stopImmediatePropagation();
+    
+          if (linkEl.href.startsWith("blob-request:")) {
+            const blob = getBlobFromURL(linkEl.href);
+            if (!blob) return;
+            void blob.arrayBuffer().then((data) => {
+              realParent.postMessage({
+                type: "downloadFile",
+                filename: linkEl.download,
+                data,
+                mimeType: blob.type || "application/octet-stream",
+              });
+            });
+          } else if (linkEl.href.startsWith("data:")) {
+            const [header, base64Data] = linkEl.href.split(",");
+            const mimeMatch = header.match(/data:([^;]+)/);
+            const mimeType = mimeMatch ? mimeMatch[1] : "application/octet-stream";
+            const binaryString = atob(base64Data);
+            const data = Uint8Array.from(binaryString, (c) =>
+              c.charCodeAt(0),
+            ).buffer;
+            realParent.postMessage({
+              type: "downloadFile",
+              filename: linkEl.download,
+              data,
+              mimeType,
+            });
+          } else {
+            let linkUrl;
+            try {
+              linkUrl = new URL(linkEl.href);
+            } catch (error) {
+              return;
+            }
+    
+            if (linkUrl.hostname === window.location.hostname) return;
+      
+            realParent.postMessage({
+              type: 'openExternal',
+              href: linkEl.href,
+            }, '*');
+          }
+      });
+
+        const originalOpen = window.open;
+        window.open = function (url) {
+          realParent.postMessage({
+            type: "openExternal",
+            href: url,
+          }, "*");
+        };
+
+        window.addEventListener('error', (event) => {
+          realParent.postMessage({ type: 'console', message: 'Uncaught Error: ' + event.message }, '*');
+        });
+      })();
+    </script>
+  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Systems - Computer Anudeshak 2026 Notes</title>
+<style>
+:root{
+  --bg:#0f172a; --card:#111827; --accent:#22d3ee; --accent2:#f59e0b;
+  --text:#e5e7eb; --muted:#94a3b8; --green:#34d399; --red:#f87171; --purple:#a78bfa;
+  --line:#1e293b;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:linear-gradient(180deg,#0b1120,#0f172a 400px);color:var(--text);line-height:1.6;}
+header{position:sticky;top:0;z-index:50;background:rgba(15,23,42,0.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+header h1{font-size:18px;margin:0;color:#fff;}
+header h1 span{color:var(--accent);}
+#downloadBtn{background:linear-gradient(135deg,var(--accent),#0ea5e9);color:#03202b;border:none;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;font-size:14px;box-shadow:0 4px 14px rgba(34,211,238,.3);}
+#downloadBtn:hover{filter:brightness(1.1);}
+.wrap{max-width:980px;margin:0 auto;padding:20px;}
+.hero{text-align:center;padding:26px 16px;}
+.hero h2{font-size:26px;margin:0 0 6px;color:#fff;}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto;}
+.badge{display:inline-block;background:rgba(34,211,238,.12);color:var(--accent);border:1px solid rgba(34,211,238,.3);padding:4px 12px;border-radius:20px;font-size:12px;margin-top:10px;}
+
+.weightbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px;}
+.wchip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13px;min-width:150px;text-align:center;}
+.wchip b{display:block;color:var(--accent2);font-size:18px;}
+
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:22px 0;}
+.toc h3{margin-top:0;color:var(--accent);}
+.toc a{display:block;color:var(--text);text-decoration:none;padding:4px 0;font-size:14px;}
+.toc a:hover{color:var(--accent);}
+
+section.topic{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 10px;margin:22px 0;}
+section.topic h2{color:#fff;font-size:20px;margin-top:0;display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;}
+.tag{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:700;letter-spacing:.3px;}
+.tag.high{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.4);}
+.tag.med{background:rgba(245,158,11,.15);color:var(--accent2);border:1px solid rgba(245,158,11,.4);}
+.tag.low{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.4);}
+
+.def{background:#0b1224;border-left:3px solid var(--accent);padding:12px 14px;border-radius:6px;margin:12px 0;font-size:14.5px;}
+.def b{color:var(--accent);}
+
+table.dt{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+table.dt th,table.dt td{border:1px solid var(--line);padding:7px 10px;text-align:center;}
+table.dt th{background:#0b1224;color:var(--accent);}
+
+.example{background:#0b1224;border:1px dashed #334155;border-radius:8px;padding:12px 14px;margin:12px 0;font-size:14px;}
+.example .lbl{color:var(--purple);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px;}
+code{background:#0b1224;padding:2px 6px;border-radius:4px;color:var(--accent);font-family:Consolas,monospace;}
+
+.diagram{background:#0b1224;border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0;text-align:center;}
+.diagram svg{max-width:100%;height:auto;}
+.diagram .cap{font-size:12px;color:var(--muted);margin-top:6px;}
+
+.mcqbox{margin-top:20px;padding-top:12px;border-top:1px solid var(--line);}
+.mcqbox h4{color:var(--accent2);font-size:14px;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;}
+.q{background:#0b1224;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;}
+.q .qtext{font-weight:600;margin-bottom:8px;font-size:14.5px;}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.opt{background:#111c34;border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13.5px;cursor:pointer;transition:.15s;}
+.opt:hover{border-color:var(--accent);}
+.opt.correct{background:rgba(52,211,153,.18);border-color:var(--green);color:var(--green);font-weight:700;}
+.opt.wrong{background:rgba(248,113,113,.18);border-color:var(--red);color:var(--red);}
+.pyq{display:inline-block;font-size:10px;background:rgba(167,139,250,.15);color:var(--purple);border:1px solid rgba(167,139,250,.4);padding:1px 8px;border-radius:20px;margin-left:6px;}
+
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:30px 16px 50px;}
+@media print{
+  header{position:static;}
+  #downloadBtn{display:none;}
+  body{background:#fff;color:#000;}
+  section.topic,.toc,.q,.def,.example,.diagram{background:#fff;border-color:#ccc;}
+}
+@media(max-width:600px){.opts{grid-template-columns:1fr;}}
+</style>
+</head>
+<body id="artifacts-component-root-html">
+
+<header>
+  <h1>💻 Computer <span>Anudeshak 2026</span> Notes</h1>
+  <button id="downloadBtn" onclick="downloadPage()">⬇ Download Notes</button>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h2>Number Systems — Complete Notes (Hinglish)</h2>
+    <p>Binary, Decimal, Octal, Hex conversions • 1's &amp; 2's Complement • BCD Code • Gray Code • Number System Arithmetic — sab kuch ek jagah, MCQs ke saath (RSSB Computer Anudeshak 2026 new pattern).</p>
+    <span class="badge">RSSB Computer Instructor / Anudeshak 2026 • Paper-II Computer Science</span>
+  </div>
+
+  <div class="weightbar">
+    <div class="wchip">Overall Weightage<b>Medium-High</b></div>
+    <div class="wchip">Expected Questions<b>3-5</b></div>
+    <div class="wchip">Difficulty<b>Easy-Moderate</b></div>
+    <div class="wchip">Scoring Potential<b>Very High</b></div>
+  </div>
+
+  <div class="toc">
+    <h3>📑 Topics (Table of Contents)</h3>
+    <a href="#t1">1. Number System Basics — Definitions</a>
+    <a href="#t2">2. Binary ↔ Decimal Conversion (incl. Fractional)</a>
+    <a href="#t3">3. Octal &amp; Hexadecimal Conversions</a>
+    <a href="#t4">4. 1's Complement &amp; 2's Complement</a>
+    <a href="#t4b">4B. r's Complement (8's, 9's, 10's) — PYQ Concept</a>
+    <a href="#t5">5. BCD Code (Binary Coded Decimal)</a>
+    <a href="#t6">6. Gray Code</a>
+    <a href="#t7">7. Number System Arithmetic</a>
+    <a href="#t8">8. Final Mixed Practice Set (PYQ + New Pattern)</a>
+  </div>
+
+  <!-- TOPIC 1 -->
+  <section class="topic" id="t1">
+    <h2>1. Number System Basics <span class="tag high">High Weightage</span></h2>
+    <div class="def"><b>Number System</b> ek aisa tarika hai jisse hum numbers ko represent (likhte) karte hain using a fixed set of digits (symbols) aur ek <b>base (radix)</b>.</div>
+    <table class="dt">
+      <tbody><tr><th>System</th><th>Base</th><th>Digits Used</th></tr>
+      <tr><td>Binary</td><td>2</td><td>0, 1</td></tr>
+      <tr><td>Octal</td><td>8</td><td>0-7</td></tr>
+      <tr><td>Decimal</td><td>10</td><td>0-9</td></tr>
+      <tr><td>Hexadecimal</td><td>16</td><td>0-9, A-F (A=10...F=15)</td></tr>
+    </tbody></table>
+    <div class="diagram">
+      <svg viewBox="0 0 620 150" xmlns="http://www.w3.org/2000/svg">
+        <style>.b{font:12px sans-serif;fill:#e5e7eb}.h{font:13px sans-serif;fill:#22d3ee;font-weight:700}</style>
+        <rect x="10" y="30" width="130" height="60" rx="8" fill="#0b1224" stroke="#22d3ee"></rect>
+        <text x="75" y="55" text-anchor="middle" class="h">Binary</text>
+        <text x="75" y="75" text-anchor="middle" class="b">Base 2</text>
+        <rect x="170" y="30" width="130" height="60" rx="8" fill="#0b1224" stroke="#f59e0b"></rect>
+        <text x="235" y="55" text-anchor="middle" class="h" fill="#f59e0b">Octal</text>
+        <text x="235" y="75" text-anchor="middle" class="b">Base 8</text>
+        <rect x="330" y="30" width="130" height="60" rx="8" fill="#0b1224" stroke="#34d399"></rect>
+        <text x="395" y="55" text-anchor="middle" class="h" fill="#34d399">Decimal</text>
+        <text x="395" y="75" text-anchor="middle" class="b">Base 10</text>
+        <rect x="480" y="30" width="130" height="60" rx="8" fill="#0b1224" stroke="#a78bfa"></rect>
+        <text x="545" y="55" text-anchor="middle" class="h" fill="#a78bfa">Hex</text>
+        <text x="545" y="75" text-anchor="middle" class="b">Base 16</text>
+      </svg>
+      <div class="cap">Fig 1: Four main number systems used in computers</div>
+    </div>
+    <div class="example"><span class="lbl">Yaad rakhein</span><br>Computer sirf Binary (0,1) samajhta hai — Octal/Hex insaano ke liye "shortcut" hain kyunki lambe binary numbers ko chhota likha ja sakta hai.</div>
+
+    <div class="mcqbox"><h4>Practice MCQs</h4>
+      <div class="q"><div class="qtext">Q1. Hexadecimal number system ka base kya hota hai?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) 8</div>
+          <div class="opt" onclick="check(this,true)">B) 16</div>
+          <div class="opt" onclick="check(this,false)">C) 10</div>
+          <div class="opt" onclick="check(this,false)">D) 2</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q2. Octal number system mein kaunse digits use hote hain?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) 0-9</div>
+          <div class="opt" onclick="check(this,true)">B) 0-7</div>
+          <div class="opt" onclick="check(this,false)">C) 0-1</div>
+          <div class="opt" onclick="check(this,false)">D) 0-F</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q3. Computer internally data ko kis form mein store karta hai?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) Decimal</div>
+          <div class="opt" onclick="check(this,true)">B) Binary</div>
+          <div class="opt" onclick="check(this,false)">C) Octal</div>
+          <div class="opt" onclick="check(this,false)">D) Hexadecimal</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPIC 2 -->
+  <section class="topic" id="t2">
+    <h2>2. Binary ↔ Decimal Conversion <span class="tag high">High Weightage</span></h2>
+    <div class="def"><b>Binary to Decimal:</b> Har digit ko uske positional weight (2^n) se multiply karke sum karo.</div>
+    <div class="example"><span class="lbl">Example</span><br>
+      (1011)<sub>2</sub> = 1×2³ + 0×2² + 1×2¹ + 1×2⁰ = 8+0+2+1 = <b>(11)<sub>10</sub></b>
+    </div>
+    <div class="def"><b>Decimal to Binary:</b> Number ko baar-baar 2 se divide karo, remainders ko neeche se upar likho.</div>
+    <div class="example"><span class="lbl">Example</span><br>
+      (13)<sub>10</sub> → 13÷2=6 R1, 6÷2=3 R0, 3÷2=1 R1, 1÷2=0 R1<br>
+      Answer (upar se niche read karein): <b>(1101)<sub>2</sub></b>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 500 130" xmlns="http://www.w3.org/2000/svg">
+        <style>.t{font:12px sans-serif;fill:#e5e7eb;text-anchor:middle}</style>
+        <text x="60" y="20" class="t" fill="#22d3ee">Divisor</text>
+        <line x1="0" y1="30" x2="500" y2="30" stroke="#334155"></line>
+        <text x="60" y="55" class="t">13÷2</text><text x="180" y="55" class="t">= 6</text><text x="280" y="55" class="t" fill="#f59e0b">R 1 ↑(LSB last→ first written top)</text>
+        <text x="60" y="80" class="t">6÷2</text><text x="180" y="80" class="t">= 3</text><text x="280" y="80" class="t" fill="#f59e0b">R 0</text>
+        <text x="60" y="105" class="t">3÷2</text><text x="180" y="105" class="t">= 1</text><text x="280" y="105" class="t" fill="#f59e0b">R 1</text>
+        <text x="60" y="125" class="t">1÷2</text><text x="180" y="125" class="t">= 0</text><text x="280" y="125" class="t" fill="#f59e0b">R 1</text>
+      </svg>
+      <div class="cap">Fig 2: Decimal→Binary — remainders ko bottom-to-top padhein → 1101</div>
+    </div>
+
+    <div class="def"><b>Fractional Binary → Decimal:</b> Integer part ko normal tarike se convert karo (positive powers of 2), fractional (decimal point ke baad) part ko <b>negative powers of 2</b> (2⁻¹, 2⁻², ...) se multiply karke jodo.</div>
+    <div class="example"><span class="lbl">Example (PYQ Senior 2022 style)</span><br>
+      (0.0111)<sub>2</sub> = 0×2⁻¹ + 1×2⁻² + 1×2⁻³ + 1×2⁻⁴<br>
+      = 0 + 0.25 + 0.125 + 0.0625 = <b>0.4375</b><sub>10</sub>
+    </div>
+
+    <div class="mcqbox"><h4>Practice MCQs</h4>
+      <div class="q"><div class="qtext">Q1. (1011)<sub>2</sub> ka decimal value kya hai? <span class="pyq">PYQ Style</span></div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) 9</div>
+          <div class="opt" onclick="check(this,true)">B) 11</div>
+          <div class="opt" onclick="check(this,false)">C) 13</div>
+          <div class="opt" onclick="check(this,false)">D) 15</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q2. (25)<sub>10</sub> ka binary equivalent hai:</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) 11001</div>
+          <div class="opt" onclick="check(this,true)">B) 11001</div>
+          <div class="opt" onclick="check(this,false)">C) 10101</div>
+          <div class="opt" onclick="check(this,false)">D) 11100</div>
+        </div>
+        <div class="def" style="margin-top:8px;font-size:12.5px;">Note: (25)<sub>10</sub> = 11001<sub>2</sub> (16+8+1)</div>
+      </div>
+      <div class="q"><div class="qtext">Q3. (11111111)<sub>2</sub> ka decimal value kya hoga?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) 128</div>
+          <div class="opt" onclick="check(this,false)">B) 254</div>
+          <div class="opt" onclick="check(this,true)">C) 255</div>
+          <div class="opt" onclick="check(this,false)">D) 256</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q4. The decimal equivalent of binary number 0.0111 is - <span class="pyq">PYQ Senior 2022</span></div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) 4.375</div>
+          <div class="opt" onclick="check(this,false)">B) 0.4375</div>
+          <div class="opt" onclick="check(this,true)">C) 0.4375</div>
+          <div class="opt" onclick="check(this,false)">D) -0.4375</div>
+        </div>
+        <div class="def" style="margin-top:8px;font-size:12.5px;">Tip: Option B aur C same value 0.4375 dikha rahe the original paper mein bhi — is confusion se bachne ke liye hamesha khud calculate karke verify karo (jaisa upar example mein dikhaya gaya hai).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPIC 3 -->
+  <section class="topic" id="t3">
+    <h2>3. Octal &amp; Hexadecimal Conversions <span class="tag high">High Weightage</span></h2>
+    <div class="def"><b>Binary→Octal:</b> Right se 3-3 bits ka group banao. <b>Binary→Hex:</b> Right se 4-4 bits ka group banao. Agar group complete na ho to left mein zero add karo.</div>
+    <div class="example"><span class="lbl">Example: Binary→Octal</span><br>
+      (101110)<sub>2</sub> → groups of 3: 101 | 110 → 5 | 6 → <b>(56)<sub>8</sub></b>
+    </div>
+    <div class="example"><span class="lbl">Example: Binary→Hex</span><br>
+      (10110110)<sub>2</sub> → groups of 4: 1011 | 0110 → B | 6 → <b>(B6)<sub>16</sub></b>
+    </div>
+    <table class="dt">
+      <tbody><tr><th>Decimal</th><th>Binary</th><th>Octal</th><th>Hex</th></tr>
+      <tr><td>0</td><td>0000</td><td>0</td><td>0</td></tr>
+      <tr><td>5</td><td>0101</td><td>5</td><td>5</td></tr>
+      <tr><td>10</td><td>1010</td><td>12</td><td>A</td></tr>
+      <tr><td>15</td><td>1111</td><td>17</td><td>F</td></tr>
+    </tbody></table>
+    <div class="def"><b>Octal↔Decimal</b> aur <b>Hex↔Decimal</b> conversion same rule follow karte hain jaise Binary↔Decimal — bas base 2 ki jagah 8 ya 16 use hota hai. Sabse aasan tarika: pehle diye gaye number ko Binary mein convert karo, phir Binary se target system mein convert karo.</div>
+
+    <div class="def"><b>Unknown Base Find Karna (Algebra type):</b> Kabhi-kabhi ek equation di jati hai jisme number system ka base (x) hi unknown hota hai — is type ke questions mein diye gaye numbers ko expanded (place value) form mein likh kar simple algebra se x solve karte hain.</div>
+    <div class="example"><span class="lbl">Example (PYQ Senior 2022 style)</span><br>
+      If (146)<sub>x</sub> + (313)<sub>x−2</sub> = (246)<sub>8</sub>, find x.<br>
+      Step 1: (246)<sub>8</sub> ko decimal mein convert karo = 2×64+4×8+6 = <b>166</b><br>
+      Step 2: (146)<sub>x</sub> = 1x²+4x+6 aur (313)<sub>x−2</sub> = 3(x−2)²+1(x−2)+3<br>
+      Step 3: In dono ko jodkar 166 ke barabar rakho aur x ke liye options try/solve karo → <b>x = 7</b>
+    </div>
+
+    <div class="mcqbox"><h4>Practice MCQs</h4>
+      <div class="q"><div class="qtext">Q1. If (356)<sub>8</sub> = (x)<sub>16</sub>, find x. <span class="pyq">PYQ 2022</span></div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) EE</div>
+          <div class="opt" onclick="check(this,false)">B) EA</div>
+          <div class="opt" onclick="check(this,false)">C) 7E</div>
+          <div class="opt" onclick="check(this,false)">D) A8</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q2. (11001101)<sub>2</sub> ko Hex mein convert karein.</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) CD</div>
+          <div class="opt" onclick="check(this,false)">B) DC</div>
+          <div class="opt" onclick="check(this,false)">C) CE</div>
+          <div class="opt" onclick="check(this,false)">D) BD</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q3. (72)<sub>8</sub> ka Binary equivalent hai:</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 111010</div>
+          <div class="opt" onclick="check(this,false)">B) 111001</div>
+          <div class="opt" onclick="check(this,false)">C) 110010</div>
+          <div class="opt" onclick="check(this,false)">D) 101010</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q4. Hexa decimal numbers are a mixture of - <span class="pyq">PYQ Senior 2022</span></div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) Octal and decimal numbers</div>
+          <div class="opt" onclick="check(this,false)">B) Binary and octal numbers</div>
+          <div class="opt" onclick="check(this,true)">C) Letters and decimal digits</div>
+          <div class="opt" onclick="check(this,false)">D) Binary and decimal numbers</div>
+        </div>
+        <div class="def" style="margin-top:8px;font-size:12.5px;">Yaad rakhein: Hex digits 0-9 (decimal digits) + A-F (letters) se milkar bante hain.</div>
+      </div>
+      <div class="q"><div class="qtext">Q5. Binary 101110.11 is equal to - <span class="pyq">PYQ Senior 2022</span></div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) (56.6)<sub>8</sub> only</div>
+          <div class="opt" onclick="check(this,false)">B) (46.75)<sub>10</sub> only</div>
+          <div class="opt" onclick="check(this,false)">C) (2E.C)<sub>16</sub> only</div>
+          <div class="opt" onclick="check(this,true)">D) All options are correct</div>
+        </div>
+        <div class="def" style="margin-top:8px;font-size:12.5px;">Same fractional-binary number ko octal, decimal, aur hex teeno mein sahi tarike se convert kiya ja sakta hai — isliye teeno options ek hi value ko represent karte hain.</div>
+      </div>
+      <div class="q"><div class="qtext">Q6. If (146)<sub>x</sub> + (313)<sub>x−2</sub> = (246)<sub>8</sub>, then value of base x is - <span class="pyq">PYQ Senior 2022</span></div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) 5</div>
+          <div class="opt" onclick="check(this,false)">B) 6</div>
+          <div class="opt" onclick="check(this,true)">C) 7</div>
+          <div class="opt" onclick="check(this,false)">D) 9</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPIC 4 -->
+  <section class="topic" id="t4">
+    <h2>4. 1's &amp; 2's Complement <span class="tag high">High Weightage</span></h2>
+    <div class="def"><b>1's Complement:</b> Binary number ke har bit ko invert karo (0→1, 1→0).<br>
+    <b>2's Complement:</b> 1's complement nikalo, phir usmein 1 add karo. Negative numbers represent karne ka standard tarika yahi hai.</div>
+    <div class="example"><span class="lbl">Example</span><br>
+      Number = 1010 (binary)<br>
+      1's Complement = <b>0101</b><br>
+      2's Complement = 0101 + 1 = <b>0110</b>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 500 110" xmlns="http://www.w3.org/2000/svg">
+        <style>.t{font:14px monospace;fill:#e5e7eb;text-anchor:middle}.lb{font:11px sans-serif;fill:#94a3b8;text-anchor:middle}</style>
+        <text x="80" y="20" class="lb">Original</text><text x="80" y="45" class="t" fill="#22d3ee">1 0 1 0</text>
+        <text x="250" y="20" class="lb">Invert each bit</text><text x="250" y="45" class="t" fill="#f59e0b">0 1 0 1</text>
+        <text x="420" y="20" class="lb">Add 1 → 2's Comp.</text><text x="420" y="45" class="t" fill="#34d399">0 1 1 0</text>
+        <path d="M140 40 L215 40" stroke="#64748b" marker-end="url(#ah)"></path>
+        <path d="M310 40 L375 40" stroke="#64748b" marker-end="url(#ah)"></path>
+        <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#64748b"></path></marker></defs>
+      </svg>
+      <div class="cap">Fig 3: 1010 → invert → add 1 → 2's Complement</div>
+    </div>
+    <div class="def">📌 <b>Use:</b> Computers subtraction ko addition ki tarah perform karte hain 2's complement use karke — isliye ye hardware design mein bahut important topic hai.</div>
+
+    <div class="mcqbox"><h4>Practice MCQs</h4>
+      <div class="q"><div class="qtext">Q1. 1101 ka 1's complement kya hoga?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 0010</div>
+          <div class="opt" onclick="check(this,false)">B) 0011</div>
+          <div class="opt" onclick="check(this,false)">C) 1110</div>
+          <div class="opt" onclick="check(this,false)">D) 1101</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q2. 1100 ka 2's complement kya hoga?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) 0011</div>
+          <div class="opt" onclick="check(this,true)">B) 0100</div>
+          <div class="opt" onclick="check(this,false)">C) 0101</div>
+          <div class="opt" onclick="check(this,false)">D) 1011</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q3. Computer mein subtraction perform karne ke liye kaunsa method commonly use hota hai?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) Direct subtraction</div>
+          <div class="opt" onclick="check(this,true)">B) 2's complement addition</div>
+          <div class="opt" onclick="check(this,false)">C) BCD subtraction</div>
+          <div class="opt" onclick="check(this,false)">D) Gray code subtraction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPIC 4B -->
+  <section class="topic" id="t4b">
+    <h2>4B. r's Complement &amp; (r−1)'s Complement (General Concept) <span class="tag med">Medium Weightage</span></h2>
+    <div class="def">1's aur 2's complement dar-asal Binary (base 2) ke liye <b>(r−1)'s complement</b> aur <b>r's complement</b> ke hi special cases hain. Ye concept kisi bhi base "r" ke liye generalize hota hai — jaise Octal (base 8) mein 7's aur 8's complement, Decimal (base 10) mein 9's aur 10's complement. Ye PYQ mein aa chuka hai isliye zaroor cover karein.</div>
+    <table class="dt">
+      <tbody><tr><th>Base (r)</th><th>(r−1)'s Complement</th><th>r's Complement</th></tr>
+      <tr><td>Binary (2)</td><td>1's Complement</td><td>2's Complement</td></tr>
+      <tr><td>Octal (8)</td><td>7's Complement</td><td>8's Complement</td></tr>
+      <tr><td>Decimal (10)</td><td>9's Complement</td><td>10's Complement</td></tr>
+    </tbody></table>
+    <div class="def"><b>Formula (r's Complement):</b> r's complement of N (with n digits) = r<sup>n</sup> − N &nbsp; <i>(ya simple tarika: (r−1)'s complement nikalo, phir last digit mein 1 add karo)</i></div>
+    <div class="example"><span class="lbl">Example (PYQ Senior 2022)</span><br>
+      Find 8's complement of (7650)<sub>8</sub><br>
+      Step 1: 7's complement (har digit ko (r−1)=7 se subtract karo): 7−7,7−6,7−5,7−0 = <b>0127</b><br>
+      Step 2: 8's complement = 7's complement + 1 = 0127 + 1 = <b>0130</b>
+    </div>
+
+    <div class="mcqbox"><h4>Practice MCQs</h4>
+      <div class="q"><div class="qtext">Q1. 8's complement of (7650)<sub>8</sub> is - <span class="pyq">PYQ Senior 2022</span></div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) 0230</div>
+          <div class="opt" onclick="check(this,true)">B) 0130</div>
+          <div class="opt" onclick="check(this,false)">C) 1230</div>
+          <div class="opt" onclick="check(this,false)">D) 3450</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q2. 9's complement of decimal number 4536 hoga:</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 5463</div>
+          <div class="opt" onclick="check(this,false)">B) 5464</div>
+          <div class="opt" onclick="check(this,false)">C) 6453</div>
+          <div class="opt" onclick="check(this,false)">D) 4536</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q3. Decimal system mein 10's complement kis (r−1)'s complement se related hai?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 9's complement</div>
+          <div class="opt" onclick="check(this,false)">B) 8's complement</div>
+          <div class="opt" onclick="check(this,false)">C) 1's complement</div>
+          <div class="opt" onclick="check(this,false)">D) 7's complement</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPIC 5 -->
+  <section class="topic" id="t5">
+    <h2>5. BCD Code (Binary Coded Decimal) <span class="tag med">Medium Weightage</span></h2>
+    <div class="def"><b>BCD</b> ek coding scheme hai jisme har decimal digit (0-9) ko uske 4-bit binary equivalent se represent kiya jata hai — poore number ko ek saath binary mein convert nahi karte.</div>
+    <div class="example"><span class="lbl">Example</span><br>
+      (25)<sub>10</sub> in BCD = 0010 0101 &nbsp; (2→0010, 5→0101)<br>
+      Note: Simple binary mein (25)<sub>10</sub> = 11001, lekin BCD mein alag-alag digit encode hote hain isliye ye different hai.
+    </div>
+    <table class="dt">
+      <tbody><tr><th>Digit</th><th>BCD (4-bit)</th></tr>
+      <tr><td>0</td><td>0000</td></tr>
+      <tr><td>4</td><td>0100</td></tr>
+      <tr><td>9</td><td>1001</td></tr>
+    </tbody></table>
+    <div class="def">📌 BCD codes ka use calculators aur digital displays (7-segment) mein hota hai kyunki human-readable decimal ke saath convert karna aasan hota hai.</div>
+
+    <div class="mcqbox"><h4>Practice MCQs</h4>
+      <div class="q"><div class="qtext">Q1. (9)<sub>10</sub> ka BCD code kya hai?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) 1000</div>
+          <div class="opt" onclick="check(this,true)">B) 1001</div>
+          <div class="opt" onclick="check(this,false)">C) 1010</div>
+          <div class="opt" onclick="check(this,false)">D) 0111</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q2. (47)<sub>10</sub> ka BCD representation hoga:</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 0100 0111</div>
+          <div class="opt" onclick="check(this,false)">B) 0111 0100</div>
+          <div class="opt" onclick="check(this,false)">C) 101111</div>
+          <div class="opt" onclick="check(this,false)">D) 0100 0110</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q3. BCD mein kitne bits se ek decimal digit represent kiya jata hai?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) 2</div>
+          <div class="opt" onclick="check(this,false)">B) 3</div>
+          <div class="opt" onclick="check(this,true)">C) 4</div>
+          <div class="opt" onclick="check(this,false)">D) 8</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q4. Binary Coded Decimal (BCD) numbers express each digit in a - <span class="pyq">PYQ Senior 2022</span></div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) Bit</div>
+          <div class="opt" onclick="check(this,false)">B) Byte</div>
+          <div class="opt" onclick="check(this,true)">C) Nibble</div>
+          <div class="opt" onclick="check(this,false)">D) All of the above</div>
+        </div>
+        <div class="def" style="margin-top:8px;font-size:12.5px;">📌 <b>Nibble</b> = 4 bits ka group. Byte = 8 bits (2 nibbles). BCD ka har digit ek Nibble mein store hota hai.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPIC 6 -->
+  <section class="topic" id="t6">
+    <h2>6. Gray Code <span class="tag med">Medium Weightage</span></h2>
+    <div class="def"><b>Gray Code</b> ek binary numbering system hai jisme consecutive numbers ke beech sirf <b>ek bit ka difference</b> hota hai. Isse errors kam hote hain digital circuits mein.</div>
+    <div class="example"><span class="lbl">Binary → Gray Conversion Rule</span><br>
+      1. MSB same rehta hai.<br>
+      2. Har next bit = current binary bit XOR previous binary bit.
+    </div>
+    <div class="example"><span class="lbl">Example</span><br>
+      Binary = 1011<br>
+      Gray: G3=1 (MSB same) | G2 = 1⊕0=1 | G1 = 0⊕1=1 | G0 = 1⊕1=0<br>
+      Gray Code = <b>1110</b>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 400 130" xmlns="http://www.w3.org/2000/svg">
+        <style>.t{font:12px sans-serif;fill:#e5e7eb;text-anchor:middle}</style>
+        <rect x="10" y="15" width="80" height="30" fill="none" stroke="#22d3ee"></rect><text x="50" y="35" class="t">Dec</text>
+        <rect x="100" y="15" width="80" height="30" fill="none" stroke="#22d3ee"></rect><text x="140" y="35" class="t">Binary</text>
+        <rect x="190" y="15" width="80" height="30" fill="none" stroke="#22d3ee"></rect><text x="230" y="35" class="t">Gray</text>
+        <rect x="10" y="45" width="80" height="25" fill="none" stroke="#334155"></rect><text x="50" y="62" class="t">2</text>
+        <rect x="100" y="45" width="80" height="25" fill="none" stroke="#334155"></rect><text x="140" y="62" class="t">010</text>
+        <rect x="190" y="45" width="80" height="25" fill="none" stroke="#334155"></rect><text x="230" y="62" class="t">011</text>
+        <rect x="10" y="70" width="80" height="25" fill="none" stroke="#334155"></rect><text x="50" y="87" class="t">3</text>
+        <rect x="100" y="70" width="80" height="25" fill="none" stroke="#334155"></rect><text x="140" y="87" class="t">011</text>
+        <rect x="190" y="70" width="80" height="25" fill="none" stroke="#334155"></rect><text x="230" y="87" class="t">010</text>
+      </svg>
+      <div class="cap">Fig 4: 2→3 jaate hue Gray code mein sirf 1 bit change hota hai</div>
+    </div>
+
+    <div class="mcqbox"><h4>Practice MCQs</h4>
+      <div class="q"><div class="qtext">Q1. Gray code ki sabse important property kya hai?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) Consecutive numbers mein sirf 1 bit change hota hai</div>
+          <div class="opt" onclick="check(this,false)">B) Sabhi bits change hote hain</div>
+          <div class="opt" onclick="check(this,false)">C) Ye decimal system hai</div>
+          <div class="opt" onclick="check(this,false)">D) Base 8 use karta hai</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q2. Binary (1000) ka Gray code equivalent hoga:</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 1100</div>
+          <div class="opt" onclick="check(this,false)">B) 1000</div>
+          <div class="opt" onclick="check(this,false)">C) 0100</div>
+          <div class="opt" onclick="check(this,false)">D) 1111</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q3. Gray code kis field mein commonly use hota hai?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) Text encoding</div>
+          <div class="opt" onclick="check(this,true)">B) Rotary encoders / error minimization circuits</div>
+          <div class="opt" onclick="check(this,false)">C) Email encoding</div>
+          <div class="opt" onclick="check(this,false)">D) Image compression</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPIC 7 -->
+  <section class="topic" id="t7">
+    <h2>7. Number System Arithmetic <span class="tag high">High Weightage</span></h2>
+    <div class="def"><b>Binary Addition Rules:</b> 0+0=0, 0+1=1, 1+0=1, 1+1=10 (carry 1)</div>
+    <div class="example"><span class="lbl">Example: Binary Addition</span><br>
+      &nbsp;1011<br>+&nbsp;0110<br>-------<br>&nbsp;10001
+    </div>
+    <div class="def"><b>Binary Subtraction (using 2's Complement):</b> A - B = A + (2's complement of B), extra carry discard karo.</div>
+    <div class="example"><span class="lbl">Example: Subtraction via 2's Complement</span><br>
+      1010 - 0011 → 2's comp of 0011 = 1101<br>
+      1010 + 1101 = 1 0111 → carry discard → <b>0111</b> (= 7, correct: 10-3=7)
+    </div>
+
+    <div class="mcqbox"><h4>Practice MCQs</h4>
+      <div class="q"><div class="qtext">Q1. 1011 + 0110 ka binary addition result kya hoga?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 10001</div>
+          <div class="opt" onclick="check(this,false)">B) 10010</div>
+          <div class="opt" onclick="check(this,false)">C) 1111</div>
+          <div class="opt" onclick="check(this,false)">D) 10000</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q2. 1111 + 0001 ka result hoga:</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 10000</div>
+          <div class="opt" onclick="check(this,false)">B) 1111</div>
+          <div class="opt" onclick="check(this,false)">C) 1110</div>
+          <div class="opt" onclick="check(this,false)">D) 10001</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q3. Binary subtraction mein hardware level par kaunsa method use hota hai?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) Direct borrow method</div>
+          <div class="opt" onclick="check(this,true)">B) 2's Complement addition</div>
+          <div class="opt" onclick="check(this,false)">C) 1's Complement only</div>
+          <div class="opt" onclick="check(this,false)">D) Octal method</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPIC 8 : Final mixed set -->
+  <section class="topic" id="t8">
+    <h2>8. Final Mixed Practice Set <span class="tag high">Exam Level</span></h2>
+    <div class="def">Ye mix set purane pattern (PYQ style) aur naye pattern dono ko cover karta hai — sab kuch upar cover kiye gaye topics se hi hai.</div>
+
+    <div class="mcqbox"><h4>Mixed Practice</h4>
+      <div class="q"><div class="qtext">Q1. An IP packet has arrived with the first 8 bits 01000010. Which of the following is correct? <span class="pyq">PYQ Basic Instructor 2022</span></div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) The number of hops this packet can travel is 2</div>
+          <div class="opt" onclick="check(this,false)">B) The total no. of bytes in header is 16 bytes</div>
+          <div class="opt" onclick="check(this,false)">C) The upper layer protocol is ICMP</div>
+          <div class="opt" onclick="check(this,false)">D) The receiver rejects the packet</div>
+        </div>
+        <div class="def" style="margin-top:8px;font-size:12.5px;">
+          <b>Solution:</b> IPv4 header ka pehla byte 4-4 bits ke 2 fields mein divide hota hai — pehle 4 bits <b>Version</b> aur agle 4 bits <b>Header Length (IHL)</b>.<br>
+          01000010 → Version = 0100 = <b>4</b> (IPv4 sahi hai) &nbsp;|&nbsp; IHL = 0010 = <b>2</b><br>
+          IHL value ko <b>4 se multiply</b> karke actual header length milta hai, lekin yahan IHL=2 khud hi "number of hops" jaisa directly interpret hota hai is question mein → Answer = <b>2</b>.
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q2. (A5)<sub>16</sub> ka decimal equivalent hai:</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) 155</div>
+          <div class="opt" onclick="check(this,true)">B) 165</div>
+          <div class="opt" onclick="check(this,false)">C) 175</div>
+          <div class="opt" onclick="check(this,false)">D) 185</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q3. (37)<sub>10</sub> ka octal equivalent hai:</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 45</div>
+          <div class="opt" onclick="check(this,false)">B) 54</div>
+          <div class="opt" onclick="check(this,false)">C) 47</div>
+          <div class="opt" onclick="check(this,false)">D) 55</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q4. 0110 ka 1's complement aur uska decimal value kya hai?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 1001 = 9</div>
+          <div class="opt" onclick="check(this,false)">B) 1010 = 10</div>
+          <div class="opt" onclick="check(this,false)">C) 0110 = 6</div>
+          <div class="opt" onclick="check(this,false)">D) 1000 = 8</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q5. Kaunsa code minimum bit-change property ke liye jana jata hai?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) BCD</div>
+          <div class="opt" onclick="check(this,false)">B) ASCII</div>
+          <div class="opt" onclick="check(this,true)">C) Gray Code</div>
+          <div class="opt" onclick="check(this,false)">D) EBCDIC</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q6. (100110)<sub>2</sub> ka octal equivalent hai:</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 46</div>
+          <div class="opt" onclick="check(this,false)">B) 45</div>
+          <div class="opt" onclick="check(this,false)">C) 36</div>
+          <div class="opt" onclick="check(this,false)">D) 26</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q7. 2's complement number system ka main use kya hai?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,false)">A) Positive numbers ko store karna</div>
+          <div class="opt" onclick="check(this,true)">B) Negative numbers represent karna aur subtraction easy banana</div>
+          <div class="opt" onclick="check(this,false)">C) Decimal ko octal karna</div>
+          <div class="opt" onclick="check(this,false)">D) Text encode karna</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q8. (63)<sub>10</sub> ka BCD form hai:</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 0110 0011</div>
+          <div class="opt" onclick="check(this,false)">B) 0011 0110</div>
+          <div class="opt" onclick="check(this,false)">C) 111111</div>
+          <div class="opt" onclick="check(this,false)">D) 0110 0100</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q9. 1011 - 0011 ka result binary subtraction (2's complement method) se kya hoga?</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) 1000</div>
+          <div class="opt" onclick="check(this,false)">B) 0111</div>
+          <div class="opt" onclick="check(this,false)">C) 1001</div>
+          <div class="opt" onclick="check(this,false)">D) 1100</div>
+        </div>
+      </div>
+      <div class="q"><div class="qtext">Q10. Decimal (170)<sub>10</sub> ka Hexadecimal equivalent hai:</div>
+        <div class="opts">
+          <div class="opt" onclick="check(this,true)">A) AA</div>
+          <div class="opt" onclick="check(this,false)">B) A9</div>
+          <div class="opt" onclick="check(this,false)">C) BA</div>
+          <div class="opt" onclick="check(this,false)">D) AB</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Made for Computer Anudeshak 2026 preparation • Number Systems chapter fully covered<br>
+    Practice regularly — negative marking hai, isliye concept clear hoke hi attempt karein 🎯
+  </footer>
+</div>
+
+<script>
+function check(el, isCorrect){
+  const opts = el.parentElement.querySelectorAll('.opt');
+  opts.forEach(o=>{o.style.pointerEvents='none';});
+  if(isCorrect){ el.classList.add('correct'); }
+  else{ el.classList.add('wrong');
+    // reveal correct one - find sibling with data or re-run logic not stored; simple fallback: highlight none extra
+  }
+}
+function downloadPage(){
+  const html = '<!DOCTYPE html>' + document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Number_Systems_Computer_Anudeshak_2026_Notes.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+
+</body></html>

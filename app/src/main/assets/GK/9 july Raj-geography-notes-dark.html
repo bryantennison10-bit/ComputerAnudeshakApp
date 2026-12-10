@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj. Geography Field Notes — Computer Anudeshak 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#191c22;
+    --paper-line:#2d3340;
+    --ink:#e8e6de;
+    --ink-soft:#a3aab8;
+    --rust:#e8926a;
+    --rust-soft:#3d2a22;
+    --olive:#b0c17e;
+    --olive-soft:#2c3320;
+    --indigo:#8fadde;
+    --indigo-soft:#232d40;
+    --gold:#e3bb5e;
+    --gold-soft:#3a3018;
+    --card:#20242c;
+    --shadow: rgba(0,0,0,0.45);
+    --btn-shadow:#0a0c10;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px) 0 0/100% 34px,
+      var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    padding-bottom:80px;
+  }
+  h1,h2,h3{ font-family:'Zilla Slab', serif; color:var(--indigo); margin:0 0 8px; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{color:var(--rust);}
+
+  /* HERO */
+  header.hero{
+    position:relative;
+    padding:56px 6vw 40px;
+    border-bottom:3px solid var(--indigo);
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 14px),
+      var(--paper);
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:.72rem;
+    color:var(--rust);
+    background:var(--rust-soft);
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:2px;
+    margin-bottom:14px;
+  }
+  h1.title{ font-size:clamp(1.8rem,4.2vw,3.1rem); font-weight:700; max-width:16ch; }
+  .sub{ max-width:60ch; color:var(--ink-soft); font-size:1.02rem; margin-top:6px;}
+  .stamp{
+    position:absolute; top:38px; right:6vw;
+    width:118px; height:118px;
+    border:2.5px dashed var(--olive);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-9deg);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.62rem; text-align:center; color:var(--olive);
+    letter-spacing:.05em;
+    padding:10px;
+  }
+  @media (max-width:760px){ .stamp{display:none;} }
+
+  .exam-strip{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-top:26px;
+  }
+  .chip{
+    background:var(--card);
+    border:1px solid var(--paper-line);
+    border-left:4px solid var(--indigo);
+    padding:8px 14px;
+    font-size:.85rem;
+    color:var(--ink-soft);
+    border-radius:3px;
+  }
+  .chip b{ color:var(--ink); }
+
+  .dl-btn{
+    margin-top:26px;
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--indigo); color:var(--paper);
+    border:none; padding:12px 22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:.85rem; letter-spacing:.04em;
+    cursor:pointer; border-radius:3px;
+    box-shadow:0 4px 0 var(--btn-shadow);
+    transition:transform .12s ease;
+  }
+  .dl-btn:hover{ transform:translateY(-2px); }
+  .dl-btn:active{ transform:translateY(2px); box-shadow:0 1px 0 var(--btn-shadow); }
+
+  /* WEIGHTAGE */
+  section.weightage{ padding:44px 6vw; border-bottom:1px solid var(--paper-line); }
+  .w-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; margin-top:22px;}
+  .w-card{ background:var(--card); border:1px solid var(--paper-line); padding:16px 18px; border-radius:4px;}
+  .w-card .topic{ font-weight:600; font-size:.95rem; display:flex; justify-content:space-between;}
+  .w-tag{ font-family:'IBM Plex Mono',monospace; font-size:.68rem; padding:2px 8px; border-radius:10px; }
+  .high{ background:var(--rust-soft); color:var(--rust);}
+  .med{ background:var(--gold-soft); color:var(--gold); }
+  .bar-track{ height:9px; background:var(--paper-line); border-radius:5px; margin-top:10px; overflow:hidden;}
+  .bar-fill{ height:100%; border-radius:5px; background:var(--rust); }
+  .w-note{ font-size:.78rem; color:var(--ink-soft); margin-top:6px;}
+
+  /* TOPIC SECTIONS */
+  section.topic{ padding:52px 6vw; border-bottom:1px solid var(--paper-line); }
+  section.topic:nth-of-type(even){ background:rgba(255,255,255,0.02); }
+  .topic-head{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  .topic-num{ font-family:'IBM Plex Mono',monospace; color:var(--indigo-soft); font-size:2.4rem; font-weight:600; -webkit-text-stroke:1.4px var(--indigo); color:transparent; }
+  .topic-tags{ display:flex; gap:8px; margin:10px 0 20px; flex-wrap:wrap;}
+  .tag{ font-family:'IBM Plex Mono',monospace; font-size:.68rem; padding:3px 9px; border-radius:10px; background:var(--olive-soft); color:var(--olive); }
+
+  .defbox{
+    background:var(--card); border:1px solid var(--paper-line);
+    border-left:4px solid var(--olive);
+    padding:16px 20px; border-radius:4px; margin:14px 0;
+  }
+  .defbox .lbl{ font-family:'IBM Plex Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.08em; color:var(--olive); margin-bottom:4px; }
+
+  table.data{ width:100%; border-collapse:collapse; margin:18px 0; font-size:.92rem; background:var(--card); }
+  table.data th, table.data td{ border:1px solid var(--paper-line); padding:8px 12px; text-align:left; }
+  table.data th{ background:var(--indigo); color:var(--paper); font-family:'IBM Plex Mono',monospace; font-size:.75rem; }
+  table.data tr:nth-child(even){ background:rgba(255,255,255,0.035); }
+  table.data td.hl{ color:var(--rust); font-weight:600; }
+
+  .diagram-wrap{ background:var(--card); border:1px solid var(--paper-line); border-radius:6px; padding:20px; margin:20px 0; text-align:center; }
+  .diagram-cap{ font-size:.78rem; color:var(--ink-soft); margin-top:8px; font-style:italic; }
+
+  ul.notes-list{ padding-left:20px; }
+  ul.notes-list li{ margin-bottom:6px; }
+
+  /* QUIZ */
+  .quiz-block{ margin-top:30px; }
+  .quiz-block > h3{ display:flex; align-items:center; gap:8px; }
+  .quiz-block > h3::before{ content:"✎"; color:var(--rust); }
+  .q{
+    background:var(--card); border:1px solid var(--paper-line);
+    border-radius:5px; padding:14px 18px; margin-bottom:12px;
+  }
+  .q .qtext{ font-weight:600; margin-bottom:8px; }
+  .q .qtag{ font-family:'IBM Plex Mono',monospace; font-size:.64rem; color:var(--ink-soft); margin-left:8px; }
+  .opts{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  @media(max-width:560px){ .opts{grid-template-columns:1fr;} }
+  .opt{
+    border:1px solid var(--paper-line); background:var(--paper);
+    padding:8px 12px; border-radius:4px; cursor:pointer; font-size:.9rem;
+    transition:background .15s ease;
+  }
+  .opt:hover{ background:var(--indigo-soft); }
+  .opt.correct{ background:var(--olive-soft); border-color:var(--olive); font-weight:600; }
+  .opt.wrong{ background:var(--rust-soft); border-color:var(--rust); }
+  .explain{
+    margin-top:10px; font-size:.85rem; color:var(--ink-soft);
+    background:rgba(255,255,255,0.045); padding:8px 12px; border-radius:4px;
+    display:none;
+  }
+  .explain.show{ display:block; }
+
+  footer{ padding:36px 6vw; text-align:center; color:var(--ink-soft); font-size:.82rem; }
+
+  @media print{
+    .dl-btn{ display:none; }
+    .opt{ pointer-events:none; }
+    body{ background:#fff; }
+    section.topic:nth-of-type(even){ background:#fff; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="eyebrow">Field Notes · Raj. GK · Paper 1</span>
+  <h1 class="title">Rajasthan Geography — Soil, Climate, Census &amp; Rock Systems</h1>
+  <p class="sub">Computer Anudeshak (Basic/Senior) 2026 ke liye targeted notes — core 4 topics jo tumne maange (Red/Yellow Soil districts, Climate regions, Census 2011 sex ratio, Pre-Cambrian rocks) <b>+ 4 extended sibling-topics</b> (USDA Soil Taxonomy, other geologists, Marwar/Malani rocks, Census density-literacy-growth) taaki isi chapter se koi surprise question na aaye. Har topic ke neeche hi practice MCQs mile jaayenge (PYQ-based + naya pattern).</p>
+
+  <div class="stamp">RSSB<br>COMPUTER<br>ANUDESHAK<br>2026</div>
+
+  <div class="exam-strip">
+    <div class="chip"><b>2 Papers</b> · 100 marks each</div>
+    <div class="chip"><b>100 Q</b> per paper, 1 mark each</div>
+    <div class="chip">Negative marking: <b>−1/3</b> per wrong</div>
+    <div class="chip">Paper 1 = Raj. GK + Reasoning + Numeracy</div>
+    <div class="chip">Qualifying: <b>min 40%</b></div>
+  </div>
+
+  <button class="dl-btn" onclick="window.print()">⭳ Download / Print these notes (Save as PDF)</button>
+</header>
+
+<section class="weightage">
+  <h2>Weightage — ye 4 topics kitne important hain</h2>
+  <p class="sub">Paper-1 ke Raj. GK section (~50 questions) me Geography se roughly 10–14 questions aate hain. In 4 sub-topics ka apna asar aisa rehta hai (2018–2023 ke Anudeshak/CET/RAS papers ke pattern se):</p>
+  <div class="w-grid">
+    <div class="w-card">
+      <div class="topic">Soil (मृदा — Red/Yellow etc.) <span class="w-tag high">High</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:85%;"></div></div>
+      <div class="w-note">Almost every paper me 1 direct question — district combos yaad rakhna sabse zaroori.</div>
+    </div>
+    <div class="w-card">
+      <div class="topic">Climate regions (Koppen/Thornthwaite) <span class="w-tag high">High</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:80%;"></div></div>
+      <div class="w-note">Codes (EA'd, DB'w, DA'w, CA'w) matching-type me bahut common.</div>
+    </div>
+    <div class="w-card">
+      <div class="topic">Census 2011 — Sex Ratio <span class="w-tag high">High</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:78%;"></div></div>
+      <div class="w-note">Overall vs child (0-6) sex ratio ka confusion sabse zyada exploit hota hai.</div>
+    </div>
+    <div class="w-card">
+      <div class="topic">Pre-Cambrian Rocks / Geology <span class="w-tag med">Medium</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:55%;"></div></div>
+      <div class="w-note">Kam frequent but scoring — sirf naam-based questions hote hain.</div>
+    </div>
+    <div class="w-card">
+      <div class="topic">USDA Soil Taxonomy <span class="w-tag med">Medium</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:50%;"></div></div>
+      <div class="w-note">Aridisols/Alfisols/Vertisols wale district-lists — sibling of Topic 1.</div>
+    </div>
+    <div class="w-card">
+      <div class="topic">Other Geologists (La Touche, Krishnan, Hacket) <span class="w-tag med">Medium</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:40%;"></div></div>
+      <div class="w-note">Distractor-heavy questions — naam confuse karwate hain.</div>
+    </div>
+    <div class="w-card">
+      <div class="topic">Marwar Supergroup / Malani Igneous Suite <span class="w-tag med">Medium</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:45%;"></div></div>
+      <div class="w-note">Pre-Cambrian ke baad ka rock-system — often clubbed together.</div>
+    </div>
+    <div class="w-card">
+      <div class="topic">Census 2011 — Density/Literacy/Growth/SC-ST <span class="w-tag high">High</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:70%;"></div></div>
+      <div class="w-note">Sex ratio ke saath hi in stats ko bhi mix karke poocha jaata hai.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOPIC 1: SOIL ================= -->
+<section class="topic" id="soil">
+  <div class="topic-head">
+    <span class="topic-num">01</span>
+    <h2>राजस्थान की मृदाएँ (Soils of Rajasthan) — Red &amp; Yellow Soil Focus</h2>
+  </div>
+  <div class="topic-tags">
+    <span class="tag">Geography</span><span class="tag">High weightage</span><span class="tag">District-based</span>
+  </div>
+
+  <div class="defbox">
+    <div class="lbl">Definition</div>
+    Mitti (soil) chattano (rocks) ke churne/apradan se banti hai. Rajasthan me mitti ka classification mainly <b>colour</b>, <b>parent rock</b> aur <b>iron content</b> ke aadhar par kiya jata hai. Jahan bhi iron oxide zyada hota hai wahan mitti <b>laal (red)</b> dikhti hai; jahan hydrated iron oxide hota hai wahan <b>peeli (yellow)</b> tinge aata hai.
+  </div>
+
+  <h3>Rajasthan ki mitti — quick classification</h3>
+  <table class="data">
+    <tr><th>Soil Type</th><th>Mukhya Districts</th><th>Banti kaise hai / Khaas baat</th></tr>
+    <tr><td>Sandy / Desert soil</td><td>Barmer, Jaisalmer, Bikaner, Jodhpur, Churu</td><td>Granite &amp; sandstone se; nitrogen-poor, sabse kam upjaau</td></tr>
+    <tr><td>Sierozem / Grey-brown</td><td>Jalore, Sirohi, Pali, Ajmer, Nagaur, Jaipur, Sikar</td><td>N &amp; C kam, Ca lavan zyada</td></tr>
+    <tr><td class="hl">Red-Yellow soil</td><td class="hl">Sawai Madhopur, Bhilwara, Ajmer, Pali, Sirohi (west Udaipur belt)</td><td class="hl">Granite, schist, gneiss ke टूटने se; iron ki wajah se laal-peela rang; groundnut &amp; cotton crops</td></tr>
+    <tr><td>Red loamy (Laal-domat)</td><td>Udaipur, Dungarpur, Banswara, Chittorgarh</td><td>Iron-rich, fine grain, moisture zyada rok sakti hai; makka/jowar</td></tr>
+    <tr><td>Mixed red-black</td><td>Dungarpur, Banswara, Rajsamand, Udaipur, Chittorgarh (east belt)</td><td>Malwa plateau ki black soil + south Aravalli ki red soil ka mix</td></tr>
+    <tr><td>Black / Medium black (Regur)</td><td>Kota division (Kota, Baran, Jhalawar, part Bundi)</td><td>Sabse zyada moisture-retention, sabse upjaau — cotton belt</td></tr>
+    <tr><td>Alluvial (Kachhari)</td><td>Ganganagar, Hanumangarh, Bharatpur, Dholpur, Alwar, Sawai Madhopur</td><td>Rivers/canal se laayi gayi, fertile, lime-potash-phosphorus rich</td></tr>
+    <tr><td>Mountain soil</td><td>Aravalli tarai — Sirohi, Udaipur, Pali, Ajmer, Alwar</td><td>Laal-peela-bhura, thin layer</td></tr>
+  </table>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 640 360" width="100%" style="max-width:560px;">
+      <!-- schematic Rajasthan outline (not to scale) -->
+      <path d="M120 40 L300 20 L420 55 L520 90 L560 160 L520 230 L470 300 L360 330 L250 320 L170 280 L110 220 L90 150 L100 90 Z"
+            fill="#f2ead6" stroke="#20304a" stroke-width="2.5"/>
+      <!-- west desert zone -->
+      <path d="M120 40 L300 20 L340 90 L280 170 L170 220 L110 150 L100 90 Z" fill="#e9d9b8" opacity="0.9"/>
+      <text x="160" y="120" font-size="13" fill="#7a5b28" font-family="IBM Plex Mono, monospace">Sandy /
+        <tspan x="160" dy="14">Sierozem</tspan></text>
+      <!-- red-yellow belt -->
+      <path d="M280 170 L340 90 L420 55 L470 130 L430 210 L360 250 L300 230 Z" fill="#e0b393" stroke="#9c4a26" stroke-width="1.5"/>
+      <text x="335" y="150" font-size="12.5" fill="#9c4a26" font-weight="600" font-family="IBM Plex Mono, monospace">RED-YELLOW</text>
+      <text x="345" y="166" font-size="10.5" fill="#9c4a26" font-family="IBM Plex Mono, monospace">Bhilwara·Ajmer·Pali·Sirohi·SM'pur</text>
+      <!-- south red-loamy / black mix -->
+      <path d="M300 230 L360 250 L430 210 L470 300 L360 330 L250 320 L220 260 Z" fill="#c9713f" opacity="0.55" stroke="#9c4a26" stroke-width="1.2"/>
+      <text x="290" y="290" font-size="12" fill="#5a2c14" font-family="IBM Plex Mono, monospace">Red-loamy /</text>
+      <text x="290" y="304" font-size="12" fill="#5a2c14" font-family="IBM Plex Mono, monospace">Mixed red-black</text>
+      <!-- east alluvial -->
+      <path d="M420 55 L520 90 L560 160 L520 230 L470 130 Z" fill="#c6d1a0" stroke="#5c6b34" stroke-width="1.2"/>
+      <text x="460" y="115" font-size="11.5" fill="#3f4a24" font-family="IBM Plex Mono, monospace">Alluvial</text>
+      <text x="452" y="129" font-size="11.5" fill="#3f4a24" font-family="IBM Plex Mono, monospace">(east belt)</text>
+      <!-- kota black -->
+      <path d="M470 130 L520 230 L470 300 L430 210 Z" fill="#4a4a4a" opacity="0.55"/>
+      <text x="445" y="245" font-size="11" fill="#fff" font-family="IBM Plex Mono, monospace">Black</text>
+      <text x="437" y="257" font-size="11" fill="#fff" font-family="IBM Plex Mono, monospace">(Kota div.)</text>
+    </svg>
+    <div class="diagram-cap">Schematic map (not to scale) — Red-Yellow soil belt roughly Ajmer–Bhilwara–Pali–Sirohi–Sawai Madhopur corridor.</div>
+  </div>
+
+  <ul class="notes-list">
+    <li><b>Red-Yellow soil banti kaise hai:</b> Granite, Schist aur Gneiss chattano ke disintegration se — iron content ki wajah se colour red-yellow, kahi-kahi light brown bhi.</li>
+    <li><b>Crops suited:</b> Groundnut (moongfali) aur cotton is soil ke liye सर्वाधिक उपयुक्त.</li>
+    <li><b>Yaad rakhne ka trick:</b> "SABP" — <b>S</b>awai Madhopur, <b>A</b>jmer, <b>B</b>hilwara, <b>P</b>ali/Sirohi.</li>
+    <li>Note: Kuch practice sets me option "Ajmer-Sirohi-Dungarpur-Banswara" bhi diya jaata hai — exam ke official answer-key se hamesha match kar lena, kyunki different books me district-list thodi vary karti hai.</li>
+  </ul>
+
+  <div class="quiz-block">
+    <h3>Practice — Soil (PYQ + New Pattern)</h3>
+
+    <div class="q">
+      <div class="qtext">Q1. Rajasthan ke kin jilo mein mukhyatah Red-Yellow soil paayi jaati hai? <span class="qtag">[PYQ pattern]</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">Barmer, Jaisalmer, Bikaner, Churu</div>
+        <div class="opt" data-correct="true">Sawai Madhopur, Bhilwara, Ajmer, Sirohi</div>
+        <div class="opt" data-correct="false">Ganganagar, Hanumangarh, Alwar</div>
+        <div class="opt" data-correct="false">Kota, Baran, Jhalawar</div>
+      </div>
+      <div class="explain">Red-Yellow soil ka corridor: Sawai Madhopur–Bhilwara–Ajmer–Pali–Sirohi. Granite/Schist/Gneiss ke apradan se banti hai.</div>
+    </div>
+
+    <div class="q">
+      <div class="qtext">Q2. Red-Yellow mitti me rang laal-peela kis tatva ki wajah se hota hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="false">Nitrogen</div>
+        <div class="opt" data-correct="false">Calcium</div>
+        <div class="opt" data-correct="true">Iron (Loh-ansh)</div>
+        <div class="opt" data-correct="false">Potash</div>
+      </div>
+      <div class="explain">Iron (loh) content hi mitti ko red/yellow tinge deta hai.</div>
+    </div>
+
+    <div class="q">
+      <div class="qtext">Q3. Regur / Medium black soil ka sabse bada belt kaunsa hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="false">Marusthali belt (Barmer-Jaisalmer)</div>
+        <div class="opt" data-correct="true">Kota division (Kota, Baran, Jhalawar)</div>
+        <div class="opt" data-correct="false">Shekhawati belt</div>
+        <div class="opt" data-correct="false">Mewat belt</div>
+      </div>
+      <div class="explain">Black/Regur soil Malwa plateau ka extension hai jo Kota division me sabse zyada milti hai — Rajasthan ki sabse upjaau soil.</div>
+    </div>
+
+    <div class="q">
+      <div class="qtext">Q4. Red-Yellow soil kis crop ke liye sabse zyada suitable maani jaati hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="true">Groundnut &amp; Cotton</div>
+        <div class="opt" data-correct="false">Wheat &amp; Sugarcane</div>
+        <div class="opt" data-correct="false">Tea &amp; Coffee</div>
+        <div class="opt" data-correct="false">Rubber</div>
+      </div>
+      <div class="explain">Iron-rich light soil moongfali aur kapas ke liye best suited hai.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOPIC 2: CLIMATE ================= -->
+<section class="topic" id="climate">
+  <div class="topic-head">
+    <span class="topic-num">02</span>
+    <h2>राजस्थान की जलवायु — Koppen &amp; Thornthwaite Classification</h2>
+  </div>
+  <div class="topic-tags">
+    <span class="tag">Geography</span><span class="tag">High weightage</span><span class="tag">Code-matching</span>
+  </div>
+
+  <div class="defbox">
+    <div class="lbl">Definitions</div>
+    <b>Koppen classification</b> ka base hai <i>vegetation</i> (vanaspati). <b>Thornthwaite classification</b> ka base hai <i>rainfall, temperature aur evaporation</i> — aur ye Rajasthan me Koppen se zyada maanya (accepted) hai. Har code ka pehla letter humidity/temperature group batata hai aur dusra part rainfall pattern.
+  </div>
+
+  <h3>Koppen ke anusaar — Rajasthan ke 4 climate regions</h3>
+  <table class="data">
+    <tr><th>Code</th><th>Naam / Type</th><th>Vistaar (Districts)</th></tr>
+    <tr><td class="mono">Aw</td><td>Tropical humid / Savanna</td><td>Kota, Baran, Jhalawar, Dungarpur, Banswara, Pratapgarh, Mt. Abu</td></tr>
+    <tr><td class="mono">Cwg</td><td>Sub-tropical sub-humid</td><td>Alwar, Bharatpur, Ajmer, Bhilwara, Jaipur, Udaipur, Sirohi, Sawai Madhopur, Tonk, Chittorgarh, Rajsamand</td></tr>
+    <tr><td class="mono">BShw</td><td>Semi-arid / Steppe (sabse bada climate region)</td><td>Aravalli ke paschim ka bada hissa</td></tr>
+    <tr><td class="mono">BWhw</td><td>Shushk marusthaliya (Arid desert)</td><td>Jaisalmer, Bikaner, part Ganganagar/Hanumangarh/Churu</td></tr>
+  </table>
+
+  <h3>Thornthwaite ke anusaar — 4 climate regions (zyada important for exam)</h3>
+  <table class="data">
+    <tr><th>Code</th><th>Type</th><th>Vistaar</th></tr>
+    <tr><td class="mono hl">DA'w</td><td class="hl">Warm-dry / Arid-Semi-arid — <b>sabse bada climate region</b></td><td>Barmer, Jodhpur (adhikansh), Bikaner, Churu-Jhunjhunu (dakshin), Sirohi, Jalore, Pali, Ajmer, north Chittor, Bundi, Sawai Madhopur, Tonk, Bhilwara, Bharatpur, Jaipur, Alwar</td></tr>
+    <tr><td class="mono hl">EA'd</td><td class="hl">Arid Desert type (shushk marusthaliya)</td><td>Jaisalmer, western Jodhpur, south-western Bikaner, north-western Barmer</td></tr>
+    <tr><td class="mono">DB'w</td><td>Semi-arid / Arid-and-semi-arid</td><td>Bikaner, Churu, Sri Ganganagar, Hanumangarh</td></tr>
+    <tr><td class="mono hl">CA'w</td><td class="hl">Tropical humid</td><td>South-eastern Udaipur, Dungarpur, Banswara, Kota, Baran, Jhalawar</td></tr>
+  </table>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 640 360" width="100%" style="max-width:560px;">
+      <path d="M120 40 L300 20 L420 55 L520 90 L560 160 L520 230 L470 300 L360 330 L250 320 L170 280 L110 220 L90 150 L100 90 Z"
+            fill="#f2ead6" stroke="#20304a" stroke-width="2.5"/>
+      <!-- EA'd desert -->
+      <path d="M120 40 L300 20 L280 110 L190 150 L110 150 L100 90 Z" fill="#e6c98a" />
+      <text x="150" y="90" font-family="IBM Plex Mono, monospace" font-size="14" fill="#7a5b1f" font-weight="700">EA'd</text>
+      <text x="120" y="105" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#7a5b1f">Jaisalmer·w.Jodhpur</text>
+      <!-- DB'w north -->
+      <path d="M300 20 L420 55 L470 130 L340 90 L280 110 Z" fill="#f0dca6" />
+      <text x="340" y="65" font-family="IBM Plex Mono, monospace" font-size="13" fill="#7a5b1f" font-weight="700">DB'w</text>
+      <text x="330" y="80" font-family="IBM Plex Mono, monospace" font-size="9" fill="#7a5b1f">Ganganagar·Bikaner</text>
+      <!-- DA'w largest central -->
+      <path d="M190 150 L280 110 L340 90 L470 130 L430 210 L360 250 L300 230 L220 260 L170 220 L110 150 Z" fill="#dfe3c0"/>
+      <text x="270" y="180" font-family="IBM Plex Mono, monospace" font-size="15" fill="#4c5626" font-weight="700">DA'w</text>
+      <text x="235" y="196" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#4c5626">largest region — central belt</text>
+      <!-- CA'w south -->
+      <path d="M300 230 L360 250 L430 210 L470 300 L360 330 L250 320 L220 260 Z" fill="#b9cf95"/>
+      <text x="285" y="285" font-family="IBM Plex Mono, monospace" font-size="14" fill="#33421a" font-weight="700">CA'w</text>
+      <text x="255" y="299" font-family="IBM Plex Mono, monospace" font-size="9" fill="#33421a">Udaipur·Dungarpur·Kota</text>
+    </svg>
+    <div class="diagram-cap">Thornthwaite regions — schematic. Yaad: <b>DA'w</b> = sabse bada, <b>EA'd</b> = sabse shushk (desert).</div>
+  </div>
+
+  <ul class="notes-list">
+    <li><b>Koppen</b> → base = <i>vegetation</i>. <b>Thornthwaite</b> → base = <i>rainfall + temperature + evaporation</i> (Rajasthan me zyada maanya).</li>
+    <li><b>DA'w</b> = Rajasthan ka <u>sabse bada</u> climate region (Thornthwaite ke anusaar) — Mewat aur madhya Rajasthan yahi aata hai.</li>
+    <li><b>EA'd</b> = arid desert type — Jaisalmer, west Jodhpur, sw Bikaner, nw Barmer.</li>
+    <li><b>CA'w</b> = Banswara-Dungarpur ki jalvayu ko darshata hai (tropical humid, high vegetation density).</li>
+    <li><b>BShw</b> (Koppen) = Rajasthan ka sabse bada climate region Koppen classification ke hisaab se.</li>
+  </ul>
+
+  <div class="quiz-block">
+    <h3>Practice — Climate (PYQ + New Pattern)</h3>
+
+    <div class="q">
+      <div class="qtext">Q1. Thornthwaite ke anusaar Rajasthan ka sabse bada climate region kaunsa hai? <span class="qtag">[PYQ pattern]</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">EA'd</div>
+        <div class="opt" data-correct="false">CA'w</div>
+        <div class="opt" data-correct="true">DA'w</div>
+        <div class="opt" data-correct="false">DB'w</div>
+      </div>
+      <div class="explain">DA'w Rajasthan ka sabse vistrit (largest) jalvayu prakar hai — madhya Rajasthan aur Mewat isi me aata hai.</div>
+    </div>
+
+    <div class="q">
+      <div class="qtext">Q2. Banswara aur Dungarpur ki jalvayu ko Thornthwaite classification me kis code se darshaya jaata hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="false">EA'd</div>
+        <div class="opt" data-correct="true">CA'w</div>
+        <div class="opt" data-correct="false">DB'w</div>
+        <div class="opt" data-correct="false">DA'w</div>
+      </div>
+      <div class="explain">CA'w = tropical humid, dakshin-purvi Udaipur, Dungarpur, Banswara, Kota, Baran, Jhalawar.</div>
+    </div>
+
+    <div class="q">
+      <div class="qtext">Q3. EA'd jalvayu pradesh me kaunsa jila <b>shaamil NAHI</b> hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="false">Barmer</div>
+        <div class="opt" data-correct="false">Jaisalmer</div>
+        <div class="opt" data-correct="false">western Jodhpur</div>
+        <div class="opt" data-correct="true">Hanumangarh</div>
+      </div>
+      <div class="explain">Hanumangarh DB'w (semi-arid) region me aata hai, EA'd (arid desert) me nahi.</div>
+    </div>
+
+    <div class="q">
+      <div class="qtext">Q4. Koppen classification ka aadhar (base) kya hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="false">Rainfall + evaporation</div>
+        <div class="opt" data-correct="true">Vegetation (vanaspati)</div>
+        <div class="opt" data-correct="false">Soil type</div>
+        <div class="opt" data-correct="false">Wind pressure</div>
+      </div>
+      <div class="explain">Koppen ne apna classification vanaspati (vegetation) ke aadhar par banaya tha.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOPIC 3: CENSUS 2011 ================= -->
+<section class="topic" id="census">
+  <div class="topic-head">
+    <span class="topic-num">03</span>
+    <h2>जनगणना 2011 — लिंगानुपात (Sex Ratio)</h2>
+  </div>
+  <div class="topic-tags">
+    <span class="tag">Population</span><span class="tag">High weightage</span><span class="tag">Ratio-confusion</span>
+  </div>
+
+  <div class="defbox">
+    <div class="lbl">Definition</div>
+    <b>Sex ratio</b> = prati 1000 purush par mahilaon ki sankhya. <b>Child sex ratio (0-6 age group)</b> alag hota hai — is age-group ke bachchon me prati 1000 balak(boys) par kitni baalika(girls) hain. Exam me ye do cheezein aksar mix karke poochi jaati hain — dhyan se padhna.
+  </div>
+
+  <table class="data">
+    <tr><th>Category</th><th>Value (Rajasthan)</th><th>Detail</th></tr>
+    <tr><td>Overall Sex Ratio (State)</td><td class="mono">928</td><td>2001 me 921 tha; National average (940) se kam</td></tr>
+    <tr><td>Highest — Overall</td><td class="mono">Dungarpur (994)</td><td>Raajsamand (990), Pali (987) ke baad</td></tr>
+    <tr><td class="hl">Lowest — Overall</td><td class="mono hl">Dholpur (846)</td><td>Uske baad Jaisalmer (852), Karauli (861)</td></tr>
+    <tr><td>Rural sex ratio</td><td class="mono">933</td><td>Highest rural: Pali (1003); Lowest rural: Dholpur (841)</td></tr>
+    <tr><td>Urban sex ratio</td><td class="mono">914</td><td>Highest urban: Tonk (985); Lowest urban: Jaisalmer (807)</td></tr>
+    <tr><td>Highest — Child (0-6)</td><td class="mono">Banswara (934)</td><td>Tribal belt me behtar child sex ratio</td></tr>
+    <tr><td class="hl">Lowest — Child (0-6)</td><td class="mono hl">Jhunjhunu (837)</td><td>Sikar, Karauli, Ganganagar, Dholpur bhi kam</td></tr>
+  </table>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 560 260" width="100%" style="max-width:520px;">
+      <text x="10" y="20" font-family="IBM Plex Mono, monospace" font-size="12" fill="#20304a" font-weight="600">Overall Sex Ratio</text>
+      <rect x="120" y="30" width="199" height="22" fill="#5c6b34"/>
+      <text x="325" y="46" font-family="IBM Plex Mono, monospace" font-size="11" fill="#20304a">Dungarpur — 994 (highest)</text>
+      <rect x="120" y="60" width="169" height="22" fill="#9c4a26"/>
+      <text x="295" y="76" font-family="IBM Plex Mono, monospace" font-size="11" fill="#20304a">Dholpur — 846 (lowest)</text>
+
+      <text x="10" y="120" font-family="IBM Plex Mono, monospace" font-size="12" fill="#20304a" font-weight="600">Child Sex Ratio (0-6)</text>
+      <rect x="120" y="130" width="187" height="22" fill="#5c6b34" opacity="0.8"/>
+      <text x="313" y="146" font-family="IBM Plex Mono, monospace" font-size="11" fill="#20304a">Banswara — 934 (highest)</text>
+      <rect x="120" y="160" width="167" height="22" fill="#9c4a26" opacity="0.8"/>
+      <text x="293" y="176" font-family="IBM Plex Mono, monospace" font-size="11" fill="#20304a">Jhunjhunu — 837 (lowest)</text>
+
+      <line x1="120" y1="10" x2="120" y2="200" stroke="#20304a" stroke-width="1" stroke-dasharray="3,3"/>
+    </svg>
+    <div class="diagram-cap">Overall sex ratio ka lowest = Dholpur, lekin child (0-6) sex ratio ka lowest = Jhunjhunu — dono ko mix mat karo!</div>
+  </div>
+
+  <ul class="notes-list">
+    <li>Overall sex ratio me Rajasthan ka rank <b>21st</b> hai desh me.</li>
+    <li>Yaad rakhne ka trick: "Dholpur girta hai overall me" (D for Dholpur/Down), "Jhunjhunu bachchon me sabse kam" (J for Junior/child).</li>
+    <li>2011 census me 0-6 age-group ki total population <b>106.49 lakh</b> thi, jo total population ka <b>15.5%</b> hai.</li>
+  </ul>
+
+  <div class="quiz-block">
+    <h3>Practice — Census/Sex Ratio (PYQ + New Pattern)</h3>
+
+    <div class="q">
+      <div class="qtext">Q1. Census 2011 ke anusaar, 0-6 age group me sabse kam sex ratio kis jile me tha? <span class="qtag">[PYQ pattern — same as attached paper]</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">Dholpur</div>
+        <div class="opt" data-correct="true">Jhunjhunu</div>
+        <div class="opt" data-correct="false">Dausa</div>
+        <div class="opt" data-correct="false">Ganganagar</div>
+      </div>
+      <div class="explain">Child sex ratio (0-6) ka lowest = Jhunjhunu (837). Dholpur overall sex ratio ka lowest hai, child sex ratio ka nahi.</div>
+    </div>
+
+    <div class="q">
+      <div class="qtext">Q2. Census 2011 ke anusaar Rajasthan ka sabse kam <b>overall</b> sex ratio wala jila kaunsa hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="true">Dholpur</div>
+        <div class="opt" data-correct="false">Jhunjhunu</div>
+        <div class="opt" data-correct="false">Jaisalmer</div>
+        <div class="opt" data-correct="false">Karauli</div>
+      </div>
+      <div class="explain">Overall sex ratio: lowest Dholpur (846), highest Dungarpur (994).</div>
+    </div>
+
+    <div class="q">
+      <div class="qtext">Q3. Rajasthan ka 2011 ka overall sex ratio kya tha?</div>
+      <div class="opts">
+        <div class="opt" data-correct="false">940</div>
+        <div class="opt" data-correct="true">928</div>
+        <div class="opt" data-correct="false">914</div>
+        <div class="opt" data-correct="false">921</div>
+      </div>
+      <div class="explain">928 (2001 me 921 tha). National average 940 hai.</div>
+    </div>
+
+    <div class="q">
+      <div class="qtext">Q4. 0-6 age-group me sabse zyada sex ratio kis jile me hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="true">Banswara</div>
+        <div class="opt" data-correct="false">Dungarpur</div>
+        <div class="opt" data-correct="false">Pali</div>
+        <div class="opt" data-correct="false">Tonk</div>
+      </div>
+      <div class="explain">Banswara (934) — tribal-majority districts me child sex ratio behtar rehta hai.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOPIC 4: PRE-CAMBRIAN ROCKS ================= -->
+<section class="topic" id="rocks">
+  <div class="topic-head">
+    <span class="topic-num">04</span>
+    <h2>Pre-Cambrian Rocks &amp; Geological Structure of Rajasthan</h2>
+  </div>
+  <div class="topic-tags">
+    <span class="tag">Geology</span><span class="tag">Medium weightage</span><span class="tag">Naming-based</span>
+  </div>
+
+  <div class="defbox">
+    <div class="lbl">Definition</div>
+    <b>Pre-Cambrian rocks</b> = Earth ki sabse purani chattanein (~460 crore saal purani tak), jo kisi bhi fossil-bearing sedimentary layer se pehle bani. Rajasthan ki bhu-garbhik sanrachna (geological structure) mainly is Pre-Cambrian period ki hi bani hai, khaaskar Aravalli range.
+  </div>
+
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 600 300" width="100%" style="max-width:560px;">
+      <line x1="60" y1="30" x2="60" y2="270" stroke="#1d3557" stroke-width="2"/>
+      <!-- oldest at bottom -->
+      <circle cx="60" cy="240" r="7" fill="#9c4a26"/>
+      <text x="80" y="235" font-family="IBM Plex Mono, monospace" font-size="12" fill="#20304a" font-weight="700">Bhilwara Supergroup</text>
+      <text x="80" y="250" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4a5872">(oldest) — Sandmata Complex, Mangalwar Complex</text>
+
+      <circle cx="60" cy="160" r="7" fill="#5c6b34"/>
+      <text x="80" y="155" font-family="IBM Plex Mono, monospace" font-size="12" fill="#20304a" font-weight="700">Aravalli Supergroup</text>
+      <text x="80" y="170" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4a5872">Debari Group (oldest) → ... → Lunavada Group (youngest)</text>
+
+      <circle cx="60" cy="80" r="7" fill="#1d3557"/>
+      <text x="80" y="75" font-family="IBM Plex Mono, monospace" font-size="12" fill="#20304a" font-weight="700">Delhi Supergroup</text>
+      <text x="80" y="90" font-family="IBM Plex Mono, monospace" font-size="10" fill="#4a5872">Raialo Group → Alwar Group → Ajabgarh Group (youngest, top)</text>
+
+      <text x="60" y="288" font-family="IBM Plex Mono, monospace" font-size="10" fill="#9c4a26">↓ Older / Deeper</text>
+      <text x="410" y="45" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1d3557">↑ Younger / Recent</text>
+    </svg>
+    <div class="diagram-cap">Rajasthan ki Pre-Cambrian rock sequence (neeche se upar — oldest to youngest).</div>
+  </div>
+
+  <table class="data">
+    <tr><th>Supergroup</th><th>Sub-groups (kramanusaar)</th><th>Vistaar / Note</th></tr>
+    <tr><td>Bhilwara Supergroup</td><td>Sandmata Complex, Mangalwar Complex</td><td>Rajasthan ki sabse purani chattanein — Aamet (Rajsamand) se Khetri (Jhunjhunu) tak 300 km ki patti me — <i>"Sandmata Complex"</i></td></tr>
+    <tr><td>Aravalli Supergroup</td><td>Debari Group (oldest) → ... → Lunavada Group (youngest)</td><td>Kankroli (Rajsamand) se Banswara tak; ~20-25 crore saal purani</td></tr>
+    <tr><td>Delhi Supergroup</td><td>Alwar Group (Alwar-Ajmer), Ajabgarh Group (Delhi-Alwar), Raialo Group (Ajmer-Gujarat)</td><td>Hard quartzite dominant; Aravalli range ka bulk yehi banata hai</td></tr>
+  </table>
+
+  <ul class="notes-list">
+    <li><b>Pre-Cambrian rocks of Rajasthan ka basic description</b> sabse pehle geologist <b>A.M. Heron</b> ne diya tha (Geological Survey of India, early 20th century classification) — standard reference maana jaata hai.</li>
+    <li>Aravalli range duniya ki sabse purani <b>folded mountain</b> ranges me se ek hai — origin Pre-Cambrian period me.</li>
+    <li>Delhi Supergroup ki chattanein mainly hard <b>quartzite</b> se bani hain — isliye Aravalli erosion-resistant hai.</li>
+  </ul>
+
+  <div class="quiz-block">
+    <h3>Practice — Geology (PYQ + New Pattern)</h3>
+
+    <div class="q">
+      <div class="qtext">Q1. Rajasthan ki Pre-Cambrian chattano ka aadharbhoot (basic) varnan kis geologist ne kiya tha? <span class="qtag">[PYQ pattern]</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A.M. Heron</div>
+        <div class="opt" data-correct="false">La Touche</div>
+        <div class="opt" data-correct="false">M.S. Khurana</div>
+        <div class="opt" data-correct="false">C.A. Hacket</div>
+      </div>
+      <div class="explain">A.M. Heron ko Rajasthan ki Pre-Cambrian rocks ka basic classification dene ka credit diya jaata hai (early GSI surveys).</div>
+    </div>
+
+    <div class="q">
+      <div class="qtext">Q2. Aravalli Supergroup ki sabse purani (oldest) group kaunsi hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="true">Debari Group</div>
+        <div class="opt" data-correct="false">Lunavada Group</div>
+        <div class="opt" data-correct="false">Alwar Group</div>
+        <div class="opt" data-correct="false">Raialo Group</div>
+      </div>
+      <div class="explain">Aravalli Supergroup me Debari Group sabse purani hai, Lunavada Group sabse naveen (youngest).</div>
+    </div>
+
+    <div class="q">
+      <div class="qtext">Q3. Sandmata Complex kis Supergroup ka hissa hai aur kis belt me phaila hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="true">Bhilwara Supergroup — Aamet (Rajsamand) se Khetri (Jhunjhunu)</div>
+        <div class="opt" data-correct="false">Delhi Supergroup — Alwar se Ajmer</div>
+        <div class="opt" data-correct="false">Aravalli Supergroup — Kankroli se Banswara</div>
+        <div class="opt" data-correct="false">Marwar Supergroup — Jodhpur se Barmer</div>
+      </div>
+      <div class="explain">Sandmata Complex (Bhilwara Supergroup) Rajasthan ki sabse purani chattano ki widest belt hai.</div>
+    </div>
+
+    <div class="q">
+      <div class="qtext">Q4. Delhi Supergroup ki chattanein mukhya roop se kis khanij/rock type se bani hain jiski wajah se Aravalli erosion-resistant hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="false">Limestone</div>
+        <div class="opt" data-correct="false">Sandstone</div>
+        <div class="opt" data-correct="true">Quartzite</div>
+        <div class="opt" data-correct="false">Shale</div>
+      </div>
+      <div class="explain">Delhi Supergroup ki chattanein hard quartzite se dominant hain.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOPIC 5: USDA SOIL TAXONOMY ================= -->
+<section class="topic" id="usda-soil">
+  <div class="topic-head">
+    <span class="topic-num">05</span>
+    <h2>USDA Soil Taxonomy — Aridisols, Alfisols, Vertisols, Inceptisols</h2>
+  </div>
+  <div class="topic-tags">
+    <span class="tag">Extension of Topic 01</span><span class="tag">Medium weightage</span>
+  </div>
+
+  <div class="defbox">
+    <div class="lbl">Definition</div>
+    Colour-based classification (red/yellow/black) ke alawa, modern exams scientific <b>USDA Soil Taxonomy</b> se bhi district-lists poochte hain — ye classification soil-profile aur formation-process ke aadhar par hota hai, na ki sirf rang par.
+  </div>
+
+  <table class="data">
+    <tr><th>Soil Order</th><th>Vistaar (Districts)</th><th>Khaas baat</th></tr>
+    <tr><td class="hl">Aridisols</td><td class="hl">Churu, Sikar, Jhunjhunu, Nagaur, Jodhpur, Pali, Jalore (shushk jalvayu)</td><td class="hl">Mineral soil, arid climate; sub-order — Orthids</td></tr>
+    <tr><td class="hl">Alfisols</td><td class="hl">Jaipur, Dausa, Alwar, Bharatpur, Sawai Madhopur, Tonk, Bhilwara, Chittorgarh, Banswara, Udaipur, Dungarpur, Bundi, Kota, Baran, Jhalawar</td><td class="hl">Krishi ke liye upjaau, argillic layer maujood, medium-to-fully-developed profile</td></tr>
+    <tr><td class="hl">Inceptisols</td><td class="hl">Sirohi, Pali, Rajsamand, Udaipur, Bhilwara, Chittorgarh (pradhanta), Jaipur/Sawai Madhopur/Jhalawar (kahi-kahi)</td><td class="hl">Semi-arid se aardra jalvayu, "young/developing" soil</td></tr>
+    <tr><td class="hl">Vertisols</td><td class="hl">Jhalawar, Baran, Kota, Bundi (pradhanta); Sawai Madhopur, Bharatpur, Dungarpur, Banswara (seemit)</td><td class="hl">High clay, shrink-swell (regur/black cotton) — Kota belt se overlap</td></tr>
+  </table>
+
+  <ul class="notes-list">
+    <li>Trick: <b>Alfisols</b> ka spread sabse zyada districts me hai (poorv + dakshin-poorv Rajasthan ka bada hissa).</li>
+    <li><b>Aridisols</b> = paschimi shushk zone se match karta hai (jaisa Sandy/Sierozem soil topic 1 me).</li>
+    <li><b>Vertisols</b> = Regur/Black soil belt (Kota division) se overlap karta hai.</li>
+  </ul>
+
+  <div class="quiz-block">
+    <h3>Practice — USDA Soil Taxonomy</h3>
+    <div class="q">
+      <div class="qtext">Q1. Alfisols mitti Rajasthan ke kin jilo me paayi jaati hai? <span class="qtag">[PYQ pattern]</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="false">Barmer, Jaisalmer, Bikaner</div>
+        <div class="opt" data-correct="true">Jaipur, Dausa, Alwar me</div>
+        <div class="opt" data-correct="false">Ganganagr, Hanumangarh me</div>
+        <div class="opt" data-correct="false">Churu, Nagaur me</div>
+      </div>
+      <div class="explain">Alfisols krishi ki drishti se upjaau soil hai — Jaipur, Dausa, Alwar, Bharatpur, Sawai Madhopur jaise poorvi jilo me phaili hai.</div>
+    </div>
+    <div class="q">
+      <div class="qtext">Q2. Vertisols mitti kis soil-type se sabse zyada overlap karti hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="false">Sandy soil</div>
+        <div class="opt" data-correct="true">Black / Regur soil (Kota belt)</div>
+        <div class="opt" data-correct="false">Alluvial soil</div>
+        <div class="opt" data-correct="false">Mountain soil</div>
+      </div>
+      <div class="explain">Vertisols high-clay, shrink-swell soil hai jo Jhalawar-Baran-Kota-Bundi ki black/regur soil se match karti hai.</div>
+    </div>
+    <div class="q">
+      <div class="qtext">Q3. Aridisols ka sub-mrida-karan (sub-classification) kya kehlata hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="true">Orthids</div>
+        <div class="opt" data-correct="false">Ustalfs</div>
+        <div class="opt" data-correct="false">Usterts</div>
+        <div class="opt" data-correct="false">Ochrepts</div>
+      </div>
+      <div class="explain">Aridisols ka mukhya sub-order Orthid hai — Churu, Sikar, Jhunjhunu, Nagaur, Jodhpur, Pali, Jalore me vistrit.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOPIC 6: OTHER GEOLOGISTS ================= -->
+<section class="topic" id="geologists">
+  <div class="topic-head">
+    <span class="topic-num">06</span>
+    <h2>Geologists Confusion-Set — La Touche, Krishnan, Hacket</h2>
+  </div>
+  <div class="topic-tags">
+    <span class="tag">Extension of Topic 04</span><span class="tag">Medium weightage</span><span class="tag">Distractor-trap</span>
+  </div>
+
+  <div class="defbox">
+    <div class="lbl">Kyun important hai</div>
+    Exam wale ek hi question me 4 geologist naam de dete hain aur sirf ek "sahi" hota hai (Heron — dekho Topic 04). Baaki 3 naam bhi kisi na kisi rock-system se juде hote hain, isliye unhe bhi pehchan lo taki confusion na ho.
+  </div>
+
+  <table class="data">
+    <tr><th>Naam</th><th>Kis cheez se jude hain</th><th>Yaad rakhne ka point</th></tr>
+    <tr><td class="hl">A.M. Heron</td><td class="hl">Rajasthan ki Pre-Cambrian rocks ka basic/foundational classification (GSI, early 20th century)</td><td class="hl">✔ Sahi jawab — "Pre-Cambrian rocks of Rajasthan basically described by"</td></tr>
+    <tr><td>T.H.D. La Touche</td><td>Vindhyan sequence (Son valley/central India) ki stratigraphy par kaam</td><td>Vindhyan se juda naam — Pre-Cambrian classification ka credit nahi</td></tr>
+    <tr><td>M.S. Krishnan <span class="mono">(exam me kabhi-kabhi "Khurana" jaisa distractor)</span></td><td>Vindhyan Supergroup par vistrit kaam; first Indian Director-General of GSI</td><td>Naam-sunne me confusing options (Khurana/Krishnan) — dhyan se padho</td></tr>
+    <tr><td>C.A. Hacket</td><td>19th century ke early GSI surveyors me se ek — Rajputana/Aravalli region ki prarambhik survey</td><td>Purane surveyor — classification credit Heron ko hi jaata hai</td></tr>
+  </table>
+
+  <ul class="notes-list">
+    <li>Sirf <b>1 naam yaad rakho pakka</b>: <b>A.M. Heron</b> — baaki 3 sirf "distractor recognition" ke liye hain.</li>
+    <li>Agar option me "Khurana" dikhe (jo actual geologist nahi hai), samajh jao ye <b>M.S. Krishnan</b> ka misspelt/confusing distractor version ho sakta hai.</li>
+  </ul>
+
+  <div class="quiz-block">
+    <h3>Practice — Geologist Names</h3>
+    <div class="q">
+      <div class="qtext">Q1. Inme se kaun Vindhyan Supergroup ki stratigraphy se sabse zyada juda hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="false">A.M. Heron</div>
+        <div class="opt" data-correct="false">C.A. Hacket</div>
+        <div class="opt" data-correct="true">M.S. Krishnan</div>
+        <div class="opt" data-correct="false">Alfred Wegener</div>
+      </div>
+      <div class="explain">M.S. Krishnan ne Vindhyan formations par vistrit kaam kiya tha aur GSI ke first Indian Director-General bhi the.</div>
+    </div>
+    <div class="q">
+      <div class="qtext">Q2. Rajasthan ki Pre-Cambrian rocks ka basic classification dene ka credit kisko jaata hai (revision check)?</div>
+      <div class="opts">
+        <div class="opt" data-correct="true">A.M. Heron</div>
+        <div class="opt" data-correct="false">La Touche</div>
+        <div class="opt" data-correct="false">M.S. Krishnan</div>
+        <div class="opt" data-correct="false">C.A. Hacket</div>
+      </div>
+      <div class="explain">A.M. Heron hi correct answer hai — ise pakka yaad rakho, baaki naam sirf distractors hain.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOPIC 7: MARWAR SUPERGROUP / MALANI IGNEOUS SUITE ================= -->
+<section class="topic" id="marwar-malani">
+  <div class="topic-head">
+    <span class="topic-num">07</span>
+    <h2>Marwar Supergroup &amp; Malani Igneous Suite (Post Pre-Cambrian Rocks)</h2>
+  </div>
+  <div class="topic-tags">
+    <span class="tag">Extension of Topic 04</span><span class="tag">Medium weightage</span>
+  </div>
+
+  <div class="defbox">
+    <div class="lbl">Definition</div>
+    Pre-Cambrian rock systems (Bhilwara → Aravalli → Delhi Supergroup) ke <b>baad</b> ka geological chapter — jab western Rajasthan me massive volcanic activity hui (Malani Igneous Suite), aur uske upar Marwar Supergroup ki sedimentary chattanein jama hui.
+  </div>
+
+  <table class="data">
+    <tr><th>Rock System</th><th>Approx. Age</th><th>Vistaar / Khaas baat</th></tr>
+    <tr><td class="hl">Malani Igneous Suite</td><td class="hl">~75 crore saal purani (Neoproterozoic)</td><td class="hl">Rajasthan ki sabse badi igneous (volcanic) event — Jalore aur Siwana (Barmer) granite complex; Delhi-Aravalli orogeny ke khatam hone ke baad ka "final" event</td></tr>
+    <tr><td class="hl">Marwar Supergroup</td><td class="hl">~55 crore saal purani</td><td class="hl">Malani ki igneous chattano ke upar unconformably jama hua sandstone — Jodhpur ka Mehrangarh Fort isi Marwar sandstone par bana hai (~20 crore saal ka gap Malani aur Marwar deposition ke beech)</td></tr>
+  </table>
+
+  <ul class="notes-list">
+    <li>Yaad rakho: <b>Malani (igneous, older, ~75 cr) → phir Marwar (sedimentary, younger, ~55 cr)</b> — sequence ulta mat karna.</li>
+    <li>Jalore ko isi Malani granite ki wajah se <b>"Rajasthan ki Granite City"</b> kaha jaata hai.</li>
+    <li>Mehrangarh Fort (Jodhpur) — famous example jahan Marwar sandstone directly Malani igneous rock ke upar dikhta hai (GSI dwara protected geological site).</li>
+  </ul>
+
+  <div class="quiz-block">
+    <h3>Practice — Marwar/Malani</h3>
+    <div class="q">
+      <div class="qtext">Q1. Jodhpur ka Mehrangarh Killa kis rock-system par bana hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="false">Delhi Supergroup</div>
+        <div class="opt" data-correct="true">Malani Igneous Suite</div>
+        <div class="opt" data-correct="false">Vindhyan Supergroup</div>
+        <div class="opt" data-correct="false">Aravalli Supergroup</div>
+      </div>
+      <div class="explain">Mehrangarh Fort ~75 crore saal purani Malani igneous rocks par bana hai; Marwar sandstone iske upar baad me jama hua.</div>
+    </div>
+    <div class="q">
+      <div class="qtext">Q2. Jalore district kis wajah se "Rajasthan ki Granite City" kehlata hai?</div>
+      <div class="opts">
+        <div class="opt" data-correct="true">Malani Igneous Suite ke granite deposits ki wajah se</div>
+        <div class="opt" data-correct="false">Marble mining ki wajah se</div>
+        <div class="opt" data-correct="false">Sandstone quarrying ki wajah se</div>
+        <div class="opt" data-correct="false">Limestone deposits ki wajah se</div>
+      </div>
+      <div class="explain">Jalore me Malani Igneous Suite ka granite (Jalor/Siwana complex) sabse zyada milta hai.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOPIC 8: CENSUS EXTENDED ================= -->
+<section class="topic" id="census-extended">
+  <div class="topic-head">
+    <span class="topic-num">08</span>
+    <h2>Census 2011 — Density, Literacy, Decadal Growth &amp; SC/ST</h2>
+  </div>
+  <div class="topic-tags">
+    <span class="tag">Extension of Topic 03</span><span class="tag">High weightage</span>
+  </div>
+
+  <div class="defbox">
+    <div class="lbl">Kyun add kiya</div>
+    Sex ratio wale question ke saath hi examiner aksar density, literacy, growth-rate, ya SC/ST population ke stats bhi mix kar deta hai. Ek hi chapter hai — sab saath yaad karna better hai.
+  </div>
+
+  <table class="data">
+    <tr><th>Indicator</th><th>Value</th><th>Highest district</th><th>Lowest district</th></tr>
+    <tr><td>Population density</td><td class="mono">201/sq km (state avg)</td><td>Jaipur (595/sq km)</td><td>Jaisalmer (17/sq km)</td></tr>
+    <tr><td>Literacy rate</td><td class="mono">66.1%</td><td>Kota (male) — highest; Kota (female 65.9%) highest female literacy</td><td>Jalore — lowest female literacy (38.5%)</td></tr>
+    <tr><td>Male literacy</td><td class="mono">79.2%</td><td>—</td><td>—</td></tr>
+    <tr><td>Female literacy</td><td class="mono">52.1%</td><td>—</td><td>Jalore (38.5%)</td></tr>
+    <tr><td>Decadal growth rate (2001-11)</td><td class="mono">21.3%</td><td>Barmer (32.5%)</td><td>Ganganagar (~10%, lowest)</td></tr>
+    <tr><td>SC population</td><td class="mono">17.8% of total</td><td>—</td><td>—</td></tr>
+    <tr><td>ST population</td><td class="mono">13.5% of total</td><td>—</td><td>—</td></tr>
+  </table>
+
+  <ul class="notes-list">
+    <li><b>Jaipur</b> = highest population AND highest density — dono ek hi jile ke record hai, confuse mat karna.</li>
+    <li><b>Jaisalmer</b> = lowest population AND lowest density (desert, sparse settlement).</li>
+    <li><b>Barmer</b> = sabse zyada decadal (2001-11) growth rate wala jila (32.5%).</li>
+    <li>SC population sabse zyada ratio me kahan hai / ST population tribal-belt (Banswara-Dungarpur-Udaipur-Pratapgarh) me zyada — agar ye specific question aaye toh current-year GK book se cross-verify kar lena.</li>
+  </ul>
+
+  <div class="quiz-block">
+    <h3>Practice — Census Extended</h3>
+    <div class="q">
+      <div class="qtext">Q1. Rajasthan ka sabse zyada population-density wala jila kaunsa hai? <span class="qtag">[PYQ pattern]</span></div>
+      <div class="opts">
+        <div class="opt" data-correct="true">Jaipur</div>
+        <div class="opt" data-correct="false">Jodhpur</div>
+        <div class="opt" data-correct="false">Alwar</div>
+        <div class="opt" data-correct="false">Bharatpur</div>
+      </div>
+      <div class="explain">Jaipur — 595 vyakti/sq km, sabse zyada density wala jila (sabse zyada population bhi).</div>
+    </div>
+    <div class="q">
+      <div class="qtext">Q2. 2001-2011 ke beech sabse zyada decadal growth rate kis jile me record hui?</div>
+      <div class="opts">
+        <div class="opt" data-correct="true">Barmer (32.5%)</div>
+        <div class="opt" data-correct="false">Jaisalmer (31.8%)</div>
+        <div class="opt" data-correct="false">Jodhpur (27.7%)</div>
+        <div class="opt" data-correct="false">Jaipur (26.2%)</div>
+      </div>
+      <div class="explain">Barmer sabse aage raha 32.5% growth rate ke saath, uske baad Jaisalmer (31.8%).</div>
+    </div>
+    <div class="q">
+      <div class="qtext">Q3. Rajasthan ki 2011 overall literacy rate kya thi?</div>
+      <div class="opts">
+        <div class="opt" data-correct="false">74.04%</div>
+        <div class="opt" data-correct="true">66.1%</div>
+        <div class="opt" data-correct="false">79.2%</div>
+        <div class="opt" data-correct="false">52.1%</div>
+      </div>
+      <div class="explain">Rajasthan ki overall literacy 66.1% thi (National average 74.04% se kam) — male 79.2%, female 52.1%.</div>
+    </div>
+  </div>
+</section>
+
+<section class="weightage" id="revision">
+  <h2>60-Second Recap Card</h2>
+  <table class="data">
+    <tr><th>Fact</th><th>Answer</th></tr>
+    <tr><td>Red-Yellow soil belt</td><td>Sawai Madhopur · Bhilwara · Ajmer · Pali · Sirohi</td></tr>
+    <tr><td>Sabse bada climate region (Thornthwaite)</td><td>DA'w</td></tr>
+    <tr><td>Arid desert region code</td><td>EA'd</td></tr>
+    <tr><td>Overall sex ratio lowest / highest</td><td>Dholpur (846) / Dungarpur (994)</td></tr>
+    <tr><td>Child (0-6) sex ratio lowest / highest</td><td>Jhunjhunu (837) / Banswara (934)</td></tr>
+    <tr><td>Pre-Cambrian rocks basic description by</td><td>A.M. Heron</td></tr>
+    <tr><td>Oldest → youngest rock sequence</td><td>Bhilwara → Aravalli → Delhi Supergroup → Malani Igneous Suite → Marwar Supergroup</td></tr>
+    <tr><td>Alfisols (USDA) — widest spread</td><td>Poorvi &amp; dakshin-poorvi Rajasthan (Jaipur–Kota belt)</td></tr>
+    <tr><td>Mehrangarh Fort ki base rock</td><td>Malani Igneous Suite (~75 crore saal)</td></tr>
+    <tr><td>Highest density / Lowest density</td><td>Jaipur (595/sq km) / Jaisalmer (17/sq km)</td></tr>
+    <tr><td>Highest decadal growth rate (2001-11)</td><td>Barmer (32.5%)</td></tr>
+    <tr><td>Overall literacy rate 2011</td><td>66.1% (Male 79.2%, Female 52.1%)</td></tr>
+  </table>
+  <button class="dl-btn" onclick="window.print()">⭳ Download / Print these notes (Save as PDF)</button>
+</section>
+
+<footer>
+  Built for Computer Anudeshak 2026 prep · Sources cross-checked against multiple Rajasthan GK references &amp; the attached 18 June 2022 (Paper-1) previous year paper. Always verify against RSSB's official answer key when released.
+</footer>
+
+<script>
+  document.querySelectorAll('.q').forEach(function(q){
+    var explain = q.querySelector('.explain');
+    q.querySelectorAll('.opt').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        if(q.dataset.answered) return;
+        q.dataset.answered = "1";
+        var correct = opt.dataset.correct === "true";
+        opt.classList.add(correct ? 'correct' : 'wrong');
+        q.querySelectorAll('.opt').forEach(function(o){
+          if(o.dataset.correct === "true") o.classList.add('correct');
+        });
+        explain.classList.add('show');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

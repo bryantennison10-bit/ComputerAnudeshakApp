@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA – Arrays & Linked List | Computer Anudeshak 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #a78bfa;
+    --green: #10b981;
+    --yellow: #fbbf24;
+    --red: #f87171;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --code-bg: #0d1b2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* TOP HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0d1b3e 50%, #0a0e1a 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,212,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .hero h1 {
+    font-size: clamp(22px, 5vw, 38px);
+    font-weight: 800;
+    background: linear-gradient(90deg, #00d4ff, #a78bfa, #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+  .hero p { color: var(--muted); font-size: 14px; }
+  .hero .stats {
+    display: flex; justify-content: center; gap: 24px;
+    margin-top: 16px; flex-wrap: wrap;
+  }
+  .hero .stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .hero .stat span { color: var(--accent); font-weight: 700; }
+
+  /* NAV */
+  .nav-sticky {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,14,26,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+  }
+  .nav-sticky a {
+    color: var(--muted); text-decoration: none;
+    font-size: 12px; font-family: 'JetBrains Mono', monospace;
+    padding: 5px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .nav-sticky a:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* CONTAINER */
+  .container { max-width: 940px; margin: 0 auto; padding: 32px 20px 60px; }
+
+  /* SECTION HEADERS */
+  .section-label {
+    display: flex; align-items: center; gap: 12px;
+    margin: 40px 0 20px;
+  }
+  .section-label .icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .icon-blue { background: rgba(0,212,255,0.15); border: 1px solid rgba(0,212,255,0.3); }
+  .icon-orange { background: rgba(255,107,53,0.15); border: 1px solid rgba(255,107,53,0.3); }
+  .icon-purple { background: rgba(167,139,250,0.15); border: 1px solid rgba(167,139,250,0.3); }
+  .icon-green { background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); }
+  .section-label h2 {
+    font-size: 22px; font-weight: 800;
+    color: var(--text);
+  }
+  .section-label p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  }
+  .card.blue::before { background: var(--accent); }
+  .card.orange::before { background: var(--accent2); }
+  .card.purple::before { background: var(--accent3); }
+  .card.green::before { background: var(--green); }
+  .card.yellow::before { background: var(--yellow); }
+
+  .card h3 {
+    font-size: 15px; font-weight: 700; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card h3 .tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400; letter-spacing: 1px;
+  }
+  .tag-blue { background: rgba(0,212,255,0.15); color: var(--accent); }
+  .tag-orange { background: rgba(255,107,53,0.15); color: var(--accent2); }
+  .tag-purple { background: rgba(167,139,250,0.15); color: var(--accent3); }
+  .tag-green { background: rgba(16,185,129,0.15); color: var(--green); }
+  .tag-yellow { background: rgba(251,191,36,0.15); color: var(--yellow); }
+  .tag-red { background: rgba(248,113,113,0.15); color: var(--red); }
+
+  /* FORMULA BOX */
+  .formula {
+    background: var(--code-bg);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    margin: 12px 0;
+    line-height: 2;
+  }
+  .formula .var { color: var(--yellow); }
+  .formula .comment { color: var(--muted); font-size: 12px; }
+
+  /* KEY POINTS */
+  .kp { padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 14px; }
+  .kp:last-child { border-bottom: none; }
+  .kp::before { content: '▸ '; color: var(--accent); }
+  .kp.imp::before { content: '★ '; color: var(--yellow); }
+  .kp.warn::before { content: '⚠ '; color: var(--red); }
+
+  /* STEP BOX */
+  .steps { counter-reset: step; }
+  .step {
+    display: flex; gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 14px;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: rgba(0,212,255,0.15);
+    border: 1px solid rgba(0,212,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700; color: var(--accent);
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .step-num.orange {
+    background: rgba(255,107,53,0.15); border-color: rgba(255,107,53,0.4); color: var(--accent2);
+  }
+  .step-num.purple {
+    background: rgba(167,139,250,0.15); border-color: rgba(167,139,250,0.4); color: var(--accent3);
+  }
+  .step-num.green {
+    background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.4); color: var(--green);
+  }
+
+  /* VISUAL DIAGRAM */
+  .diagram {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 12px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.8;
+  }
+  .d-blue { color: var(--accent); }
+  .d-orange { color: var(--accent2); }
+  .d-purple { color: var(--accent3); }
+  .d-green { color: var(--green); }
+  .d-yellow { color: var(--yellow); }
+  .d-muted { color: var(--muted); }
+
+  /* 2-COL GRID */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+
+  /* TABLE */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+  .tbl th {
+    background: rgba(0,212,255,0.1); color: var(--accent);
+    padding: 9px 12px; text-align: left;
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.5px;
+  }
+  .tbl td { padding: 8px 12px; border: 1px solid var(--border); }
+  .tbl tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .tbl tr:hover td { background: rgba(0,212,255,0.04); }
+
+  /* HIGHLIGHT INLINE */
+  .hl { color: var(--accent); font-weight: 700; }
+  .hl-o { color: var(--accent2); font-weight: 700; }
+  .hl-p { color: var(--accent3); font-weight: 700; }
+  .hl-g { color: var(--green); font-weight: 700; }
+  .hl-y { color: var(--yellow); font-weight: 700; }
+
+  /* MCQ SECTION */
+  .mcq-wrap { display: flex; flex-direction: column; gap: 16px; }
+  .mcq-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .mcq-q {
+    padding: 16px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex; gap: 12px;
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid var(--border);
+  }
+  .mcq-num {
+    background: var(--accent);
+    color: #000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 4px;
+    flex-shrink: 0; height: fit-content; margin-top: 2px;
+  }
+  .mcq-opts { padding: 12px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .opt {
+    padding: 8px 12px; border-radius: 7px;
+    font-size: 13px; cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    background: rgba(255,255,255,0.02);
+  }
+  .opt:hover { border-color: var(--accent); background: rgba(0,212,255,0.05); }
+  .opt.correct { background: rgba(16,185,129,0.15); border-color: var(--green); color: var(--green); }
+  .opt.wrong { background: rgba(248,113,113,0.1); border-color: var(--red); color: var(--red); }
+  .opt.reveal-correct { background: rgba(16,185,129,0.15); border-color: var(--green); color: var(--green); }
+  .mcq-explain {
+    display: none;
+    padding: 12px 18px;
+    font-size: 13px;
+    background: rgba(167,139,250,0.06);
+    border-top: 1px solid rgba(167,139,250,0.2);
+    color: var(--muted);
+  }
+  .mcq-explain.show { display: block; }
+  .mcq-explain strong { color: var(--accent3); }
+
+  /* SCORE BAR */
+  .score-widget {
+    position: sticky; bottom: 16px;
+    background: rgba(10,14,26,0.96);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 400px; margin: 20px auto 0;
+    flex-wrap: wrap; gap: 8px;
+  }
+  .score-widget .score-text { font-size: 13px; color: var(--muted); }
+  .score-widget .score-val { font-size: 22px; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+  .btn-reset {
+    background: rgba(255,107,53,0.15);
+    border: 1px solid rgba(255,107,53,0.4);
+    color: var(--accent2);
+    padding: 6px 16px; border-radius: 8px;
+    cursor: pointer; font-size: 12px;
+    font-family: 'Syne', sans-serif;
+    transition: all 0.2s;
+  }
+  .btn-reset:hover { background: rgba(255,107,53,0.25); }
+
+  /* MEMORY TRICKS */
+  .trick-box {
+    background: linear-gradient(135deg, rgba(167,139,250,0.1), rgba(0,212,255,0.06));
+    border: 1px solid rgba(167,139,250,0.25);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .trick-box .trick-title {
+    color: var(--accent3); font-size: 11px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 8px;
+  }
+
+  /* DIFF TABLE */
+  .diff-header { color: var(--accent2); }
+
+  /* COLLAPSE */
+  details { margin-bottom: 12px; }
+  summary {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+    list-style: none;
+    transition: border-color 0.2s;
+  }
+  summary:hover { border-color: var(--accent); }
+  details[open] summary { border-color: var(--accent); color: var(--accent); border-radius: 10px 10px 0 0; }
+  details > div {
+    background: var(--surface);
+    border: 1px solid var(--accent);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 16px;
+  }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  /* QUICK REF */
+  .quick-ref {
+    background: linear-gradient(135deg, #0d1b2a, #111827);
+    border: 1px solid var(--yellow);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 20px 0;
+  }
+  .quick-ref h3 { color: var(--yellow); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; }
+  .qr-row { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 13px; flex-wrap: wrap; }
+  .qr-row:last-child { border-bottom: none; }
+  .qr-key { color: var(--yellow); min-width: 160px; font-weight: 600; flex-shrink: 0; }
+  .qr-val { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Computer Anudeshak 2026 · Exam Prep</div>
+  <h1>DSA – Arrays & Linked List</h1>
+  <p>Ek baar padh lo, exam mein full marks pakke 🔥</p>
+  <div class="stats">
+    <div class="stat">📦 <span>Arrays</span> – LB, UB, Traversal, Search</div>
+    <div class="stat">🔗 <span>Linked List</span> – Singly, Doubly, Circular</div>
+    <div class="stat">🎯 <span>20 MCQs</span> – Exam Pattern</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav-sticky">
+  <a href="#array-basics">Array Basics</a>
+  <a href="#lb-ub">LB & UB</a>
+  <a href="#traversal">Traversal</a>
+  <a href="#search">Search</a>
+  <a href="#sll">Singly LL</a>
+  <a href="#dll">Doubly LL</a>
+  <a href="#cll">Circular LL</a>
+  <a href="#compare">Comparison</a>
+  <a href="#mcq">20 MCQs</a>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════ PART 1: ARRAYS ═══════════════════════════ -->
+
+<div id="array-basics" class="section-label">
+  <div class="icon icon-blue">📦</div>
+  <div>
+    <h2>PART 1 — Arrays</h2>
+    <p>Sabse fundamental data structure — exam mein guaranteed aata hai</p>
+  </div>
+</div>
+
+<div class="card blue">
+  <h3>Array kya hota hai? <span class="tag tag-blue">DEFINITION</span></h3>
+  <p class="kp">Array = <span class="hl">Same data type</span> ke elements ka ek <span class="hl">contiguous (continuous)</span> memory block</p>
+  <p class="kp">Har element ka ek <span class="hl-y">index</span> hota hai — index 0 se start hota hai (0-based indexing)</p>
+  <p class="kp imp">Array ka size ek baar declare karne ke baad <span class="hl-o">CHANGE NAHI HOTA</span> — yeh Static hota hai</p>
+  <p class="kp">RAM mein elements <span class="hl">side-by-side</span> store hote hain (random access possible)</p>
+
+  <div class="diagram">
+<span class="d-muted">Index →   </span><span class="d-yellow"> [0]   [1]   [2]   [3]   [4]</span>
+<span class="d-muted">Value →   </span><span class="d-blue">  10    20    30    40    50</span>
+<span class="d-muted">Address → </span><span class="d-green">1000  1002  1004  1006  1008</span>  <span class="d-muted">← (if int = 2 bytes)</span></div>
+</div>
+
+<!-- LB UB SECTION -->
+<div id="lb-ub"></div>
+
+<div class="card blue">
+  <h3>Lower Bound (LB) & Upper Bound (UB) <span class="tag tag-yellow">★ MOST IMPORTANT</span></h3>
+
+  <p style="font-size:14px; margin-bottom:12px; color: var(--muted);">
+    Exam mein <span class="hl-y">address calculation</span> wale questions ZAROOR aate hain — formulas ratto!
+  </p>
+
+  <div class="grid2">
+    <div>
+      <p style="font-size:13px; color:var(--accent); font-weight:700; margin-bottom:8px;">📌 KEY TERMS</p>
+      <p class="kp"><span class="hl">LB (Lower Bound)</span> = Array ka pehla (starting) index</p>
+      <p class="kp"><span class="hl-o">UB (Upper Bound)</span> = Array ka aakhri (ending) index</p>
+      <p class="kp"><span class="hl-g">Base Address</span> = Pehle element ki memory address</p>
+      <p class="kp"><span class="hl-p">Size / W</span> = Ek element kitne bytes leta hai (int=2 ya 4, char=1, float=4)</p>
+    </div>
+    <div>
+      <p style="font-size:13px; color:var(--yellow); font-weight:700; margin-bottom:8px;">📐 ARRAY DECLARATION</p>
+      <div class="diagram" style="white-space:normal; font-size:13px; line-height:2.2;">
+<span class="d-blue">A[LB...UB]</span>
+<span class="d-muted">Ya phir:</span>
+<span class="d-blue">A[5]</span> <span class="d-muted">→ LB=0, UB=4</span>
+<span class="d-blue">A[1...5]</span> <span class="d-muted">→ LB=1, UB=5</span></div>
+    </div>
+  </div>
+
+  <hr>
+  <p style="font-size:14px; font-weight:700; color:var(--yellow); margin-bottom:10px;">🔢 1D ARRAY — ADDRESS FORMULA</p>
+
+  <div class="formula">
+<span class="d-yellow">Address of A[i]</span>  =  <span class="d-blue">Base_Address</span>  +  <span class="d-green">( i - LB ) × W</span>
+
+<span class="d-muted comment">Where:</span>
+  <span class="d-muted comment">i  = jis index ka address chahiye</span>
+  <span class="d-muted comment">LB = Lower Bound (starting index)</span>
+  <span class="d-muted comment">W  = Size of each element (bytes mein)</span></div>
+
+  <div class="trick-box">
+    <div class="trick-title">🧠 Trick to Remember</div>
+    <strong>BASE + (i minus LB) × WIDTH</strong> — yaad rakho: <em>"B + iLW"</em> → <span class="hl-o">B</span>haago <span class="hl-o">i</span>ndex se <span class="hl-o">L</span>ower bound <span class="hl-o">W</span>ith multiply
+  </div>
+
+  <p style="font-size:13px; font-weight:700; color:var(--accent); margin: 14px 0 8px;">📝 EXAMPLE — Solve karo:</p>
+  <div class="diagram" style="white-space:normal; line-height:2.2; font-size:13px;">
+<span class="d-muted">Array A[5...15], int (W=2 bytes), Base=1000</span>
+<span class="d-muted">Address of A[10] = ?</span>
+
+<span class="d-yellow">= Base + (i - LB) × W</span>
+<span class="d-yellow">= 1000 + (10 - 5) × 2</span>
+<span class="d-yellow">= 1000 + 5 × 2</span>
+<span class="d-green">= 1000 + 10 = <strong>1010</strong> ✓</span></div>
+
+  <hr>
+  <p style="font-size:14px; font-weight:700; color:var(--yellow); margin: 14px 0 10px;">🔢 2D ARRAY — ADDRESS FORMULA (★★★ VERY IMPORTANT)</p>
+
+  <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">2D array A[LR₁...UR₁][LC₁...UC₁] ke liye do methods hain:</p>
+
+  <div class="grid2">
+    <div>
+      <p style="font-size:13px; font-weight:700; color:var(--accent); margin-bottom:8px;">ROW-MAJOR ORDER</p>
+      <div class="formula" style="font-size:12px; line-height:2;">
+<span class="d-blue">A[i][j]</span> = Base + W × [
+  <span class="d-yellow">N × (i - LR)</span>
+  <span class="d-green">+ (j - LC)</span>
+]
+
+<span class="d-muted comment">N = number of COLUMNS</span>
+<span class="d-muted comment">  = UC - LC + 1</span></div>
+      <p style="font-size:12px; color:var(--muted); margin-top:6px;">Row pehle store hoti hai → C language</p>
+    </div>
+    <div>
+      <p style="font-size:13px; font-weight:700; color:var(--accent2); margin-bottom:8px;">COLUMN-MAJOR ORDER</p>
+      <div class="formula" style="font-size:12px; line-height:2;">
+<span class="d-orange">A[i][j]</span> = Base + W × [
+  <span class="d-orange">M × (j - LC)</span>
+  <span class="d-green">+ (i - LR)</span>
+]
+
+<span class="d-muted comment">M = number of ROWS</span>
+<span class="d-muted comment">  = UR - LR + 1</span></div>
+      <p style="font-size:12px; color:var(--muted); margin-top:6px;">Column pehle store hota hai → Fortran</p>
+    </div>
+  </div>
+
+  <div class="trick-box" style="margin-top:14px;">
+    <div class="trick-title">🧠 Row vs Column Major Trick</div>
+    <strong>Row Major = C Language</strong> (C ka C = Column nahi, Row wala!) <br>
+    <strong>Column Major = Fortran</strong> (F = Fortran, F = pehle Fixed columns)
+  </div>
+</div>
+
+<!-- TRAVERSAL -->
+<div id="traversal" class="section-label" style="margin-top:30px;">
+  <div class="icon icon-blue">🚶</div>
+  <div>
+    <h2>Array Traversal</h2>
+    <p>Har element ko ek baar visit karna</p>
+  </div>
+</div>
+
+<div class="card blue">
+  <h3>Traversal — Concept & Algorithm <span class="tag tag-blue">CONCEPT</span></h3>
+
+  <p class="kp"><span class="hl">Traversal</span> = Array ke <strong>har element ko ek baar process karna</strong> (read/print/modify)</p>
+  <p class="kp imp">Time Complexity: <span class="hl-g">O(n)</span> — n elements hain to n operations</p>
+  <p class="kp">Space Complexity: <span class="hl-g">O(1)</span> — extra memory nahi lagti</p>
+
+  <div class="grid2">
+    <div>
+      <p style="font-size:13px; font-weight:700; color:var(--accent); margin: 10px 0 8px;">📋 ALGORITHM</p>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div>Set <span class="hl">i = LB</span> (pehle index se shuru)</div></div>
+        <div class="step"><div class="step-num">2</div><div>Repeat while <span class="hl">i ≤ UB</span></div></div>
+        <div class="step"><div class="step-num">3</div><div>Process <span class="hl">A[i]</span> (print / use)</div></div>
+        <div class="step"><div class="step-num">4</div><div>Set <span class="hl">i = i + 1</span></div></div>
+        <div class="step"><div class="step-num">5</div><div>Loop end → Stop</div></div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:13px; font-weight:700; color:var(--yellow); margin: 10px 0 8px;">💻 PSEUDOCODE</p>
+      <div class="diagram" style="font-size:12px; line-height:2;">
+<span class="d-blue">for</span> <span class="d-yellow">i = LB</span> <span class="d-blue">to</span> <span class="d-yellow">UB</span>
+    <span class="d-green">Print A[i]</span>
+<span class="d-blue">End for</span>
+
+<span class="d-muted comment">// 0-based (C style):</span>
+<span class="d-blue">for</span>(i=0; i&lt;n; i++)
+    <span class="d-green">print(A[i])</span></div>
+    </div>
+  </div>
+
+  <p class="kp" style="margin-top:10px;">Traversal <span class="hl-y">3 tarah</span> se ho sakta hai: Forward (LB→UB), Backward (UB→LB), Random</p>
+</div>
+
+<!-- SEARCH -->
+<div id="search" class="section-label" style="margin-top:30px;">
+  <div class="icon icon-orange">🔍</div>
+  <div>
+    <h2>Array Search</h2>
+    <p>Linear & Binary Search — dono exam mein aate hain</p>
+  </div>
+</div>
+
+<div class="card orange">
+  <h3>1️⃣ Linear Search (Sequential Search) <span class="tag tag-orange">BASIC</span></h3>
+  <p class="kp"><span class="hl-o">Concept:</span> Array ke <strong>har element ko ek ek check karo</strong> — match milne par position return karo</p>
+  <p class="kp imp">Array sorted ya unsorted — <span class="hl-y">dono pe kaam karta hai</span></p>
+
+  <div class="grid2">
+    <div>
+      <p style="font-size:13px; font-weight:700; color:var(--accent2); margin: 10px 0 8px;">📋 ALGORITHM</p>
+      <div class="steps">
+        <div class="step"><div class="step-num orange">1</div><div>Set <span class="hl-o">i = 0</span></div></div>
+        <div class="step"><div class="step-num orange">2</div><div>Compare <span class="hl-o">A[i] with KEY</span></div></div>
+        <div class="step"><div class="step-num orange">3</div><div>Agar match → <span class="hl-g">return i</span> (FOUND)</div></div>
+        <div class="step"><div class="step-num orange">4</div><div>Agar nahi → <span class="hl-o">i = i+1</span></div></div>
+        <div class="step"><div class="step-num orange">5</div><div>i &gt; UB → <span class="hl">NOT FOUND</span></div></div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:13px; font-weight:700; color:var(--yellow); margin: 10px 0 8px;">⏱ COMPLEXITY</p>
+      <table class="tbl">
+        <tr><th>Case</th><th>Time</th></tr>
+        <tr><td>Best Case</td><td style="color:var(--green);">O(1)</td></tr>
+        <tr><td>Average Case</td><td style="color:var(--yellow);">O(n/2) = O(n)</td></tr>
+        <tr><td>Worst Case</td><td style="color:var(--red);">O(n)</td></tr>
+        <tr><td>Space</td><td style="color:var(--green);">O(1)</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="kp" style="margin-top:10px;"><span class="hl-y">Best Case:</span> Element pehli position pe ho (index 0)</p>
+  <p class="kp warn"><span class="hl-o">Worst Case:</span> Element last pe ho ya ho hi na — n comparisons</p>
+</div>
+
+<div class="card green">
+  <h3>2️⃣ Binary Search <span class="tag tag-green">★ IMPORTANT</span></h3>
+  <p class="kp warn"><span class="hl-y">CONDITION:</span> Array <strong>SORTED</strong> hona CHAHIYE — sorted ke bina binary search kaam nahi karta!</p>
+  <p class="kp"><span class="hl-g">Concept:</span> Har step mein array ko <strong>HALF</strong> karo — middle element se compare karo</p>
+
+  <div class="grid2">
+    <div>
+      <p style="font-size:13px; font-weight:700; color:var(--green); margin: 10px 0 8px;">📋 ALGORITHM</p>
+      <div class="steps">
+        <div class="step"><div class="step-num green">1</div><div>Set <span class="hl-g">Low=0, High=n-1</span></div></div>
+        <div class="step"><div class="step-num green">2</div><div>Mid = <span class="hl-g">(Low + High) / 2</span></div></div>
+        <div class="step"><div class="step-num green">3</div><div>KEY == A[Mid] → <span class="hl-g">FOUND!</span></div></div>
+        <div class="step"><div class="step-num green">4</div><div>KEY &lt; A[Mid] → <span class="hl-y">High = Mid-1</span></div></div>
+        <div class="step"><div class="step-num green">5</div><div>KEY &gt; A[Mid] → <span class="hl-o">Low = Mid+1</span></div></div>
+        <div class="step"><div class="step-num green">6</div><div>Low &gt; High → <span class="hl">NOT FOUND</span></div></div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:13px; font-weight:700; color:var(--yellow); margin: 10px 0 8px;">📝 EXAMPLE</p>
+      <div class="diagram" style="font-size:12px; line-height:2;">
+<span class="d-muted">Array: [2, 5, 8, 12, 16, 23, 38]</span>
+<span class="d-muted">Search: 23</span>
+
+<span class="d-yellow">Step 1:</span> Low=0, High=6
+  <span class="d-blue">Mid = (0+6)/2 = 3</span>
+  <span class="d-muted">A[3]=12, 23>12 → Low=4</span>
+
+<span class="d-yellow">Step 2:</span> Low=4, High=6
+  <span class="d-blue">Mid = (4+6)/2 = 5</span>
+  <span class="d-green">A[5]=23 = 23 → FOUND! ✓</span></div>
+    </div>
+  </div>
+
+  <table class="tbl" style="margin-top:12px;">
+    <tr><th>Case</th><th>Linear Search</th><th>Binary Search</th></tr>
+    <tr><td>Best</td><td style="color:var(--green);">O(1)</td><td style="color:var(--green);">O(1)</td></tr>
+    <tr><td>Average</td><td style="color:var(--yellow);">O(n)</td><td style="color:var(--green);">O(log n)</td></tr>
+    <tr><td>Worst</td><td style="color:var(--red);">O(n)</td><td style="color:var(--yellow);">O(log n)</td></tr>
+    <tr><td>Sorted Required?</td><td style="color:var(--green);">NO</td><td style="color:var(--red);">YES ⚠️</td></tr>
+  </table>
+
+  <div class="trick-box" style="margin-top:14px;">
+    <div class="trick-title">🧠 Binary Search Trick</div>
+    <strong>n=8 → max 3 steps</strong> (log₂8 = 3) &nbsp;|&nbsp;
+    <strong>n=16 → max 4 steps</strong> (log₂16 = 4) &nbsp;|&nbsp;
+    <strong>n=1024 → max 10 steps</strong> (log₂1024 = 10)<br>
+    Yaad rakho: <em>Har step mein array HALF ho jaata hai</em>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ PART 2: LINKED LIST ═══════════════════════ -->
+
+<div class="section-label" style="margin-top:40px;">
+  <div class="icon icon-orange">🔗</div>
+  <div>
+    <h2>PART 2 — Linked List</h2>
+    <p>Dynamic data structure — exam ka sabse important topic!</p>
+  </div>
+</div>
+
+<div class="card orange">
+  <h3>Linked List kya hota hai? <span class="tag tag-orange">FOUNDATION</span></h3>
+  <p class="kp"><span class="hl-o">Linked List</span> = <strong>Nodes ka collection</strong> — har node mein 2 parts hote hain</p>
+  <p class="kp"><strong>Data Part</strong> = actual value store karta hai</p>
+  <p class="kp"><strong>Link/Pointer Part</strong> = <span class="hl-y">next node ka address</span> store karta hai</p>
+  <p class="kp imp">Elements memory mein <span class="hl-o">continuous NAHI</span> hote — scattered ho sakte hain (dynamic allocation)</p>
+  <p class="kp"><span class="hl-g">Advantage:</span> Insert/Delete fast = O(1) | <span class="hl-o">Disadvantage:</span> Random access nahi = O(n)</p>
+
+  <div class="diagram">
+<span class="d-muted">          Node Structure:</span>
+  ┌────────────┬──────────┐
+  │ <span class="d-blue"> DATA     </span>│ <span class="d-yellow">  NEXT   </span>│
+  │ <span class="d-blue"> (value)  </span>│ <span class="d-yellow">(address)</span>│
+  └────────────┴──────────┘</div>
+
+  <table class="tbl">
+    <tr><th>Feature</th><th>Array</th><th>Linked List</th></tr>
+    <tr><td>Size</td><td>Fixed (Static)</td><td>Dynamic (grow/shrink)</td></tr>
+    <tr><td>Memory</td><td>Continuous</td><td>Scattered</td></tr>
+    <tr><td>Access</td><td style="color:var(--green);">O(1) - Random</td><td style="color:var(--red);">O(n) - Sequential</td></tr>
+    <tr><td>Insert/Delete</td><td style="color:var(--red);">O(n)</td><td style="color:var(--green);">O(1) - if pointer known</td></tr>
+    <tr><td>Memory waste</td><td>High (fixed size)</td><td>Extra pointer memory</td></tr>
+  </table>
+</div>
+
+<!-- SINGLY LINKED LIST -->
+<div id="sll" class="section-label" style="margin-top:30px;">
+  <div class="icon icon-orange">➡️</div>
+  <div>
+    <h2>Singly Linked List (SLL)</h2>
+    <p>Ek direction mein traverse — HEAD se TAIL tak</p>
+  </div>
+</div>
+
+<div class="card orange">
+  <h3>Structure & Diagram <span class="tag tag-orange">SINGLY LL</span></h3>
+
+  <p class="kp"><span class="hl-o">HEAD</span> = Pehle node ka pointer (starting point)</p>
+  <p class="kp"><span class="hl">NEXT of last node</span> = <span class="hl-y">NULL</span> (list ka end indicate karta hai)</p>
+  <p class="kp imp">Sirf <span class="hl-y">EK direction</span> mein traverse possible — aage se peeche nahi ja sakte!</p>
+
+  <div class="diagram">
+<span class="d-muted">HEAD</span>
+  │
+  ▼
+┌─────┬────┐    ┌─────┬────┐    ┌─────┬────┐    ┌─────┬──────┐
+│ <span class="d-blue"> 10 </span>│<span class="d-yellow">200 </span>│ ──►│ <span class="d-blue"> 20 </span>│<span class="d-yellow">300 </span>│ ──►│ <span class="d-blue"> 30 </span>│<span class="d-yellow">400 </span>│ ──►│ <span class="d-blue"> 40 </span>│<span class="d-green">NULL</span>│
+└─────┴────┘    └─────┴────┘    └─────┴────┘    └─────┴──────┘
+<span class="d-muted">addr:100        addr:200        addr:300        addr:400</span></div>
+</div>
+
+<details>
+  <summary>📥 SLL — INSERT at BEGINNING (Pehle insert karna)</summary>
+  <div>
+    <div class="steps">
+      <div class="step"><div class="step-num orange">1</div><div><strong>New node banao:</strong> NewNode = malloc(Node) — memory allocate karo</div></div>
+      <div class="step"><div class="step-num orange">2</div><div><strong>Data set karo:</strong> NewNode.data = VALUE</div></div>
+      <div class="step"><div class="step-num orange">3</div><div><strong>Pointer connect karo:</strong> NewNode.next = <span class="hl-o">HEAD</span> (naye node ka next purana head ho jaata hai)</div></div>
+      <div class="step"><div class="step-num orange">4</div><div><strong>HEAD update karo:</strong> HEAD = <span class="hl-o">NewNode</span> (ab naya node HEAD hai)</div></div>
+    </div>
+    <div class="diagram" style="margin-top:12px; font-size:12px;">
+<span class="d-muted">Before: HEAD → [10|200] → [20|300] → [40|NULL]</span>
+<span class="d-muted">Insert 5 at beginning:</span>
+<span class="d-yellow">Step 3:</span> NewNode(5).next = HEAD (100)
+<span class="d-yellow">Step 4:</span> HEAD = NewNode
+<span class="d-green">After:  HEAD → [5|100] → [10|200] → [20|300] → [40|NULL]</span></div>
+    <p class="kp" style="margin-top:8px; color:var(--green);">Time: O(1) — sirf 2-3 pointer changes, no traversal needed!</p>
+  </div>
+</details>
+
+<details>
+  <summary>📥 SLL — INSERT at END (Last mein insert karna)</summary>
+  <div>
+    <div class="steps">
+      <div class="step"><div class="step-num orange">1</div><div>New node banao, data set karo, NewNode.next = <span class="hl-y">NULL</span></div></div>
+      <div class="step"><div class="step-num orange">2</div><div>Temp = HEAD se shuru karo</div></div>
+      <div class="step"><div class="step-num orange">3</div><div>Last node tak traverse karo: <span class="hl-o">while(Temp.next ≠ NULL) → Temp = Temp.next</span></div></div>
+      <div class="step"><div class="step-num orange">4</div><div>Last node ka next = <span class="hl-o">NewNode</span> (connect karo)</div></div>
+    </div>
+    <p class="kp" style="margin-top:8px; color:var(--yellow);">Time: O(n) — poori list traverse karni padti hai!</p>
+    <p class="kp warn">Agar list EMPTY ho to: HEAD = NewNode</p>
+  </div>
+</details>
+
+<details>
+  <summary>📥 SLL — INSERT at POSITION (Beech mein insert)</summary>
+  <div>
+    <div class="steps">
+      <div class="step"><div class="step-num orange">1</div><div>New node banao, data set karo</div></div>
+      <div class="step"><div class="step-num orange">2</div><div>Temp = HEAD, position tak traverse karo (position-1 pe ruko)</div></div>
+      <div class="step"><div class="step-num orange">3</div><div><span class="hl-o">NewNode.next = Temp.next</span> (new node ka next = agle wale ka address)</div></div>
+      <div class="step"><div class="step-num orange">4</div><div><span class="hl-o">Temp.next = NewNode</span> (purana node ab new node ko point kare)</div></div>
+    </div>
+    <div class="diagram" style="margin-top:10px; font-size:12px;">
+<span class="d-muted">Insert 25 after 20:</span>
+<span class="d-muted">Before: [10] → [20] → [30] → [40]</span>
+<span class="d-yellow">Step 3:</span> NewNode(25).next = 30's address
+<span class="d-yellow">Step 4:</span> 20's next = NewNode(25)
+<span class="d-green">After:  [10] → [20] → [25] → [30] → [40]</span></div>
+  </div>
+</details>
+
+<details>
+  <summary>🗑️ SLL — DELETE from BEGINNING</summary>
+  <div>
+    <div class="steps">
+      <div class="step"><div class="step-num orange">1</div><div>Check: agar HEAD == NULL → list empty hai, kuch mat karo</div></div>
+      <div class="step"><div class="step-num orange">2</div><div>Temp = HEAD (pehle node ka backup)</div></div>
+      <div class="step"><div class="step-num orange">3</div><div><span class="hl-o">HEAD = HEAD.next</span> (HEAD ek aage ho jaata hai)</div></div>
+      <div class="step"><div class="step-num orange">4</div><div>free(Temp) — memory free karo</div></div>
+    </div>
+    <p class="kp" style="color:var(--green);">Time: O(1) — fast!</p>
+  </div>
+</details>
+
+<details>
+  <summary>🗑️ SLL — DELETE from END</summary>
+  <div>
+    <div class="steps">
+      <div class="step"><div class="step-num orange">1</div><div>Agar list mein sirf 1 node hai: HEAD = NULL, free(HEAD)</div></div>
+      <div class="step"><div class="step-num orange">2</div><div>Temp = HEAD, PrevNode track karo</div></div>
+      <div class="step"><div class="step-num orange">3</div><div>Traverse karo: <span class="hl-o">while(Temp.next ≠ NULL) → PrevNode=Temp; Temp=Temp.next</span></div></div>
+      <div class="step"><div class="step-num orange">4</div><div><span class="hl-o">PrevNode.next = NULL</span> (last se pehla node ab last ban jaata hai)</div></div>
+      <div class="step"><div class="step-num orange">5</div><div>free(Temp)</div></div>
+    </div>
+    <p class="kp" style="color:var(--yellow);">Time: O(n) — poori list traverse karni padti hai!</p>
+  </div>
+</details>
+
+<!-- DOUBLY LINKED LIST -->
+<div id="dll" class="section-label" style="margin-top:30px;">
+  <div class="icon icon-purple">↔️</div>
+  <div>
+    <h2>Doubly Linked List (DLL)</h2>
+    <p>Dono directions mein traverse — PREV aur NEXT dono pointers</p>
+  </div>
+</div>
+
+<div class="card purple">
+  <h3>Structure & Diagram <span class="tag tag-purple">DOUBLY LL</span></h3>
+
+  <p class="kp"><span class="hl-p">Har node mein 3 parts:</span> PREV pointer | DATA | NEXT pointer</p>
+  <p class="kp"><span class="hl-p">PREV of first node</span> = NULL, <span class="hl-p">NEXT of last node</span> = NULL</p>
+  <p class="kp imp"><span class="hl-y">Dono directions</span> mein traverse possible — forward + backward!</p>
+  <p class="kp"><span class="hl-o">Disadvantage:</span> Extra memory — har node mein 2 pointers store hote hain</p>
+
+  <div class="diagram">
+<span class="d-muted">HEAD                                              TAIL</span>
+  │                                                  │
+  ▼                                                  ▼
+┌──────┬─────┬──────┐   ┌──────┬─────┬──────┐   ┌──────┬─────┬──────┐
+│<span class="d-green">NULL  </span>│ <span class="d-blue">10  </span>│<span class="d-yellow"> 200 </span>│◄──│<span class="d-green"> 100 </span>│ <span class="d-blue">20  </span>│<span class="d-yellow"> 300 </span>│◄──│<span class="d-green"> 200 </span>│ <span class="d-blue">30  </span>│<span class="d-yellow">NULL  </span>│
+│<span class="d-green">PREV  </span>│DATA │<span class="d-yellow">NEXT </span>│──►│<span class="d-green">PREV </span>│DATA │<span class="d-yellow">NEXT </span>│──►│<span class="d-green">PREV </span>│DATA │<span class="d-yellow">NEXT  </span>│
+└──────┴─────┴──────┘   └──────┴─────┴──────┘   └──────┴─────┴──────┘
+<span class="d-muted">addr:100                  addr:200                  addr:300</span></div>
+</div>
+
+<details>
+  <summary>📥 DLL — INSERT at BEGINNING</summary>
+  <div>
+    <div class="steps">
+      <div class="step"><div class="step-num purple">1</div><div>NewNode banao, data set karo</div></div>
+      <div class="step"><div class="step-num purple">2</div><div><span class="hl-p">NewNode.PREV = NULL</span></div></div>
+      <div class="step"><div class="step-num purple">3</div><div><span class="hl-p">NewNode.NEXT = HEAD</span></div></div>
+      <div class="step"><div class="step-num purple">4</div><div>Agar HEAD ≠ NULL: <span class="hl-p">HEAD.PREV = NewNode</span> (purana head ka prev update)</div></div>
+      <div class="step"><div class="step-num purple">5</div><div><span class="hl-p">HEAD = NewNode</span></div></div>
+    </div>
+    <p class="kp imp" style="margin-top:8px;">SLL se alag: <span class="hl-y">PREV pointer bhi update karna padta hai!</span></p>
+  </div>
+</details>
+
+<details>
+  <summary>📥 DLL — INSERT at END</summary>
+  <div>
+    <div class="steps">
+      <div class="step"><div class="step-num purple">1</div><div>NewNode banao, NewNode.NEXT = NULL</div></div>
+      <div class="step"><div class="step-num purple">2</div><div>Last node tak traverse karo</div></div>
+      <div class="step"><div class="step-num purple">3</div><div><span class="hl-p">LastNode.NEXT = NewNode</span></div></div>
+      <div class="step"><div class="step-num purple">4</div><div><span class="hl-p">NewNode.PREV = LastNode</span></div></div>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>🗑️ DLL — DELETE a Node (key point ⭐)</summary>
+  <div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">Node X ko delete karna:</p>
+    <div class="steps">
+      <div class="step"><div class="step-num purple">1</div><div>Agar X ka PREV ≠ NULL: <span class="hl-p">X.PREV.NEXT = X.NEXT</span></div></div>
+      <div class="step"><div class="step-num purple">2</div><div>Else (X is HEAD): <span class="hl-p">HEAD = X.NEXT</span></div></div>
+      <div class="step"><div class="step-num purple">3</div><div>Agar X ka NEXT ≠ NULL: <span class="hl-p">X.NEXT.PREV = X.PREV</span></div></div>
+      <div class="step"><div class="step-num purple">4</div><div>free(X)</div></div>
+    </div>
+    <div class="trick-box" style="margin-top:10px;">
+      <div class="trick-title">🧠 DLL Delete Trick</div>
+      DLL delete mein <strong>2 pointer connections</strong> update karne padte hain — SLL mein sirf 1.<br>
+      Yaad rakho: <em>"Delete mein dono neighbor update karo"</em>
+    </div>
+  </div>
+</details>
+
+<!-- CIRCULAR LINKED LIST -->
+<div id="cll" class="section-label" style="margin-top:30px;">
+  <div class="icon icon-green">🔄</div>
+  <div>
+    <h2>Circular Linked List (CLL)</h2>
+    <p>Last node HEAD ko point karta hai — circle bana leta hai!</p>
+  </div>
+</div>
+
+<div class="card green">
+  <h3>Structure & Diagram <span class="tag tag-green">CIRCULAR LL</span></h3>
+
+  <p class="kp"><span class="hl-g">Key property:</span> Last node ka NEXT = <span class="hl-y">HEAD (NULL nahi!)</span></p>
+  <p class="kp">Traversal kabhi khatam nahi hota (loop ban jaata hai) — stop condition manually lagana padta hai</p>
+  <p class="kp imp">Circular SLL + Circular DLL dono possible hain</p>
+  <p class="kp"><span class="hl-g">Use Case:</span> Round Robin Scheduling, Music Player (loop mode), Browser tabs</p>
+  <p class="kp warn">Starting point detect karna mushkil ho sakta hai — HEAD pointer track karo</p>
+
+  <div class="diagram">
+<span class="d-muted">     ┌──────────────────────────────────────┐</span>
+     │                                      │
+     ▼                                      │
+  ┌─────┬────┐    ┌─────┬────┐    ┌─────┬──┴─┐
+  │ <span class="d-blue"> 10 </span>│<span class="d-yellow">200 </span>│ ──►│ <span class="d-blue"> 20 </span>│<span class="d-yellow">300 </span>│ ──►│ <span class="d-blue"> 30 </span>│<span class="d-green">100 </span>│ ──┐
+  └─────┴────┘    └─────┴────┘    └─────┴────┘   │
+<span class="d-muted">  HEAD(100)        addr:200        addr:300 (Last node NEXT = HEAD)</span></div>
+</div>
+
+<details>
+  <summary>📥 CLL — INSERT at BEGINNING</summary>
+  <div>
+    <div class="steps">
+      <div class="step"><div class="step-num green">1</div><div>NewNode banao, data set karo</div></div>
+      <div class="step"><div class="step-num green">2</div><div>Last node tak traverse karo (jiska NEXT == HEAD hai)</div></div>
+      <div class="step"><div class="step-num green">3</div><div><span class="hl-g">NewNode.NEXT = HEAD</span></div></div>
+      <div class="step"><div class="step-num green">4</div><div><span class="hl-g">LastNode.NEXT = NewNode</span> (circle maintain karo!)</div></div>
+      <div class="step"><div class="step-num green">5</div><div><span class="hl-g">HEAD = NewNode</span></div></div>
+    </div>
+    <p class="kp imp" style="margin-top:8px;"><span class="hl-y">SLL se alag:</span> Last node ka NEXT bhi update karna padta hai circular maintain karne ke liye!</p>
+  </div>
+</details>
+
+<details>
+  <summary>📥 CLL — INSERT at END</summary>
+  <div>
+    <div class="steps">
+      <div class="step"><div class="step-num green">1</div><div>NewNode banao</div></div>
+      <div class="step"><div class="step-num green">2</div><div>Last node tak traverse karo</div></div>
+      <div class="step"><div class="step-num green">3</div><div><span class="hl-g">LastNode.NEXT = NewNode</span></div></div>
+      <div class="step"><div class="step-num green">4</div><div><span class="hl-g">NewNode.NEXT = HEAD</span> (circle close karo!)</div></div>
+    </div>
+  </div>
+</details>
+
+<details>
+  <summary>🗑️ CLL — DELETE from BEGINNING</summary>
+  <div>
+    <div class="steps">
+      <div class="step"><div class="step-num green">1</div><div>Sirf 1 node hai: HEAD = NULL</div></div>
+      <div class="step"><div class="step-num green">2</div><div>Last node find karo (jiska NEXT == HEAD)</div></div>
+      <div class="step"><div class="step-num green">3</div><div><span class="hl-g">HEAD = HEAD.NEXT</span></div></div>
+      <div class="step"><div class="step-num green">4</div><div><span class="hl-g">LastNode.NEXT = HEAD</span> (naye HEAD ko point karo)</div></div>
+      <div class="step"><div class="step-num green">5</div><div>Old HEAD free karo</div></div>
+    </div>
+  </div>
+</details>
+
+<!-- COMPARISON TABLE -->
+<div id="compare" class="section-label" style="margin-top:30px;">
+  <div class="icon icon-purple">📊</div>
+  <div>
+    <h2>All 3 Linked Lists — Comparison</h2>
+    <p>Ek table mein saara difference</p>
+  </div>
+</div>
+
+<div class="card purple">
+  <h3>Singly vs Doubly vs Circular — Complete Comparison <span class="tag tag-yellow">★ EXAM TABLE</span></h3>
+  <table class="tbl">
+    <tr>
+      <th>Feature</th>
+      <th style="color:var(--accent2);">Singly LL</th>
+      <th style="color:var(--accent3);">Doubly LL</th>
+      <th style="color:var(--green);">Circular LL</th>
+    </tr>
+    <tr>
+      <td>Pointers per node</td>
+      <td>1 (NEXT only)</td>
+      <td>2 (PREV + NEXT)</td>
+      <td>1 (NEXT, points to HEAD)</td>
+    </tr>
+    <tr>
+      <td>Last node NEXT</td>
+      <td style="color:var(--yellow);">NULL</td>
+      <td style="color:var(--yellow);">NULL</td>
+      <td style="color:var(--green);">HEAD (not NULL!)</td>
+    </tr>
+    <tr>
+      <td>Traversal direction</td>
+      <td>Forward only →</td>
+      <td>Both ← →</td>
+      <td>Forward (circular)</td>
+    </tr>
+    <tr>
+      <td>Reverse traversal</td>
+      <td style="color:var(--red);">❌ Not possible</td>
+      <td style="color:var(--green);">✅ Possible</td>
+      <td style="color:var(--red);">❌ Not directly</td>
+    </tr>
+    <tr>
+      <td>Memory per node</td>
+      <td style="color:var(--green);">Less (1 pointer)</td>
+      <td style="color:var(--red);">More (2 pointers)</td>
+      <td style="color:var(--green);">Less (1 pointer)</td>
+    </tr>
+    <tr>
+      <td>Insert at beginning</td>
+      <td style="color:var(--green);">O(1)</td>
+      <td style="color:var(--green);">O(1)</td>
+      <td style="color:var(--yellow);">O(n)*</td>
+    </tr>
+    <tr>
+      <td>Delete — need prev?</td>
+      <td>Yes, traverse needed</td>
+      <td style="color:var(--green);">Direct (PREV pointer)</td>
+      <td>Yes, traverse needed</td>
+    </tr>
+    <tr>
+      <td>NULL in list</td>
+      <td>Yes (last node)</td>
+      <td>Yes (first & last)</td>
+      <td style="color:var(--green);">No NULL anywhere</td>
+    </tr>
+    <tr>
+      <td>Use case</td>
+      <td>Simple lists, stacks</td>
+      <td>Undo/Redo, browser back</td>
+      <td>Round Robin, OS scheduling</td>
+    </tr>
+  </table>
+
+  <div class="trick-box" style="margin-top:14px;">
+    <div class="trick-title">🧠 Super Memory Trick — "SDC NULL Rule"</div>
+    <strong>S</strong>ingly = last node NULL | <strong>D</strong>oubly = first PREV + last NEXT both NULL | <strong>C</strong>ircular = <strong>koi NULL nahi!</strong>
+  </div>
+</div>
+
+<!-- QUICK REFERENCE -->
+<div class="quick-ref">
+  <h3>⚡ QUICK REFERENCE — Exam ke 5 minute pehle padho</h3>
+  <div class="qr-row"><div class="qr-key">1D Address Formula</div><div class="qr-val">Base + (i - LB) × W</div></div>
+  <div class="qr-row"><div class="qr-key">2D Row Major</div><div class="qr-val">Base + W × [N×(i-LR) + (j-LC)]  where N=cols</div></div>
+  <div class="qr-row"><div class="qr-key">2D Col Major</div><div class="qr-val">Base + W × [M×(j-LC) + (i-LR)]  where M=rows</div></div>
+  <div class="qr-row"><div class="qr-key">Linear Search Worst</div><div class="qr-val">O(n) — sorted/unsorted dono pe kaam karta</div></div>
+  <div class="qr-row"><div class="qr-key">Binary Search</div><div class="qr-val">O(log n) — ONLY sorted array pe kaam karta</div></div>
+  <div class="qr-row"><div class="qr-key">SLL last node</div><div class="qr-val">NEXT = NULL</div></div>
+  <div class="qr-row"><div class="qr-key">DLL first node</div><div class="qr-val">PREV = NULL, last node NEXT = NULL</div></div>
+  <div class="qr-row"><div class="qr-key">Circular LL last node</div><div class="qr-val">NEXT = HEAD (not NULL!)</div></div>
+  <div class="qr-row"><div class="qr-key">Insert beginning SLL</div><div class="qr-val">O(1) | Insert end SLL = O(n)</div></div>
+  <div class="qr-row"><div class="qr-key">Row Major = C lang</div><div class="qr-val">Column Major = Fortran lang</div></div>
+</div>
+
+<!-- ════════════════════════════ MCQ SECTION ══════════════════════════ -->
+
+<div id="mcq" class="section-label" style="margin-top:40px;">
+  <div class="icon icon-purple">🎯</div>
+  <div>
+    <h2>20 Practice MCQs</h2>
+    <p>Option pe click karo — answer + explanation auto show hoga!</p>
+  </div>
+</div>
+
+<div class="mcq-wrap" id="mcqContainer">
+
+  <!-- Q1 -->
+  <div class="mcq-card" data-correct="b">
+    <div class="mcq-q"><span class="mcq-num">01</span>Array A[5...20] ke liye total kitne elements hain?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) 15</div>
+      <div class="opt" data-val="b">B) 16</div>
+      <div class="opt" data-val="c">C) 20</div>
+      <div class="opt" data-val="d">D) 14</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: B) 16</strong><br>Formula: Total elements = UB - LB + 1 = 20 - 5 + 1 = <strong>16</strong>. Yeh formula yaad rakho — "+1" mat bhoolo!</div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="mcq-card" data-correct="c">
+    <div class="mcq-q"><span class="mcq-num">02</span>Array A[1...10], Base=100, W=4 bytes. A[6] ka address kya hoga?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) 116</div>
+      <div class="opt" data-val="b">B) 124</div>
+      <div class="opt" data-val="c">C) 120</div>
+      <div class="opt" data-val="d">D) 128</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: C) 120</strong><br>Formula: Base + (i - LB) × W = 100 + (6 - 1) × 4 = 100 + 20 = <strong>120</strong></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="mcq-card" data-correct="a">
+    <div class="mcq-q"><span class="mcq-num">03</span>Binary Search ke liye array ka kya hona ZARURI hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) Array sorted hona chahiye</div>
+      <div class="opt" data-val="b">B) Array ka size even hona chahiye</div>
+      <div class="opt" data-val="c">C) Array mein unique elements hon</div>
+      <div class="opt" data-val="d">D) Array contiguous memory mein ho</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: A) Sorted hona chahiye</strong><br>Binary Search sirf sorted arrays pe kaam karta hai. Unsorted array pe binary search galat result dega. Linear search unsorted pe bhi kaam karta hai.</div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="mcq-card" data-correct="d">
+    <div class="mcq-q"><span class="mcq-num">04</span>Binary Search ki worst case time complexity kya hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) O(n)</div>
+      <div class="opt" data-val="b">B) O(n²)</div>
+      <div class="opt" data-val="c">C) O(1)</div>
+      <div class="opt" data-val="d">D) O(log n)</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: D) O(log n)</strong><br>Har step mein array half hota hai. n=1024 pe sirf 10 steps chahiye (log₂1024 = 10). Linear search worst = O(n) hota hai.</div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="mcq-card" data-correct="b">
+    <div class="mcq-q"><span class="mcq-num">05</span>Singly Linked List mein last node ka NEXT pointer kisko point karta hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) HEAD ko</div>
+      <div class="opt" data-val="b">B) NULL ko</div>
+      <div class="opt" data-val="c">C) First node ko</div>
+      <div class="opt" data-val="d">D) Khud ko (self)</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: B) NULL</strong><br>SLL mein last node ka NEXT = NULL. Circular LL mein last node HEAD ko point karta hai. Yahi dono mein main difference hai.</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="mcq-card" data-correct="c">
+    <div class="mcq-q"><span class="mcq-num">06</span>Doubly Linked List mein har node mein kitne pointers hote hain?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) 1</div>
+      <div class="opt" data-val="b">B) 3</div>
+      <div class="opt" data-val="c">C) 2</div>
+      <div class="opt" data-val="d">D) 4</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: C) 2</strong><br>DLL mein PREV (pichla node ka address) aur NEXT (agla node ka address) — 2 pointers + 1 data field. Total 3 fields, but 2 POINTERS.</div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="mcq-card" data-correct="a">
+    <div class="mcq-q"><span class="mcq-num">07</span>Circular Linked List mein kaunsa condition use hota hai traversal rokne ke liye?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) Current node == HEAD</div>
+      <div class="opt" data-val="b">B) Current node.NEXT == NULL</div>
+      <div class="opt" data-val="c">C) Current node.DATA == 0</div>
+      <div class="opt" data-val="d">D) Current node == TAIL</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: A) Current == HEAD</strong><br>CLL mein NULL nahi hota, isliye "NEXT == NULL" kaam nahi karta. Jab Temp phir se HEAD pe aa jaaye to stop karo.</div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="mcq-card" data-correct="b">
+    <div class="mcq-q"><span class="mcq-num">08</span>SLL mein beginning pe insert karna konsi complexity ka hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) O(n)</div>
+      <div class="opt" data-val="b">B) O(1)</div>
+      <div class="opt" data-val="c">C) O(log n)</div>
+      <div class="opt" data-val="d">D) O(n²)</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: B) O(1)</strong><br>Beginning pe insert karne ke liye sirf HEAD pointer update karna padta hai — koi traversal nahi. End pe insert karna O(n) hota hai kyunki last node tak jaana padta hai.</div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="mcq-card" data-correct="d">
+    <div class="mcq-q"><span class="mcq-num">09</span>Row-Major Order kaun si language use karti hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) Fortran</div>
+      <div class="opt" data-val="b">B) COBOL</div>
+      <div class="opt" data-val="c">C) Pascal</div>
+      <div class="opt" data-val="d">D) C Language</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: D) C Language</strong><br>C, C++, Java → Row Major Order. Fortran, MATLAB → Column Major Order. Trick: "C mein Rows pehle, Fortran mein Columns pehle"</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="mcq-card" data-correct="c">
+    <div class="mcq-q"><span class="mcq-num">10</span>Array A[1..4][1..3], Row Major, Base=100, W=1. A[3][2] ka address?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) 105</div>
+      <div class="opt" data-val="b">B) 108</div>
+      <div class="opt" data-val="c">C) 107</div>
+      <div class="opt" data-val="d">D) 110</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: C) 107</strong><br>Row Major: Base + W×[N×(i-LR) + (j-LC)] where N=3 (cols), LR=1, LC=1<br>= 100 + 1×[3×(3-1) + (2-1)] = 100 + [3×2 + 1] = 100 + 7 = <strong>107</strong></div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="mcq-card" data-correct="a">
+    <div class="mcq-q"><span class="mcq-num">11</span>Linked List ka sabse bada advantage Array ke upar kya hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) Dynamic size — runtime pe grow/shrink kar sakta hai</div>
+      <div class="opt" data-val="b">B) Random access O(1) mein possible hai</div>
+      <div class="opt" data-val="c">C) Kam memory use karta hai</div>
+      <div class="opt" data-val="d">D) Cache friendly hota hai</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: A) Dynamic size</strong><br>Array ka size fixed hota hai (static). LL runtime pe grow/shrink kar sakta hai. Random access LL mein O(n) hota hai (disadvantage), O(1) array mein hota hai.</div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="mcq-card" data-correct="b">
+    <div class="mcq-q"><span class="mcq-num">12</span>Doubly Linked List mein pehle node ka PREV pointer kisko point karta hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) Last node ko</div>
+      <div class="opt" data-val="b">B) NULL ko</div>
+      <div class="opt" data-val="c">C) Second node ko</div>
+      <div class="opt" data-val="d">D) HEAD ko (khud ko)</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: B) NULL</strong><br>DLL mein: First node ka PREV = NULL, Last node ka NEXT = NULL. Circular DLL mein pehle ka PREV = last aur last ka NEXT = first hota hai.</div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="mcq-card" data-correct="c">
+    <div class="mcq-q"><span class="mcq-num">13</span>Linear Search ki best case complexity kya hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) O(n)</div>
+      <div class="opt" data-val="b">B) O(log n)</div>
+      <div class="opt" data-val="c">C) O(1)</div>
+      <div class="opt" data-val="d">D) O(n/2)</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: C) O(1)</strong><br>Best case = element pehli position pe hi mil jaaye (index 0). Sirf 1 comparison — O(1). Worst case = last position ya element na ho = O(n).</div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="mcq-card" data-correct="d">
+    <div class="mcq-q"><span class="mcq-num">14</span>Circular Linked List ka main use case kya hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) Binary Tree implementation</div>
+      <div class="opt" data-val="b">B) Stack implementation</div>
+      <div class="opt" data-val="c">C) Hash table chaining</div>
+      <div class="opt" data-val="d">D) Round Robin CPU Scheduling</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: D) Round Robin CPU Scheduling</strong><br>Circular LL mein ek baar complete loop hone ke baad phir se start se ja sakte hain — perfect for Round Robin scheduling, music/video playlist loops.</div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="mcq-card" data-correct="a">
+    <div class="mcq-q"><span class="mcq-num">15</span>Array mein kisi bhi element ko access karne ka time complexity kya hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) O(1)</div>
+      <div class="opt" data-val="b">B) O(n)</div>
+      <div class="opt" data-val="c">C) O(log n)</div>
+      <div class="opt" data-val="d">D) O(n²)</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: A) O(1)</strong><br>Array mein random access possible hai — index se directly address calculate hota hai (formula se). Linked List mein O(n) lagta hai kyunki traverse karna padta hai.</div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="mcq-card" data-correct="b">
+    <div class="mcq-q"><span class="mcq-num">16</span>SLL mein end se delete karne ki time complexity kya hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) O(1)</div>
+      <div class="opt" data-val="b">B) O(n)</div>
+      <div class="opt" data-val="c">C) O(log n)</div>
+      <div class="opt" data-val="d">D) O(n/2)</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: B) O(n)</strong><br>SLL mein end se delete ke liye last se PEHLE wala node find karna padta hai (kyunki PREV pointer nahi hota). Poori list traverse = O(n). DLL mein yeh O(1) ho jaata TAIL pointer se.</div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="mcq-card" data-correct="c">
+    <div class="mcq-q"><span class="mcq-num">17</span>Ek sorted array mein 64 elements hain. Binary Search mein maximum kitne comparisons honge?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) 8</div>
+      <div class="opt" data-val="b">B) 5</div>
+      <div class="opt" data-val="c">C) 6</div>
+      <div class="opt" data-val="d">D) 7</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: C) 6</strong><br>log₂(64) = 6 (kyunki 2⁶ = 64). Binary search mein max comparisons = ⌈log₂(n)⌉. n=64 → max 6 comparisons.</div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="mcq-card" data-correct="d">
+    <div class="mcq-q"><span class="mcq-num">18</span>2D array A[3][4] ka Row Major mein kaunsa element pehle store hota hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) A[0][3]</div>
+      <div class="opt" data-val="b">B) A[2][0]</div>
+      <div class="opt" data-val="c">C) A[1][0]</div>
+      <div class="opt" data-val="d">D) A[0][0]</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: D) A[0][0]</strong><br>Row Major mein: puri pehli row store hoti hai [0][0],[0][1],[0][2],[0][3], phir doosri row [1][0]... Column Major mein pehla column [0][0],[1][0],[2][0] store hota.</div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="mcq-card" data-correct="a">
+    <div class="mcq-q"><span class="mcq-num">19</span>Linked List mein traverse karna (sabhi elements visit) ki time complexity?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) O(n)</div>
+      <div class="opt" data-val="b">B) O(1)</div>
+      <div class="opt" data-val="c">C) O(log n)</div>
+      <div class="opt" data-val="d">D) O(n log n)</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: A) O(n)</strong><br>n nodes hain to n nodes ko visit karna padega = O(n). Array traversal bhi O(n) hota hai. Dono ka traversal same complexity.</div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="mcq-card" data-correct="c">
+    <div class="mcq-q"><span class="mcq-num">20</span>Kaunsi linked list mein reverse traversal possible nahi hai?</div>
+    <div class="mcq-opts">
+      <div class="opt" data-val="a">A) Doubly Linked List</div>
+      <div class="opt" data-val="b">B) Circular Doubly Linked List</div>
+      <div class="opt" data-val="c">C) Singly Linked List</div>
+      <div class="opt" data-val="d">D) Dono A aur B</div>
+    </div>
+    <div class="mcq-explain"><strong>Answer: C) Singly Linked List</strong><br>SLL mein sirf NEXT pointer hota hai — backward jane ka koi rasta nahi. DLL mein PREV pointer hota hai isliye reverse traversal possible. Circular DLL mein bhi reverse possible hai.</div>
+  </div>
+
+</div>
+
+<!-- SCORE WIDGET -->
+<div class="score-widget" id="scoreWidget">
+  <div>
+    <div class="score-text">Score</div>
+    <div class="score-val" id="scoreVal">0 / 20</div>
+  </div>
+  <div style="font-size:12px; color:var(--muted);" id="scorePct">0%</div>
+  <button class="btn-reset" onclick="resetAll()">↺ Reset</button>
+</div>
+
+</div><!-- end container -->
+
+<script>
+let score = 0;
+let answered = 0;
+const total = 20;
+
+document.querySelectorAll('.mcq-card').forEach(card => {
+  const correct = card.dataset.correct;
+  const opts = card.querySelectorAll('.opt');
+  const explain = card.querySelector('.mcq-explain');
+  let done = false;
+
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      if (done) return;
+      done = true;
+      answered++;
+
+      if (opt.dataset.val === correct) {
+        opt.classList.add('correct');
+        score++;
+      } else {
+        opt.classList.add('wrong');
+        // show correct
+        opts.forEach(o => {
+          if (o.dataset.val === correct) o.classList.add('reveal-correct');
+        });
+      }
+
+      explain.classList.add('show');
+      updateScore();
+    });
+  });
+});
+
+function updateScore() {
+  document.getElementById('scoreVal').textContent = score + ' / ' + total;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  const sv = document.getElementById('scoreVal');
+  if (pct >= 80) sv.style.color = 'var(--green)';
+  else if (pct >= 60) sv.style.color = 'var(--yellow)';
+  else sv.style.color = 'var(--red)';
+}
+
+function resetAll() {
+  score = 0; answered = 0;
+  document.querySelectorAll('.opt').forEach(o => {
+    o.classList.remove('correct','wrong','reveal-correct');
+  });
+  document.querySelectorAll('.mcq-explain').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('.mcq-card').forEach(c => {
+    // re-enable
+    c.querySelectorAll('.opt').forEach(opt => {
+      let newOpt = opt.cloneNode(true);
+      opt.parentNode.replaceChild(newOpt, opt);
+    });
+    // re-attach events
+    const correct = c.dataset.correct;
+    const opts = c.querySelectorAll('.opt');
+    const explain = c.querySelector('.mcq-explain');
+    let done = false;
+    opts.forEach(opt => {
+      opt.addEventListener('click', () => {
+        if (done) return;
+        done = true;
+        answered++;
+        if (opt.dataset.val === correct) {
+          opt.classList.add('correct');
+          score++;
+        } else {
+          opt.classList.add('wrong');
+          opts.forEach(o => { if(o.dataset.val===correct) o.classList.add('reveal-correct'); });
+        }
+        explain.classList.add('show');
+        updateScore();
+      });
+    });
+  });
+  document.getElementById('scoreVal').textContent = '0 / 20';
+  document.getElementById('scorePct').textContent = '0%';
+  document.getElementById('scoreVal').style.color = 'var(--accent)';
+}
+</script>
+</body>
+</html>

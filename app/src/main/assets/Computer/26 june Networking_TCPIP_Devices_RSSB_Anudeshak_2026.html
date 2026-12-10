@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Networking · TCP/IP + Devices | Computer Anudeshak 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#0a0e16;
+  --bg-panel:#10151f;
+  --bg-panel2:#0d121b;
+  --border:#1f2937;
+  --border2:#263244;
+  --cyan:#22d3ee;
+  --cyan-dim:#0e7490;
+  --gold:#f5c542;
+  --gold-dim:#92731f;
+  --violet:#a78bfa;
+  --violet-dim:#5b4b9a;
+  --text:#e6edf3;
+  --text-dim:#8b97a8;
+  --text-faint:#5b6678;
+  --green:#3fb950;
+  --red:#f85149;
+  --mono:'JetBrains Mono', monospace;
+  --sans:'Inter', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.6;
+  padding-bottom:80px;
+}
+::selection{background:var(--cyan-dim);color:#fff;}
+
+/* ---------- TOP NAV ---------- */
+.topnav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,14,22,0.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding:10px 18px;
+  display:flex;align-items:center;gap:14px;
+  flex-wrap:wrap;
+}
+.topnav .brand{
+  font-family:var(--mono);font-weight:700;font-size:13px;
+  color:var(--gold);letter-spacing:0.5px;white-space:nowrap;
+}
+.topnav .brand span{color:var(--text-faint);}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto;}
+.navlinks a{
+  color:var(--text-dim);text-decoration:none;font-size:12.5px;font-family:var(--mono);
+  padding:6px 10px;border-radius:6px;border:1px solid transparent;transition:.2s;
+  white-space:nowrap;
+}
+.navlinks a:hover{color:var(--cyan);border-color:var(--border2);background:var(--bg-panel);}
+.dl-btn{
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  color:#06121a;border:none;padding:7px 14px;border-radius:6px;
+  font-family:var(--mono);font-weight:700;font-size:12px;cursor:pointer;
+  display:flex;align-items:center;gap:6px;white-space:nowrap;
+  transition:transform .15s, box-shadow .15s;
+}
+.dl-btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(34,211,238,0.3);}
+
+/* ---------- HERO / WEIGHTAGE ---------- */
+.hero{
+  max-width:1000px;margin:0 auto;padding:34px 20px 10px;
+}
+.eyebrow{
+  font-family:var(--mono);color:var(--cyan);font-size:12px;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:10px;display:flex;gap:10px;align-items:center;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);}
+h1.title{
+  font-size:clamp(26px,4vw,40px);font-weight:800;color:var(--text);
+  letter-spacing:-0.5px;margin-bottom:6px;
+}
+h1.title .accent{color:var(--gold);}
+.subtitle{color:var(--text-dim);font-size:14.5px;max-width:680px;margin-bottom:20px;}
+
+.weightage-row{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;margin-bottom:8px;
+}
+.wcard{
+  background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;
+  padding:12px 14px;
+}
+.wcard .wlabel{font-family:var(--mono);font-size:10.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.wcard .wval{font-size:18px;font-weight:800;font-family:var(--mono);}
+.wcard.c-cyan .wval{color:var(--cyan);}
+.wcard.c-gold .wval{color:var(--gold);}
+.wcard.c-violet .wval{color:var(--violet);}
+.wcard.c-red .wval{color:var(--red);}
+
+/* ---------- CONTAINER / SECTIONS ---------- */
+.container{max-width:1000px;margin:0 auto;padding:10px 20px 40px;}
+
+.section{margin-top:46px;}
+.section-head{
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  border-bottom:1px solid var(--border);padding-bottom:12px;
+}
+.section-num{
+  font-family:var(--mono);font-size:12px;color:var(--bg);background:var(--cyan);
+  width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;flex-shrink:0;
+}
+.section-head h2{font-size:21px;font-weight:800;color:var(--text);}
+.section-head .stag{
+  margin-left:auto;font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:6px;
+  border:1px solid var(--border2);color:var(--text-dim);white-space:nowrap;
+}
+.must-know{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(248,81,73,0.1);
+  border:1px solid rgba(248,81,73,0.35);color:#ff8a85;font-family:var(--mono);
+  font-size:11px;padding:4px 10px;border-radius:6px;margin-bottom:14px;font-weight:700;
+}
+
+p.lead{color:var(--text-dim);font-size:14.5px;margin-bottom:16px;}
+
+.note-block{
+  background:var(--bg-panel);border:1px solid var(--border);border-left:3px solid var(--cyan);
+  border-radius:8px;padding:14px 16px;margin:14px 0;font-size:14px;color:var(--text);
+}
+.note-block.gold{border-left-color:var(--gold);}
+.note-block.violet{border-left-color:var(--violet);}
+.note-block b{color:var(--gold);}
+.note-block .nb-tag{font-family:var(--mono);font-size:10.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:block;}
+
+/* Definition cards */
+.def-grid{display:grid;gap:12px;margin:16px 0;}
+.def-card{
+  background:var(--bg-panel);border:1px solid var(--border);border-radius:10px;
+  padding:14px 16px;
+}
+.def-card .dterm{
+  font-family:var(--mono);font-weight:700;color:var(--cyan);font-size:14.5px;
+  display:flex;align-items:center;gap:8px;margin-bottom:6px;
+}
+.def-card .dterm .layer-pill{
+  font-size:10px;background:var(--violet-dim);color:#e7defd;padding:2px 8px;border-radius:20px;
+  font-family:var(--mono);font-weight:700;
+}
+.def-card .ddesc{color:var(--text-dim);font-size:13.5px;}
+.def-card .ddesc i{color:var(--text);font-style:normal;}
+
+/* Hinglish helper line */
+.hg{color:var(--text-faint);font-size:13px;font-style:italic;margin-top:6px;}
+.hg b{color:var(--gold);font-style:normal;}
+
+/* Table */
+.tbl-wrap{overflow-x:auto;margin:16px 0;border:1px solid var(--border);border-radius:10px;}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px;}
+thead th{
+  background:var(--bg-panel2);color:var(--gold);font-family:var(--mono);font-size:11.5px;
+  text-transform:uppercase;letter-spacing:0.5px;text-align:left;padding:10px 12px;
+  border-bottom:1px solid var(--border2);
+}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text-dim);}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:var(--bg-panel);}
+tbody td.hl{color:var(--cyan);font-weight:600;font-family:var(--mono);}
+
+/* ---------- SVG diagram wrapper ---------- */
+.diagram-box{
+  background:var(--bg-panel);border:1px solid var(--border);border-radius:12px;
+  padding:18px;margin:18px 0;text-align:center;
+}
+.diagram-box .dcap{
+  font-family:var(--mono);font-size:11px;color:var(--text-faint);margin-top:10px;
+  text-transform:uppercase;letter-spacing:1px;
+}
+.diagram-box svg{max-width:100%;height:auto;}
+
+/* ---------- MCQ ---------- */
+.mcq{
+  background:var(--bg-panel);border:1px solid var(--border);border-radius:12px;
+  padding:18px;margin:16px 0;position:relative;
+}
+.mcq-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+.qnum{
+  font-family:var(--mono);font-weight:800;color:var(--bg);background:var(--gold);
+  width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:13px;
+}
+.qtext{font-size:15px;color:var(--text);font-weight:600;flex:1;}
+.qtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.tag{
+  font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:5px;font-weight:700;
+  letter-spacing:0.3px;
+}
+.tag.pyq{background:rgba(63,185,80,0.12);color:var(--green);border:1px solid rgba(63,185,80,0.4);}
+.tag.pattern{background:rgba(167,139,250,0.12);color:var(--violet);border:1px solid rgba(167,139,250,0.4);}
+.tag.fmt{background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.35);}
+
+.options{display:grid;gap:8px;margin-top:4px;}
+.opt{
+  display:flex;align-items:center;gap:10px;background:var(--bg-panel2);
+  border:1px solid var(--border2);border-radius:8px;padding:10px 12px;cursor:pointer;
+  font-size:13.5px;color:var(--text-dim);transition:.15s;
+}
+.opt:hover{border-color:var(--cyan);color:var(--text);}
+.opt .olabel{
+  font-family:var(--mono);font-weight:700;color:var(--text-faint);width:20px;flex-shrink:0;
+}
+.opt.correct{background:rgba(63,185,80,0.12);border-color:var(--green);color:#d6f5db;}
+.opt.correct .olabel{color:var(--green);}
+.opt.wrong{background:rgba(248,81,73,0.12);border-color:var(--red);color:#ffd7d4;}
+.opt.wrong .olabel{color:var(--red);}
+.opt.disabled{cursor:default;pointer-events:none;}
+
+.explain{
+  margin-top:12px;padding:12px 14px;background:var(--bg-panel2);border-radius:8px;
+  border-left:3px solid var(--gold);font-size:13.5px;color:var(--text-dim);display:none;
+}
+.explain.show{display:block;}
+.explain b{color:var(--gold);}
+.explain .src{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;color:var(--text-faint);}
+
+/* ---------- floating score badge ---------- */
+.score-badge{
+  position:fixed;bottom:18px;right:18px;z-index:200;
+  background:linear-gradient(135deg,#10151f,#0d121b);
+  border:1px solid var(--border2);border-radius:14px;
+  padding:10px 16px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.5);font-family:var(--mono);
+}
+.score-badge .sb-icon{font-size:18px;}
+.score-badge .sb-text{font-size:12px;color:var(--text-dim);}
+.score-badge .sb-val{font-size:16px;font-weight:800;color:var(--gold);}
+.score-badge .sb-reset{
+  margin-left:6px;background:none;border:1px solid var(--border2);color:var(--text-faint);
+  border-radius:6px;padding:4px 8px;font-size:10px;cursor:pointer;font-family:var(--mono);
+}
+.score-badge .sb-reset:hover{color:var(--cyan);border-color:var(--cyan);}
+
+/* mobile */
+@media (max-width:640px){
+  .navlinks{display:none;}
+  .topnav{justify-content:space-between;}
+  h1.title{font-size:24px;}
+  .score-badge{right:10px;bottom:10px;padding:8px 12px;}
+}
+
+/* legend */
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 20px;font-size:12px;color:var(--text-faint);font-family:var(--mono);}
+.legend span{display:flex;align-items:center;gap:6px;}
+.legend .sw{width:10px;height:10px;border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<div class="topnav">
+  <div class="brand">RSSB::Anudeshak<span>/paper2/networking</span></div>
+  <div class="navlinks">
+    <a href="#intro">Intro</a>
+    <a href="#tcpip">TCP/IP Layers</a>
+    <a href="#tcpip-mcq">TCP/IP MCQs</a>
+    <a href="#devices">Devices</a>
+    <a href="#devices-mcq">Devices MCQs</a>
+    <a href="#revision">Revision</a>
+  </div>
+  <button class="dl-btn" onclick="downloadPage()">⬇ Download HTML</button>
+</div>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <div class="eyebrow"><span class="dot"></span> PAPER 2 · TODAY'S TOPIC · MUST DO</div>
+  <h1 class="title">Networking — <span class="accent">TCP/IP Model</span> + <span class="accent">Network Devices</span></h1>
+  <p class="subtitle">TCP/IP ke 4 layers, har layer ke protocols, aur Hub/Switch/Bridge/Router/Gateway ka difference + use — RSSB Computer Anudeshak 2026 (new pattern) ke hisaab se poora coverage, verified PYQs ke saath.</p>
+
+  <div class="weightage-row">
+    <div class="wcard c-cyan"><div class="wlabel">Target MCQs</div><div class="wval">22 Qs</div></div>
+    <div class="wcard c-red"><div class="wlabel">Priority</div><div class="wval">MUST DO 🔴</div></div>
+    <div class="wcard c-gold"><div class="wlabel">PYQ Trend (Marks)</div><div class="wval">TCP/IP ~2 + Devices ~2</div></div>
+    <div class="wcard c-violet"><div class="wlabel">Syllabus Tag 2026</div><div class="wval">Data &amp; Computer Networks</div></div>
+  </div>
+  <p class="hg">📌 Official RSSB 2026 syllabus line: <b>"Network devices, TCP/IP & OSI/ISO reference models, functions of different layers"</b> — yeh topic Senior + Basic dono Computer Instructor papers me common hai.</p>
+</div>
+
+<div class="container">
+
+  <!-- ============ INTRO ============ -->
+  <div class="section" id="intro">
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <h2>Why this topic matters</h2>
+      <div class="stag">Foundation</div>
+    </div>
+    <p class="lead">TCP/IP aur Networking Devices, Networking ke sabse "high-frequency" topics hain — almost har Rajasthan computer exam (RSSB Anudeshak, RSMSSB Informatics Assistant, RSMSSB IT exams) me 3-5 questions seedha isi se aate hain. Concept simple hai bas terminology yaad rakhni padti hai.</p>
+    <div class="note-block">
+      <span class="nb-tag">Quick Roadmap</span>
+      Section 2 me TCP/IP ke 4 layers + unke protocols detail me, Section 3 me Networking Devices (Hub→Switch→Bridge→Router→Gateway) layer-wise. Har section ke turant baad MCQs hain — koi bhi MCQ aage ki theory cover hone se pehle nahi aayega.
+    </div>
+  </div>
+
+  <!-- ============ SECTION: TCP/IP LAYERS ============ -->
+  <div class="section" id="tcpip">
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <h2>TCP/IP Reference Model — 4 Layers</h2>
+      <div class="stag">~10 Qs</div>
+    </div>
+    <div class="must-know">🔴 MUST KNOW — Layer order top→bottom is exam favourite</div>
+
+    <p class="lead">TCP/IP Model practical, real-world model hai jisme <b style="color:var(--text)">4 layers</b> hote hain (OSI ke 7 layers ka simplified/practical version). Internet aaj isi model pe chalta hai.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gApp" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#0e7490"/>
+          </linearGradient>
+          <linearGradient id="gTrans" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f5c542"/><stop offset="100%" stop-color="#92731f"/>
+          </linearGradient>
+          <linearGradient id="gNet" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#5b4b9a"/>
+          </linearGradient>
+          <linearGradient id="gAccess" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#3fb950"/><stop offset="100%" stop-color="#1e6e2e"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Layer 4: Application -->
+        <rect x="40" y="10" width="430" height="58" rx="9" fill="url(#gApp)"/>
+        <text x="58" y="34" fill="#06121a" font-family="JetBrains Mono" font-weight="800" font-size="15">4 · APPLICATION LAYER</text>
+        <text x="58" y="54" fill="#06121a" font-family="JetBrains Mono" font-size="11">HTTP · FTP · SMTP · DNS · Telnet · SSH</text>
+        <text x="490" y="34" fill="#22d3ee" font-family="JetBrains Mono" font-size="12" font-weight="700">PDU:</text>
+        <text x="490" y="50" fill="#e6edf3" font-family="JetBrains Mono" font-size="13" font-weight="700">Data / Message</text>
+
+        <!-- Layer 3: Transport -->
+        <rect x="40" y="78" width="430" height="58" rx="9" fill="url(#gTrans)"/>
+        <text x="58" y="102" fill="#06121a" font-family="JetBrains Mono" font-weight="800" font-size="15">3 · TRANSPORT LAYER</text>
+        <text x="58" y="122" fill="#06121a" font-family="JetBrains Mono" font-size="11">TCP (reliable) · UDP (fast, connectionless)</text>
+        <text x="490" y="102" fill="#f5c542" font-family="JetBrains Mono" font-size="12" font-weight="700">PDU:</text>
+        <text x="490" y="118" fill="#e6edf3" font-family="JetBrains Mono" font-size="13" font-weight="700">Segment</text>
+
+        <!-- Layer 2: Internet -->
+        <rect x="40" y="146" width="430" height="58" rx="9" fill="url(#gNet)"/>
+        <text x="58" y="170" fill="#06121a" font-family="JetBrains Mono" font-weight="800" font-size="15">2 · INTERNET LAYER</text>
+        <text x="58" y="190" fill="#06121a" font-family="JetBrains Mono" font-size="11">IP (IPv4/IPv6) · ICMP · ARP · RARP</text>
+        <text x="490" y="170" fill="#a78bfa" font-family="JetBrains Mono" font-size="12" font-weight="700">PDU:</text>
+        <text x="490" y="186" fill="#e6edf3" font-family="JetBrains Mono" font-size="13" font-weight="700">Packet / Datagram</text>
+
+        <!-- Layer 1: Network Access -->
+        <rect x="40" y="214" width="430" height="58" rx="9" fill="url(#gAccess)"/>
+        <text x="58" y="238" fill="#06121a" font-family="JetBrains Mono" font-weight="800" font-size="15">1 · NETWORK ACCESS LAYER</text>
+        <text x="58" y="258" fill="#06121a" font-family="JetBrains Mono" font-size="11">Ethernet · Wi-Fi · MAC Address · NIC</text>
+        <text x="490" y="238" fill="#3fb950" font-family="JetBrains Mono" font-size="12" font-weight="700">PDU:</text>
+        <text x="490" y="254" fill="#e6edf3" font-family="JetBrains Mono" font-size="13" font-weight="700">Frame</text>
+
+        <!-- arrow -->
+        <line x1="20" y1="20" x2="20" y2="262" stroke="#5b6678" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <polygon points="20,262 16,254 24,254" fill="#5b6678"/>
+        <text x="-5" y="280" fill="#8b97a8" font-family="JetBrains Mono" font-size="10" transform="rotate(-90 20 270)">DATA FLOW ↓</text>
+      </svg>
+      <div class="dcap">TCP/IP 4-Layer Stack — Top (Application) to Bottom (Network Access)</div>
+    </div>
+
+    <p class="hg">Yaad rakhne ka tareeka: <b>"A-T-I-N"</b> — Application → Transport → Internet → Network Access (top se bottom).</p>
+
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="dterm"><span style="color:var(--cyan)">①</span> Application Layer <span class="layer-pill">Layer 4</span></div>
+        <div class="ddesc">OSI ke <i>Application + Presentation + Session</i> teen layers ka combined kaam karti hai. User-facing programs (browser, email client) yahin se baat karte hain. Protocols: <i>HTTP, HTTPS, FTP, SMTP, POP3, IMAP, DNS, Telnet, SSH, SNMP</i>.</div>
+      </div>
+      <div class="def-card">
+        <div class="dterm"><span style="color:var(--gold)">②</span> Transport Layer <span class="layer-pill">Layer 3</span></div>
+        <div class="ddesc">End-to-end communication aur error control yahin hota hai. <i>TCP</i> — connection-oriented, reliable (3-way handshake karta hai, data ko segments me todta hai). <i>UDP</i> — connectionless, fast, no guarantee of delivery (video streaming, gaming me use).</div>
+      </div>
+      <div class="def-card">
+        <div class="dterm"><span style="color:var(--violet)">③</span> Internet Layer <span class="layer-pill">Layer 2</span></div>
+        <div class="ddesc">Logical addressing (IP address) aur routing ka kaam. <i>IP</i> — packet ko source se destination tak route karta hai. <i>ICMP</i> — error reporting (ping). <i>ARP</i> — IP address ko MAC address me convert karta hai.</div>
+      </div>
+      <div class="def-card">
+        <div class="dterm"><span style="color:var(--green)">④</span> Network Access Layer <span class="layer-pill">Layer 1</span></div>
+        <div class="ddesc">OSI ke <i>Data Link + Physical</i> layers ka combined kaam. Physical addressing (MAC) aur actual hardware-level transmission (cables, NIC, Ethernet, Wi-Fi signals) yahin hota hai.</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>TCP/IP Layer</th><th>Equivalent OSI Layers</th><th>PDU Name</th><th>Key Protocols</th></tr></thead>
+        <tbody>
+          <tr><td class="hl">Application</td><td>Application + Presentation + Session</td><td>Data</td><td>HTTP, FTP, SMTP, DNS</td></tr>
+          <tr><td class="hl">Transport</td><td>Transport</td><td>Segment</td><td>TCP, UDP</td></tr>
+          <tr><td class="hl">Internet</td><td>Network</td><td>Packet</td><td>IP, ICMP, ARP</td></tr>
+          <tr><td class="hl">Network Access</td><td>Data Link + Physical</td><td>Frame</td><td>Ethernet, Wi-Fi</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-block gold">
+      <span class="nb-tag">⚠️ Common Confusion</span>
+      OSI Model = <b>7 layers</b> (theoretical: Physical, Data Link, Network, Transport, Session, Presentation, Application). TCP/IP Model = <b>4 layers</b> (practical, real-world implementation). Exam dono pe alag-alag MCQ bana sakta hai — dono ko mix mat karna.
+    </div>
+  </div>
+
+  <!-- ============ TCP/IP MCQs ============ -->
+  <div class="section" id="tcpip-mcq">
+    <div class="section-head">
+      <div class="section-num">📝</div>
+      <h2>Practice — TCP/IP Layers</h2>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="background:rgba(63,185,80,0.5)"></i>✅ Verified PYQ</span>
+      <span><i class="sw" style="background:rgba(167,139,250,0.5)"></i>🆕 Pattern Practice (2026 expected)</span>
+    </div>
+
+    <div class="mcq" data-q="1">
+      <div class="mcq-head">
+        <div class="qnum">1</div>
+        <div>
+          <div class="qtext">The TCP/IP reference model has how many layers?</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Standard MCQ</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) 7</div>
+        <div class="opt" data-correct="true">(B) 4</div>
+        <div class="opt" data-correct="false">(C) 5</div>
+        <div class="opt" data-correct="false">(D) 6</div>
+      </div>
+      <div class="explain"><b>Answer: (B) 4.</b> TCP/IP model practical model hai — Application, Transport, Internet, Network Access. OSI model 7-layer theoretical model hai, isse confuse mat karna.</div>
+    </div>
+
+    <div class="mcq" data-q="2">
+      <div class="mcq-head">
+        <div class="qnum">2</div>
+        <div>
+          <div class="qtext">Which of the following email protocol is used to move messages through the internet from source to destination?</div>
+          <div class="qtags"><span class="tag pyq">✅ Verified PYQ</span><span class="tag fmt">Standard MCQ</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="true">(A) SMTP</div>
+        <div class="opt" data-correct="false">(B) IMAP</div>
+        <div class="opt" data-correct="false">(C) POP</div>
+        <div class="opt" data-correct="false">(D) UDP</div>
+      </div>
+      <div class="explain"><b>Answer: (A) SMTP</b> (Simple Mail Transfer Protocol). SMTP sirf bhejne (sending/relaying) ke liye use hota hai — IMAP/POP sirf receive/download ke liye use hote hain, isliye wrong.<span class="src">Source: RSSB Computer Anudeshak Paper-2, 18 June 2022 — Q.14 (Official Answer Key)</span></div>
+    </div>
+
+    <div class="mcq" data-q="3">
+      <div class="mcq-head">
+        <div class="qnum">3</div>
+        <div>
+          <div class="qtext">The commonly used protocol for webpage transfer is —</div>
+          <div class="qtags"><span class="tag pyq">✅ Verified PYQ</span><span class="tag fmt">Standard MCQ</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) HTML</div>
+        <div class="opt" data-correct="true">(B) HTTP</div>
+        <div class="opt" data-correct="false">(C) WML</div>
+        <div class="opt" data-correct="false">(D) WTTP</div>
+      </div>
+      <div class="explain"><b>Answer: (B) HTTP</b> (HyperText Transfer Protocol) — webpages transfer karne ke liye. HTML toh webpage banane ki language hai, protocol nahi.<span class="src">Source: RSSB Computer Anudeshak Paper-2, 18 June 2022 — Q.31 (Official Answer Key)</span></div>
+    </div>
+
+    <div class="mcq" data-q="4">
+      <div class="mcq-head">
+        <div class="qnum">4</div>
+        <div>
+          <div class="qtext">An IP packet has arrived with first 8 bits as 01000010. Which of the following is correct?</div>
+          <div class="qtags"><span class="tag pyq">✅ Verified PYQ</span><span class="tag fmt">Applied Concept</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) Number of hops the packet can travel is 2</div>
+        <div class="opt" data-correct="false">(B) Total no. of bytes in header is 16 bytes</div>
+        <div class="opt" data-correct="false">(C) Upper layer protocol is ICMP</div>
+        <div class="opt" data-correct="true">(D) The receiver rejects the packet</div>
+      </div>
+      <div class="explain"><b>Answer: (D).</b> First 4 bits = Version = <b>0100</b> = 4 (correct, IPv4). Next 4 bits = IHL (Header Length in 4-byte words) = <b>0010</b> = 2 → header length = 2×4 = 8 bytes. Lekin IPv4 ka minimum valid header length 20 bytes hota hai (IHL=5). 8 bytes invalid hai, isliye <b>receiver packet ko reject kar dega</b>.<span class="src">Source: RSSB Computer Anudeshak Paper-2, 18 June 2022 — Q.29 (Official Answer Key)</span></div>
+    </div>
+
+    <div class="mcq" data-q="5">
+      <div class="mcq-head">
+        <div class="qnum">5</div>
+        <div>
+          <div class="qtext">In FTP, there are three types of ___________, stream, block and compressed.</div>
+          <div class="qtags"><span class="tag pyq">✅ Verified PYQ</span><span class="tag fmt">Fill in the blank</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) file types</div>
+        <div class="opt" data-correct="false">(B) data types</div>
+        <div class="opt" data-correct="true">(C) transmission modes</div>
+        <div class="opt" data-correct="false">(D) None of these</div>
+      </div>
+      <div class="explain"><b>Answer: (C) transmission modes.</b> FTP (File Transfer Protocol) Application layer ka protocol hai jo files transfer karta hai — uske 3 transmission modes: stream, block, compressed.<span class="src">Source: RSSB Computer Anudeshak Paper-2, 18 June 2022 — Q.78 (Official Answer Key)</span></div>
+    </div>
+
+    <div class="mcq" data-q="6">
+      <div class="mcq-head">
+        <div class="qnum">6</div>
+        <div>
+          <div class="qtext">Match the following TCP/IP Layer with its corresponding PDU (Protocol Data Unit) —</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Match the Following</span></div>
+        </div>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-dim);margin-bottom:10px;">
+        <b style="color:var(--text)">List-I (Layer)</b>: (A) Application &nbsp; (B) Transport &nbsp; (C) Internet &nbsp; (D) Network Access<br>
+        <b style="color:var(--text)">List-II (PDU)</b>: (i) Frame &nbsp; (ii) Segment &nbsp; (iii) Data &nbsp; (iv) Packet
+      </p>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) A-i, B-ii, C-iii, D-iv</div>
+        <div class="opt" data-correct="true">(B) A-iii, B-ii, C-iv, D-i</div>
+        <div class="opt" data-correct="false">(C) A-ii, B-iii, C-i, D-iv</div>
+        <div class="opt" data-correct="false">(D) A-iv, B-i, C-ii, D-iii</div>
+      </div>
+      <div class="explain"><b>Answer: (B)</b> Application→Data, Transport→Segment, Internet→Packet, Network Access→Frame. (Mnemonic: <b>D-S-P-F</b> top to bottom)</div>
+    </div>
+
+    <div class="mcq" data-q="7">
+      <div class="mcq-head">
+        <div class="qnum">7</div>
+        <div>
+          <div class="qtext">Assertion (A): TCP is a connection-oriented protocol.<br>Reason (R): TCP performs a three-way handshake before actual data transfer begins.</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Assertion-Reason</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="true">(A) Both A and R are true, and R is the correct explanation of A</div>
+        <div class="opt" data-correct="false">(B) Both A and R are true, but R is not the correct explanation of A</div>
+        <div class="opt" data-correct="false">(C) A is true but R is false</div>
+        <div class="opt" data-correct="false">(D) A is false but R is true</div>
+      </div>
+      <div class="explain"><b>Answer: (A).</b> TCP reliable, connection-oriented protocol hai aur isi reliability ke liye 3-way handshake (SYN → SYN-ACK → ACK) use karta hai data bhejne se pehle. UDP isse skip karta hai, isliye fast par unreliable hota hai.</div>
+    </div>
+
+    <div class="mcq" data-q="8">
+      <div class="mcq-head">
+        <div class="qnum">8</div>
+        <div>
+          <div class="qtext">Which of the following protocol pairs is <u>NOT</u> correctly matched with its TCP/IP layer?</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Pair Not Correctly Matched</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) DNS — Application Layer</div>
+        <div class="opt" data-correct="false">(B) ARP — Internet Layer</div>
+        <div class="opt" data-correct="false">(C) TCP — Transport Layer</div>
+        <div class="opt" data-correct="true">(D) Ethernet — Internet Layer</div>
+      </div>
+      <div class="explain"><b>Answer: (D).</b> Ethernet, Network Access Layer (Layer 1) ka protocol hai, Internet Layer ka nahi. Internet Layer me IP, ICMP, ARP aate hain.</div>
+    </div>
+
+    <div class="mcq" data-q="9">
+      <div class="mcq-head">
+        <div class="qnum">9</div>
+        <div>
+          <div class="qtext">Which protocol is used to convert a known IP address into its corresponding MAC address?</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Standard MCQ</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) RARP</div>
+        <div class="opt" data-correct="true">(B) ARP</div>
+        <div class="opt" data-correct="false">(C) ICMP</div>
+        <div class="opt" data-correct="false">(D) IGMP</div>
+      </div>
+      <div class="explain"><b>Answer: (B) ARP</b> (Address Resolution Protocol) = IP → MAC. <b>RARP</b> iska opposite hai: MAC → IP.</div>
+    </div>
+
+    <div class="mcq" data-q="10">
+      <div class="mcq-head">
+        <div class="qnum">10</div>
+        <div>
+          <div class="qtext">Which of the following statements about TCP and UDP is/are correct?<br>
+          (I) TCP guarantees delivery; UDP does not.<br>
+          (II) UDP has lower overhead and is faster than TCP.<br>
+          (III) Both TCP and UDP work at the Application Layer.</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Multi-Statement</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) Only (I)</div>
+        <div class="opt" data-correct="true">(B) Only (I) and (II)</div>
+        <div class="opt" data-correct="false">(C) Only (II) and (III)</div>
+        <div class="opt" data-correct="false">(D) (I), (II) and (III)</div>
+      </div>
+      <div class="explain"><b>Answer: (B).</b> Statement III galat hai — TCP/UDP dono <b>Transport Layer</b> ke protocol hain, Application Layer ke nahi.</div>
+    </div>
+  </div>
+
+  <!-- ============ SECTION: DEVICES ============ -->
+  <div class="section" id="devices">
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <h2>Networking Devices — Hub / Switch / Bridge / Router / Gateway</h2>
+      <div class="stag">~10 Qs</div>
+    </div>
+    <div class="must-know">🔴 MUST KNOW — Device ↔ OSI Layer mapping is the #1 asked angle</div>
+
+    <p class="lead">Har networking device kisi specific OSI layer pe kaam karta hai aur usi ke according "intelligent" hota hai. Layer jitni upar, device utna smart (addressing samajhta hai).</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg">
+        <!-- OSI ladder -->
+        <rect x="20" y="20" width="160" height="50" rx="8" fill="#11161d" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="100" y="40" text-anchor="middle" fill="#a78bfa" font-family="JetBrains Mono" font-weight="700" font-size="12">Layer 3</text>
+        <text x="100" y="58" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono" font-size="11">Network</text>
+
+        <rect x="20" y="110" width="160" height="50" rx="8" fill="#11161d" stroke="#f5c542" stroke-width="1.5"/>
+        <text x="100" y="130" text-anchor="middle" fill="#f5c542" font-family="JetBrains Mono" font-weight="700" font-size="12">Layer 2</text>
+        <text x="100" y="148" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono" font-size="11">Data Link</text>
+
+        <rect x="20" y="200" width="160" height="50" rx="8" fill="#11161d" stroke="#3fb950" stroke-width="1.5"/>
+        <text x="100" y="220" text-anchor="middle" fill="#3fb950" font-family="JetBrains Mono" font-weight="700" font-size="12">Layer 1</text>
+        <text x="100" y="238" text-anchor="middle" fill="#e6edf3" font-family="JetBrains Mono" font-size="11">Physical</text>
+
+        <!-- connecting lines -->
+        <line x1="180" y1="45" x2="230" y2="45" stroke="#5b6678" stroke-dasharray="3,3"/>
+        <line x1="180" y1="135" x2="230" y2="135" stroke="#5b6678" stroke-dasharray="3,3"/>
+        <line x1="180" y1="225" x2="230" y2="225" stroke="#5b6678" stroke-dasharray="3,3"/>
+
+        <!-- Layer3 devices -->
+        <rect x="235" y="15" width="200" height="60" rx="9" fill="url(#gNet)"/>
+        <text x="250" y="38" fill="#06121a" font-family="JetBrains Mono" font-weight="800" font-size="13">ROUTER</text>
+        <text x="250" y="58" fill="#06121a" font-family="JetBrains Mono" font-size="10">IP address · routing table</text>
+        <rect x="450" y="15" width="240" height="60" rx="9" fill="url(#gNet)"/>
+        <text x="465" y="38" fill="#06121a" font-family="JetBrains Mono" font-weight="800" font-size="13">GATEWAY</text>
+        <text x="465" y="58" fill="#06121a" font-family="JetBrains Mono" font-size="10">protocol translation, any layer</text>
+
+        <!-- Layer2 devices -->
+        <rect x="235" y="105" width="200" height="60" rx="9" fill="url(#gTrans)"/>
+        <text x="250" y="128" fill="#06121a" font-family="JetBrains Mono" font-weight="800" font-size="13">SWITCH</text>
+        <text x="250" y="148" fill="#06121a" font-family="JetBrains Mono" font-size="10">MAC address table, multiport</text>
+        <rect x="450" y="105" width="240" height="60" rx="9" fill="url(#gTrans)"/>
+        <text x="465" y="128" fill="#06121a" font-family="JetBrains Mono" font-weight="800" font-size="13">BRIDGE</text>
+        <text x="465" y="148" fill="#06121a" font-family="JetBrains Mono" font-size="10">2 LAN segments, filters by MAC</text>
+
+        <!-- Layer1 devices -->
+        <rect x="235" y="195" width="200" height="60" rx="9" fill="url(#gAccess)"/>
+        <text x="250" y="218" fill="#06121a" font-family="JetBrains Mono" font-weight="800" font-size="13">HUB</text>
+        <text x="250" y="238" fill="#06121a" font-family="JetBrains Mono" font-size="10">broadcasts to ALL ports</text>
+        <rect x="450" y="195" width="240" height="60" rx="9" fill="url(#gAccess)"/>
+        <text x="465" y="218" fill="#06121a" font-family="JetBrains Mono" font-weight="800" font-size="13">REPEATER</text>
+        <text x="465" y="238" fill="#06121a" font-family="JetBrains Mono" font-size="10">regenerates/boosts signal</text>
+      </svg>
+      <div class="dcap">Network Devices mapped to OSI Layers (1–3)</div>
+    </div>
+
+    <div class="def-grid">
+      <div class="def-card">
+        <div class="dterm"><span style="color:var(--green)">●</span> Hub <span class="layer-pill">Layer 1 — Physical</span></div>
+        <div class="ddesc">Sabse simple device — koi "intelligence" nahi. Ek port pe aaya signal sab ports pe <i>broadcast</i> kar deta hai. Sab devices <i>ek hi collision domain</i> share karte hain (zyada devices = zyada collisions). Types: Active, Passive, Intelligent Hub.</div>
+      </div>
+      <div class="def-card">
+        <div class="dterm"><span style="color:var(--gold)">●</span> Switch <span class="layer-pill">Layer 2 — Data Link</span></div>
+        <div class="ddesc">Smart device — apne andar <i>MAC address table</i> rakhta hai, isliye data ko sirf <i>specific destination port</i> pe bhejta hai (unicast), sabko nahi. Har port apna alag collision domain hota hai → bahut kam collisions, fast LAN.</div>
+      </div>
+      <div class="def-card">
+        <div class="dterm"><span style="color:var(--gold)">●</span> Bridge <span class="layer-pill">Layer 2 — Data Link</span></div>
+        <div class="ddesc">Do (ya zyada) LAN segments ko connect karta hai aur MAC address ke basis pe traffic ko filter karta hai — unnecessary traffic doosre segment me jaane se rok deta hai. Switch ko aksar <i>"multiport bridge"</i> kaha jaata hai.</div>
+      </div>
+      <div class="def-card">
+        <div class="dterm"><span style="color:var(--violet)">●</span> Router <span class="layer-pill">Layer 3 — Network</span></div>
+        <div class="ddesc"><i>IP address</i> aur routing table use karke data ko ek network se doosre network tak (jaise LAN se Internet/WAN tak) <i>best path</i> se bhejta hai. Alag-alag networks ke beech <i>broadcast domains</i> ko separate karta hai. Ghar ka Wi-Fi router isi ka example hai.</div>
+      </div>
+      <div class="def-card">
+        <div class="dterm"><span style="color:var(--violet)">●</span> Gateway <span class="layer-pill">Any Layer (mostly L3–L7)</span></div>
+        <div class="ddesc">Do <i>different protocol architectures</i> wale networks ko connect karta hai — protocol translation karta hai (jaise ek LAN ka protocol doosre WAN ke protocol se match karna). <i>"Default Gateway"</i> usually wahi router hota hai jo LAN ko outside duniya se jodta hai.</div>
+      </div>
+      <div class="def-card">
+        <div class="dterm"><span style="color:var(--cyan)">●</span> Repeater &amp; Modem <span class="layer-pill">Layer 1 — Physical</span></div>
+        <div class="ddesc"><b>Repeater</b>: weak signal ko regenerate/amplify karta hai taaki cable distance badhaya ja sake — no filtering, no intelligence. <b>Modem</b> (Modulator-Demodulator): digital data ko analog signal me convert karta hai (modulation) aur wapas analog ko digital me (demodulation) — telephone lines pe internet bhejne ke liye.</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Device</th><th>OSI Layer</th><th>Forwards Based On</th><th>Effect on Domains</th></tr></thead>
+        <tbody>
+          <tr><td class="hl">Hub / Repeater</td><td>Physical (L1)</td><td>No logic — broadcasts</td><td>1 collision domain for all</td></tr>
+          <tr><td class="hl">Switch / Bridge</td><td>Data Link (L2)</td><td>MAC Address</td><td>Each port = own collision domain</td></tr>
+          <tr><td class="hl">Router</td><td>Network (L3)</td><td>IP Address</td><td>Separates broadcast domains</td></tr>
+          <tr><td class="hl">Gateway</td><td>Any (L3–L7)</td><td>Protocol translation</td><td>Connects dissimilar networks</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-block violet">
+      <span class="nb-tag">🎯 Memory Trick</span>
+      <b>"Hub bolta hai sabko, Switch bolta hai usi ko, Router bolta hai doosre ghar ko, Gateway bolta hai doosri bhasha me"</b> — Hub = broadcast all, Switch = sirf destination, Router = doosre network tak, Gateway = protocol translate karke.
+    </div>
+  </div>
+
+  <!-- ============ DEVICES MCQs ============ -->
+  <div class="section" id="devices-mcq">
+    <div class="section-head">
+      <div class="section-num">📝</div>
+      <h2>Practice — Networking Devices</h2>
+    </div>
+    <div class="legend">
+      <span><i class="sw" style="background:rgba(63,185,80,0.5)"></i>✅ Verified PYQ</span>
+      <span><i class="sw" style="background:rgba(167,139,250,0.5)"></i>🆕 Pattern Practice (2026 expected)</span>
+    </div>
+
+    <div class="mcq" data-q="11">
+      <div class="mcq-head">
+        <div class="qnum">11</div>
+        <div>
+          <div class="qtext">Which networking device operates at the Physical layer and simply broadcasts an incoming signal to all connected ports?</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Standard MCQ</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="true">(A) Hub</div>
+        <div class="opt" data-correct="false">(B) Switch</div>
+        <div class="opt" data-correct="false">(C) Router</div>
+        <div class="opt" data-correct="false">(D) Bridge</div>
+      </div>
+      <div class="explain"><b>Answer: (A) Hub.</b> Hub me koi intelligence nahi hoti — jo signal ek port pe aata hai wo sabhi ports pe bhej diya jaata hai (broadcast). Yahi wajah hai ki Hub me collisions zyada hote hain.</div>
+    </div>
+
+    <div class="mcq" data-q="12">
+      <div class="mcq-head">
+        <div class="qnum">12</div>
+        <div>
+          <div class="qtext">The correct statement(s) regarding WiFi and Wi-Max technology is/are —<br>
+          (I) WiFi uses radio waves to create wireless connection; WiMax uses spectrum to deliver connection.<br>
+          (II) WiFi is defined under IEEE 802.11x standards, while WiMax is defined under IEEE 803.16y standards.<br>
+          (III) WiMax covers comparatively larger area than WiFi.</div>
+          <div class="qtags"><span class="tag pyq">✅ Verified PYQ</span><span class="tag fmt">Multi-Statement</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) Only (II)</div>
+        <div class="opt" data-correct="false">(B) Only (I) and (II)</div>
+        <div class="opt" data-correct="true">(C) Only (I) and (III)</div>
+        <div class="opt" data-correct="false">(D) (I), (II) and (III)</div>
+      </div>
+      <div class="explain"><b>Answer: (C) Only (I) and (III).</b> Statement (II) galat hai kyunki standard numbers sahi se nahi diye gaye (correct standard WiFi = IEEE 802.11, WiMax = IEEE 802.16). WiFi short-range LAN ke liye, WiMax bade geographic area (MAN/WAN level) cover karta hai.<span class="src">Source: RSSB Computer Anudeshak Paper-2, 18 June 2022 — Q.32 (Official Answer Key)</span></div>
+    </div>
+
+    <div class="mcq" data-q="13">
+      <div class="mcq-head">
+        <div class="qnum">13</div>
+        <div>
+          <div class="qtext">A network layer firewall works as a —</div>
+          <div class="qtags"><span class="tag pyq">✅ Verified PYQ</span><span class="tag fmt">Standard MCQ</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) Frame filter</div>
+        <div class="opt" data-correct="true">(B) Packet filter</div>
+        <div class="opt" data-correct="false">(C) Both (A) and (B)</div>
+        <div class="opt" data-correct="false">(D) None of these</div>
+      </div>
+      <div class="explain"><b>Answer: (B) Packet filter.</b> Network layer pe data "packets" ke form me hota hai (Frame Data Link layer ka PDU hota hai), isliye Network layer firewall packet-level pe filtering karta hai — IP address/port ke rules check karta hai.<span class="src">Source: RSSB Computer Anudeshak Paper-2, 18 June 2022 — Q.70 (Official Answer Key)</span></div>
+    </div>
+
+    <div class="mcq" data-q="14">
+      <div class="mcq-head">
+        <div class="qnum">14</div>
+        <div>
+          <div class="qtext">A Bridge operates at which layer of the OSI model?</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Standard MCQ</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) Physical Layer</div>
+        <div class="opt" data-correct="true">(B) Data Link Layer</div>
+        <div class="opt" data-correct="false">(C) Network Layer</div>
+        <div class="opt" data-correct="false">(D) Transport Layer</div>
+      </div>
+      <div class="explain"><b>Answer: (B) Data Link Layer.</b> Bridge MAC addresses ke basis pe filtering karta hai, jo Data Link layer ka kaam hai — exactly Switch jaisa, kyunki Switch ek multiport Bridge hi hai.</div>
+    </div>
+
+    <div class="mcq" data-q="15">
+      <div class="mcq-head">
+        <div class="qnum">15</div>
+        <div>
+          <div class="qtext">Which device is generally used as a "Default Gateway" to connect a LAN to the outside Internet?</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Standard MCQ</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) Hub</div>
+        <div class="opt" data-correct="false">(B) Switch</div>
+        <div class="opt" data-correct="true">(C) Router</div>
+        <div class="opt" data-correct="false">(D) Repeater</div>
+      </div>
+      <div class="explain"><b>Answer: (C) Router.</b> Wo router jo aapke LAN ko outside network (Internet) se jodta hai, "Default Gateway" kehlata hai.</div>
+    </div>
+
+    <div class="mcq" data-q="16">
+      <div class="mcq-head">
+        <div class="qnum">16</div>
+        <div>
+          <div class="qtext">Match the following Device with its correct OSI Layer —</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Match the Following</span></div>
+        </div>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-dim);margin-bottom:10px;">
+        <b style="color:var(--text)">List-I (Device)</b>: (A) Hub &nbsp; (B) Switch &nbsp; (C) Router &nbsp; (D) Gateway<br>
+        <b style="color:var(--text)">List-II (Layer)</b>: (i) Network &nbsp; (ii) Physical &nbsp; (iii) Any Layer &nbsp; (iv) Data Link
+      </p>
+      <div class="options">
+        <div class="opt" data-correct="true">(A) A-ii, B-iv, C-i, D-iii</div>
+        <div class="opt" data-correct="false">(B) A-i, B-ii, C-iii, D-iv</div>
+        <div class="opt" data-correct="false">(C) A-iv, B-ii, C-iii, D-i</div>
+        <div class="opt" data-correct="false">(D) A-ii, B-i, C-iv, D-iii</div>
+      </div>
+      <div class="explain"><b>Answer: (A)</b> Hub→Physical, Switch→Data Link, Router→Network, Gateway→Any Layer (protocol translation can happen at multiple layers).</div>
+    </div>
+
+    <div class="mcq" data-q="17">
+      <div class="mcq-head">
+        <div class="qnum">17</div>
+        <div>
+          <div class="qtext">Assertion (A): A Switch reduces the number of collisions compared to a Hub in a LAN.<br>Reason (R): Each port of a switch forms its own separate collision domain.</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Assertion-Reason</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="true">(A) Both A and R are true, and R is the correct explanation of A</div>
+        <div class="opt" data-correct="false">(B) Both A and R are true, but R is not the correct explanation of A</div>
+        <div class="opt" data-correct="false">(C) A is true but R is false</div>
+        <div class="opt" data-correct="false">(D) A is false but R is true</div>
+      </div>
+      <div class="explain"><b>Answer: (A).</b> Switch har port ko apna alag collision domain deta hai, isliye ek port pe collision doosre ports ko affect nahi karta — yahi wajah hai switch me collisions Hub se kam hote hain.</div>
+    </div>
+
+    <div class="mcq" data-q="18">
+      <div class="mcq-head">
+        <div class="qnum">18</div>
+        <div>
+          <div class="qtext">Which one of the following pairs (Device – Function) is <u>NOT</u> correctly matched?</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Pair Not Correctly Matched</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="false">(A) Hub — Broadcasts to all ports</div>
+        <div class="opt" data-correct="false">(B) Switch — Uses MAC address table</div>
+        <div class="opt" data-correct="false">(C) Router — Uses IP address for routing</div>
+        <div class="opt" data-correct="true">(D) Repeater — Filters traffic based on MAC address</div>
+      </div>
+      <div class="explain"><b>Answer: (D).</b> Repeater sirf signal ko regenerate/amplify karta hai — koi filtering nahi karta. MAC-based filtering Bridge/Switch ka kaam hai.</div>
+    </div>
+
+    <div class="mcq" data-q="19">
+      <div class="mcq-head">
+        <div class="qnum">19</div>
+        <div>
+          <div class="qtext">While transmission of data from a sender to receiver using a modem, the data is first converted to ______ from ______.</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Fill in the blank</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="true">(A) Analog, Digital</div>
+        <div class="opt" data-correct="false">(B) Digital, Analog</div>
+        <div class="opt" data-correct="false">(C) Digital, Digital</div>
+        <div class="opt" data-correct="false">(D) Analog, Analog</div>
+      </div>
+      <div class="explain"><b>Answer: (A) Analog, Digital.</b> Sender ka computer data <b>Digital</b> form me banata hai → Modem use <b>Analog</b> signal me convert karta hai (Modulation) taaki telephone line pe bheja ja sake → receiver ka modem wapas Digital me convert karta hai (Demodulation).</div>
+    </div>
+
+    <div class="mcq" data-q="20">
+      <div class="mcq-head">
+        <div class="qnum">20</div>
+        <div>
+          <div class="qtext">Which of the following correctly increases as we move from Hub → Switch → Router in terms of intelligence/processing?</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Standard MCQ</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="true">(A) Layer of operation (1 → 2 → 3)</div>
+        <div class="opt" data-correct="false">(B) Number of physical ports always</div>
+        <div class="opt" data-correct="false">(C) Cable length supported</div>
+        <div class="opt" data-correct="false">(D) Signal voltage</div>
+      </div>
+      <div class="explain"><b>Answer: (A).</b> Hub Layer 1 pe, Switch Layer 2 pe, Router Layer 3 pe kaam karta hai — jitni upar layer, utni zyada "intelligence" (addressing samajhna) device me hoti hai.</div>
+    </div>
+  </div>
+
+  <!-- ============ REVISION / MIXED ============ -->
+  <div class="section" id="revision">
+    <div class="section-head">
+      <div class="section-num">04</div>
+      <h2>Mixed Revision — Quick-Fire Round</h2>
+      <div class="stag">~2 Qs</div>
+    </div>
+    <p class="lead">Dono topics (TCP/IP + Devices) ko jod ke last revision — exam se pehle yeh round zaroor revise karo.</p>
+
+    <div class="mcq" data-q="21">
+      <div class="mcq-head">
+        <div class="qnum">21</div>
+        <div>
+          <div class="qtext">Which statement is correct?<br>
+          Statement A — A Router works at the Internet/Network layer of the TCP/IP model.<br>
+          Statement R — Routing decisions are made using destination IP address.</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Assertion-Reason</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="true">(A) A and R both are correct</div>
+        <div class="opt" data-correct="false">(B) Only A is correct</div>
+        <div class="opt" data-correct="false">(C) Only R is correct</div>
+        <div class="opt" data-correct="false">(D) A and R both are not correct</div>
+      </div>
+      <div class="explain"><b>Answer: (A).</b> Router Network/Internet layer pe operate karta hai aur har packet ke destination IP address ko dekh kar best path decide karta hai.</div>
+    </div>
+
+    <div class="mcq" data-q="22">
+      <div class="mcq-head">
+        <div class="qnum">22</div>
+        <div>
+          <div class="qtext">Arrange the following in the correct order of OSI/TCP-IP layer from lowest (Physical) to highest (Application), based on the device/protocol typically associated with it: Router (IP) → Switch (MAC) → HTTP → Hub (Signal)</div>
+          <div class="qtags"><span class="tag pattern">🆕 Pattern Practice</span><span class="tag fmt">Chronological/Layer Order</span></div>
+        </div>
+      </div>
+      <div class="options">
+        <div class="opt" data-correct="true">(A) Hub → Switch → Router → HTTP</div>
+        <div class="opt" data-correct="false">(B) Switch → Hub → Router → HTTP</div>
+        <div class="opt" data-correct="false">(C) HTTP → Router → Switch → Hub</div>
+        <div class="opt" data-correct="false">(D) Router → Hub → Switch → HTTP</div>
+      </div>
+      <div class="explain"><b>Answer: (A).</b> Lowest to highest layer: Hub (Physical/L1) → Switch (Data Link/L2) → Router (Network/L3) → HTTP (Application/L4 in TCP/IP).</div>
+    </div>
+  </div>
+
+  <div class="note-block" style="margin-top:40px;">
+    <span class="nb-tag">✅ Coverage Check</span>
+    Is deck me cover ho gaya: TCP/IP ke 4 layers + protocols + PDU names, OSI vs TCP/IP comparison, Hub/Switch/Bridge/Router/Gateway/Repeater/Modem ka layer-wise difference, aur 6 genuine Verified PYQs (Paper-2, 18 June 2022 — Q.14, Q.29, Q.31, Q.32, Q.70, Q.78) directly is hi topic se. Baaki sab questions naye 2026 pattern ke hisaab se "Pattern Practice" hain — koi bhi MCQ aisa nahi hai jiski theory upar cover na hui ho.
+  </div>
+
+</div>
+
+<!-- ============ FLOATING SCORE BADGE ============ -->
+<div class="score-badge">
+  <span class="sb-icon">🎯</span>
+  <span class="sb-text">Score:</span>
+  <span class="sb-val" id="scoreVal">0 / 0</span>
+  <button class="sb-reset" onclick="resetScore()">RESET</button>
+</div>
+
+<script>
+let correctCount = 0, attemptedCount = 0;
+const scoreVal = document.getElementById('scoreVal');
+
+document.querySelectorAll('.mcq').forEach(mcq => {
+  const opts = mcq.querySelectorAll('.opt');
+  const explain = mcq.querySelector('.explain');
+  let answered = false;
+  opts.forEach(opt => {
+    opt.addEventListener('click', () => {
+      if(answered) return;
+      answered = true;
+      attemptedCount++;
+      const isCorrect = opt.getAttribute('data-correct') === 'true';
+      if(isCorrect) correctCount++;
+      opts.forEach(o => {
+        o.classList.add('disabled');
+        if(o.getAttribute('data-correct') === 'true'){
+          o.classList.add('correct');
+        } else if(o === opt){
+          o.classList.add('wrong');
+        }
+      });
+      explain.classList.add('show');
+      scoreVal.textContent = correctCount + ' / ' + attemptedCount;
+    });
+  });
+});
+
+function resetScore(){
+  correctCount = 0; attemptedCount = 0;
+  scoreVal.textContent = '0 / 0';
+  document.querySelectorAll('.mcq').forEach(mcq => {
+    const opts = mcq.querySelectorAll('.opt');
+    const explain = mcq.querySelector('.explain');
+    opts.forEach(o => o.classList.remove('correct','wrong','disabled'));
+    explain.classList.remove('show');
+  });
+  // re-bind answered flags by reloading listeners is unnecessary since we used closures with `answered` var per mcq;
+  // simplest robust approach: reload the page state via location.reload for a true fresh attempt.
+  location.reload();
+}
+
+function downloadPage(){
+  const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([htmlContent], {type: 'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Networking_TCPIP_Devices_RSSB_Anudeshak_2026.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Anudeshak 2026 | MS Access + MS Office Complete Notes</title>
+<style>
+:root{
+  --ink:#14213D;
+  --ink-soft:#3A4A6B;
+  --paper:#FAFAF7;
+  --panel:#FFFFFF;
+  --line:#E4E1D8;
+  --teal:#0F766E;
+  --teal-dark:#0B5852;
+  --gold:#B8842E;
+  --gold-soft:#F3E6CC;
+  --good:#2F6F4E;
+  --good-bg:#E7F3EC;
+  --bad:#B3261E;
+  --bad-bg:#FBEAE9;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); line-height:1.55; font-size:16px;
+}
+::selection{background:var(--gold-soft);}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:var(--ink); color:#EDEFF6;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 22px; gap:14px; flex-wrap:wrap;
+  border-bottom:3px solid var(--gold);
+}
+.topbar .brand{display:flex; flex-direction:column; gap:2px;}
+.topbar .brand b{font-family:var(--serif); font-size:1.15rem; letter-spacing:.3px;}
+.topbar .brand span{font-size:.72rem; color:#C7CCDD; letter-spacing:.4px; text-transform:uppercase;}
+.dl-btn{
+  background:var(--gold); color:#221703; border:none; padding:10px 18px;
+  font-weight:700; font-size:.85rem; border-radius:3px; cursor:pointer;
+  letter-spacing:.3px; display:flex; align-items:center; gap:8px;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.dl-btn:hover{transform:translateY(-1px); box-shadow:0 4px 14px rgba(184,132,46,.4);}
+.dl-btn:active{transform:translateY(0);}
+
+/* ---------- Layout ---------- */
+.wrap{display:grid; grid-template-columns:280px 1fr; max-width:1400px; margin:0 auto;}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;} .sidebar{position:static; height:auto;}}
+
+.sidebar{
+  position:sticky; top:64px; align-self:start; height:calc(100vh - 64px);
+  overflow-y:auto; padding:22px 14px; border-right:1px solid var(--line);
+  background:var(--panel);
+}
+.sidebar h4{
+  font-size:.7rem; text-transform:uppercase; letter-spacing:1px; color:var(--ink-soft);
+  margin:18px 6px 8px;
+}
+.sidebar h4:first-child{margin-top:0;}
+.navlink{
+  display:flex; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 10px; border-radius:6px; color:var(--ink); text-decoration:none;
+  font-size:.87rem; margin-bottom:2px;
+}
+.navlink:hover{background:var(--gold-soft);}
+.wbadge{
+  font-size:.62rem; font-weight:700; padding:2px 6px; border-radius:20px; white-space:nowrap;
+}
+.wbadge.high{background:#FBE3DF; color:#8C2F24;}
+.wbadge.med{background:var(--gold-soft); color:#7A560F;}
+.wbadge.low{background:#E4EEE8; color:#356048;}
+
+main{padding:34px 40px 90px; min-width:0;}
+@media(max-width:900px){main{padding:24px 18px 60px;}}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(135deg, var(--ink) 0%, #223259 100%);
+  color:#F1F3FA; border-radius:10px; padding:34px 32px; margin-bottom:34px;
+  position:relative; overflow:hidden;
+}
+.hero::after{
+  content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px;
+  border:2px solid rgba(255,255,255,.08); border-radius:50%;
+}
+.hero h1{font-family:var(--serif); font-size:1.9rem; margin:0 0 8px; line-height:1.25;}
+.hero p{margin:0; color:#C7CCDD; max-width:640px; font-size:.95rem;}
+.hero .tags{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;}
+.hero .tags span{
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+  padding:6px 12px; border-radius:20px; font-size:.75rem;
+}
+
+/* ---------- Weightage overview table ---------- */
+.wtable{width:100%; border-collapse:collapse; margin:16px 0 8px; font-size:.88rem;}
+.wtable th{
+  text-align:left; padding:10px 12px; background:var(--ink); color:#fff;
+  font-size:.72rem; text-transform:uppercase; letter-spacing:.6px;
+}
+.wtable td{padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:middle;}
+.wtable tr:nth-child(even) td{background:#F3F1EA;}
+.bar-track{background:#E8E5DA; height:9px; border-radius:6px; width:150px; overflow:hidden;}
+.bar-fill{height:100%; background:linear-gradient(90deg,var(--teal),var(--gold));}
+
+/* ---------- Section ---------- */
+.section{margin-bottom:56px; scroll-margin-top:80px;}
+.section-head{
+  display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+  border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:18px; flex-wrap:wrap;
+}
+.section-head h2{
+  font-family:var(--serif); font-size:1.5rem; margin:0; color:var(--ink);
+}
+.section-head .chapter-no{
+  font-family:var(--mono); color:var(--gold); font-weight:700; margin-right:8px; font-size:1rem;
+}
+.section-meta{display:flex; align-items:center; gap:10px;}
+.wchip{
+  font-size:.7rem; font-weight:700; padding:4px 10px; border-radius:20px; letter-spacing:.3px;
+}
+.wchip.high{background:#FBE3DF; color:#8C2F24;}
+.wchip.med{background:var(--gold-soft); color:#7A560F;}
+.wchip.low{background:#E4EEE8; color:#356048;}
+
+.def-box{
+  background:var(--panel); border-left:4px solid var(--teal); border-radius:6px;
+  padding:16px 18px; margin:14px 0; box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+.def-box .label{
+  font-size:.68rem; text-transform:uppercase; letter-spacing:.8px; color:var(--teal-dark);
+  font-weight:700; margin-bottom:6px; display:block;
+}
+.def-box p{margin:0;}
+.def-box .hi{color:var(--ink-soft); font-style:italic; font-size:.85rem; display:block; margin-top:6px;}
+
+.content-card{
+  background:var(--panel); border:1px solid var(--line); border-radius:8px;
+  padding:20px 22px; margin:16px 0;
+}
+.content-card h3{font-size:1.05rem; margin-top:0; color:var(--ink); font-family:var(--serif);}
+.content-card ul{margin:8px 0; padding-left:20px;}
+.content-card li{margin-bottom:6px;}
+.content-card table{width:100%; border-collapse:collapse; margin:10px 0; font-size:.88rem;}
+.content-card table th{background:#EFEDE4; text-align:left; padding:8px 10px;}
+.content-card table td{padding:8px 10px; border-bottom:1px solid var(--line);}
+code{
+  background:#EFEDE4; padding:1px 6px; border-radius:4px; font-family:var(--mono); font-size:.85em;
+}
+
+.grid2{display:grid; grid-template-columns:1.1fr .9fr; gap:20px;}
+@media(max-width:800px){.grid2{grid-template-columns:1fr;}}
+
+/* ---------- Diagram box ---------- */
+.diagram-box{
+  background:#FFFFFF; border:1px dashed #C9C3B2; border-radius:8px; padding:16px;
+  text-align:center;
+}
+.diagram-box .cap{font-size:.75rem; color:var(--ink-soft); margin-top:8px; letter-spacing:.2px;}
+svg{max-width:100%; height:auto;}
+
+/* ---------- MCQ block ---------- */
+.mcq-wrap{margin-top:22px;}
+.mcq-wrap > h4{
+  font-size:.8rem; text-transform:uppercase; letter-spacing:1px; color:var(--ink-soft);
+  margin-bottom:12px; display:flex; align-items:center; gap:8px;
+}
+.mcq-wrap > h4::before{content:"✎"; color:var(--gold);}
+.mcq{
+  background:var(--panel); border:1px solid var(--line); border-radius:8px;
+  padding:16px 18px; margin-bottom:12px;
+}
+.mcq .qhead{display:flex; gap:8px; align-items:flex-start; margin-bottom:10px;}
+.qnum{
+  font-family:var(--mono); background:var(--ink); color:#fff; font-size:.72rem;
+  width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; margin-top:2px;
+}
+.qtext{font-size:.92rem; font-weight:600; flex:1;}
+.tagset{display:flex; gap:6px; margin-left:8px; flex-wrap:wrap;}
+.tag{font-size:.62rem; padding:2px 8px; border-radius:10px; font-weight:700; white-space:nowrap;}
+.tag.pyq{background:#DCEBFA; color:#1B4F82;}
+.tag.new{background:#F0E4FB; color:#5B2E8C;}
+.opts{list-style:none; margin:0 0 10px; padding:0; display:grid; gap:6px;}
+.opts li{
+  font-size:.88rem; padding:8px 12px; border:1px solid var(--line); border-radius:6px;
+  background:#FDFCF9;
+}
+.opts li b{color:var(--teal-dark); margin-right:6px;}
+.reveal-btn{
+  background:none; border:1px solid var(--teal); color:var(--teal-dark); font-size:.78rem;
+  padding:6px 14px; border-radius:20px; cursor:pointer; font-weight:600;
+}
+.reveal-btn:hover{background:var(--teal); color:#fff;}
+.answer{
+  display:none; margin-top:10px; padding:10px 14px; border-radius:6px;
+  background:var(--good-bg); border-left:4px solid var(--good); font-size:.86rem;
+}
+.answer.show{display:block;}
+.answer b{color:var(--good);}
+
+/* ---------- Tips / callouts ---------- */
+.tip{
+  background:var(--gold-soft); border-radius:8px; padding:14px 18px; margin:16px 0;
+  font-size:.88rem; border-left:4px solid var(--gold);
+}
+.tip b{color:#7A560F;}
+
+footer{
+  text-align:center; padding:28px; color:var(--ink-soft); font-size:.8rem;
+  border-top:1px solid var(--line);
+}
+
+/* back to top */
+.totop{
+  position:fixed; right:22px; bottom:22px; background:var(--ink); color:#fff; border:none;
+  width:42px; height:42px; border-radius:50%; cursor:pointer; font-size:1.1rem; z-index:60;
+  box-shadow:0 4px 12px rgba(0,0,0,.25); opacity:0; pointer-events:none; transition:opacity .2s;
+}
+.totop.show{opacity:1; pointer-events:auto;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <b>Computer Anudeshak 2026 — Notes</b>
+    <span>MS Access &amp; Full MS Office Revision · RSMSSB Paper II</span>
+  </div>
+  <button class="dl-btn" onclick="downloadPage()">⬇ Download Notes (HTML)</button>
+</div>
+
+<div class="wrap">
+  <nav class="sidebar" id="sidebar">
+    <h4>Overview</h4>
+    <a class="navlink" href="#overview">Exam Pattern &amp; Weightage</a>
+
+    <h4>MS Access</h4>
+    <a class="navlink" href="#access-intro">1. Introduction to MS Access <span class="wbadge high">High</span></a>
+    <a class="navlink" href="#access-tables">2. Tables <span class="wbadge high">High</span></a>
+    <a class="navlink" href="#access-queries">3. Queries <span class="wbadge high">High</span></a>
+    <a class="navlink" href="#access-forms">4. Forms <span class="wbadge med">Med</span></a>
+    <a class="navlink" href="#access-reports">5. Reports <span class="wbadge med">Med</span></a>
+    <a class="navlink" href="#access-relationships">6. Relationships <span class="wbadge high">High</span></a>
+
+    <h4>DBMS Core (linked to Access)</h4>
+    <a class="navlink" href="#dbms-keys">7. Keys &amp; Constraints <span class="wbadge high">High</span></a>
+    <a class="navlink" href="#dbms-sql">8. SQL Commands <span class="wbadge high">High</span></a>
+    <a class="navlink" href="#dbms-normal">9. Normalization <span class="wbadge med">Med</span></a>
+
+    <h4>MS Office Revision</h4>
+    <a class="navlink" href="#ms-word">10. MS Word <span class="wbadge med">Med</span></a>
+    <a class="navlink" href="#ms-excel">11. MS Excel <span class="wbadge high">High</span></a>
+    <a class="navlink" href="#ms-ppt">12. MS PowerPoint <span class="wbadge med">Med</span></a>
+
+    <h4>Wrap-up</h4>
+    <a class="navlink" href="#final-tips">Last-Mile Strategy</a>
+  </nav>
+
+  <main>
+
+    <div class="hero">
+      <h1>MS Access + Full MS Office Revision<br>for Computer Anudeshak (Basic Computer Instructor) 2026</h1>
+      <p>Built from the actual RSMSSB Basic Computer Instructor 18 June 2022 (Paper I &amp; II) question papers plus current 2026 exam-pattern research. Every topic below carries a weightage tag, a clear definition, a diagram where it helps, and a practice set mixing real previous-year questions with new-pattern questions — so you cover exactly what gets asked.</p>
+      <div class="tags">
+        <span>Paper II · 100 Marks · 100 Qs · 2 Hrs</span>
+        <span>Negative marking: 1/3</span>
+        <span>RSMSSB / RSSB Board</span>
+      </div>
+    </div>
+
+    <section class="section" id="overview">
+      <div class="section-head">
+        <h2><span class="chapter-no">00</span>Exam Pattern &amp; Topic Weightage</h2>
+      </div>
+      <div class="content-card">
+        <p>Both Basic &amp; Senior Computer Instructor exams (2026 notification, RSMSSB) keep the same base structure seen in 2022: <b>Paper I</b> = Rajasthan GK + Reasoning + General Science; <b>Paper II</b> = Technical Computer Science (this is what these notes cover). Each paper is 100 marks / 100 questions / 2 hours, objective MCQs, <b>1/3 negative marking</b> per wrong answer. Qualifying is usually 40%.</p>
+        <p>The table below is a weightage estimate built by analysing the 18 June 2022 Paper-II question distribution (100 Qs) and cross-checked with current coaching-institute syllabus breakdowns for 2026. Use it to prioritise your last-mile revision.</p>
+        <table class="wtable">
+          <tr><th>Topic Cluster</th><th>Approx. Weightage</th><th>Priority</th></tr>
+          <tr><td>DBMS Core (Keys, SQL, Normalization, Relational Algebra)</td><td><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></td><td>🔴 Very High</td></tr>
+          <tr><td>MS Access (Tables/Queries/Forms/Reports/Relationships)</td><td><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></td><td>🔴 Very High</td></tr>
+          <tr><td>MS Excel</td><td><div class="bar-track"><div class="bar-fill" style="width:65%"></div></div></td><td>🟠 High</td></tr>
+          <tr><td>MS Word</td><td><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div></td><td>🟡 Medium</td></tr>
+          <tr><td>MS PowerPoint</td><td><div class="bar-track"><div class="bar-fill" style="width:45%"></div></div></td><td>🟡 Medium</td></tr>
+          <tr><td>Networking &amp; Security (context only)</td><td><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div></td><td>🟡 Medium</td></tr>
+          <tr><td>Programming / Data Structures (context only)</td><td><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div></td><td>🟠 High</td></tr>
+        </table>
+        <div class="tip"><b>Strategy:</b> DBMS + Access together can be worth 20+ questions in Paper II — the single biggest scoring cluster. Master keys, SQL, normalization, and the 5 Access objects first, then move to Excel/Word/PowerPoint.</div>
+      </div>
+    </section>
+
+    <!-- ================= ACCESS INTRO ================= -->
+    <section class="section" id="access-intro">
+      <div class="section-head">
+        <h2><span class="chapter-no">01</span>Introduction to MS Access</h2>
+        <div class="section-meta"><span class="wchip high">High Weightage</span></div>
+      </div>
+
+      <div class="def-box">
+        <span class="label">Definition</span>
+        <p><b>Microsoft Access</b> is a Relational Database Management System (RDBMS) from Microsoft Office that lets you store, organise, retrieve, and manage data using tables, and build queries, forms, and reports on top of that data — without writing a full backend program.</p>
+        <span class="hi">माइक्रोसॉफ्ट एक्सेस एक RDBMS सॉफ्टवेयर है जो डेटा को टेबल के रूप में संग्रहित करता है और उस पर क्वेरी, फॉर्म व रिपोर्ट बनाने की सुविधा देता है।</span>
+      </div>
+
+      <div class="content-card">
+        <h3>The 6 Core Objects of MS Access</h3>
+        <div class="grid2">
+          <div>
+            <ul>
+              <li><b>Table</b> — stores raw data in rows (records) and columns (fields). The foundation of every database.</li>
+              <li><b>Query</b> — asks a question of the data / filters, sorts, or updates it.</li>
+              <li><b>Form</b> — a user-friendly on-screen interface to enter or view data.</li>
+              <li><b>Report</b> — a formatted, print-ready presentation of data, usually with grouping and totals.</li>
+              <li><b>Macro</b> — a set of automated actions (like a mini-script without code).</li>
+              <li><b>Module</b> — VBA (Visual Basic for Applications) code for advanced automation.</li>
+            </ul>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+              <rect x="110" y="10" width="100" height="40" rx="6" fill="#14213D"/>
+              <text x="160" y="35" text-anchor="middle" fill="#fff" font-size="13" font-family="Georgia">Database (.accdb)</text>
+              <g font-size="11" font-family="sans-serif">
+                <rect x="10" y="90" width="80" height="34" rx="5" fill="#0F766E"/>
+                <text x="50" y="111" text-anchor="middle" fill="#fff">Table</text>
+                <rect x="100" y="90" width="80" height="34" rx="5" fill="#B8842E"/>
+                <text x="140" y="111" text-anchor="middle" fill="#fff">Query</text>
+                <rect x="190" y="90" width="80" height="34" rx="5" fill="#0F766E"/>
+                <text x="230" y="111" text-anchor="middle" fill="#fff">Form</text>
+                <rect x="55" y="150" width="80" height="34" rx="5" fill="#B8842E"/>
+                <text x="95" y="171" text-anchor="middle" fill="#fff">Report</text>
+                <rect x="145" y="150" width="80" height="34" rx="5" fill="#0F766E"/>
+                <text x="185" y="171" text-anchor="middle" fill="#fff">Macro</text>
+                <rect x="100" y="205" width="80" height="34" rx="5" fill="#3A4A6B"/>
+                <text x="140" y="226" text-anchor="middle" fill="#fff">Module</text>
+              </g>
+              <path d="M160 50 L50 90 M160 50 L140 90 M160 50 L230 90 M160 50 L95 150 M160 50 L185 150 M160 50 L140 205" stroke="#C9C3B2" stroke-width="1.5" fill="none"/>
+            </svg>
+            <div class="cap">Fig 1.1 — The 6 objects of an Access database</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mcq-wrap">
+        <h4>Practice — Introduction to Access</h4>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">1</span><span class="qtext">MS Access is an example of which type of software?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Spreadsheet software</li><li><b>B.</b> RDBMS software</li><li><b>C.</b> Presentation software</li><li><b>D.</b> Operating System</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – RDBMS software.</b> Access organises data relationally across linked tables, which is the defining trait of an RDBMS.</div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">2</span><span class="qtext">Which of the following is NOT a core object of MS Access?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Table</li><li><b>B.</b> Query</li><li><b>C.</b> Worksheet</li><li><b>D.</b> Report</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: C – Worksheet.</b> Worksheet is an Excel term, not an Access object. Access uses Tables, Queries, Forms, Reports, Macros, Modules.</div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">3</span><span class="qtext">Which Access object is used purely for automating a repeated sequence of actions without writing VBA code?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Module</li><li><b>B.</b> Macro</li><li><b>C.</b> Query</li><li><b>D.</b> Form</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Macro.</b> Macros automate actions using a menu of pre-built commands; Modules require VBA code.</div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">4</span><span class="qtext">The default file extension of a Microsoft Access 2016 database file is:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> .adbx</li><li><b>B.</b> .accdb</li><li><b>C.</b> .mdbx</li><li><b>D.</b> .adb</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – .accdb.</b> Older Access versions used .mdb; 2007 onwards it's .accdb.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TABLES ================= -->
+    <section class="section" id="access-tables">
+      <div class="section-head">
+        <h2><span class="chapter-no">02</span>Tables</h2>
+        <div class="section-meta"><span class="wchip high">High Weightage</span></div>
+      </div>
+
+      <div class="def-box">
+        <span class="label">Definition</span>
+        <p>A <b>Table</b> is the basic building block of Access — it stores data as <b>rows (records)</b> and <b>columns (fields)</b>, each field having a defined data type. Every table should have a <b>Primary Key</b> — a field (or set of fields) that uniquely identifies each record.</p>
+      </div>
+
+      <div class="content-card">
+        <h3>Key Concepts</h3>
+        <ul>
+          <li><b>Record</b> — one complete row of data (e.g., one student's full details).</li>
+          <li><b>Field</b> — one column, holding one type of information (e.g., Name, Age).</li>
+          <li><b>Primary Key</b> — uniquely identifies every record; cannot be NULL or duplicated; often set to <code>AutoNumber</code>.</li>
+          <li><b>Views:</b> <code>Datasheet View</code> (spreadsheet-like data entry) and <code>Design View</code> (define field names, data types, properties).</li>
+        </ul>
+        <h3>Common Access Data Types</h3>
+        <table>
+          <tr><th>Data Type</th><th>Used For</th></tr>
+          <tr><td>Short Text</td><td>Names, addresses — up to 255 characters</td></tr>
+          <tr><td>Long Text (Memo)</td><td>Long descriptions, notes</td></tr>
+          <tr><td>Number</td><td>Numeric values for calculations</td></tr>
+          <tr><td>Date/Time</td><td>Dates and times</td></tr>
+          <tr><td>Currency</td><td>Monetary values</td></tr>
+          <tr><td>AutoNumber</td><td>Auto-incrementing unique ID, commonly the Primary Key</td></tr>
+          <tr><td>Yes/No</td><td>Boolean (true/false) fields</td></tr>
+          <tr><td>OLE Object</td><td>Embedded objects like images, documents</td></tr>
+          <tr><td>Hyperlink</td><td>Web addresses / email links</td></tr>
+        </table>
+      </div>
+
+      <div class="mcq-wrap">
+        <h4>Practice — Tables</h4>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">1</span><span class="qtext">A field that uniquely identifies each record in a table and cannot contain duplicate or NULL values is called a:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Foreign key</li><li><b>B.</b> Primary key</li><li><b>C.</b> Composite field</li><li><b>D.</b> Index field only</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Primary key.</b></div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">2</span><span class="qtext">Which data type would you choose for a field that auto-generates a unique sequential ID for every new record?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Number</li><li><b>B.</b> Text</li><li><b>C.</b> AutoNumber</li><li><b>D.</b> Yes/No</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: C – AutoNumber.</b></div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">3</span><span class="qtext">In MS Access, which view is used to define/change a table's field names, data types, and field properties?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Datasheet View</li><li><b>B.</b> Design View</li><li><b>C.</b> Layout View</li><li><b>D.</b> Print Preview</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Design View.</b> Datasheet View is for entering/viewing actual data.</div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">4</span><span class="qtext">A single row in an Access table, containing complete information about one entity, is called a:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Field</li><li><b>B.</b> Record</li><li><b>C.</b> Query</li><li><b>D.</b> Cell</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Record.</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUERIES ================= -->
+    <section class="section" id="access-queries">
+      <div class="section-head">
+        <h2><span class="chapter-no">03</span>Queries</h2>
+        <div class="section-meta"><span class="wchip high">High Weightage</span></div>
+      </div>
+
+      <div class="def-box">
+        <span class="label">Definition</span>
+        <p>A <b>Query</b> is a request to retrieve, filter, sort, or modify data stored in one or more tables. Queries can pull data from multiple related tables at once and present it as a single result set (called a dynaset).</p>
+      </div>
+
+      <div class="content-card">
+        <h3>Types of Queries</h3>
+        <table>
+          <tr><th>Type</th><th>Purpose</th></tr>
+          <tr><td><b>Select Query</b></td><td>Retrieves and displays data based on given criteria — most common type</td></tr>
+          <tr><td><b>Action Query</b></td><td>Makes changes to data — has 4 sub-types below</td></tr>
+          <tr><td>&nbsp;&nbsp;↳ Update Query</td><td>Changes values of existing records</td></tr>
+          <tr><td>&nbsp;&nbsp;↳ Delete Query</td><td>Removes records matching a condition</td></tr>
+          <tr><td>&nbsp;&nbsp;↳ Append Query</td><td>Adds records from one table into another</td></tr>
+          <tr><td>&nbsp;&nbsp;↳ Make-Table Query</td><td>Creates a brand-new table from query results</td></tr>
+          <tr><td><b>Parameter Query</b></td><td>Prompts the user to enter criteria value(s) when it runs</td></tr>
+          <tr><td><b>Crosstab Query</b></td><td>Summarises data in a spreadsheet-like row/column grid (like a pivot table)</td></tr>
+        </table>
+        <p>Queries can be built visually in <b>Query Design View</b> (drag fields, set criteria) or written directly as <b>SQL</b> in <b>SQL View</b>.</p>
+      </div>
+
+      <div class="mcq-wrap">
+        <h4>Practice — Queries</h4>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">1</span><span class="qtext">Which query type is used only to retrieve and display data without modifying it?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Update Query</li><li><b>B.</b> Select Query</li><li><b>C.</b> Delete Query</li><li><b>D.</b> Append Query</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Select Query.</b></div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">2</span><span class="qtext">A query that prompts the user to type in a value (e.g., a city name) before it runs is called a:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Crosstab Query</li><li><b>B.</b> Parameter Query</li><li><b>C.</b> Make-Table Query</li><li><b>D.</b> Append Query</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Parameter Query.</b></div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">3</span><span class="qtext">Which of the following is an Action Query?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Select Query</li><li><b>B.</b> Crosstab Query</li><li><b>C.</b> Delete Query</li><li><b>D.</b> None of these</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: C – Delete Query.</b> Delete, Update, Append, and Make-Table are all Action Queries because they change data.</div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">4</span><span class="qtext">Which database object does NOT physically store data of its own — it just displays a saved question against underlying tables?</span><span class="tagset"><span class="tag pyq">PYQ-based (Paper II, Q65)</span></span></div>
+          <ul class="opts"><li><b>A.</b> Base Table</li><li><b>B.</b> Query / View</li><li><b>C.</b> Index</li><li><b>D.</b> None of the above</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Query/View.</b> A View (or saved Query) is a virtual table; it does not physically exist on disk the way a base table does. This mirrors the original paper's question on database objects that don't physically exist.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FORMS ================= -->
+    <section class="section" id="access-forms">
+      <div class="section-head">
+        <h2><span class="chapter-no">04</span>Forms</h2>
+        <div class="section-meta"><span class="wchip med">Medium Weightage</span></div>
+      </div>
+
+      <div class="def-box">
+        <span class="label">Definition</span>
+        <p>A <b>Form</b> is a graphical, user-friendly window used to enter, edit, or view records one at a time (or a few at a time), instead of working directly in a raw table's Datasheet View. Forms reduce data-entry errors through labels, dropdowns, and validation controls.</p>
+      </div>
+
+      <div class="content-card">
+        <h3>Form Views &amp; Controls</h3>
+        <ul>
+          <li><b>Form View</b> — normal mode to enter/browse data.</li>
+          <li><b>Design View</b> — arrange and format controls (labels, text boxes, buttons).</li>
+          <li><b>Layout View</b> — like Design View but you can see live data while adjusting layout.</li>
+          <li><b>Common Controls:</b> Text Box, Label, Combo Box (dropdown), List Box, Check Box, Command Button, Subform (embeds a related table's form inside another).</li>
+        </ul>
+        <h3>Ways to Create a Form</h3>
+        <ul>
+          <li>Form Wizard (step-by-step guided creation)</li>
+          <li>Blank Form (start from scratch in Design View)</li>
+          <li>Auto Form / "Form" button (instant, one-click form from a table)</li>
+        </ul>
+      </div>
+
+      <div class="mcq-wrap">
+        <h4>Practice — Forms</h4>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">1</span><span class="qtext">Which Access form control displays a drop-down list of values the user can choose from?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Text Box</li><li><b>B.</b> Combo Box</li><li><b>C.</b> Label</li><li><b>D.</b> Subform</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Combo Box.</b></div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">2</span><span class="qtext">A form embedded inside another form to show related child-table records (e.g., Orders inside a Customer form) is called a:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Subform</li><li><b>B.</b> Split Form</li><li><b>C.</b> Navigation Form</li><li><b>D.</b> Modal Dialog</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: A – Subform.</b></div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">3</span><span class="qtext">Which view lets you modify a form's layout while still seeing real, live data?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Design View</li><li><b>B.</b> Layout View</li><li><b>C.</b> Form View</li><li><b>D.</b> Datasheet View</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Layout View.</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REPORTS ================= -->
+    <section class="section" id="access-reports">
+      <div class="section-head">
+        <h2><span class="chapter-no">05</span>Reports</h2>
+        <div class="section-meta"><span class="wchip med">Medium Weightage</span></div>
+      </div>
+
+      <div class="def-box">
+        <span class="label">Definition</span>
+        <p>A <b>Report</b> is a formatted, print/PDF-ready output of data — designed for reading and presenting (e.g., invoices, mark-sheets, summaries), not for data entry. Reports support grouping, sorting, and aggregate calculations (totals, averages).</p>
+      </div>
+
+      <div class="content-card">
+        <h3>Sections of a Report</h3>
+        <table>
+          <tr><th>Section</th><th>Appears / Purpose</th></tr>
+          <tr><td>Report Header</td><td>Once, at the very start — title, logo</td></tr>
+          <tr><td>Page Header</td><td>Top of every printed page — column headings</td></tr>
+          <tr><td>Group Header</td><td>Before each new group of records</td></tr>
+          <tr><td>Detail</td><td>Repeats once per record — the actual data rows</td></tr>
+          <tr><td>Group Footer</td><td>After each group — subtotals</td></tr>
+          <tr><td>Page Footer</td><td>Bottom of every page — page numbers, date</td></tr>
+          <tr><td>Report Footer</td><td>Once, at the very end — grand totals</td></tr>
+        </table>
+        <div class="diagram-box">
+          <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="320" height="200" fill="none" stroke="#C9C3B2"/>
+            <rect x="10" y="10" width="320" height="26" fill="#14213D"/><text x="170" y="28" text-anchor="middle" fill="#fff" font-size="11">Report Header</text>
+            <rect x="10" y="36" width="320" height="22" fill="#0F766E"/><text x="170" y="51" text-anchor="middle" fill="#fff" font-size="11">Page Header</text>
+            <rect x="10" y="58" width="320" height="22" fill="#B8842E"/><text x="170" y="73" text-anchor="middle" fill="#fff" font-size="11">Group Header</text>
+            <rect x="10" y="80" width="320" height="80" fill="#EFEDE4" stroke="#C9C3B2"/><text x="170" y="123" text-anchor="middle" font-size="11" fill="#14213D">Detail (repeats per record)</text>
+            <rect x="10" y="160" width="320" height="22" fill="#B8842E"/><text x="170" y="175" text-anchor="middle" fill="#fff" font-size="11">Group Footer</text>
+            <rect x="10" y="182" width="320" height="14" fill="#0F766E"/><text x="170" y="192" text-anchor="middle" fill="#fff" font-size="9">Page Footer</text>
+            <rect x="10" y="196" width="320" height="14" fill="#14213D"/><text x="170" y="206" text-anchor="middle" fill="#fff" font-size="9">Report Footer</text>
+          </svg>
+          <div class="cap">Fig 5.1 — Layout of a typical Access report</div>
+        </div>
+      </div>
+
+      <div class="mcq-wrap">
+        <h4>Practice — Reports</h4>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">1</span><span class="qtext">Which report section prints only once, at the very end of the entire report, and is ideal for grand totals?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Page Footer</li><li><b>B.</b> Group Footer</li><li><b>C.</b> Report Footer</li><li><b>D.</b> Detail</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: C – Report Footer.</b></div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">2</span><span class="qtext">A report is primarily meant for:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Entering new records</li><li><b>B.</b> Presenting formatted, print-ready data</li><li><b>C.</b> Storing raw data</li><li><b>D.</b> Deleting records</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B.</b></div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">3</span><span class="qtext">The section that repeats once for every single record in the underlying table/query is the:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Report Header</li><li><b>B.</b> Detail section</li><li><b>C.</b> Page Footer</li><li><b>D.</b> Group Header</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Detail section.</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RELATIONSHIPS ================= -->
+    <section class="section" id="access-relationships">
+      <div class="section-head">
+        <h2><span class="chapter-no">06</span>Relationships (1:1, 1:M, M:M)</h2>
+        <div class="section-meta"><span class="wchip high">High Weightage</span></div>
+      </div>
+
+      <div class="def-box">
+        <span class="label">Definition</span>
+        <p>A <b>Relationship</b> links two tables through a common field — normally the <b>Primary Key</b> of one table matched to a <b>Foreign Key</b> in the other — so that related data can be pulled together correctly and consistently.</p>
+      </div>
+
+      <div class="content-card">
+        <h3>Three Types of Relationships</h3>
+        <table>
+          <tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+          <tr><td><b>One-to-One (1:1)</b></td><td>Each record in Table A relates to exactly one record in Table B, and vice versa.</td><td>Employee ↔ Employee's Passport Details</td></tr>
+          <tr><td><b>One-to-Many (1:M)</b></td><td>One record in Table A can relate to many records in Table B, but each record in B relates to only one in A.</td><td>One Customer → Many Orders</td></tr>
+          <tr><td><b>Many-to-Many (M:M)</b></td><td>Many records in A relate to many records in B — implemented using a <i>junction/bridge table</i> that splits it into two 1:M relationships.</td><td>Students ↔ Courses (via an Enrollment table)</td></tr>
+        </table>
+
+        <div class="diagram-box">
+          <svg viewBox="0 0 380 200" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+            <!-- 1:1 -->
+            <rect x="10" y="20" width="70" height="30" rx="4" fill="#0F766E"/><text x="45" y="40" fill="#fff" font-size="10" text-anchor="middle">Employee</text>
+            <line x1="80" y1="35" x2="120" y2="35" stroke="#14213D" stroke-width="2"/>
+            <text x="100" y="28" font-size="10" text-anchor="middle">1:1</text>
+            <rect x="120" y="20" width="70" height="30" rx="4" fill="#B8842E"/><text x="155" y="40" fill="#fff" font-size="10" text-anchor="middle">Passport</text>
+
+            <!-- 1:M -->
+            <rect x="10" y="80" width="70" height="30" rx="4" fill="#0F766E"/><text x="45" y="100" fill="#fff" font-size="10" text-anchor="middle">Customer</text>
+            <line x1="80" y1="95" x2="120" y2="95" stroke="#14213D" stroke-width="2"/>
+            <text x="100" y="88" font-size="10" text-anchor="middle">1:M</text>
+            <rect x="120" y="65" width="70" height="26" rx="4" fill="#B8842E"/><text x="155" y="82" fill="#fff" font-size="9" text-anchor="middle">Order 1</text>
+            <rect x="120" y="98" width="70" height="26" rx="4" fill="#B8842E"/><text x="155" y="115" fill="#fff" font-size="9" text-anchor="middle">Order 2</text>
+
+            <!-- M:M -->
+            <rect x="10" y="150" width="70" height="26" rx="4" fill="#0F766E"/><text x="45" y="167" fill="#fff" font-size="9" text-anchor="middle">Student</text>
+            <rect x="10" y="150" width="70" height="26" rx="4" fill="#0F766E" opacity="0"/>
+            <line x1="80" y1="163" x2="150" y2="163" stroke="#14213D" stroke-width="2"/>
+            <text x="115" y="156" font-size="10" text-anchor="middle">M : M</text>
+            <rect x="150" y="150" width="80" height="26" rx="4" fill="#3A4A6B"/><text x="190" y="167" fill="#fff" font-size="9" text-anchor="middle">Enrollment (junction)</text>
+            <line x1="230" y1="163" x2="270" y2="163" stroke="#14213D" stroke-width="2"/>
+            <rect x="270" y="150" width="70" height="26" rx="4" fill="#B8842E"/><text x="305" y="167" fill="#fff" font-size="9" text-anchor="middle">Course</text>
+          </svg>
+          <div class="cap">Fig 6.1 — 1:1, 1:M, and M:M relationships (M:M solved via a junction table)</div>
+        </div>
+
+        <h3>Referential Integrity</h3>
+        <p>A rule enforced on a relationship ensuring you cannot: (a) add a record to the "many" table with a foreign key that doesn't exist in the "one" table, or (b) delete/change a "one" side record if matching records exist on the "many" side — unless cascading update/delete is enabled.</p>
+      </div>
+
+      <div class="mcq-wrap">
+        <h4>Practice — Relationships</h4>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">1</span><span class="qtext">One Department can have many Employees, but each Employee belongs to only one Department. This is an example of:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> One-to-One</li><li><b>B.</b> One-to-Many</li><li><b>C.</b> Many-to-Many</li><li><b>D.</b> No relationship</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – One-to-Many.</b></div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">2</span><span class="qtext">A Many-to-Many relationship between Students and Courses is physically implemented in a relational database using a:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Single merged table</li><li><b>B.</b> Junction (linking) table</li><li><b>C.</b> View only</li><li><b>D.</b> It cannot be implemented</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Junction table.</b> It breaks the M:M relation into two 1:M relations.</div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">3</span><span class="qtext">Enforcing Referential Integrity in Access prevents which of these?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Adding an orphan record with a non-existent foreign key</li><li><b>B.</b> Sorting a table</li><li><b>C.</b> Renaming a field</li><li><b>D.</b> Formatting a report</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: A.</b></div>
+        </div>
+
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">4</span><span class="qtext">A one-to-one relationship between two tables means:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> One record in A can match many in B</li><li><b>B.</b> One record in A matches exactly one record in B</li><li><b>C.</b> Many records in A match many in B</li><li><b>D.</b> Tables cannot be linked</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B.</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DBMS KEYS ================= -->
+    <section class="section" id="dbms-keys">
+      <div class="section-head">
+        <h2><span class="chapter-no">07</span>Keys &amp; Constraints (DBMS Core)</h2>
+        <div class="section-meta"><span class="wchip high">High Weightage</span></div>
+      </div>
+      <div class="def-box">
+        <span class="label">Definitions</span>
+        <p><b>Super Key</b> — an attribute or set of attributes that uniquely identifies a record (may contain extra, unnecessary attributes).<br>
+        <b>Candidate Key</b> — a <i>minimal</i> super key (no redundant attribute); a table can have several candidate keys.<br>
+        <b>Primary Key</b> — the candidate key chosen to uniquely identify records in practice.<br>
+        <b>Foreign Key</b> — a field in one table that references the Primary Key of another table, forming the relationship.</p>
+      </div>
+      <div class="content-card">
+        <ul>
+          <li>Every Candidate Key is a Super Key, but not every Super Key is a Candidate Key (a Super Key may have extra attributes).</li>
+          <li>All Super Keys are not Candidate Keys — but all Candidate Keys ARE Super Keys.</li>
+          <li>Minimal super key set = Candidate Keys.</li>
+        </ul>
+      </div>
+      <div class="mcq-wrap">
+        <h4>Practice — Keys</h4>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">1</span><span class="qtext">Consider: (I) A super key is an attribute/combination uniquely identifying RDBMS records. (II) A candidate key is a subset of a super key. (III) All super keys are candidate keys, but the reverse is not true. Which statements are TRUE?</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q18</span></span></div>
+          <ul class="opts"><li><b>A.</b> Only (I) is true</li><li><b>B.</b> Only (II) is true</li><li><b>C.</b> (I) and (III) are true</li><li><b>D.</b> (I) and (II) are true</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: D – (I) and (II) are true.</b> Statement III is reversed — all candidate keys are super keys, not the other way round.</div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">2</span><span class="qtext">In a relational database, the minimal super key is known as the:</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q49</span></span></div>
+          <ul class="opts"><li><b>A.</b> Primary key</li><li><b>B.</b> Foreign key</li><li><b>C.</b> Candidate key</li><li><b>D.</b> Reference key</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: C – Candidate key.</b></div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">3</span><span class="qtext">For a relational schema with attributes V,W,X,Y,Z and primary key VY, which of these is NOT a super key?</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q66</span></span></div>
+          <ul class="opts"><li><b>A.</b> VXYZ</li><li><b>B.</b> VWXZ</li><li><b>C.</b> VWXY</li><li><b>D.</b> VWXYZ</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – VWXZ.</b> It's missing Y, which is part of the primary key VY, so it can't guarantee uniqueness.</div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">4</span><span class="qtext">A field in a "child" table that points to the Primary Key of a related "parent" table is called a:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Candidate key</li><li><b>B.</b> Foreign key</li><li><b>C.</b> Composite key</li><li><b>D.</b> Alternate key</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Foreign key.</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SQL ================= -->
+    <section class="section" id="dbms-sql">
+      <div class="section-head">
+        <h2><span class="chapter-no">08</span>SQL Commands</h2>
+        <div class="section-meta"><span class="wchip high">High Weightage</span></div>
+      </div>
+      <div class="content-card">
+        <table>
+          <tr><th>Category</th><th>Commands</th><th>Purpose</th></tr>
+          <tr><td>DDL (Data Definition Language)</td><td>CREATE, ALTER, DROP, TRUNCATE</td><td>Defines/changes schema structure</td></tr>
+          <tr><td>DML (Data Manipulation Language)</td><td>SELECT, INSERT, UPDATE, DELETE</td><td>Works with the actual data</td></tr>
+          <tr><td>DCL (Data Control Language)</td><td>GRANT, REVOKE</td><td>Controls access permissions</td></tr>
+          <tr><td>TCL (Transaction Control Language)</td><td>COMMIT, ROLLBACK, SAVEPOINT</td><td>Manages transactions</td></tr>
+        </table>
+        <p><b>Aggregate functions</b> (used with SELECT): <code>SUM</code>, <code>AVG</code>, <code>COUNT</code>, <code>MIN</code>, <code>MAX</code>.</p>
+      </div>
+      <div class="mcq-wrap">
+        <h4>Practice — SQL</h4>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">1</span><span class="qtext">Which pair of schema-change statements both belong to SQL's DDL category?</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q61</span></span></div>
+          <ul class="opts"><li><b>A.</b> DELETE, ALTER</li><li><b>B.</b> DROP, UPDATE</li><li><b>C.</b> DROP, ALTER</li><li><b>D.</b> DELETE, UPDATE</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: C – DROP, ALTER.</b> Both change schema/structure. DELETE and UPDATE are DML — they change data, not structure.</div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">2</span><span class="qtext">If the command <code>DELETE FROM EMPLOYEE;</code> is run on a relation EMPLOYEE having 'n' tuples (no WHERE clause), the result is:</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q60</span></span></div>
+          <ul class="opts"><li><b>A.</b> Zero tuples remain</li><li><b>B.</b> Only first tuple remains</li><li><b>C.</b> All n tuples remain</li><li><b>D.</b> Only last tuple remains</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: A – Zero tuples.</b> Without a WHERE clause, DELETE removes every row (but keeps the table structure).</div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">3</span><span class="qtext">In SQL, which of the following is an aggregate function?</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q90</span></span></div>
+          <ul class="opts"><li><b>A.</b> SELECT</li><li><b>B.</b> CREATE</li><li><b>C.</b> AVG</li><li><b>D.</b> MODIFY</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: C – AVG.</b></div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">4</span><span class="qtext">Which statement below contains a factual/logical error?</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q23</span></span></div>
+          <ul class="opts"><li><b>A.</b> Mechanized agriculture in Ganganagar district</li><li><b>B.</b> Select * from emp where empid = 10003;</li><li><b>C.</b> Select empid from emp where empid = 1006;</li><li><b>D.</b> Select empid from emp;</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Note:</b> This item type (spot the incorrect SQL statement out of 4 nearly identical SELECT queries) appears repeatedly in the paper — always check WHERE clause syntax, quotes around text values, and semicolons carefully.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NORMALIZATION ================= -->
+    <section class="section" id="dbms-normal">
+      <div class="section-head">
+        <h2><span class="chapter-no">09</span>Normalization</h2>
+        <div class="section-meta"><span class="wchip med">Medium Weightage</span></div>
+      </div>
+      <div class="def-box">
+        <span class="label">Definition</span>
+        <p><b>Normalization</b> is the process of organising table columns/relations to reduce data redundancy and avoid update/insert/delete anomalies, by progressively applying rule sets called Normal Forms.</p>
+      </div>
+      <div class="content-card">
+        <table>
+          <tr><th>Normal Form</th><th>Rule</th></tr>
+          <tr><td>1NF</td><td>Each cell holds a single (atomic) value; no repeating groups</td></tr>
+          <tr><td>2NF</td><td>1NF + no partial dependency (non-key attribute depends on the whole primary key, not part of it)</td></tr>
+          <tr><td>3NF</td><td>2NF + no transitive dependency (non-key attribute doesn't depend on another non-key attribute)</td></tr>
+          <tr><td>BCNF</td><td>Stronger version of 3NF — every determinant must be a candidate key</td></tr>
+        </table>
+      </div>
+      <div class="mcq-wrap">
+        <h4>Practice — Normalization</h4>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">1</span><span class="qtext">A relation in which every non-key attribute is fully functionally dependent on the primary key, with NO transitive dependency, is in:</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q52</span></span></div>
+          <ul class="opts"><li><b>A.</b> 5NF</li><li><b>B.</b> 3NF</li><li><b>C.</b> 4NF</li><li><b>D.</b> BCNF</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – 3NF.</b></div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">2</span><span class="qtext">A table where a cell contains multiple values (e.g., "Math, Science") for one field violates which normal form?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> 1NF</li><li><b>B.</b> 2NF</li><li><b>C.</b> 3NF</li><li><b>D.</b> BCNF</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: A – 1NF.</b> 1NF demands atomic (single) values per cell.</div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">3</span><span class="qtext">Every determinant in a relation must be a candidate key — this is the requirement of:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> 1NF</li><li><b>B.</b> 2NF</li><li><b>C.</b> BCNF</li><li><b>D.</b> None</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: C – BCNF (Boyce-Codd Normal Form).</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MS WORD ================= -->
+    <section class="section" id="ms-word">
+      <div class="section-head">
+        <h2><span class="chapter-no">10</span>MS Word — Full Revision</h2>
+        <div class="section-meta"><span class="wchip med">Medium Weightage</span></div>
+      </div>
+
+      <div class="content-card">
+        <h3>Key Definitions</h3>
+        <ul>
+          <li><b>Gutter</b> — extra margin space added to a page, usually on the left/top, reserved for binding.</li>
+          <li><b>Bookmark</b> — a named marker placed at a specific point in a document, so you can jump to it or link to it later (e.g., from a cross-reference or hyperlink).</li>
+          <li><b>Cross-reference</b> — a reference to another item elsewhere in the document (a heading, figure, bookmark) that updates automatically if the target moves.</li>
+          <li><b>WordArt</b> — decorative/stylised text with special effects (outline, shadow, curve).</li>
+          <li><b>SmartArt</b> — a graphic that visually represents structured information (lists, hierarchies, cycles).</li>
+          <li><b>ClipArt</b> — pre-made simple images/illustrations bundled with Office (largely replaced by online image search in modern versions).</li>
+          <li><b>Mail Merge</b> — combines a main document with a data source (like an Excel list) to generate personalised copies (e.g., letters, labels) for each recipient.</li>
+        </ul>
+        <h3>Useful Shortcuts</h3>
+        <table>
+          <tr><th>Shortcut</th><th>Action</th></tr>
+          <tr><td><code>Ctrl+B / I / U</code></td><td>Bold / Italic / Underline</td></tr>
+          <tr><td><code>Ctrl+K</code></td><td>Insert Hyperlink</td></tr>
+          <tr><td><code>Ctrl+Enter</code></td><td>Page Break</td></tr>
+          <tr><td><code>Ctrl+Shift+F</code></td><td>Font dialog</td></tr>
+          <tr><td><code>F7</code></td><td>Spelling &amp; Grammar check</td></tr>
+        </table>
+      </div>
+
+      <div class="mcq-wrap">
+        <h4>Practice — MS Word</h4>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">1</span><span class="qtext">In MS-Word, 'Gutter' is related to:</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q41</span></span></div>
+          <ul class="opts"><li><b>A.</b> Orientation</li><li><b>B.</b> Page size</li><li><b>C.</b> Margins</li><li><b>D.</b> Equation</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: C – Margins.</b> Gutter adds extra binding-side margin space.</div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">2</span><span class="qtext">In MS-Word, fill in the blank: "Create a __________ to assign a name to a specific point in a document."</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q42</span></span></div>
+          <ul class="opts"><li><b>A.</b> ClipArt</li><li><b>B.</b> Cross-reference</li><li><b>C.</b> Hyperlink</li><li><b>D.</b> Bookmark</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: D – Bookmark.</b></div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">3</span><span class="qtext">Decorative/stylised text in an MS-Word document is called:</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q43</span></span></div>
+          <ul class="opts"><li><b>A.</b> Bookmark</li><li><b>B.</b> WordArt</li><li><b>C.</b> SmartArt</li><li><b>D.</b> ClipArt</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – WordArt.</b></div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">4</span><span class="qtext">Which feature merges a form letter with a list of names/addresses to produce personalised copies for each recipient?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Track Changes</li><li><b>B.</b> Mail Merge</li><li><b>C.</b> Find &amp; Replace</li><li><b>D.</b> AutoCorrect</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Mail Merge.</b></div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">5</span><span class="qtext">Which of these is a Sans Serif font?</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q15</span></span></div>
+          <ul class="opts"><li><b>A.</b> Arial</li><li><b>B.</b> Times New Roman</li><li><b>C.</b> Courier</li><li><b>D.</b> Gothic</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: A – Arial.</b> Sans Serif fonts have no small decorative strokes at letter ends.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MS EXCEL ================= -->
+    <section class="section" id="ms-excel">
+      <div class="section-head">
+        <h2><span class="chapter-no">11</span>MS Excel — Full Revision</h2>
+        <div class="section-meta"><span class="wchip high">High Weightage</span></div>
+      </div>
+
+      <div class="content-card">
+        <h3>Key Definitions &amp; Tools</h3>
+        <ul>
+          <li><b>Goal Seek</b> — works backwards: tells you what input value produces a desired formula result.</li>
+          <li><b>Scenario Manager</b> — saves and compares different sets of input values ("what-if" scenarios) for the same model.</li>
+          <li><b>Data Table</b> — shows how a formula's result changes across a range of input values, all at once.</li>
+          <li><b>Freeze Panes</b> — keeps chosen rows/columns visible while scrolling.</li>
+          <li><b>Conditional Formatting</b> — automatically formats cells based on their value/rule.</li>
+          <li><b>Pivot Table</b> — summarises/aggregates large datasets interactively by dragging fields into rows/columns/values.</li>
+        </ul>
+        <h3>Common Functions</h3>
+        <table>
+          <tr><th>Function</th><th>Purpose</th></tr>
+          <tr><td><code>=SUM(range)</code></td><td>Adds values</td></tr>
+          <tr><td><code>=AVERAGE(range)</code></td><td>Mean of values</td></tr>
+          <tr><td><code>=LCM(n1,n2,...)</code></td><td>Least Common Multiple</td></tr>
+          <tr><td><code>=GCD(n1,n2,...)</code></td><td>Greatest Common Divisor</td></tr>
+          <tr><td><code>=VLOOKUP(value, table, col_index, [range])</code></td><td>Vertical lookup in a table</td></tr>
+          <tr><td><code>=IF(condition, true_val, false_val)</code></td><td>Conditional logic</td></tr>
+          <tr><td><code>=COUNTIF(range, criteria)</code></td><td>Counts cells matching a condition</td></tr>
+        </table>
+        <div class="tip"><b>Worked example (from actual paper):</b> <code>=LCM(5,7,35)</code> → 5,7 are factors of 35, so LCM of all three = <b>35</b>.</div>
+      </div>
+
+      <div class="mcq-wrap">
+        <h4>Practice — MS Excel</h4>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">1</span><span class="qtext">What is the output of the following in MS-Excel: <code>=LCM(5, 7, 35)</code>?</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q37</span></span></div>
+          <ul class="opts"><li><b>A.</b> 70</li><li><b>B.</b> 1225</li><li><b>C.</b> 12</li><li><b>D.</b> 35</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: D – 35.</b></div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">2</span><span class="qtext">To insert 3 new columns between Column G and Column H in Excel 2016, you would:</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q28</span></span></div>
+          <ul class="opts"><li><b>A.</b> Select column G, right-click, Insert ×3 times</li><li><b>B.</b> Select column H, right-click, Insert ×3 times</li><li><b>C.</b> Select columns E, F, G, right-click, Insert ×3</li><li><b>D.</b> Select columns D, E, F, right-click, Insert ×3</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Select column H, right-click, Insert three times.</b> Excel always inserts a new column to the LEFT of the selected column, so selecting H and inserting 3 times places 3 new columns before H (i.e., between G and H).</div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">3</span><span class="qtext">In the context of MS-Excel, find the odd one out:</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q81</span></span></div>
+          <ul class="opts"><li><b>A.</b> Portrait</li><li><b>B.</b> Scenario Manager</li><li><b>C.</b> Goal Seek</li><li><b>D.</b> Data Table</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: A – Portrait.</b> Portrait is a page orientation setting; the other three are What-If Analysis tools.</div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">4</span><span class="qtext">Which Excel feature lets you find the input value needed to achieve a specific target result for a formula?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Freeze Panes</li><li><b>B.</b> Goal Seek</li><li><b>C.</b> Pivot Table</li><li><b>D.</b> Conditional Formatting</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Goal Seek.</b></div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">5</span><span class="qtext">Which tool lets you keep header rows visible while scrolling through a long Excel sheet?</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Freeze Panes</li><li><b>B.</b> Data Validation</li><li><b>C.</b> Sort &amp; Filter</li><li><b>D.</b> Text to Columns</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: A – Freeze Panes.</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MS POWERPOINT ================= -->
+    <section class="section" id="ms-ppt">
+      <div class="section-head">
+        <h2><span class="chapter-no">12</span>MS PowerPoint — Full Revision</h2>
+        <div class="section-meta"><span class="wchip med">Medium Weightage</span></div>
+      </div>
+
+      <div class="content-card">
+        <h3>Views</h3>
+        <table>
+          <tr><th>View</th><th>Use</th></tr>
+          <tr><td>Normal View</td><td>Default editing view — one slide at a time with outline/thumbnail pane</td></tr>
+          <tr><td>Slide Sorter</td><td>Shows all slides as thumbnails — best for rearranging slide order</td></tr>
+          <tr><td>Notes Page</td><td>Shows slide plus speaker notes below it</td></tr>
+          <tr><td>Slide Show / Reading View</td><td>Full-screen presentation mode</td></tr>
+        </table>
+        <h3>Master Views</h3>
+        <ul>
+          <li><b>Slide Master</b> — controls the look (fonts, colors, layout) of every slide.</li>
+          <li><b>Handout Master</b> — formats printed handouts.</li>
+          <li><b>Notes Master</b> — formats the printed notes pages.</li>
+          <li><i>("Outline Master" is NOT a valid PowerPoint 2016 master view — a common trap option.)</i></li>
+        </ul>
+        <h3>Key Shortcuts</h3>
+        <table>
+          <tr><th>Shortcut</th><th>Action</th></tr>
+          <tr><td><code>F5</code></td><td>Start Slide Show from the beginning</td></tr>
+          <tr><td><code>Shift + F5</code></td><td>Start Slide Show from the current slide</td></tr>
+          <tr><td><code>Esc</code></td><td>End the slide show</td></tr>
+        </table>
+      </div>
+
+      <div class="mcq-wrap">
+        <h4>Practice — MS PowerPoint</h4>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">1</span><span class="qtext">In MS-PowerPoint we can run the slide show from the beginning using ______ key and from the current slide using ______ key.</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q38</span></span></div>
+          <ul class="opts"><li><b>A.</b> F5, F7</li><li><b>B.</b> F6, F8</li><li><b>C.</b> F7, Shift+F7</li><li><b>D.</b> F5, Shift+F5</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: D – F5, Shift+F5.</b></div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">2</span><span class="qtext">Which view is most suitable to rearrange the order of slides in MS-PowerPoint?</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q39</span></span></div>
+          <ul class="opts"><li><b>A.</b> Slide Sorter</li><li><b>B.</b> Notes Page</li><li><b>C.</b> Normal</li><li><b>D.</b> Slide Show</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: A – Slide Sorter.</b></div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">3</span><span class="qtext">Which of the following is NOT a valid Master View option in Microsoft PowerPoint 2016?</span><span class="tagset"><span class="tag pyq">PYQ 2022, Paper II Q27</span></span></div>
+          <ul class="opts"><li><b>A.</b> Notes Master</li><li><b>B.</b> Outline Master</li><li><b>C.</b> Slide Master</li><li><b>D.</b> Handout Master</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Outline Master.</b> Valid masters are Slide, Handout, and Notes Master only.</div>
+        </div>
+        <div class="mcq">
+          <div class="qhead"><span class="qnum">4</span><span class="qtext">To view speaker notes along with a small preview of the slide (for printing), you use:</span><span class="tagset"><span class="tag new">New Pattern</span></span></div>
+          <ul class="opts"><li><b>A.</b> Slide Sorter</li><li><b>B.</b> Notes Page view</li><li><b>C.</b> Reading view</li><li><b>D.</b> Normal view only</li></ul>
+          <button class="reveal-btn" onclick="toggleAns(this)">Show Answer</button>
+          <div class="answer"><b>Answer: B – Notes Page view.</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL TIPS ================= -->
+    <section class="section" id="final-tips">
+      <div class="section-head">
+        <h2><span class="chapter-no">13</span>Last-Mile Strategy for 2026</h2>
+      </div>
+      <div class="content-card">
+        <ul>
+          <li><b>Order of attack:</b> DBMS Keys/SQL/Normalization → Access 5 objects → Excel functions & tools → Word features → PowerPoint views/shortcuts.</li>
+          <li>Re-solve the 18 June 2022 Paper II fully at least twice under timed conditions (2 hrs, 100 Qs) — the question style repeats heavily year to year.</li>
+          <li>For "odd one out" and "not correctly matched" style questions (very common in this paper), read all 4 options fully before answering — the trap is usually one option belonging to a different category.</li>
+          <li>Negative marking is 1/3rd — skip a question only if you can't eliminate at least 2 options.</li>
+          <li>Revise this page's <b>tag</b> labels: <span class="tag pyq">PYQ</span> items are proven repeaters; <span class="tag new">New Pattern</span> items train you for likely 2026 variations of the same concept.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<button class="totop" id="totop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<footer>Prepared for Computer Anudeshak (Basic Computer Instructor) 2026 · RSMSSB Paper II revision · Based on 18 June 2022 official question paper + 2026 pattern research</footer>
+
+<script>
+function toggleAns(btn){
+  const ans = btn.nextElementSibling;
+  ans.classList.toggle('show');
+  btn.textContent = ans.classList.contains('show') ? 'Hide Answer' : 'Show Answer';
+}
+window.addEventListener('scroll', ()=>{
+  const btn = document.getElementById('totop');
+  if(window.scrollY > 500){btn.classList.add('show');} else {btn.classList.remove('show');}
+});
+function downloadPage(){
+  try{
+    const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], {type: "text/html"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = "Computer-Anudeshak-2026-MS-Access-Office-Notes.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }catch(e){
+    alert("Download failed. You can also save this page via your browser's Ctrl+S / Save Page As.");
+  }
+}
+</script>
+
+</body>
+</html>

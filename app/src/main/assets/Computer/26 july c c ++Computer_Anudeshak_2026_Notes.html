@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C / C++ Fundamentals — RSSB Computer Anudeshak 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg2:#0f1520;
+    --panel:#121a28;
+    --panel2:#0d1420;
+    --border:#1f2c3f;
+    --cyan:#22d3ee;
+    --cyan-dim:#0e7490;
+    --gold:#fbbf24;
+    --violet:#a78bfa;
+    --text:#e5e7eb;
+    --muted:#8b9bb4;
+    --good:#34d399;
+    --bad:#f87171;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 15% 0%, rgba(34,211,238,0.08), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(167,139,250,0.08), transparent 40%),
+      var(--bg);
+    color:var(--text);
+    font-family:'JetBrains Mono', monospace;
+    line-height:1.65;
+    padding-bottom:80px;
+  }
+  a{color:var(--cyan);}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 18px 60px;}
+
+  /* HEADER */
+  header.hero{
+    border:1px solid var(--border);
+    background:linear-gradient(160deg, var(--panel), var(--panel2));
+    border-radius:var(--radius);
+    padding:26px 22px;
+    margin-bottom:22px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; top:-40px; right:-40px;
+    width:180px; height:180px; border-radius:50%;
+    background:radial-gradient(circle, rgba(34,211,238,0.15), transparent 70%);
+  }
+  .eyebrow{
+    color:var(--gold); font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+  }
+  h1{
+    margin:8px 0 6px; font-size:26px; color:#fff; letter-spacing:-0.01em;
+  }
+  h1 span{color:var(--cyan);}
+  .sub{color:var(--muted); font-size:13.5px; max-width:640px;}
+  .badges{margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;}
+  .badge{
+    font-size:11px; border:1px solid var(--border); padding:4px 10px; border-radius:20px; color:var(--muted);
+  }
+
+  /* WEIGHTAGE */
+  section.block{
+    border:1px solid var(--border); background:var(--panel);
+    border-radius:var(--radius); padding:20px 20px 22px; margin-bottom:18px;
+  }
+  h2.topic-title{
+    font-size:18px; color:#fff; margin:0 0 4px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  h2.topic-title .num{color:var(--violet); font-weight:800;}
+  .weight-pill{
+    font-size:11px; background:rgba(251,191,36,0.12); color:var(--gold);
+    border:1px solid rgba(251,191,36,0.35); padding:2px 9px; border-radius:20px; font-weight:700;
+  }
+  h3{color:var(--cyan); font-size:14.5px; margin:18px 0 8px;}
+  p{color:#c7d2e1; font-size:14px; margin:8px 0;}
+  ul,ol{color:#c7d2e1; font-size:14px; padding-left:20px;}
+  li{margin:4px 0;}
+  code, .code{
+    background:#0a1220; border:1px solid var(--border); color:var(--gold);
+    padding:1px 6px; border-radius:5px; font-size:13px;
+  }
+  pre{
+    background:#0a1220; border:1px solid var(--border); border-radius:8px;
+    padding:12px 14px; overflow-x:auto; font-size:12.8px; color:#d6e0f0;
+  }
+  .def{
+    border-left:3px solid var(--cyan); background:rgba(34,211,238,0.06);
+    padding:10px 14px; border-radius:0 8px 8px 0; font-size:13.5px; margin:10px 0; color:#d6e0f0;
+  }
+  .def b{color:var(--cyan);}
+  table{width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:12.8px;}
+  th,td{border:1px solid var(--border); padding:6px 9px; text-align:left; color:#c7d2e1;}
+  th{background:#0d1522; color:var(--violet);}
+  .svg-box{
+    background:#0a1220; border:1px solid var(--border); border-radius:8px;
+    padding:10px; margin:14px 0; display:flex; justify-content:center;
+  }
+  .svg-cap{text-align:center; color:var(--muted); font-size:11px; margin-top:-6px; margin-bottom:14px;}
+
+  /* MCQ */
+  .mcq{
+    border:1px solid var(--border); border-radius:9px; padding:14px 14px 12px;
+    margin:14px 0; background:#0d1420;
+  }
+  .qtext{color:#fff; font-size:13.8px; margin:0 0 10px; font-weight:600;}
+  .tag{
+    display:inline-block; font-size:10px; font-weight:800; letter-spacing:.05em;
+    padding:2px 7px; border-radius:5px; margin-right:8px; vertical-align:middle;
+  }
+  .tag.pyq{background:rgba(251,191,36,0.15); color:var(--gold); border:1px solid rgba(251,191,36,0.4);}
+  .tag.new{background:rgba(167,139,250,0.15); color:var(--violet); border:1px solid rgba(167,139,250,0.4);}
+  .tag.hot{background:rgba(248,113,113,0.16); color:#fca5a5; border:1px solid rgba(248,113,113,0.45);}
+  .hot-box{
+    border:1px solid rgba(248,113,113,0.45); background:rgba(248,113,113,0.07);
+    border-radius:0 8px 8px 0; border-left:3px solid #f87171;
+    padding:10px 14px; margin:10px 0; font-size:13.5px; color:#ffd7d7;
+  }
+  .hot-box b{color:#fca5a5;}
+  .mcq.hot{border-color:rgba(248,113,113,0.5); box-shadow:0 0 0 1px rgba(248,113,113,0.15);}
+  .options{display:grid; gap:7px;}
+  .opt{
+    text-align:left; background:#111a2a; border:1px solid var(--border); color:#dbe4f0;
+    padding:8px 11px; border-radius:7px; font-family:inherit; font-size:12.8px; cursor:pointer;
+    transition:background .15s, border-color .15s;
+  }
+  .opt:hover{border-color:var(--cyan);}
+  .opt.correct{background:rgba(52,211,153,0.15); border-color:var(--good); color:#c9f7e3;}
+  .opt.wrong{background:rgba(248,113,113,0.15); border-color:var(--bad); color:#ffd7d7;}
+  .opt.disabled{cursor:default; pointer-events:none;}
+  .feedback{font-size:12px; margin-top:8px; color:var(--muted); min-height:14px;}
+
+  /* SCORE TRACKER */
+  #scoreTracker{
+    position:fixed; top:14px; right:14px; z-index:50;
+    background:linear-gradient(160deg, var(--panel), var(--panel2));
+    border:1px solid var(--border); border-radius:10px; padding:9px 14px;
+    font-size:12px; color:var(--muted); box-shadow:0 6px 18px rgba(0,0,0,0.4);
+  }
+  #scoreTracker b{color:var(--cyan); font-size:14px;}
+  #downloadBtn{
+    position:fixed; top:14px; left:14px; z-index:50;
+    background:var(--cyan); color:#04222a; border:none; border-radius:8px;
+    padding:9px 15px; font-family:inherit; font-weight:700; font-size:12px; cursor:pointer;
+    box-shadow:0 6px 18px rgba(34,211,238,0.25);
+  }
+  #downloadBtn:hover{background:#5eead4;}
+
+  footer.notes{
+    border:1px solid var(--border); background:var(--panel); border-radius:var(--radius);
+    padding:18px 20px; margin-top:8px; font-size:12.8px; color:var(--muted);
+  }
+  footer.notes h3{margin-top:0;}
+  @media (max-width:640px){
+    #downloadBtn{position:static; margin-bottom:10px; display:inline-block;}
+    #scoreTracker{position:static; display:inline-block; margin-bottom:10px; margin-left:8px;}
+    .topbar-mobile{display:flex; padding:14px 18px 0;}
+  }
+</style>
+</head>
+<body>
+
+<div id="scoreTracker">Score&nbsp;<b id="scoreVal">0</b>&nbsp;/&nbsp;<span id="attemptVal">0</span> attempted</div>
+<button id="downloadBtn" onclick="downloadPage()">⬇ Download Page</button>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">RSSB Computer Anudeshak 2026 · Paper-II · Programming Fundamentals</div>
+  <h1><span>C / C++ Fundamentals</span> — Complete Notes + Practice</h1>
+  <p class="sub">Data Types · Variables &amp; Scope · Operators &amp; Precedence · Control Flow · Functions · Arrays ·
+  Pointers · Structures &amp; Unions · Enumerated Data Types · File Handling · Command Line Arguments —
+  sab kuch ek jagah, theory + diagrams + PYQ aur new-pattern MCQs practice ke saath.</p>
+  <div class="badges">
+    <span class="badge">🟡 PYQ = Verified Previous Year Question</span>
+    <span class="badge">🟣 NEW = 2026-pattern practice question</span>
+    <span class="badge">🔥 HIGH-YIELD = exam mein bar-bar aata hai</span>
+    <span class="badge">37 MCQs total</span>
+    <span class="badge">Hinglish theory + SVG diagrams</span>
+  </div>
+</header>
+
+<section class="block">
+  <h2 class="topic-title">📊 Topic-wise Weightage (estimated)</h2>
+  <p>Ye weightage RSSB Computer Anudeshak / Senior Computer Instructor ke verified 2022 PYQ papers ke pattern
+  aur official Programming Fundamentals syllabus ke analysis par based hai. 2026 mein exact number thoda vary
+  ho sakta hai, lekin priority order same rahega — isliye <b style="color:#fff">Pointers, Arrays, Operators
+  aur Control Flow</b> ko sabse zyada practice do.</p>
+  <div class="svg-box">
+    <svg viewBox="0 0 640 300" width="100%" style="max-width:640px" xmlns="http://www.w3.org/2000/svg">
+      <style>
+        .bar-label{fill:#c7d2e1;font-size:11px;font-family:'JetBrains Mono',monospace;}
+        .bar-pct{fill:#fbbf24;font-size:11px;font-weight:700;font-family:'JetBrains Mono',monospace;}
+      </style>
+      <!-- rows: label, pct, y -->
+      <!-- Pointers 16, Arrays 14, Operators 13, ControlFlow 13, Functions 12, DataTypes 10, Structs 9, Vars 6, File 4, Enum 2, CmdLine 1 -->
+      <g>
+        <text x="0" y="14" class="bar-label">Pointers</text>
+        <rect x="110" y="4" width="256" height="14" rx="3" fill="#22d3ee"/>
+        <text x="374" y="14" class="bar-pct">16%</text>
+
+        <text x="0" y="38" class="bar-label">Arrays</text>
+        <rect x="110" y="28" width="224" height="14" rx="3" fill="#22d3ee"/>
+        <text x="342" y="38" class="bar-pct">14%</text>
+
+        <text x="0" y="62" class="bar-label">Operators &amp; Precedence</text>
+        <rect x="150" y="52" width="208" height="14" rx="3" fill="#a78bfa"/>
+        <text x="366" y="62" class="bar-pct">13%</text>
+
+        <text x="0" y="86" class="bar-label">Control Flow</text>
+        <rect x="110" y="76" width="208" height="14" rx="3" fill="#a78bfa"/>
+        <text x="326" y="86" class="bar-pct">13%</text>
+
+        <text x="0" y="110" class="bar-label">Functions</text>
+        <rect x="110" y="100" width="192" height="14" rx="3" fill="#a78bfa"/>
+        <text x="310" y="110" class="bar-pct">12%</text>
+
+        <text x="0" y="134" class="bar-label">Data Types</text>
+        <rect x="110" y="124" width="160" height="14" rx="3" fill="#fbbf24"/>
+        <text x="278" y="134" class="bar-pct">10%</text>
+
+        <text x="0" y="158" class="bar-label">Structures &amp; Unions</text>
+        <rect x="150" y="148" width="144" height="14" rx="3" fill="#fbbf24"/>
+        <text x="302" y="158" class="bar-pct">9%</text>
+
+        <text x="0" y="182" class="bar-label">Variables &amp; Scope</text>
+        <rect x="150" y="172" width="96" height="14" rx="3" fill="#64748b"/>
+        <text x="254" y="182" class="bar-pct">6%</text>
+
+        <text x="0" y="206" class="bar-label">File Handling</text>
+        <rect x="110" y="196" width="64" height="14" rx="3" fill="#64748b"/>
+        <text x="182" y="206" class="bar-pct">4%</text>
+
+        <text x="0" y="230" class="bar-label">Enumerated Types</text>
+        <rect x="150" y="220" width="32" height="14" rx="3" fill="#64748b"/>
+        <text x="190" y="230" class="bar-pct">2%</text>
+
+        <text x="0" y="254" class="bar-label">Command Line Args</text>
+        <rect x="150" y="244" width="16" height="14" rx="3" fill="#64748b"/>
+        <text x="174" y="254" class="bar-pct">1%</text>
+      </g>
+    </svg>
+  </div>
+  <div class="svg-cap">Higher weightage topics = zyada MCQ frequency in past RSSB / Senior Computer Instructor papers</div>
+</section>
+
+<!-- ================= 1. DATA TYPES ================= -->
+<section class="block">
+  <h2 class="topic-title"><span class="num">01</span> Data Types <span class="weight-pill">Weightage 10%</span></h2>
+  <div class="def"><b>Definition:</b> Data type ye define karta hai ki ek variable kis <b>tarah ka data store</b>
+  karega aur uske liye <b>kitni memory</b> allocate hogi. Compiler ko batata hai ki variable par kaunse operations
+  valid hain.</div>
+
+  <h3>Categories (C/C++)</h3>
+  <ul>
+    <li><b>Primary / Basic types:</b> <code>int</code>, <code>char</code>, <code>float</code>, <code>double</code>, <code>void</code></li>
+    <li><b>Derived types:</b> array, pointer, function</li>
+    <li><b>User-defined types:</b> structure, union, enum, typedef</li>
+    <li><b>C++ extra:</b> <code>bool</code> (true/false, 1 byte), <code>wchar_t</code> (wide character)</li>
+  </ul>
+
+  <h3>Size chart (common 32/64-bit compiler)</h3>
+  <div class="svg-box">
+    <svg viewBox="0 0 560 150" width="100%" style="max-width:560px" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="14" fill="#c7d2e1" font-size="11" font-family="'JetBrains Mono',monospace">char</text>
+      <rect x="70" y="4" width="16" height="14" fill="#22d3ee" rx="2"/>
+      <text x="94" y="14" fill="#fbbf24" font-size="11" font-family="'JetBrains Mono',monospace">1 byte</text>
+
+      <text x="0" y="38" fill="#c7d2e1" font-size="11" font-family="'JetBrains Mono',monospace">short int</text>
+      <rect x="70" y="28" width="32" height="14" fill="#22d3ee" rx="2"/>
+      <text x="110" y="38" fill="#fbbf24" font-size="11" font-family="'JetBrains Mono',monospace">2 bytes</text>
+
+      <text x="0" y="62" fill="#c7d2e1" font-size="11" font-family="'JetBrains Mono',monospace">int</text>
+      <rect x="70" y="52" width="64" height="14" fill="#a78bfa" rx="2"/>
+      <text x="142" y="62" fill="#fbbf24" font-size="11" font-family="'JetBrains Mono',monospace">4 bytes</text>
+
+      <text x="0" y="86" fill="#c7d2e1" font-size="11" font-family="'JetBrains Mono',monospace">float</text>
+      <rect x="70" y="76" width="64" height="14" fill="#a78bfa" rx="2"/>
+      <text x="142" y="86" fill="#fbbf24" font-size="11" font-family="'JetBrains Mono',monospace">4 bytes</text>
+
+      <text x="0" y="110" fill="#c7d2e1" font-size="11" font-family="'JetBrains Mono',monospace">long int</text>
+      <rect x="70" y="100" width="128" height="14" fill="#22d3ee" rx="2"/>
+      <text x="206" y="110" fill="#fbbf24" font-size="11" font-family="'JetBrains Mono',monospace">4/8 bytes*</text>
+
+      <text x="0" y="134" fill="#c7d2e1" font-size="11" font-family="'JetBrains Mono',monospace">double</text>
+      <rect x="70" y="124" width="128" height="14" fill="#22d3ee" rx="2"/>
+      <text x="206" y="134" fill="#fbbf24" font-size="11" font-family="'JetBrains Mono',monospace">8 bytes</text>
+    </svg>
+  </div>
+  <div class="svg-cap">*compiler-dependent; exam mein generally int=4, long=4 assume karo unless mentioned</div>
+
+  <div class="hot-box">🔥 <b>High-Yield Trap:</b> C mein <b>real (floating point) data types</b> sirf teen hain —
+  <code>float</code>, <code>double</code>, <code>long double</code>. <b>short int is NOT a real type</b> —
+  <code>short int</code> ek <u>integer</u> type hai (whole numbers ke liye), decimal/fractional values store nahi
+  kar sakta. Ye distinction RSSB mein bar-bar puchha gaya hai — options mein "short int" dikhe toh turant reject karo.</div>
+
+  <h3>Type Modifiers</h3>
+  <p>Basic types ke aage lagne wale keywords jo range/sign change karte hain: <code>signed</code>,
+  <code>unsigned</code>, <code>short</code>, <code>long</code>. Ye <b>storage class nahi</b> hain — inhe confuse
+  mat karo register/static/auto/extern ke saath (wo agle topic mein hain).</p>
+
+  <div class="mcq hot" data-answer="C">
+    <p class="qtext"><span class="tag pyq">PYQ</span><span class="tag hot">🔥 HIGH-YIELD</span> Q1. In C, what are the various types of real data (floating point data type)?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) float, long double</button>
+      <button class="opt" data-key="B">B) long double, short int</button>
+      <button class="opt" data-key="C">C) float, double, long double</button>
+      <button class="opt" data-key="D">D) short int, double long int, float</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <p class="qtext"><span class="tag new">NEW</span> Q2. <code>sizeof(char)</code> in C ka standard-guaranteed value kya hota hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) 1 byte</button>
+      <button class="opt" data-key="B">B) 2 bytes</button>
+      <button class="opt" data-key="C">C) 4 bytes</button>
+      <button class="opt" data-key="D">D) compiler par depend nahi karta</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="D">
+    <p class="qtext"><span class="tag new">NEW</span> Q3. Following mein se kaunsa C mein data <u>type modifier</u> NAHI hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) signed</button>
+      <button class="opt" data-key="B">B) unsigned</button>
+      <button class="opt" data-key="C">C) short</button>
+      <button class="opt" data-key="D">D) register</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ================= 2. VARIABLES & SCOPE ================= -->
+<section class="block">
+  <h2 class="topic-title"><span class="num">02</span> Variables &amp; Scope <span class="weight-pill">Weightage 6%</span></h2>
+  <div class="def"><b>Variable:</b> Named memory location jisme value store hoti hai aur jo program execution ke
+  dauran change ho sakti hai. <b>Scope</b> batata hai ki variable kaha-kaha (kaunse block/function/file mein)
+  accessible hai. <b>Lifetime</b> batata hai variable memory mein kab tak exist karta hai.</div>
+
+  <h3>Naming rules</h3>
+  <ul>
+    <li>Letter ya underscore <code>_</code> se start hona chahiye (digit se nahi)</li>
+    <li>Koi C/C++ keyword naam nahi ho sakta (jaise <code>int</code>, <code>for</code>)</li>
+    <li>Case-sensitive hota hai (<code>Sum</code> aur <code>sum</code> alag hain)</li>
+    <li>Sirf letters, digits, underscore allowed — space/special-char nahi</li>
+  </ul>
+
+  <h3>Storage Classes — scope aur lifetime control karte hain</h3>
+  <table>
+    <tr><th>Storage Class</th><th>Storage Location</th><th>Default Value</th><th>Scope</th><th>Lifetime</th></tr>
+    <tr><td><code>auto</code></td><td>RAM (stack)</td><td>Garbage</td><td>Block/Local</td><td>Block ke end tak</td></tr>
+    <tr><td><code>register</code></td><td>CPU register (if available)</td><td>Garbage</td><td>Block/Local</td><td>Block ke end tak</td></tr>
+    <tr><td><code>static</code></td><td>RAM</td><td>Zero</td><td>Block/Local (but value persist)</td><td>Poore program ki duration</td></tr>
+    <tr><td><code>extern</code></td><td>RAM</td><td>Zero</td><td>Global (multiple files)</td><td>Poore program ki duration</td></tr>
+  </table>
+  <p><b>Important points:</b></p>
+  <ul>
+    <li><code>auto</code> hi <b>default</b> storage class hai kisi local variable ki jab kuch specify na kiya jaye.</li>
+    <li><code>static</code> variable function calls ke beech <b>value retain</b> karta hai — sirf ek baar initialize hota hai.</li>
+    <li><code>register</code> ke saath address-of (<code>&amp;</code>) operator use nahi kar sakte, kyunki register memory address nahi hoti.</li>
+    <li><code>extern</code> ka use dusri file mein defined global variable ko current file mein access karne ke liye hota hai — memory allocate nahi karta, sirf declare karta hai.</li>
+  </ul>
+
+  <div class="mcq" data-answer="A">
+    <p class="qtext"><span class="tag new">NEW</span> Q4. Function ke andar bina kisi storage class keyword ke declare kiya gaya local variable by default kis storage class ka hota hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) auto</button>
+      <button class="opt" data-key="B">B) static</button>
+      <button class="opt" data-key="C">C) extern</button>
+      <button class="opt" data-key="D">D) register</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag new">NEW</span> Q5. Kaunsi storage class variable ki value ko multiple function calls ke beech <u>retain</u> karti hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) auto</button>
+      <button class="opt" data-key="B">B) static</button>
+      <button class="opt" data-key="C">C) register</button>
+      <button class="opt" data-key="D">D) None of these</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <p class="qtext"><span class="tag new">NEW</span> Q6. Ek global variable jo kisi doosri file mein define kiya gaya hai, use current file mein access karne ke liye kaunsi storage class use hoti hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) static</button>
+      <button class="opt" data-key="B">B) auto</button>
+      <button class="opt" data-key="C">C) extern</button>
+      <button class="opt" data-key="D">D) register</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ================= 3. OPERATORS & PRECEDENCE ================= -->
+<section class="block">
+  <h2 class="topic-title"><span class="num">03</span> Operators &amp; Precedence <span class="weight-pill">Weightage 13%</span></h2>
+  <div class="def"><b>Operator:</b> Symbol jo compiler ko ek specific mathematical/logical/relational operation
+  perform karne ke liye batata hai. <b>Precedence</b> decide karti hai ki multiple operators wale expression
+  mein kaunsa operator pehle evaluate hoga. <b>Associativity</b> decide karti hai ki same-precedence operators
+  left-to-right ya right-to-left evaluate honge.</div>
+
+  <h3>Operator categories</h3>
+  <ul>
+    <li><b>Arithmetic:</b> <code>+ - * / %</code></li>
+    <li><b>Relational:</b> <code>&lt; &gt; &lt;= &gt;= == !=</code></li>
+    <li><b>Logical:</b> <code>&amp;&amp; || !</code></li>
+    <li><b>Bitwise:</b> <code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></li>
+    <li><b>Assignment:</b> <code>= += -= *= /= %=</code></li>
+    <li><b>Increment/Decrement:</b> <code>++ --</code> (prefix aur postfix dono)</li>
+    <li><b>Conditional (Ternary):</b> <code>condition ? expr1 : expr2</code></li>
+    <li><b>Special:</b> <code>sizeof</code>, comma <code>,</code>, pointer <code>* &amp;</code>, member access <code>. -&gt;</code></li>
+  </ul>
+
+  <h3>Precedence pyramid (high → low)</h3>
+  <div class="svg-box">
+    <svg viewBox="0 0 640 260" width="100%" style="max-width:640px" xmlns="http://www.w3.org/2000/svg">
+      <style>.pr{fill:#c7d2e1;font-size:11.5px;font-family:'JetBrains Mono',monospace;}</style>
+      <rect x="20" y="6" width="600" height="26" rx="5" fill="#22d3ee" opacity="0.85"/>
+      <text x="30" y="24" class="pr" fill="#04222a">1. () [] . -&gt;  postfix ++/--  &nbsp;(highest, L→R)</text>
+
+      <rect x="20" y="38" width="600" height="26" rx="5" fill="#22d3ee" opacity="0.65"/>
+      <text x="30" y="56" class="pr" fill="#04222a">2. prefix ++/-- , unary + - ! ~ , (type) , * &amp; (deref/addr) , sizeof &nbsp;(R→L)</text>
+
+      <rect x="20" y="70" width="600" height="26" rx="5" fill="#a78bfa" opacity="0.85"/>
+      <text x="30" y="88" class="pr">3. *  /  %  &nbsp;(L→R)</text>
+
+      <rect x="20" y="102" width="600" height="26" rx="5" fill="#a78bfa" opacity="0.65"/>
+      <text x="30" y="120" class="pr">4. +  -  &nbsp;(L→R)</text>
+
+      <rect x="20" y="134" width="600" height="26" rx="5" fill="#fbbf24" opacity="0.7"/>
+      <text x="30" y="152" class="pr" fill="#04222a">5. &lt;&lt; &gt;&gt;  &nbsp;then&nbsp; &lt; &lt;= &gt; &gt;=  &nbsp;then&nbsp; == !=  &nbsp;(L→R)</text>
+
+      <rect x="20" y="166" width="600" height="26" rx="5" fill="#fbbf24" opacity="0.5"/>
+      <text x="30" y="184" class="pr" fill="#04222a">6. &amp;  then  ^  then  |  &nbsp;(bitwise, L→R)</text>
+
+      <rect x="20" y="198" width="600" height="26" rx="5" fill="#64748b" opacity="0.8"/>
+      <text x="30" y="216" class="pr">7. &amp;&amp;  then  ||  &nbsp;(L→R)</text>
+
+      <rect x="20" y="230" width="600" height="26" rx="5" fill="#64748b" opacity="0.55"/>
+      <text x="30" y="248" class="pr">8. ?:  then  = += -= etc  then  ,  &nbsp;(lowest, R→L / L→R)</text>
+    </svg>
+  </div>
+  <div class="svg-cap">Yaad rakho: postfix ++/-- unary * / &amp; se bhi upar precedence rakhta hai — isi wajah se *ptr++ expressions exam mein confuse karte hain</div>
+
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag pyq">PYQ</span> Q7. What will be the result after execution of the following code, if 'a' is 10, 'b' is 5 and 'c' is 10?
+    <br><code>if((a&gt;b)&amp;&amp;(a&lt;=c)) a=a+1; else c=c+1;</code></p>
+    <div class="options">
+      <button class="opt" data-key="A">A) a = 10, c = 10</button>
+      <button class="opt" data-key="B">B) a = 11, c = 10</button>
+      <button class="opt" data-key="C">C) a = 10, c = 11</button>
+      <button class="opt" data-key="D">D) a = 11, c = 11</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag new">NEW</span> Q8. Expression <code>2 + 3 * 4</code> ka evaluated value kya hoga?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) 20</button>
+      <button class="opt" data-key="B">B) 14</button>
+      <button class="opt" data-key="C">C) 24</button>
+      <button class="opt" data-key="D">D) Error</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag new">NEW</span> Q9. <code>5 % 2</code> operator ka output kya hoga?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) 2.5</button>
+      <button class="opt" data-key="B">B) 1</button>
+      <button class="opt" data-key="C">C) 0</button>
+      <button class="opt" data-key="D">D) 2</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ================= 4. CONTROL FLOW ================= -->
+<section class="block">
+  <h2 class="topic-title"><span class="num">04</span> Control Flow <span class="weight-pill">Weightage 13%</span></h2>
+  <div class="def"><b>Control flow statements</b> program ke execution order ko control karte hain — decision
+  lena (if/switch), repetition (loops), ya flow ko jump karna (break/continue/goto).</div>
+
+  <h3>Decision Making</h3>
+  <ul>
+    <li><code>if</code>, <code>if-else</code>, <b>nested if-else</b>, <b>else-if ladder</b></li>
+    <li><code>switch-case</code>: integer/char constant ke basis par multiple branches; <code>break</code> na ho toh
+      <b>fall-through</b> hota hai (agla case bhi execute hota hai); <code>default</code> optional hai</li>
+  </ul>
+
+  <h3>Loops</h3>
+  <table>
+    <tr><th>Loop</th><th>Type</th><th>Key Point</th></tr>
+    <tr><td><code>while</code></td><td>Entry-controlled</td><td>Condition pehle check hoti hai — 0 baar bhi chal sakta hai</td></tr>
+    <tr><td><code>do-while</code></td><td>Exit-controlled</td><td>Body pehle execute hoti hai, phir condition — <b>kam se kam 1 baar zaroor chalta hai</b></td></tr>
+    <tr><td><code>for</code></td><td>Entry-controlled</td><td>init; condition; increment — ek hi line mein sab kuch</td></tr>
+  </table>
+
+  <h3>Jump statements</h3>
+  <ul>
+    <li><code>break</code> — loop/switch ko turant terminate karta hai</li>
+    <li><code>continue</code> — current iteration skip karke agli iteration par jaata hai</li>
+    <li><code>goto</code> — label par unconditional jump (generally avoid kiya jaata hai, but syllabus mein hai)</li>
+    <li><code>return</code> — function se value ke saath (ya bina) exit</li>
+  </ul>
+
+  <div class="svg-box">
+    <svg viewBox="0 0 460 220" width="100%" style="max-width:420px" xmlns="http://www.w3.org/2000/svg">
+      <style>.fl{fill:#c7d2e1;font-size:11px;font-family:'JetBrains Mono',monospace;}</style>
+      <rect x="150" y="6" width="140" height="30" rx="6" fill="#0d1522" stroke="#22d3ee"/>
+      <text x="180" y="26" class="fl">Start</text>
+
+      <line x1="220" y1="36" x2="220" y2="56" stroke="#8b9bb4"/>
+      <polygon points="205,56 235,56 220,82" fill="none" stroke="#fbbf24"/>
+      <text x="197" y="72" class="fl" font-size="10">cond?</text>
+
+      <line x1="235" y1="70" x2="330" y2="70" stroke="#8b9bb4"/>
+      <text x="335" y="60" class="fl" fill="#34d399">True</text>
+      <rect x="330" y="56" width="110" height="28" rx="6" fill="#0d1522" stroke="#34d399"/>
+      <text x="345" y="74" class="fl">if-block runs</text>
+
+      <line x1="220" y1="82" x2="220" y2="112" stroke="#8b9bb4"/>
+      <text x="226" y="102" class="fl" fill="#f87171">False</text>
+      <rect x="150" y="112" width="140" height="28" rx="6" fill="#0d1522" stroke="#f87171"/>
+      <text x="172" y="130" class="fl">else-block runs</text>
+
+      <line x1="220" y1="140" x2="220" y2="166" stroke="#8b9bb4"/>
+      <rect x="150" y="166" width="140" height="30" rx="6" fill="#0d1522" stroke="#a78bfa"/>
+      <text x="182" y="186" class="fl">End</text>
+    </svg>
+  </div>
+  <div class="svg-cap">if-else basic control flow — decision ke basis par ek hi path execute hota hai</div>
+
+  <div class="mcq hot" data-answer="D">
+    <p class="qtext"><span class="tag pyq">PYQ</span><span class="tag hot">🔥 HIGH-YIELD</span> Q10. Assume that p and q are non-zero positive integers, the following program segment will perform —
+    <pre>While (p!=0){
+  if(p&gt;q) p=p-q;
+  else q=q-p;
+}
+printf("%d",p);</pre></p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Subtract small number from large number</button>
+      <button class="opt" data-key="B">B) Compute GCD of the given numbers</button>
+      <button class="opt" data-key="C">C) Compute LCM of the given numbers</button>
+      <button class="opt" data-key="D">D) The loop will run infinitely</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:-8px;">💡 Ye <b>standard subtraction-based GCD</b> jaisa lagta hai, lekin bug hai: exit condition <code>p!=0</code> honi chahiye thi <code>p==q</code> (jab GCD mil jaaye tab rukna chahiye). Trace karo p=4, q=6 se: q ek point par <b>0</b> ho jaata hai jabki p non-zero (GCD) rehta hai — us point ke baad p aur q dono hi permanently frozen ho jaate hain (p-0=p), par loop condition <code>p!=0</code> hamesha true rehta hai. Isliye loop kabhi terminate nahi hota aur <code>printf</code> kabhi execute hi nahi hota — answer <b>D</b> hai, B nahi.</p>
+
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag new">NEW</span> Q11. Kaunsa loop guarantee karta hai ki uski body <u>kam se kam ek baar</u> zaroor execute ho, chahe condition false ho?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) while</button>
+      <button class="opt" data-key="B">B) do-while</button>
+      <button class="opt" data-key="C">C) for</button>
+      <button class="opt" data-key="D">D) sabhi loops equally</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <p class="qtext"><span class="tag new">NEW</span> Q12. <code>switch</code> statement mein agar kisi case ke baad <code>break</code> statement missing ho, toh kya hota hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Fall-through hota hai — agla case bhi execute hota hai</button>
+      <button class="opt" data-key="B">B) Compile-time error aata hai</button>
+      <button class="opt" data-key="C">C) Switch turant terminate ho jaata hai</button>
+      <button class="opt" data-key="D">D) Default case forcefully execute hota hai</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ================= 5. FUNCTIONS ================= -->
+<section class="block">
+  <h2 class="topic-title"><span class="num">05</span> Functions <span class="weight-pill">Weightage 12%</span></h2>
+  <div class="def"><b>Function:</b> Code ka self-contained block jo ek specific task perform karta hai — reusability
+  aur modularity ke liye use hota hai. Har function ki teen parts hoti hain: <b>declaration/prototype</b>,
+  <b>definition</b>, aur <b>call</b>.</div>
+
+  <h3>Types</h3>
+  <ul>
+    <li><b>Library/Built-in functions:</b> <code>printf()</code>, <code>strlen()</code> — predefined</li>
+    <li><b>User-defined functions:</b> programmer khud define karta hai</li>
+  </ul>
+
+  <h3>Parameter Passing</h3>
+  <table>
+    <tr><th>Method</th><th>Kya hota hai</th><th>Original variable par effect</th></tr>
+    <tr><td>Call by Value</td><td>Actual argument ki <b>copy</b> pass hoti hai</td><td>Nahi hota — changes local rehte hain</td></tr>
+    <tr><td>Call by Reference</td><td>Variable ka <b>address</b> pass hota hai (pointer ya C++ reference <code>&amp;</code> se)</td><td>Hota hai — original value modify ho jaati hai</td></tr>
+  </table>
+
+  <h3>Recursion</h3>
+  <p>Function <b>khud ko call</b> karta hai — factorial, fibonacci, tower of hanoi jaise problems mein use hota hai.
+  Har call ke liye ek naya <b>stack frame</b> create hota hai. Recursion ko rukne ke liye ek <b>base case</b>
+  hona zaroori hai, warna <b>stack overflow</b> ho jaata hai.</p>
+
+  <h3>C++ extra function features</h3>
+  <ul>
+    <li><b>Function overloading:</b> same naam, different parameter list — <b>sirf C++ mein possible, C mein nahi</b></li>
+    <li><b>Default arguments:</b> parameter ki default value function declaration mein di ja sakti hai</li>
+    <li><b>Inline function:</b> compiler function call ki jagah code ko directly substitute kar deta hai (speed ke liye)</li>
+  </ul>
+
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag new">NEW</span> Q13. Call by Value method mein function ke parameter mein kiye gaye changes ka original (actual) argument par kya asar hota hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Original variable bhi update ho jaata hai</button>
+      <button class="opt" data-key="B">B) Koi asar nahi padta — sirf copy modify hoti hai</button>
+      <button class="opt" data-key="C">C) Compile error aata hai</button>
+      <button class="opt" data-key="D">D) Program crash ho jaata hai</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <p class="qtext"><span class="tag new">NEW</span> Q14. Following mein se kaunsi feature <u>sirf C++ mein</u> possible hai, C mein nahi?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Recursion</button>
+      <button class="opt" data-key="B">B) Call by value</button>
+      <button class="opt" data-key="C">C) Function overloading</button>
+      <button class="opt" data-key="D">D) Function prototype</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <p class="qtext"><span class="tag new">NEW</span> Q15. Recursion ke terminate hone ke liye kya hona zaroori hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Ek base case / terminating condition</button>
+      <button class="opt" data-key="B">B) Ek global variable</button>
+      <button class="opt" data-key="C">C) Static storage class</button>
+      <button class="opt" data-key="D">D) Return type void hona</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ================= 6. ARRAYS ================= -->
+<section class="block">
+  <h2 class="topic-title"><span class="num">06</span> Arrays <span class="weight-pill">Weightage 14%</span></h2>
+  <div class="def"><b>Array:</b> Same data type ke elements ka collection jo <b>contiguous (lagataar) memory
+  locations</b> mein store hota hai, aur index (0-based) se access hota hai.</div>
+
+  <h3>Declaration &amp; Types</h3>
+  <ul>
+    <li>1-D array: <code>int arr[5];</code></li>
+    <li>2-D array (matrix): <code>int a[3][4];</code></li>
+    <li>Multi-dimensional arrays bhi possible</li>
+    <li>String in C = <code>char</code> array jo <code>'\0'</code> (null character) se terminate hota hai</li>
+  </ul>
+
+  <h3>Memory &amp; Address calculation</h3>
+  <div class="svg-box">
+    <svg viewBox="0 0 560 110" width="100%" style="max-width:520px" xmlns="http://www.w3.org/2000/svg">
+      <style>.am{fill:#c7d2e1;font-size:11px;font-family:'JetBrains Mono',monospace;}</style>
+      <text x="0" y="16" class="am" fill="#a78bfa">arr</text>
+      <g>
+        <rect x="40" y="4" width="70" height="34" fill="#0d1522" stroke="#22d3ee"/>
+        <rect x="110" y="4" width="70" height="34" fill="#0d1522" stroke="#22d3ee"/>
+        <rect x="180" y="4" width="70" height="34" fill="#0d1522" stroke="#22d3ee"/>
+        <rect x="250" y="4" width="70" height="34" fill="#0d1522" stroke="#22d3ee"/>
+        <rect x="320" y="4" width="70" height="34" fill="#0d1522" stroke="#22d3ee"/>
+      </g>
+      <text x="65" y="26" class="am">10</text>
+      <text x="135" y="26" class="am">20</text>
+      <text x="205" y="26" class="am">30</text>
+      <text x="275" y="26" class="am">40</text>
+      <text x="345" y="26" class="am">50</text>
+
+      <text x="60" y="50" class="am" fill="#fbbf24">[0]</text>
+      <text x="130" y="50" class="am" fill="#fbbf24">[1]</text>
+      <text x="200" y="50" class="am" fill="#fbbf24">[2]</text>
+      <text x="270" y="50" class="am" fill="#fbbf24">[3]</text>
+      <text x="340" y="50" class="am" fill="#fbbf24">[4]</text>
+
+      <text x="40" y="72" class="am" fill="#8b9bb4">1000</text>
+      <text x="110" y="72" class="am" fill="#8b9bb4">1004</text>
+      <text x="180" y="72" class="am" fill="#8b9bb4">1008</text>
+      <text x="250" y="72" class="am" fill="#8b9bb4">1012</text>
+      <text x="320" y="72" class="am" fill="#8b9bb4">1016</text>
+      <text x="0" y="94" class="am">Formula: address(arr[i]) = base_address + (i × sizeof(type))</text>
+    </svg>
+  </div>
+
+  <ul>
+    <li>Array ka naam <b>base address</b> (first element ka address) represent karta hai — ek <b>constant pointer</b> ki tarah behave karta hai (reassign nahi ho sakta).</li>
+    <li>2-D arrays C/C++ mein <b>row-major order</b> mein store hote hain (pehli row poori, phir dusri row...).</li>
+    <li><code>a[i]</code> aur <code>*(a+i)</code> equivalent hain — dono same value denge.</li>
+  </ul>
+
+  <div class="mcq" data-answer="A">
+    <p class="qtext"><span class="tag new">NEW</span> Q16. C/C++ mein array ke elements memory mein kaise store hote hain?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Contiguous (lagataar) memory locations mein</button>
+      <button class="opt" data-key="B">B) Random scattered locations mein</button>
+      <button class="opt" data-key="C">C) Linked list ki tarah</button>
+      <button class="opt" data-key="D">D) Stack ke top par hi hamesha</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag new">NEW</span> Q17. <code>int a[3][4];</code> jaisa 2-D array C mein kis order mein store hota hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Column-major order</button>
+      <button class="opt" data-key="B">B) Row-major order</button>
+      <button class="opt" data-key="C">C) Diagonal order</button>
+      <button class="opt" data-key="D">D) Random order</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <p class="qtext"><span class="tag new">NEW</span> Q18. Array <code>a</code> ke liye <code>a[2]</code> ke equivalent pointer notation kya hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) *(a+2)</button>
+      <button class="opt" data-key="B">B) *(a-2)</button>
+      <button class="opt" data-key="C">C) &amp;a+2</button>
+      <button class="opt" data-key="D">D) a*2</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ================= 7. POINTERS ================= -->
+<section class="block">
+  <h2 class="topic-title"><span class="num">07</span> Pointers <span class="weight-pill">Weightage 16% — highest</span></h2>
+  <div class="def"><b>Pointer:</b> Ek special variable jo kisi <b>doosre variable ka memory address</b> store
+  karta hai (value nahi). Declaration mein <code>*</code> use hota hai; <code>&amp;</code> address-of operator
+  hai, <code>*</code> dereference (value-at-address) operator hai.</div>
+
+  <div class="svg-box">
+    <svg viewBox="0 0 420 140" width="100%" style="max-width:400px" xmlns="http://www.w3.org/2000/svg">
+      <style>.pt{fill:#c7d2e1;font-size:11px;font-family:'JetBrains Mono',monospace;}</style>
+      <rect x="20" y="20" width="120" height="46" rx="6" fill="#0d1522" stroke="#22d3ee"/>
+      <text x="32" y="40" class="pt" fill="#22d3ee">ptr</text>
+      <text x="32" y="56" class="pt" fill="#fbbf24">addr: 2000</text>
+
+      <rect x="240" y="20" width="120" height="46" rx="6" fill="#0d1522" stroke="#a78bfa"/>
+      <text x="252" y="40" class="pt" fill="#a78bfa">num</text>
+      <text x="252" y="56" class="pt">value: 25</text>
+
+      <line x1="140" y1="43" x2="240" y2="43" stroke="#8b9bb4" marker-end="url(#arrow)"/>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#8b9bb4"/>
+        </marker>
+      </defs>
+      <text x="150" y="35" class="pt" fill="#8b9bb4">points to</text>
+      <text x="20" y="100" class="pt">ptr = &amp;num;  → ptr address 2000 par "num" ka address (1000) store hai</text>
+      <text x="20" y="118" class="pt">*ptr  →  25   (dereference: address par jo value hai wo milegi)</text>
+    </svg>
+  </div>
+
+  <h3>Important pointer concepts</h3>
+  <ul>
+    <li><b>Pointer arithmetic:</b> <code>ptr+1</code> address ko 1 se nahi, balki <code>sizeof(data type)</code> se aage badhata hai.</li>
+    <li><b>NULL pointer:</b> koi valid address point nahi karta (value 0)</li>
+    <li><b>Void pointer:</b> generic pointer, kisi bhi type ka address store kar sakta hai, lekin <b>directly dereference nahi</b> kar sakte — pehle typecast karna padta hai.</li>
+    <li><b>Dangling pointer:</b> jo memory <code>free()</code> ho chuki hai usko point karta hai</li>
+    <li><b>Wild pointer:</b> jo initialize hi nahi kiya gaya (garbage address)</li>
+    <li><b>Pointer to pointer:</b> <code>int **pp;</code> — ek pointer jo doosre pointer ka address store karta hai</li>
+    <li><b>Dynamic memory:</b> C mein <code>malloc()</code>, <code>calloc()</code>, <code>realloc()</code>, <code>free()</code>; C++ mein <code>new</code> / <code>delete</code></li>
+  </ul>
+
+  <div class="hot-box">🔥 <b>High-Yield Trap:</b> <code>*ptrdata++</code>, <code>*(ptrdata++)</code>, aur <code>(*ptrdata)++</code>
+  — teeno alag-alag cheez hain, aur RSSB isko baar-baar test karta hai:
+  <ul style="margin:6px 0 0;">
+    <li><code>*ptrdata++</code> <b>=</b> <code>*(ptrdata++)</code> → postfix <code>++</code> ki precedence unary <code>*</code> se zyada hai, isliye pehle <code>ptrdata++</code> bind hota hai. Effect: <b>pointer ek position aage badh jaata hai</b>, aur dereference <u>original (pehle wale) address</u> par hoti hai — is expression ki value old location ki value hoti hai.</li>
+    <li><code>(*ptrdata)++</code> → yaha brackets explicitly pehle dereference karwate hain, phir us <b>value ko increment</b> karte hain — pointer khud kahi move nahi hota, sirf jis memory ko woh point kar raha hai uski value +1 hoti hai.</li>
+  </ul>
+  Yaad rakhne ka trick: agar <code>++</code> pointer variable ke <u>saath directly attached</u> hai (bina bracket ke), toh pointer move hota hai; agar <code>*ptr</code> ko pehle <u>bracket mein close</u> kiya gaya hai, toh value change hoti hai.</div>
+
+  <div class="mcq hot" data-answer="A">
+    <p class="qtext"><span class="tag pyq">PYQ</span><span class="tag hot">🔥 HIGH-YIELD</span> Q19. 'ptrdata' is a pointer to a data type. The expression <code>*ptrdata++</code> is evaluated as (C++) —</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) *(ptrdata++)</button>
+      <button class="opt" data-key="B">B) (*ptrdata)++</button>
+      <button class="opt" data-key="C">C) *(ptrdata) ++</button>
+      <button class="opt" data-key="D">D) Depends on compiler</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag new">NEW</span> Q20. Void pointer ko directly (bina typecast kiye) dereference kiya ja sakta hai — True ya False?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) True</button>
+      <button class="opt" data-key="B">B) False</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <p class="qtext"><span class="tag new">NEW</span> Q21. Wo pointer jo aisi memory location ko point karta hai jo already <code>free()</code> ho chuki hai, use kya kehte hain?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Wild pointer</button>
+      <button class="opt" data-key="B">B) NULL pointer</button>
+      <button class="opt" data-key="C">C) Dangling pointer</button>
+      <button class="opt" data-key="D">D) Void pointer</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag new">NEW</span> Q22. 10 integers ke array ke liye dynamically memory allocate karne ke liye C mein sahi statement kaunsa hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) int *p = new int(10);</button>
+      <button class="opt" data-key="B">B) int *p = (int*)malloc(10*sizeof(int));</button>
+      <button class="opt" data-key="C">C) int p[] = malloc(10);</button>
+      <button class="opt" data-key="D">D) int *p = free(10);</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ================= 8. STRUCTURES & UNIONS ================= -->
+<section class="block">
+  <h2 class="topic-title"><span class="num">08</span> Structures &amp; Unions <span class="weight-pill">Weightage 9%</span></h2>
+  <div class="def"><b>Structure:</b> User-defined data type jo <b>different data types</b> ke members ko ek naam
+  ke andar group karta hai — <b>har member ki apni separate memory</b> hoti hai.<br><br>
+  <b>Union:</b> Bhi different data types ke members ko group karta hai, lekin sabhi members <b>same memory
+  location share</b> karte hain — ek time par sirf ek hi member ki valid value hoti hai.</div>
+
+  <div class="svg-box">
+    <svg viewBox="0 0 500 150" width="100%" style="max-width:480px" xmlns="http://www.w3.org/2000/svg">
+      <style>.su{fill:#c7d2e1;font-size:11px;font-family:'JetBrains Mono',monospace;}</style>
+      <text x="20" y="16" class="su" fill="#22d3ee">struct — separate memory</text>
+      <rect x="20" y="24" width="60" height="30" fill="#0d1522" stroke="#22d3ee"/>
+      <text x="30" y="43" class="su">int a</text>
+      <rect x="80" y="24" width="60" height="30" fill="#0d1522" stroke="#22d3ee"/>
+      <text x="90" y="43" class="su">char b</text>
+      <rect x="140" y="24" width="60" height="30" fill="#0d1522" stroke="#22d3ee"/>
+      <text x="148" y="43" class="su">float c</text>
+      <text x="20" y="70" class="su" fill="#fbbf24">Total size = size(a)+size(b)+size(c) (+padding)</text>
+
+      <text x="20" y="100" class="su" fill="#a78bfa">union — shared memory</text>
+      <rect x="20" y="108" width="140" height="30" fill="#0d1522" stroke="#a78bfa"/>
+      <text x="30" y="127" class="su">a / b / c — ek hi space</text>
+      <text x="20" y="150" class="su" fill="#fbbf24">Total size = size of largest member only</text>
+    </svg>
+  </div>
+
+  <h3>Key rules</h3>
+  <ul>
+    <li>Access: normal variable ke liye <b>dot operator (.)</b>; pointer to structure/union ke liye <b>arrow operator (-&gt;)</b></li>
+    <li><code>typedef</code> se structure ko ek short alias naam diya ja sakta hai</li>
+    <li>Nested structures aur array of structures dono possible hain</li>
+    <li>Structure poori ki poori function mein pass ho sakti hai (by value — copy) ya pointer se (by reference — efficient)</li>
+  </ul>
+
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag new">NEW</span> Q23. Union ka total size kis member ke size ke barabar hota hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Sabhi members ke sizes ka sum</button>
+      <button class="opt" data-key="B">B) Sabse bade (largest) member ka size</button>
+      <button class="opt" data-key="C">C) Sabse chote member ka size</button>
+      <button class="opt" data-key="D">D) Hamesha 4 bytes</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <p class="qtext"><span class="tag new">NEW</span> Q24. Structure mein har member ki apni <u>separate</u> memory location hoti hai — True ya False?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) True</button>
+      <button class="opt" data-key="B">B) False</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <p class="qtext"><span class="tag new">NEW</span> Q25. Structure ke pointer se uske member ko access karne ke liye kaunsa operator use hota hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) . (dot)</button>
+      <button class="opt" data-key="B">B) :: (scope resolution)</button>
+      <button class="opt" data-key="C">C) -&gt; (arrow)</button>
+      <button class="opt" data-key="D">D) &amp; (address-of)</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ================= 9. ENUMERATED DATA TYPES ================= -->
+<section class="block">
+  <h2 class="topic-title"><span class="num">09</span> Enumerated Data Types <span class="weight-pill">Weightage 2%</span></h2>
+  <div class="def"><b>enum:</b> User-defined data type jo <b>named integer constants</b> ka set define karta hai —
+  code ko readable banata hai (jaise magic numbers use karne ki jagah names use karna).</div>
+
+  <pre>enum Day {MON, TUE, WED, THU, FRI};
+// MON=0, TUE=1, WED=2, THU=3, FRI=4  (by default)</pre>
+
+  <ul>
+    <li>Default: pehla constant <b>0</b> se start hota hai, agla automatically <b>+1</b> hota jaata hai</li>
+    <li>Custom values assign kiye ja sakte hain — baaki constants us point se +1 continue karte hain</li>
+  </ul>
+  <pre>enum Color {RED, GREEN=5, BLUE};
+// RED=0, GREEN=5, BLUE=6</pre>
+
+  <div class="mcq" data-answer="A">
+    <p class="qtext"><span class="tag new">NEW</span> Q26. <code>enum</code> mein pehle enumerator ki default value kya hoti hai (jab explicitly assign na ki jaye)?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) 0</button>
+      <button class="opt" data-key="B">B) 1</button>
+      <button class="opt" data-key="C">C) -1</button>
+      <button class="opt" data-key="D">D) Undefined</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag new">NEW</span> Q27. <code>enum Color {RED, GREEN=5, BLUE};</code> mein BLUE ki value kya hogi?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) 2</button>
+      <button class="opt" data-key="B">B) 6</button>
+      <button class="opt" data-key="C">C) 5</button>
+      <button class="opt" data-key="D">D) 0</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ================= 10. FILE HANDLING ================= -->
+<section class="block">
+  <h2 class="topic-title"><span class="num">10</span> File Handling <span class="weight-pill">Weightage 4%</span></h2>
+  <div class="def">File handling se program data ko <b>permanently disk par</b> store/read kar sakta hai
+  (RAM ke uलट, jo volatile hoti hai). C mein <code>FILE *fp</code> pointer file ko access karne ke liye use hota hai.</div>
+
+  <h3>File open modes — <code>fopen(filename, mode)</code></h3>
+  <table>
+    <tr><th>Mode</th><th>Meaning</th></tr>
+    <tr><td><code>"r"</code></td><td>Read — file exist honi chahiye</td></tr>
+    <tr><td><code>"w"</code></td><td>Write — naya file create karta hai, existing content overwrite</td></tr>
+    <tr><td><code>"a"</code></td><td>Append — end mein data add karta hai</td></tr>
+    <tr><td><code>"r+"</code></td><td>Read + Write (existing file)</td></tr>
+    <tr><td><code>"w+"</code></td><td>Write + Read (overwrite)</td></tr>
+    <tr><td><code>"a+"</code></td><td>Append + Read</td></tr>
+  </table>
+  <p><code>"b"</code> suffix add karke (jaise <code>"rb"</code>) binary mode use hota hai.</p>
+
+  <h3>Common functions</h3>
+  <ul>
+    <li><code>fopen()</code> / <code>fclose()</code> — file open/close</li>
+    <li><code>fprintf()</code> / <code>fscanf()</code> — formatted write/read</li>
+    <li><code>fgetc()</code> / <code>fputc()</code>, <code>fgets()</code> / <code>fputs()</code></li>
+    <li><code>fread()</code> / <code>fwrite()</code> — binary file operations</li>
+    <li><code>fseek()</code>, <code>ftell()</code>, <code>rewind()</code> — random file access</li>
+    <li><code>feof()</code> — end-of-file check karta hai</li>
+  </ul>
+
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag new">NEW</span> Q28. Kaunsa mode file ko write ke liye open karta hai, agar exist nahi karti toh naya create karta hai, aur existing content ko overwrite kar deta hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) "a"</button>
+      <button class="opt" data-key="B">B) "w"</button>
+      <button class="opt" data-key="C">C) "r"</button>
+      <button class="opt" data-key="D">D) "r+"</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <p class="qtext"><span class="tag new">NEW</span> Q29. File ka end-of-file (EOF) reach hua hai ya nahi, check karne ke liye kaunsa function use hota hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) fclose()</button>
+      <button class="opt" data-key="B">B) fseek()</button>
+      <button class="opt" data-key="C">C) feof()</button>
+      <button class="opt" data-key="D">D) rewind()</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="A">
+    <p class="qtext"><span class="tag new">NEW</span> Q30. Ek opened file ko close karne ke liye C mein kaunsa function use hota hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) fclose()</button>
+      <button class="opt" data-key="B">B) fopen()</button>
+      <button class="opt" data-key="C">C) fend()</button>
+      <button class="opt" data-key="D">D) close()</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ================= 11. COMMAND LINE ARGUMENTS ================= -->
+<section class="block">
+  <h2 class="topic-title"><span class="num">11</span> Command Line Arguments <span class="weight-pill">Weightage 1%</span></h2>
+  <div class="def">Command line arguments wo values hain jo program ko <b>run karte waqt terminal/OS se</b>
+  pass ki jaati hain, aur <code>main()</code> function mein receive hoti hain.</div>
+
+  <pre>int main(int argc, char *argv[]) {
+  // argc = argument count (program name included)
+  // argv = array of strings (arguments)
+}</pre>
+  <ul>
+    <li><code>argc</code> — total arguments ki count, jisme <b>program ka naam bhi included</b> hota hai</li>
+    <li><code>argv[0]</code> — hamesha <b>program/executable ka naam</b> hota hai</li>
+    <li><code>argv[1], argv[2]...</code> — actual user-passed arguments (strings ki tarah)</li>
+  </ul>
+
+  <div class="mcq" data-answer="C">
+    <p class="qtext"><span class="tag new">NEW</span> Q31. Command line arguments mein <code>argv[0]</code> kya represent karta hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Pehla user-passed argument</button>
+      <button class="opt" data-key="B">B) Total arguments ki count</button>
+      <button class="opt" data-key="C">C) Program/executable ka naam</button>
+      <button class="opt" data-key="D">D) NULL hamesha</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq" data-answer="C">
+    <p class="qtext"><span class="tag new">NEW</span> Q32. Program <code>prog.exe file1.txt file2.txt</code> is tarah run kiya jaaye, toh <code>argc</code> ki value kya hogi?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) 1</button>
+      <button class="opt" data-key="B">B) 2</button>
+      <button class="opt" data-key="C">C) 3</button>
+      <button class="opt" data-key="D">D) 0</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+</section>
+
+<!-- ================= BONUS: NEW SOURCE PYQs ================= -->
+<section class="block">
+  <h2 class="topic-title">➕ Bonus PYQ Practice <span class="weight-pill">New source added</span></h2>
+  <p>Ye 3 questions Senior Computer Instructor 2022 ke ek aur verified paper (Booklet 119B, dated 1/6/2022) se
+  hain — inko upar wale respective topics (Data Types, Functions, Structures) ke saath hi revise karo.</p>
+
+  <h3>🔹 Data Types — scanf() float format specifiers</h3>
+  <div class="mcq" data-answer="D">
+    <p class="qtext"><span class="tag pyq">PYQ</span> Q33. Which of the following format specifiers can be used to read floating type values, in C programming?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) %e</button>
+      <button class="opt" data-key="B">B) %f</button>
+      <button class="opt" data-key="C">C) %g</button>
+      <button class="opt" data-key="D">D) All options are correct</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:-8px;">💡 C mein <code>%e</code>, <code>%f</code>, aur <code>%g</code> — teeno hi <code>scanf()</code> ke saath float value read karne ke liye interchangeable hote hain.</p>
+
+  <h3>🔹 Functions — polymorphism types in C++ (OOP extension of function overloading) <span class="tag hot">🔥 HIGH-YIELD</span></h3>
+  <div class="hot-box">🔥 <b>High-Yield:</b> C++ OOP mein <b>Inheritance</b> aur <b>Polymorphism</b> dono RSSB Senior-level papers mein
+  bar-bar puchhe gaye hain — dono ko theory ke saath yaad rakho.</div>
+
+  <p><b>Inheritance ke types</b> — ek class doosri class ki properties/methods "inherit" (virasat mein leti) hai:</p>
+  <table>
+    <tr><th>Type</th><th>Kya hota hai</th></tr>
+    <tr><td>Single</td><td>Ek derived class, ek hi base class se inherit karti hai</td></tr>
+    <tr><td>Multiple</td><td>Ek derived class, <b>ek se zyada</b> base classes se inherit karti hai (C++ mein possible, Java mein classes ke liye nahi)</td></tr>
+    <tr><td>Multilevel</td><td>Chain jaisa — A → B → C (C, B se inherit karti hai jo khud A se inherit karti hai)</td></tr>
+    <tr><td>Hierarchical</td><td>Ek base class se <b>multiple derived classes</b> inherit karti hain</td></tr>
+    <tr><td>Hybrid</td><td>Do ya zyada inheritance types ka combination (jaise Multiple + Multilevel)</td></tr>
+  </table>
+
+  <p><b>Polymorphism — Overloading vs Overriding</b> (ye pair exam mein sabse zyada confuse karta hai):</p>
+  <table>
+    <tr><th></th><th>Function/Method Overloading</th><th>Function/Method Overriding</th></tr>
+    <tr><td>Type</td><td>Compile-time (static) polymorphism</td><td>Run-time (dynamic) polymorphism</td></tr>
+    <tr><td>Kaha hota hai</td><td>Same class ke andar</td><td>Base aur derived class ke beech (inheritance zaroori hai)</td></tr>
+    <tr><td>Signature</td><td>Same naam, <b>alag parameters</b> (number/type)</td><td>Same naam, <b>same parameters</b> (same signature)</td></tr>
+    <tr><td>Binding</td><td>Compile-time binding</td><td>Run-time binding (virtual functions ke through)</td></tr>
+  </table>
+
+  <div class="mcq hot" data-answer="B">
+    <p class="qtext"><span class="tag pyq">PYQ</span><span class="tag hot">🔥 HIGH-YIELD</span> Q34. How many types of polymorphism are supported by C++?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) 1</button>
+      <button class="opt" data-key="B">B) 2</button>
+      <button class="opt" data-key="C">C) 3</button>
+      <button class="opt" data-key="D">D) 4</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:-8px;">💡 2 types: <b>Compile-time</b> (function overloading, operator overloading) aur <b>Run-time</b> (virtual functions).</p>
+
+  <div class="mcq hot" data-answer="B">
+    <p class="qtext"><span class="tag new">NEW</span><span class="tag hot">🔥 HIGH-YIELD</span> Q36. Ek base class se multiple derived classes inherit karti hain — ye kaunsa inheritance type hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Multilevel inheritance</button>
+      <button class="opt" data-key="B">B) Hierarchical inheritance</button>
+      <button class="opt" data-key="C">C) Multiple inheritance</button>
+      <button class="opt" data-key="D">D) Hybrid inheritance</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <div class="mcq hot" data-answer="C">
+    <p class="qtext"><span class="tag new">NEW</span><span class="tag hot">🔥 HIGH-YIELD</span> Q37. Function overriding ke liye kya zaroori hai jo function overloading ke liye zaroori nahi hai?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Same function naam</button>
+      <button class="opt" data-key="B">B) Alag parameters</button>
+      <button class="opt" data-key="C">C) Inheritance (base-derived class relationship)</button>
+      <button class="opt" data-key="D">D) Return type same hona</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+
+  <h3>🔹 Structures &amp; classes — constructor types (C++ extension)</h3>
+  <div class="mcq" data-answer="B">
+    <p class="qtext"><span class="tag pyq">PYQ</span> Q35. Which of the following is <u>not</u> a type of constructor?</p>
+    <div class="options">
+      <button class="opt" data-key="A">A) Copy constructor</button>
+      <button class="opt" data-key="B">B) Friend constructor</button>
+      <button class="opt" data-key="C">C) Default constructor</button>
+      <button class="opt" data-key="D">D) Parameterized constructor</button>
+    </div>
+    <div class="feedback"></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:-8px;">💡 Constructor ke real types sirf teen hain — Default, Parameterized, Copy. "Friend" ek separate concept hai (friend function/class), constructor type nahi.</p>
+</section>
+
+<footer class="notes">
+  <h3 style="color:#fff;">📌 Last-minute revision checklist</h3>
+  <ul>
+    <li>Precedence pyramid ek baar zaroor revise karo — <code>*ptr++</code> type expressions RSSB mein bar-bar aaye hain</li>
+    <li>Struct vs Union ka size difference confirm karo — sabse common trap question hai</li>
+    <li><code>do-while</code> = kam se kam 1 baar chalta hai; baaki sab entry-controlled hain</li>
+    <li>Call by value vs reference — "changes reflect back?" wali line hamesha yaad rakho</li>
+    <li>File modes ("r","w","a" + variants) ek baar table se revise kar lo</li>
+    <li>2-D array → Row-major order (C/C++ dono mein)</li>
+  </ul>
+  <p style="margin-top:14px;">Sources: RSSB Computer Anudeshak Booklet 118B (18/6/2022) + Senior Computer Instructor Booklet 119B (1/6/2022) verified 2022 PYQ papers (Programming Fundamentals section) + official 2026 syllabus. PYQ-tagged questions original wording/options ke saath verified hain; NEW-tagged questions 2026 exam-pattern ke hisaab se banaye gaye hain.</p>
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.mcq').forEach(function(mcq){
+  const correctKey = mcq.getAttribute('data-answer');
+  const feedback = mcq.querySelector('.feedback');
+  const opts = mcq.querySelectorAll('.opt');
+  opts.forEach(function(opt){
+    opt.addEventListener('click', function(){
+      if(mcq.dataset.answered) return;
+      mcq.dataset.answered = "1";
+      const chosen = opt.getAttribute('data-key');
+      opts.forEach(o => o.classList.add('disabled'));
+      if(chosen === correctKey){
+        opt.classList.add('correct');
+        feedback.textContent = "✅ Sahi jawaab!";
+        feedback.style.color = "#34d399";
+        updateScore(1);
+      } else {
+        opt.classList.add('wrong');
+        feedback.textContent = "❌ Galat. Sahi jawaab: " + correctKey;
+        feedback.style.color = "#f87171";
+        mcq.querySelectorAll('.opt').forEach(function(o){
+          if(o.getAttribute('data-key') === correctKey) o.classList.add('correct');
+        });
+        updateScore(0);
+      }
+    });
+  });
+});
+
+let score = 0, attempted = 0;
+function updateScore(isCorrect){
+  attempted++;
+  if(isCorrect) score++;
+  document.getElementById('scoreVal').textContent = score;
+  document.getElementById('attemptVal').textContent = attempted;
+}
+
+function downloadPage(){
+  const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const blob = new Blob([html], {type: "text/html"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = "C_CPP_Fundamentals_RSSB2026.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>

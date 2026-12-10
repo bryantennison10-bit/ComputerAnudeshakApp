@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reasoning - Syllogism + Analogy + DI | Computer Anudeshak 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --card: #111827;
+    --card2: #1a2235;
+    --border: #1e2d45;
+    --blue: #3b82f6;
+    --blue-light: #60a5fa;
+    --cyan: #22d3ee;
+    --green: #4ade80;
+    --orange: #fb923c;
+    --yellow: #fbbf24;
+    --red: #f87171;
+    --purple: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --tag-bg: #1e3a5f;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    border-bottom: 2px solid var(--blue);
+    padding: 20px 24px 16px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+  }
+  .exam-tag {
+    background: var(--tag-bg); color: var(--cyan);
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 4px; border: 1px solid var(--cyan);
+  }
+  .today-badge {
+    background: #7c3aed; color: #fff;
+    font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 4px;
+    letter-spacing: 1px;
+  }
+  .header h1 {
+    font-size: 22px; font-weight: 800;
+    background: linear-gradient(90deg, #60a5fa, #22d3ee, #a78bfa);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+  }
+  .header p { color: var(--muted); font-size: 13px; }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex; gap: 6px;
+    padding: 0 24px;
+    margin-top: 14px;
+    overflow-x: auto;
+  }
+  .tab {
+    padding: 8px 18px; border-radius: 8px 8px 0 0;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--border); border-bottom: none;
+    background: var(--card); color: var(--muted);
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--card2); color: var(--blue-light);
+    border-color: var(--blue);
+  }
+  .tab:hover:not(.active) { color: var(--text); }
+
+  /* ── CONTENT ── */
+  .content { padding: 24px; max-width: 900px; margin: 0 auto; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px; margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 16px; font-weight: 700; color: var(--blue-light);
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .card-title .icon { font-size: 20px; }
+
+  /* ── STATEMENT BOXES ── */
+  .stmt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .stmt-box {
+    border-radius: 10px; padding: 14px;
+    border-left: 4px solid;
+  }
+  .stmt-A { background: #0d2137; border-color: var(--blue); }
+  .stmt-E { background: #1a0a0a; border-color: var(--red); }
+  .stmt-I { background: #0d1f0d; border-color: var(--green); }
+  .stmt-O { background: #1a1200; border-color: var(--yellow); }
+  .stmt-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; opacity: 0.7; margin-bottom: 4px; }
+  .stmt-name { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .stmt-example { font-size: 13px; color: #94a3b8; font-style: italic; }
+  .stmt-short {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    padding: 2px 8px; border-radius: 4px; margin-top: 6px;
+  }
+
+  /* ── VENN DIAGRAMS ── */
+  .venn-section { margin: 16px 0; }
+  .venn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .venn-item { text-align: center; }
+  .venn-item svg { width: 100%; max-width: 180px; height: 130px; }
+  .venn-label { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .venn-stmt { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+
+  /* ── RULES TABLE ── */
+  .rules-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .rules-table th {
+    background: #1e2d45; color: var(--cyan);
+    padding: 10px 12px; text-align: left; font-size: 11px;
+    letter-spacing: 0.8px; text-transform: uppercase;
+  }
+  .rules-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .rules-table tr:hover td { background: rgba(59,130,246,0.05); }
+
+  /* ── TRICK BOX ── */
+  .trick-box {
+    background: linear-gradient(135deg, #1a1f0e, #0d1a0a);
+    border: 1px solid #4ade8044; border-left: 4px solid var(--green);
+    border-radius: 10px; padding: 16px; margin: 12px 0;
+  }
+  .trick-title { color: var(--green); font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+
+  .warn-box {
+    background: linear-gradient(135deg, #1a1200, #1a0e00);
+    border: 1px solid #fbbf2444; border-left: 4px solid var(--yellow);
+    border-radius: 10px; padding: 16px; margin: 12px 0;
+  }
+  .warn-title { color: var(--yellow); font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+
+  /* ── MCQ SECTION ── */
+  .mcq-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px; margin-bottom: 14px;
+  }
+  .mcq-q { font-size: 14px; font-weight: 600; margin-bottom: 12px; line-height: 1.5; }
+  .mcq-q .qnum {
+    display: inline-block; background: var(--blue); color: #fff;
+    font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 4px; margin-right: 8px;
+  }
+  .options { display: flex; flex-direction: column; gap: 7px; }
+  .option {
+    padding: 9px 14px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card);
+    font-size: 13px; transition: all 0.15s;
+  }
+  .option:hover { border-color: var(--blue); background: #1e3a5f; }
+  .option.correct { border-color: var(--green); background: #0d2a12; color: var(--green); }
+  .option.wrong { border-color: var(--red); background: #2a0d0d; color: var(--red); }
+  .option.show-correct { border-color: var(--green); background: #0d2a12; color: var(--green); }
+  .explanation {
+    margin-top: 10px; padding: 10px 14px;
+    background: #0d1a28; border-radius: 8px; border-left: 3px solid var(--cyan);
+    font-size: 13px; color: var(--cyan); display: none;
+  }
+  .explanation.show { display: block; }
+
+  /* ── ANALOGY TYPES ── */
+  .analogy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .analogy-card {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px;
+  }
+  .analogy-type { font-size: 12px; font-weight: 700; color: var(--purple); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .analogy-example { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--cyan); margin-bottom: 6px; }
+  .analogy-hint { font-size: 12px; color: var(--muted); }
+
+  /* ── DI ── */
+  .di-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+  .di-type-card {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; text-align: center;
+  }
+  .di-icon { font-size: 36px; margin-bottom: 8px; }
+  .di-name { font-size: 14px; font-weight: 700; color: var(--blue-light); margin-bottom: 6px; }
+  .di-desc { font-size: 12px; color: var(--muted); }
+
+  /* ── FORMULA BOX ── */
+  .formula-box {
+    background: #0d1a28; border: 1px solid #1e3a5f; border-radius: 8px;
+    padding: 14px; margin: 10px 0; font-family: 'JetBrains Mono', monospace;
+  }
+  .formula-name { font-size: 11px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.8px; }
+  .formula { font-size: 15px; color: var(--cyan); font-weight: 600; }
+
+  /* ── PROGRESS BAR ── */
+  .score-bar {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px;
+  }
+  .score-label { font-size: 13px; color: var(--muted); }
+  .score-val { font-size: 22px; font-weight: 800; color: var(--green); }
+  .score-bar-track { flex: 1; background: #1e2d45; border-radius: 4px; height: 8px; overflow: hidden; }
+  .score-bar-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: 4px; transition: width 0.5s; }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 3px 10px; border-radius: 4px; margin: 2px;
+  }
+  .badge-blue { background: #1e3a5f; color: var(--blue-light); }
+  .badge-green { background: #0d2a12; color: var(--green); }
+  .badge-orange { background: #2a1a00; color: var(--orange); }
+  .badge-red { background: #2a0d0d; color: var(--red); }
+
+  /* ── STEP BOX ── */
+  .steps { counter-reset: step; }
+  .step {
+    display: flex; gap: 14px; margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .step-num {
+    min-width: 28px; height: 28px; border-radius: 50%;
+    background: var(--blue); color: #fff; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .step-content { font-size: 14px; }
+
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+
+  code { 
+    background: #1e2d45; color: var(--cyan); 
+    padding: 2px 6px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px;
+  }
+
+  @media (max-width: 600px) {
+    .stmt-grid { grid-template-columns: 1fr; }
+    .tabs { gap: 4px; }
+    .tab { padding: 7px 12px; font-size: 12px; }
+    .content { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <span class="exam-tag">📋 RSSB Computer Anudeshak 2026</span>
+    <span class="today-badge">⚡ TODAY</span>
+  </div>
+  <h1>Reasoning: Syllogism + Analogy + DI</h1>
+  <p>Paper 1 — Target: 20 MCQs | Priority: MUST DO</p>
+
+  <div class="tabs">
+    <div class="tab active" onclick="showSection('syllogism', this)">🔵 Syllogism</div>
+    <div class="tab" onclick="showSection('analogy', this)">🔗 Analogy</div>
+    <div class="tab" onclick="showSection('di', this)">📊 DI Intro</div>
+    <div class="tab" onclick="showSection('practice', this)">✏️ Practice MCQs</div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SYLLOGISM SECTION -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section active" id="syllogism">
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🧠</span>Syllogism Kya Hota Hai?</div>
+    <p>Syllogism ek logical reasoning type hai jisme <strong>2 statements</strong> diye jaate hain aur unse ek <strong>conclusion</strong> nikalna hota hai.</p>
+    <p style="margin-top:10px; color: var(--muted);">Exam mein typically: 2 premises → choose which conclusions follow</p>
+    <div class="trick-box" style="margin-top:14px;">
+      <div class="trick-title">💡 Venn Method Kyun?</div>
+      <p>Fastest and most reliable method for exam. Diagrams banao, dekhte hi answer pata chal jaata hai — no memorization of 100+ rules.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📌</span>4 Types of Statements — A, E, I, O</div>
+    <div class="stmt-grid">
+      <div class="stmt-box stmt-A">
+        <div class="stmt-label">TYPE A</div>
+        <div class="stmt-name" style="color:#60a5fa;">Universal Affirmative</div>
+        <div class="stmt-example">"All cats are animals"</div>
+        <code style="margin-top:8px; display:block;">All A are B</code>
+        <span class="stmt-short" style="background:#1e3a5f; color:#60a5fa;">100% included ✓</span>
+      </div>
+      <div class="stmt-box stmt-E">
+        <div class="stmt-label">TYPE E</div>
+        <div class="stmt-name" style="color:#f87171;">Universal Negative</div>
+        <div class="stmt-example">"No cat is a dog"</div>
+        <code style="margin-top:8px; display:block;">No A is B</code>
+        <span class="stmt-short" style="background:#2a0d0d; color:#f87171;">100% excluded ✗</span>
+      </div>
+      <div class="stmt-box stmt-I">
+        <div class="stmt-label">TYPE I</div>
+        <div class="stmt-name" style="color:#4ade80;">Particular Affirmative</div>
+        <div class="stmt-example">"Some cats are white"</div>
+        <code style="margin-top:8px; display:block;">Some A are B</code>
+        <span class="stmt-short" style="background:#0d2a12; color:#4ade80;">Partial ✓ (≥1)</span>
+      </div>
+      <div class="stmt-box stmt-O">
+        <div class="stmt-label">TYPE O</div>
+        <div class="stmt-name" style="color:#fbbf24;">Particular Negative</div>
+        <div class="stmt-example">"Some cats are not white"</div>
+        <code style="margin-top:8px; display:block;">Some A are not B</code>
+        <span class="stmt-short" style="background:#1a1200; color:#fbbf24;">Partial ✗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⭕</span>Venn Diagrams — Visual Method</div>
+    <p style="color:var(--muted); margin-bottom:16px; font-size:13px;">Har statement ke liye ek specific Venn diagram hota hai. Yahi method use karo!</p>
+
+    <div class="venn-grid">
+
+      <!-- All A is B -->
+      <div class="venn-item">
+        <div class="venn-stmt">All A are B</div>
+        <svg viewBox="0 0 180 130" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="90" cy="65" r="50" fill="#1e3a5f" stroke="#3b82f6" stroke-width="2" opacity="0.7"/>
+          <circle cx="90" cy="65" r="28" fill="#2563eb" stroke="#60a5fa" stroke-width="2"/>
+          <text x="90" y="60" text-anchor="middle" fill="#93c5fd" font-size="14" font-weight="bold">A</text>
+          <text x="90" y="93" text-anchor="middle" fill="#60a5fa" font-size="13">B</text>
+          <text x="90" y="115" text-anchor="middle" fill="#64748b" font-size="11">A inside B</text>
+        </svg>
+        <div class="venn-label">Circle A completely inside B</div>
+      </div>
+
+      <!-- No A is B -->
+      <div class="venn-item">
+        <div class="venn-stmt">No A is B</div>
+        <svg viewBox="0 0 180 130" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="65" r="38" fill="#2a0d0d" stroke="#f87171" stroke-width="2" opacity="0.8"/>
+          <circle cx="120" cy="65" r="38" fill="#1a0d2a" stroke="#a78bfa" stroke-width="2" opacity="0.8"/>
+          <text x="55" y="69" text-anchor="middle" fill="#fca5a5" font-size="14" font-weight="bold">A</text>
+          <text x="125" y="69" text-anchor="middle" fill="#c4b5fd" font-size="14" font-weight="bold">B</text>
+          <text x="90" y="115" text-anchor="middle" fill="#64748b" font-size="11">No overlap</text>
+        </svg>
+        <div class="venn-label">Circles A and B separate hain</div>
+      </div>
+
+      <!-- Some A are B -->
+      <div class="venn-item">
+        <div class="venn-stmt">Some A are B</div>
+        <svg viewBox="0 0 180 130" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="70" cy="65" r="42" fill="#0d2a12" stroke="#4ade80" stroke-width="2" opacity="0.7"/>
+          <circle cx="112" cy="65" r="42" fill="#0d1a2a" stroke="#38bdf8" stroke-width="2" opacity="0.7"/>
+          <ellipse cx="91" cy="65" rx="15" ry="32" fill="#1a3d1a" stroke="#86efac" stroke-width="1" opacity="0.6"/>
+          <text x="55" y="69" text-anchor="middle" fill="#86efac" font-size="14" font-weight="bold">A</text>
+          <text x="127" y="69" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="bold">B</text>
+          <text x="90" y="115" text-anchor="middle" fill="#64748b" font-size="11">Partial overlap</text>
+        </svg>
+        <div class="venn-label">Thoda overlap hoga</div>
+      </div>
+
+      <!-- Some A are not B -->
+      <div class="venn-item">
+        <div class="venn-stmt">Some A are not B</div>
+        <svg viewBox="0 0 180 130" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="75" cy="65" r="42" fill="#1a1200" stroke="#fbbf24" stroke-width="2" opacity="0.7"/>
+          <circle cx="115" cy="65" r="36" fill="#1a0d2a" stroke="#c084fc" stroke-width="2" opacity="0.5"/>
+          <text x="58" y="69" text-anchor="middle" fill="#fde68a" font-size="14" font-weight="bold">A</text>
+          <text x="125" y="69" text-anchor="middle" fill="#c4b5fd" font-size="14" font-weight="bold">B</text>
+          <text x="90" y="115" text-anchor="middle" fill="#64748b" font-size="11">A has part outside B</text>
+        </svg>
+        <div class="venn-label">A ka kuch hissa B ke bahar</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📋</span>Standard Conclusions — Quick Reference</div>
+    <table class="rules-table">
+      <thead>
+        <tr>
+          <th>Statement 1</th>
+          <th>Statement 2</th>
+          <th>Valid Conclusion</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>All A are B</td>
+          <td>All B are C</td>
+          <td style="color:var(--green)">✅ All A are C</td>
+          <td><span class="badge badge-blue">A</span></td>
+        </tr>
+        <tr>
+          <td>All A are B</td>
+          <td>No B is C</td>
+          <td style="color:var(--red)">✅ No A is C</td>
+          <td><span class="badge badge-orange">E</span></td>
+        </tr>
+        <tr>
+          <td>All A are B</td>
+          <td>Some B are C</td>
+          <td style="color:var(--muted)">❌ No definite conclusion</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Some A are B</td>
+          <td>All B are C</td>
+          <td style="color:var(--green)">✅ Some A are C</td>
+          <td><span class="badge badge-green">I</span></td>
+        </tr>
+        <tr>
+          <td>Some A are B</td>
+          <td>No B is C</td>
+          <td style="color:var(--yellow)">✅ Some A are not C</td>
+          <td><span class="badge badge-orange">O</span></td>
+        </tr>
+        <tr>
+          <td>No A is B</td>
+          <td>All B are C</td>
+          <td style="color:var(--muted)">❌ No valid conclusion</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>No A is B</td>
+          <td>Some B are C</td>
+          <td style="color:var(--muted)">❌ No valid conclusion</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Some A are B</td>
+          <td>Some B are C</td>
+          <td style="color:var(--muted)">❌ No valid conclusion</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">⚠️</span>Complementary Pairs — "Either-Or" Questions</div>
+    <p style="color:var(--muted); font-size:13px; margin-bottom:12px;">Jab koi conclusion directly follow nahi karta, tab "Either I or O" wala case check karo.</p>
+    <div class="warn-box">
+      <div class="warn-title">🎯 Either-Or Condition — Yaad Rakho!</div>
+      <p>Agar <strong>I</strong> aur <strong>O</strong> same subject/predicate ke hain, aur na I individually follow karta hai na O individually → tab "Either I or O follows" ✅</p>
+      <div style="margin-top:10px; font-family: 'JetBrains Mono', monospace; font-size:13px; color:var(--cyan);">
+        Complementary pair: "Some A are B" ↔ "Some A are not B"
+      </div>
+    </div>
+    <div class="trick-box">
+      <div class="trick-title">💡 3 Conditions for Either-Or:</div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-content">Dono conclusions mein same subject aur predicate ho</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content">Ek I type (Some...are) aur ek O type (Some...are not) ho</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content">Dono individually false hon, par together true hon</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🎯</span>Possibility Cases — Common Trap!</div>
+    <div class="warn-box">
+      <div class="warn-title">⚠️ "Some A are B" — Possibility kya hoti hai?</div>
+      <p style="margin-bottom:8px;">Agar conclusion mein <em>"can be"</em> ya <em>"possibility"</em> likha hai:</p>
+      <ul style="padding-left:20px; font-size:13px; line-height:1.8;">
+        <li><code>All A are B</code> → possibility: "Some A are not B" = ❌ FALSE</li>
+        <li><code>No A is B</code> → possibility: "Some A are B" = ❌ FALSE</li>
+        <li><code>Some A are B</code> → possibility: "All A are B" = ✅ TRUE</li>
+        <li><code>Some A are not B</code> → possibility: "All A are B" = ❌ FALSE</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🚀</span>Venn Method — Step by Step Approach</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Read statements carefully</strong> — Identify type (A/E/I/O)</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Draw ALL possible Venn diagrams</strong> — Sometimes multiple diagrams possible hote hain</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Check each conclusion</strong> against EVERY diagram you drew</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>A conclusion follows only if TRUE in ALL diagrams</strong></div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content"><strong>Either-Or check</strong> karo agar koi direct conclusion nahi mila</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end syllogism -->
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- ANALOGY SECTION -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="analogy">
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔗</span>Analogy Kya Hoti Hai?</div>
+    <p>Analogy mein ek <strong>word pair</strong> diya jaata hai jisme ek specific relationship hoti hai. Tumhe usi relationship ka matching pair dhundhna hota hai.</p>
+    <div class="trick-box" style="margin-top:14px;">
+      <div class="trick-title">💡 Golden Formula</div>
+      <p style="font-family:'JetBrains Mono',monospace; color:var(--cyan); font-size:15px; margin-bottom:8px;">A : B :: C : ?</p>
+      <p>"A ka B se jo relation hai, wahi C ka ? se hona chahiye"</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📂</span>Types of Analogies — Exam Mein Aane Wale</div>
+    <div class="analogy-grid">
+
+      <div class="analogy-card">
+        <div class="analogy-type">🔤 Word Meaning</div>
+        <div class="analogy-example">Happy : Sad :: Hot : Cold</div>
+        <div class="analogy-hint">Antonyms ya Synonyms wala relation</div>
+      </div>
+
+      <div class="analogy-card">
+        <div class="analogy-type">🏷️ Part-Whole</div>
+        <div class="analogy-example">Chapter : Book :: Finger : Hand</div>
+        <div class="analogy-hint">Chhoti cheez badi ka hissa hai</div>
+      </div>
+
+      <div class="analogy-card">
+        <div class="analogy-type">⚙️ Tool-Purpose</div>
+        <div class="analogy-example">Pen : Writing :: Knife : Cutting</div>
+        <div class="analogy-hint">Tool → kaam karta hai</div>
+      </div>
+
+      <div class="analogy-card">
+        <div class="analogy-type">👩‍⚕️ Worker-Tool</div>
+        <div class="analogy-example">Doctor : Stethoscope :: Carpenter : Saw</div>
+        <div class="analogy-hint">Professional aur uska tool</div>
+      </div>
+
+      <div class="analogy-card">
+        <div class="analogy-type">🦁 Animal-Sound</div>
+        <div class="analogy-example">Dog : Bark :: Cat : Meow</div>
+        <div class="analogy-hint">Janwar aur uski awaaz</div>
+      </div>
+
+      <div class="analogy-card">
+        <div class="analogy-type">🏠 Animal-Home</div>
+        <div class="analogy-example">Lion : Den :: Bird : Nest</div>
+        <div class="analogy-hint">Janwar aur uska ghar</div>
+      </div>
+
+      <div class="analogy-card">
+        <div class="analogy-type">👶 Male-Female</div>
+        <div class="analogy-example">Bull : Cow :: Drake : Duck</div>
+        <div class="analogy-hint">Male aur female version</div>
+      </div>
+
+      <div class="analogy-card">
+        <div class="analogy-type">🔢 Degree of Intensity</div>
+        <div class="analogy-example">Warm : Hot :: Cool : Cold</div>
+        <div class="analogy-hint">Ek hi cheez ka mild vs extreme</div>
+      </div>
+
+      <div class="analogy-card">
+        <div class="analogy-type">📦 Product-Material</div>
+        <div class="analogy-example">Furniture : Wood :: Glass : Sand</div>
+        <div class="analogy-hint">Product kis cheez se banta hai</div>
+      </div>
+
+      <div class="analogy-card">
+        <div class="analogy-type">👩‍💼 Worker-Workplace</div>
+        <div class="analogy-example">Teacher : School :: Doctor : Hospital</div>
+        <div class="analogy-hint">Kaam karne ki jagah</div>
+      </div>
+
+      <div class="analogy-card">
+        <div class="analogy-type">📏 Unit-Measurement</div>
+        <div class="analogy-example">Km : Distance :: Kg : Mass</div>
+        <div class="analogy-hint">Measurement unit ka concept</div>
+      </div>
+
+      <div class="analogy-card">
+        <div class="analogy-type">⬆️ Number Pattern</div>
+        <div class="analogy-example">4 : 16 :: 5 : 25</div>
+        <div class="analogy-hint">Number operations (square, cube, etc.)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🎯</span>Approach — Analogy Solve Karne Ka Method</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Relationship identify karo</strong> — Question pair dekho: kya hai A aur B ke beech?</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Sentence banao:</strong> "A is [relationship] of/to B" — jaise "Dog is sound-maker called Bark"</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Same sentence apply karo</strong> on answer choices: "C is [same relationship] of/to ?"</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Be specific!</strong> Agar relationship weak/vague lagti hai, chances hain galat answer select ho gaya</div>
+      </div>
+    </div>
+
+    <div class="warn-box" style="margin-top:14px;">
+      <div class="warn-title">⚠️ Common Mistakes — Avoid Karo</div>
+      <ul style="padding-left:18px; font-size:13px; line-height:1.9;">
+        <li>Sirf surface level dekh ke jump mat karo — <em>Doctor : Hospital :: Teacher : ?</em> — answer "School" hai, "Book" nahi</li>
+        <li>Word ka category relationship mat confuse karo with function relationship</li>
+        <li>Sequence check karo — A:B :: C:D — same order maintain karo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📚</span>Important Word Analogies — Exam Mein Aaye Hain</div>
+    <table class="rules-table">
+      <thead>
+        <tr><th>Pair 1</th><th>Relation</th><th>Pair 2 (Answer)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Scalpel : Surgeon</td><td>Tool : User</td><td>Gavel : Judge</td></tr>
+        <tr><td>Marathon : Race</td><td>Type of event</td><td>Sonnet : Poem</td></tr>
+        <tr><td>Elegy : Poem</td><td>Sub-type</td><td>Tragedy : Drama</td></tr>
+        <tr><td>Arid : Moist</td><td>Antonym</td><td>Frigid : Warm</td></tr>
+        <tr><td>Island : Ocean</td><td>Surrounded by</td><td>Oasis : Desert</td></tr>
+        <tr><td>Rook : Chess</td><td>Part of game set</td><td>Pawn : Chess</td></tr>
+        <tr><td>Cub : Lion</td><td>Young one</td><td>Calf : Cow</td></tr>
+        <tr><td>Tremor : Earthquake</td><td>Mild to strong</td><td>Drizzle : Storm</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- end analogy -->
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- DI INTRO SECTION -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="di">
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📊</span>Data Interpretation (DI) — Introduction</div>
+    <p>DI mein ek <strong>data set</strong> diya jaata hai (table, graph, chart) aur usse related questions solve karne hote hain.</p>
+    <p style="margin-top:10px; color:var(--muted);">Computer Anudeshak mein usually <strong>Table / Bar Graph / Pie Chart</strong> se 3-5 questions ek sath aate hain.</p>
+    <div class="trick-box" style="margin-top:14px;">
+      <div class="trick-title">💡 DI mein time kaise bachayein?</div>
+      <p>Pehle data ko <strong>30 seconds scan</strong> karo — unit, kya measure ho raha hai, total kya hai — phir questions solve karo. Blindly numbers mein mat ghuso.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📋</span>4 Types of DI Charts</div>
+    <div class="di-types">
+      <div class="di-type-card">
+        <div class="di-icon">📅</div>
+        <div class="di-name">Table / Tabular</div>
+        <div class="di-desc">Rows aur Columns mein data. Most common. Direct values compare karo.</div>
+      </div>
+      <div class="di-type-card">
+        <div class="di-icon">📊</div>
+        <div class="di-name">Bar Graph</div>
+        <div class="di-desc">Vertical/Horizontal bars. Height/Length se value compare hoti hai.</div>
+      </div>
+      <div class="di-type-card">
+        <div class="di-icon">🥧</div>
+        <div class="di-name">Pie Chart</div>
+        <div class="di-desc">Circle divided into sectors. Percentage aur degree mein data hota hai.</div>
+      </div>
+      <div class="di-type-card">
+        <div class="di-icon">📈</div>
+        <div class="di-name">Line Graph</div>
+        <div class="di-desc">Points connected by line. Trend over time dikhata hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🔢</span>Essential Formulas — DI ke liye Must Know</div>
+
+    <div class="formula-box">
+      <div class="formula-name">Percentage</div>
+      <div class="formula">% = (Part / Whole) × 100</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-name">Percentage Change (Increase/Decrease)</div>
+      <div class="formula">% Change = ((New − Old) / Old) × 100</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-name">Ratio</div>
+      <div class="formula">Ratio A:B = A/B (simplify to lowest terms)</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-name">Average</div>
+      <div class="formula">Average = Sum of all values / Count of values</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-name">Pie Chart — Degree to Value</div>
+      <div class="formula">Value = (Degree / 360) × Total</div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-name">Pie Chart — % to Value</div>
+      <div class="formula">Value = (% / 100) × Total</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">🎯</span>DI Solve Karne Ka Strategy</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-content"><strong>Title padhlo</strong> — kya data hai? Sales? Population? Students?</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-content"><strong>Units note karo</strong> — Lakhs? Thousands? % mein? Yeh common mistake ka source hai</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-content"><strong>Sab questions scan karo</strong> pehle — same data se multiple questions solve honge</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-content"><strong>Approximate karo</strong> jab exact calculation time le — options mein mostly values door hoti hain</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-content"><strong>Ek calculation reuse karo</strong> — jaise total pehle calculate kiya, toh store karo mentally</div></div>
+    </div>
+
+    <div class="trick-box" style="margin-top:14px;">
+      <div class="trick-title">⚡ Approximation Trick</div>
+      <p>217/432 × 100 ko approximate karo: ≈ 200/400 × 100 = 50%</p>
+      <p style="margin-top:6px; color:var(--muted);">Options mein agar 50.2%, 48.5%, 38.1%, 61.7% hain → clearly 50.2% ya 48.5% correct hoga — aur exact calculate karna zaruri nahi!</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="icon">📋</span>Sample Table + Questions</div>
+    <p style="color:var(--muted); font-size:13px; margin-bottom:14px;">Yeh type ka DI exam mein aata hai — practice ke liye:</p>
+
+    <div style="overflow-x:auto; margin-bottom:16px;">
+      <table class="rules-table">
+        <thead>
+          <tr>
+            <th>Year</th><th>Sales (Units)</th><th>Revenue (₹ Lakhs)</th><th>Expenses (₹ Lakhs)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2018</td><td>4,200</td><td>84</td><td>60</td></tr>
+          <tr><td>2019</td><td>5,100</td><td>102</td><td>75</td></tr>
+          <tr><td>2020</td><td>3,800</td><td>76</td><td>70</td></tr>
+          <tr><td>2021</td><td>6,500</td><td>130</td><td>85</td></tr>
+          <tr><td>2022</td><td>7,200</td><td>144</td><td>98</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="background:var(--card2); border-radius:10px; padding:14px; font-size:13px;">
+      <p style="color:var(--cyan); font-weight:600; margin-bottom:10px;">Try these mentally:</p>
+      <p><strong>Q1:</strong> 2019 mein profit kya tha? → 102 - 75 = <em style="color:var(--green)">₹27 Lakhs</em></p>
+      <p style="margin-top:8px;"><strong>Q2:</strong> 2018 se 2022 tak Revenue mein % change? → (144-84)/84 × 100 = 60/84 × 100 ≈ <em style="color:var(--green)">71.4%</em></p>
+      <p style="margin-top:8px;"><strong>Q3:</strong> 5 saal ka average Revenue? → (84+102+76+130+144)/5 = 536/5 = <em style="color:var(--green)">₹107.2 Lakhs</em></p>
+    </div>
+  </div>
+
+</div><!-- end di -->
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- PRACTICE MCQs SECTION -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="section" id="practice">
+
+  <div class="score-bar">
+    <div>
+      <div class="score-label">Score</div>
+      <div class="score-val" id="score-display">0 / 15</div>
+    </div>
+    <div class="score-bar-track" style="flex:1">
+      <div class="score-bar-fill" id="score-fill" style="width:0%"></div>
+    </div>
+    <button onclick="resetAll()" style="background:var(--card2); color:var(--muted); border:1px solid var(--border); padding:8px 14px; border-radius:8px; cursor:pointer; font-size:12px; font-family:inherit;">↺ Reset</button>
+  </div>
+
+  <p style="color:var(--muted); font-size:13px; margin-bottom:16px;">Har question ko attempt karo — answer click karne ke baad explanation dikhega. Ek baar answer select hone ke baad change nahi hoga.</p>
+
+  <!-- SYLLOGISM MCQs -->
+  <div style="color:var(--cyan); font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; padding: 8px 12px; background:var(--card); border-radius:6px; border-left:3px solid var(--cyan);">🔵 Syllogism Questions</div>
+
+  <div class="mcq-card" id="q1">
+    <div class="mcq-q"><span class="qnum">Q1</span>Statements: All dogs are animals. All animals are living beings.<br>Conclusions: I. All dogs are living beings. &nbsp; II. Some living beings are dogs.</div>
+    <div class="options">
+      <div class="option" onclick="answer('q1','A','A')">A) Only I follows</div>
+      <div class="option" onclick="answer('q1','B','A')">B) Only II follows</div>
+      <div class="option" onclick="answer('q1','A','A')" style="display:none"></div>
+      <div class="option" onclick="answer('q1','C','A')">C) Both I and II follow</div>
+      <div class="option" onclick="answer('q1','D','A')">D) Neither I nor II follows</div>
+    </div>
+    <div class="explanation" id="exp-q1">✅ <strong>Correct: C — Both I and II follow</strong><br>All dogs → All animals → All living beings. So All dogs are living beings (I) ✓. Isse reverse karo: Some living beings are dogs (I-type conversion) ✓.</div>
+  </div>
+
+  <div class="mcq-card" id="q2">
+    <div class="mcq-q"><span class="qnum">Q2</span>Statements: No table is chair. Some chairs are sofas.<br>Conclusions: I. No table is sofa. &nbsp; II. Some sofas are chairs.</div>
+    <div class="options">
+      <div class="option" onclick="answer('q2','A','B')">A) Only I follows</div>
+      <div class="option" onclick="answer('q2','B','B')">B) Only II follows</div>
+      <div class="option" onclick="answer('q2','C','B')">C) Both I and II follow</div>
+      <div class="option" onclick="answer('q2','D','B')">D) Neither I nor II follows</div>
+    </div>
+    <div class="explanation" id="exp-q2">✅ <strong>Correct: B — Only II follows</strong><br>Conclusion I: No table is sofa — cannot be determined (chairs mein some sofas hain, but table-sofa ka direct connection nahi). Conclusion II: "Some sofas are chairs" is just conversion of "Some chairs are sofas" ✓</div>
+  </div>
+
+  <div class="mcq-card" id="q3">
+    <div class="mcq-q"><span class="qnum">Q3</span>Statements: All pens are books. No book is a pencil.<br>Conclusions: I. No pen is a pencil. &nbsp; II. Some pencils are pens.</div>
+    <div class="options">
+      <div class="option" onclick="answer('q3','A','A')">A) Only I follows</div>
+      <div class="option" onclick="answer('q3','B','A')">B) Only II follows</div>
+      <div class="option" onclick="answer('q3','C','A')">C) Both I and II follow</div>
+      <div class="option" onclick="answer('q3','D','A')">D) Neither follows</div>
+    </div>
+    <div class="explanation" id="exp-q3">✅ <strong>Correct: A — Only I follows</strong><br>All pens are books + No book is pencil → No pen is pencil (A+E=E type) ✓. Conclusion II is opposite of I — impossible if I is true.</div>
+  </div>
+
+  <div class="mcq-card" id="q4">
+    <div class="mcq-q"><span class="qnum">Q4</span>Statements: Some flowers are trees. Some trees are plants.<br>Conclusions: I. Some flowers are plants. &nbsp; II. Some plants are flowers.</div>
+    <div class="options">
+      <div class="option" onclick="answer('q4','A','D')">A) Only I follows</div>
+      <div class="option" onclick="answer('q4','B','D')">B) Only II follows</div>
+      <div class="option" onclick="answer('q4','C','D')">C) Both I and II follow</div>
+      <div class="option" onclick="answer('q4','D','D')">D) Neither follows</div>
+    </div>
+    <div class="explanation" id="exp-q4">✅ <strong>Correct: D — Neither follows</strong><br>Some + Some = No conclusion! Jab dono statements "Some" ho toh koi definite conclusion nahi nikalta. Classic trap question.</div>
+  </div>
+
+  <div class="mcq-card" id="q5">
+    <div class="mcq-q"><span class="qnum">Q5</span>Statements: All birds are fish. All fish are tigers.<br>Conclusions: I. All birds are tigers. &nbsp; II. All tigers are birds.</div>
+    <div class="options">
+      <div class="option" onclick="answer('q5','A','A')">A) Only I follows</div>
+      <div class="option" onclick="answer('q5','B','A')">B) Only II follows</div>
+      <div class="option" onclick="answer('q5','C','A')">C) Both follow</div>
+      <div class="option" onclick="answer('q5','D','A')">D) Neither follows</div>
+    </div>
+    <div class="explanation" id="exp-q5">✅ <strong>Correct: A — Only I follows</strong><br>All+All = All: All birds are fish + All fish are tigers → All birds are tigers ✓. Conclusion II reverses the statement which is NOT valid for "All" type.</div>
+  </div>
+
+  <!-- ANALOGY MCQs -->
+  <div style="color:var(--purple); font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; padding: 8px 12px; background:var(--card); border-radius:6px; border-left:3px solid var(--purple);">🔗 Analogy Questions</div>
+
+  <div class="mcq-card" id="q6">
+    <div class="mcq-q"><span class="qnum">Q6</span>Cricket : Bat :: Hockey : ?</div>
+    <div class="options">
+      <div class="option" onclick="answer('q6','A','B')">A) Ball</div>
+      <div class="option" onclick="answer('q6','B','B')">B) Stick</div>
+      <div class="option" onclick="answer('q6','C','B')">C) Puck</div>
+      <div class="option" onclick="answer('q6','D','B')">D) Goal</div>
+    </div>
+    <div class="explanation" id="exp-q6">✅ <strong>Correct: B — Stick</strong><br>Relationship: Sport : Tool used to play. Cricket mein Bat use hoti hai, Hockey mein Stick use hoti hai.</div>
+  </div>
+
+  <div class="mcq-card" id="q7">
+    <div class="mcq-q"><span class="qnum">Q7</span>Mango : Fruit :: Rose : ?</div>
+    <div class="options">
+      <div class="option" onclick="answer('q7','A','C')">A) Garden</div>
+      <div class="option" onclick="answer('q7','B','C')">B) Red</div>
+      <div class="option" onclick="answer('q7','C','C')">C) Flower</div>
+      <div class="option" onclick="answer('q7','D','C')">D) Plant</div>
+    </div>
+    <div class="explanation" id="exp-q7">✅ <strong>Correct: C — Flower</strong><br>Mango ek type of Fruit hai. Rose ek type of Flower hai. D (Plant) galat hai kyunki relation "type of" hai, category nahi.</div>
+  </div>
+
+  <div class="mcq-card" id="q8">
+    <div class="mcq-q"><span class="qnum">Q8</span>Sculptor : Chisel :: Painter : ?</div>
+    <div class="options">
+      <div class="option" onclick="answer('q8','A','D')">A) Canvas</div>
+      <div class="option" onclick="answer('q8','B','D')">B) Color</div>
+      <div class="option" onclick="answer('q8','C','D')">C) Exhibition</div>
+      <div class="option" onclick="answer('q8','D','D')">D) Brush</div>
+    </div>
+    <div class="explanation" id="exp-q8">✅ <strong>Correct: D — Brush</strong><br>Worker : Tool. Sculptor ka tool Chisel hai. Painter ka tool Brush hai. Canvas aur Color bhi painter se related hain, par woh "tool" nahi hain.</div>
+  </div>
+
+  <div class="mcq-card" id="q9">
+    <div class="mcq-q"><span class="qnum">Q9</span>Library : Books :: Museum : ?</div>
+    <div class="options">
+      <div class="option" onclick="answer('q9','A','C')">A) Visitors</div>
+      <div class="option" onclick="answer('q9','B','C')">B) Guide</div>
+      <div class="option" onclick="answer('q9','C','C')">C) Artifacts</div>
+      <div class="option" onclick="answer('q9','D','C')">D) Tickets</div>
+    </div>
+    <div class="explanation" id="exp-q9">✅ <strong>Correct: C — Artifacts</strong><br>Place : Kya rakhta hai. Library books rakhti hai. Museum artifacts rakhta hai.</div>
+  </div>
+
+  <div class="mcq-card" id="q10">
+    <div class="mcq-q"><span class="qnum">Q10</span>9 : 81 :: 7 : ?</div>
+    <div class="options">
+      <div class="option" onclick="answer('q10','A','C')">A) 14</div>
+      <div class="option" onclick="answer('q10','B','C')">B) 42</div>
+      <div class="option" onclick="answer('q10','C','C')">C) 49</div>
+      <div class="option" onclick="answer('q10','D','C')">D) 63</div>
+    </div>
+    <div class="explanation" id="exp-q10">✅ <strong>Correct: C — 49</strong><br>Pattern: Number : Square of Number. 9² = 81. 7² = 49.</div>
+  </div>
+
+  <!-- DI MCQs -->
+  <div style="color:var(--orange); font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:12px; padding: 8px 12px; background:var(--card); border-radius:6px; border-left:3px solid var(--orange);">📊 DI Questions (Table Based)</div>
+
+  <div style="overflow-x:auto; margin-bottom:14px;">
+    <div style="background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px;">
+      <p style="color:var(--orange); font-size:12px; font-weight:700; margin-bottom:12px;">📋 DATA — Students in Different Streams (2022)</p>
+      <table class="rules-table">
+        <thead><tr><th>School</th><th>Science</th><th>Commerce</th><th>Arts</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>School A</td><td>250</td><td>180</td><td>120</td><td>550</td></tr>
+          <tr><td>School B</td><td>300</td><td>150</td><td>200</td><td>650</td></tr>
+          <tr><td>School C</td><td>180</td><td>220</td><td>160</td><td>560</td></tr>
+          <tr><td>School D</td><td>400</td><td>100</td><td>140</td><td>640</td></tr>
+          <tr><td><strong>Total</strong></td><td>1130</td><td>650</td><td>620</td><td>2400</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="mcq-card" id="q11">
+    <div class="mcq-q"><span class="qnum">Q11</span>School B ke Science students total students ka kitna % hain?</div>
+    <div class="options">
+      <div class="option" onclick="answer('q11','A','B')">A) 42.5%</div>
+      <div class="option" onclick="answer('q11','B','B')">B) 46.15%</div>
+      <div class="option" onclick="answer('q11','C','B')">C) 50%</div>
+      <div class="option" onclick="answer('q11','D','B')">D) 38%</div>
+    </div>
+    <div class="explanation" id="exp-q11">✅ <strong>Correct: B — 46.15%</strong><br>School B total = 650. Science = 300. % = (300/650) × 100 = 46.15%</div>
+  </div>
+
+  <div class="mcq-card" id="q12">
+    <div class="mcq-q"><span class="qnum">Q12</span>Commerce students ka overall % kya hai total 2400 mein?</div>
+    <div class="options">
+      <div class="option" onclick="answer('q12','A','C')">A) 25%</div>
+      <div class="option" onclick="answer('q12','B','C')">B) 26%</div>
+      <div class="option" onclick="answer('q12','C','C')">C) 27.08%</div>
+      <div class="option" onclick="answer('q12','D','C')">D) 28.5%</div>
+    </div>
+    <div class="explanation" id="exp-q12">✅ <strong>Correct: C — 27.08%</strong><br>Total Commerce = 650. % = (650/2400) × 100 = 27.08%</div>
+  </div>
+
+  <div class="mcq-card" id="q13">
+    <div class="mcq-q"><span class="qnum">Q13</span>School A aur School D mein Science students ka ratio kya hai?</div>
+    <div class="options">
+      <div class="option" onclick="answer('q13','A','B')">A) 5:8</div>
+      <div class="option" onclick="answer('q13','B','B')">B) 5:8</div>
+      <div class="option" onclick="answer('q13','C','B')">C) 8:5</div>
+      <div class="option" onclick="answer('q13','D','B')">D) 4:5</div>
+    </div>
+    <div class="explanation" id="exp-q13">✅ <strong>Correct: A — 5:8</strong><br>School A Science = 250, School D Science = 400. Ratio = 250:400 = 5:8</div>
+  </div>
+
+  <div class="mcq-card" id="q14">
+    <div class="mcq-q"><span class="qnum">Q14</span>Kitne schools mein Arts students, Commerce students se zyada hain?</div>
+    <div class="options">
+      <div class="option" onclick="answer('q14','A','C')">A) 1</div>
+      <div class="option" onclick="answer('q14','B','C')">B) 3</div>
+      <div class="option" onclick="answer('q14','C','C')">C) 2</div>
+      <div class="option" onclick="answer('q14','D','C')">D) 0</div>
+    </div>
+    <div class="explanation" id="exp-q14">✅ <strong>Correct: C — 2 Schools</strong><br>School A: Arts 120 vs Commerce 180 → No. School B: Arts 200 vs Commerce 150 → Yes ✓. School C: Arts 160 vs Commerce 220 → No. School D: Arts 140 vs Commerce 100 → Yes ✓. Total = 2</div>
+  </div>
+
+  <div class="mcq-card" id="q15">
+    <div class="mcq-q"><span class="qnum">Q15</span>4 schools mein average total students kitne hain per school?</div>
+    <div class="options">
+      <div class="option" onclick="answer('q15','A','B')">A) 580</div>
+      <div class="option" onclick="answer('q15','B','B')">B) 600</div>
+      <div class="option" onclick="answer('q15','C','B')">C) 620</div>
+      <div class="option" onclick="answer('q15','D','B')">D) 640</div>
+    </div>
+    <div class="explanation" id="exp-q15">✅ <strong>Correct: B — 600</strong><br>Total students = 2400. Schools = 4. Average = 2400/4 = 600</div>
+  </div>
+
+</div><!-- end practice -->
+
+</div><!-- end content -->
+
+<script>
+let scores = {};
+let totalCorrect = 0;
+const TOTAL = 15;
+
+function answer(qid, selected, correct) {
+  if (scores[qid] !== undefined) return; // Already answered
+
+  const card = document.getElementById(qid);
+  const options = card.querySelectorAll('.option');
+  const exp = document.getElementById('exp-' + qid);
+
+  const optionLetters = ['A','B','C','D'];
+  
+  options.forEach((opt, idx) => {
+    const letter = optionLetters[idx];
+    opt.style.pointerEvents = 'none';
+    if (letter === correct) {
+      opt.classList.add('show-correct');
+    }
+    if (letter === selected && selected !== correct) {
+      opt.classList.add('wrong');
+    }
+  });
+
+  exp.classList.add('show');
+
+  const isCorrect = selected === correct;
+  scores[qid] = isCorrect;
+
+  if (isCorrect) totalCorrect++;
+
+  updateScore();
+}
+
+function updateScore() {
+  const answered = Object.keys(scores).length;
+  document.getElementById('score-display').textContent = totalCorrect + ' / ' + answered;
+  document.getElementById('score-fill').style.width = (totalCorrect / TOTAL * 100) + '%';
+}
+
+function resetAll() {
+  scores = {};
+  totalCorrect = 0;
+  
+  for (let i = 1; i <= TOTAL; i++) {
+    const card = document.getElementById('q' + i);
+    if (!card) continue;
+    const options = card.querySelectorAll('.option');
+    options.forEach(opt => {
+      opt.style.pointerEvents = '';
+      opt.classList.remove('correct','wrong','show-correct');
+    });
+    const exp = document.getElementById('exp-q' + i);
+    if (exp) exp.classList.remove('show');
+  }
+
+  document.getElementById('score-display').textContent = '0 / 15';
+  document.getElementById('score-fill').style.width = '0%';
+}
+
+function showSection(id, tabEl) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tabEl.classList.add('active');
+}
+</script>
+</body>
+</html>

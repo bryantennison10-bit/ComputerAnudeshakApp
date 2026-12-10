@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Networking — WiFi + WiMax + OSI Model | Computer Anudeshak 2026</title>
+<style>
+:root{
+  --bg:#0c0f14;
+  --panel:#11151c;
+  --panel2:#161b24;
+  --border:#22293580;
+  --cyan:#56e8e0;
+  --gold:#e8c156;
+  --violet:#b18cff;
+  --red:#ff6b6b;
+  --green:#6bdc8f;
+  --text:#d7dde6;
+  --dim:#7c8696;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Consolas','SFMono-Regular',ui-monospace,monospace;
+  line-height:1.6;
+}
+a{color:var(--cyan);}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 80px;}
+
+/* Header */
+.topbar{
+  background:linear-gradient(180deg,#0f131a,#0c0f14);
+  border-bottom:1px solid var(--border);
+  padding:22px 18px 18px;
+  position:relative;
+}
+.tag-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim);margin-bottom:10px;}
+.tag-paper{color:var(--green);font-weight:bold;letter-spacing:1px;}
+h1{
+  font-size:26px;margin:0 0 8px;color:#fff;
+  border-left:4px solid var(--cyan);padding-left:12px;
+}
+.subline{color:var(--dim);font-size:13px;margin-bottom:14px;}
+.weightbox{
+  display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;
+}
+.wbox{
+  flex:1;min-width:140px;background:var(--panel);border:1px solid var(--border);
+  border-radius:8px;padding:10px 14px;
+}
+.wbox .lbl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;}
+.wbox .val{font-size:16px;color:var(--gold);font-weight:bold;margin-top:3px;}
+.wbox.must .val{color:var(--red);}
+
+/* Nav */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:#0c0f14ee;backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--border);
+  display:flex;gap:6px;overflow-x:auto;padding:10px 18px;
+}
+.nav a{
+  white-space:nowrap;font-size:12px;color:var(--text);text-decoration:none;
+  background:var(--panel);border:1px solid var(--border);padding:6px 12px;border-radius:6px;
+}
+.nav a:hover{border-color:var(--cyan);color:var(--cyan);}
+
+/* Sections */
+section{padding:34px 0;border-bottom:1px dashed var(--border);}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.sec-head h2{font-size:21px;color:var(--cyan);margin:0;}
+.sec-mark{
+  font-size:11px;background:var(--violet);color:#0c0f14;font-weight:bold;
+  padding:3px 9px;border-radius:5px;
+}
+.sec-weight{font-size:12px;color:var(--gold);margin-bottom:18px;}
+
+p{color:var(--text);}
+.def{
+  background:var(--panel2);border-left:3px solid var(--cyan);
+  padding:12px 16px;border-radius:6px;margin:14px 0;font-size:14.5px;
+}
+.def b{color:var(--cyan);}
+.note{
+  background:#1d1808;border-left:3px solid var(--gold);
+  padding:12px 16px;border-radius:6px;margin:14px 0;font-size:14px;color:#e8d9ad;
+}
+.trap{
+  background:#220f12;border-left:3px solid var(--red);
+  padding:12px 16px;border-radius:6px;margin:14px 0;font-size:14px;color:#ffc2c2;
+}
+.trap b{color:var(--red);}
+.pyq{
+  background:#0e1a14;border-left:3px solid var(--green);
+  padding:10px 16px;border-radius:6px;margin:14px 0;font-size:13.5px;color:#bdf2cf;
+}
+.pyq b{color:var(--green);}
+
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top;}
+th{background:var(--panel2);color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.5px;}
+tr:nth-child(even){background:#11151c80;}
+
+.svgbox{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;margin:18px 0;text-align:center;overflow-x:auto;}
+
+/* MCQ */
+.mcq{
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  padding:16px 18px;margin:16px 0;
+}
+.mcq .qhead{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:6px;}
+.mcq .qtype{color:var(--violet);font-weight:bold;}
+.mcq .qtext{font-size:14.5px;color:#fff;margin-bottom:10px;}
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opt{
+  background:var(--panel2);border:1px solid var(--border);border-radius:6px;
+  padding:8px 12px;cursor:pointer;font-size:13.5px;transition:.15s;
+}
+.opt:hover{border-color:var(--cyan);}
+.opt.correct{background:#10301f;border-color:var(--green);color:var(--green);}
+.opt.wrong{background:#3a1414;border-color:var(--red);color:var(--red);}
+.expl{
+  margin-top:10px;font-size:13px;color:var(--dim);background:#0c0f14;
+  border-radius:6px;padding:8px 12px;display:none;
+}
+.expl.show{display:block;}
+.expl b{color:var(--gold);}
+
+/* Score badge */
+.score-badge{
+  position:fixed;bottom:18px;right:18px;background:var(--panel);
+  border:1px solid var(--cyan);border-radius:12px;padding:10px 16px;
+  font-size:13px;z-index:100;box-shadow:0 4px 18px #000a;
+}
+.score-badge b{color:var(--gold);font-size:16px;}
+
+/* Download button */
+.dlbar{position:fixed;bottom:18px;left:18px;z-index:100;}
+.dlbtn{
+  background:var(--cyan);color:#0c0f14;border:none;border-radius:10px;
+  padding:11px 18px;font-weight:bold;font-size:13px;cursor:pointer;
+  box-shadow:0 4px 18px #000a;font-family:inherit;
+}
+.dlbtn:hover{background:#7ff5ee;}
+
+.endnote{text-align:center;color:var(--dim);font-size:12.5px;margin-top:30px;}
+.mnemonic{font-size:14px;background:var(--panel2);padding:10px 14px;border-radius:8px;border:1px dashed var(--violet);color:var(--violet);margin:12px 0;}
+
+.prio{display:inline-block;font-size:10.5px;font-weight:bold;padding:2px 8px;border-radius:4px;margin-left:6px;letter-spacing:.5px;}
+.prio-high{background:#3a1414;color:#ff8a8a;}
+.prio-med{background:#1d1808;color:var(--gold);}
+.prio-low{background:#0e1a14;color:var(--green);}
+.must-know{
+  background:#220f12;border:1px solid var(--red);border-radius:10px;
+  padding:14px 18px;margin:16px 0;font-size:14px;
+}
+.must-know .mk-title{color:var(--red);font-weight:bold;font-size:13px;margin-bottom:8px;letter-spacing:.5px;}
+.must-know ul{margin:0;padding-left:20px;}
+.must-know li{margin-bottom:5px;}
+.skip-table{opacity:0.72;}
+.skip-label{
+  font-size:11.5px;color:var(--green);background:#0e1a14;border:1px dashed var(--green);
+  padding:6px 12px;border-radius:6px;margin:14px 0 4px;display:inline-block;
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap" style="padding:0;">
+    <div class="tag-row">
+      <span class="tag-paper">PAPER 2</span>
+      <span>Computer Anudeshak 2026 · Networking</span>
+    </div>
+    <h1>WiFi (802.11) + WiMax (802.16) + OSI 7 Layers</h1>
+    <div class="subline">OSI layers: name + function of each &nbsp;|&nbsp; WiFi = IEEE 802.11 &nbsp;|&nbsp; WiMax = IEEE 802.16</div>
+    <div class="weightbox">
+      <div class="wbox"><div class="lbl">Target MCQs</div><div class="val">23 Qs</div></div>
+      <div class="wbox must"><div class="lbl">Priority</div><div class="val">MUST DO</div></div>
+      <div class="wbox"><div class="lbl">PYQ Trend</div><div class="val">4 Verified PYQ + 19 Practice</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <a href="#osi">OSI Model</a>
+  <a href="#osi-mcq">OSI MCQs</a>
+  <a href="#wifi">WiFi 802.11</a>
+  <a href="#wifi-mcq">WiFi MCQs</a>
+  <a href="#wimax">WiMax 802.16</a>
+  <a href="#wimax-mcq">WiMax MCQs</a>
+  <a href="#compare">WiFi vs WiMax</a>
+  <a href="#realpyq">✅ Real PYQ</a>
+  <a href="#mixed">Mixed PYQ-style Test</a>
+</div>
+
+<div class="wrap">
+
+<div class="pyq" style="margin-top:20px;">
+📚 <b>Verified Sources (research-checked):</b><br>
+1. Rajasthan Basic Computer Instructor, 18 June 2022, <b>Paper-2 (118B), Q32</b> — WiFi vs WiMax<br>
+2. RSMSSB Informatics Assistant 2023 (exam 21 Jan 2024), <b>Q101, Q122, Q134</b> — WiFi/Ethernet, OSI layers count, MAC bit-size<br>
+3. RSMSSB Informatics Assistant 2018, <b>Q29</b> — OSI Layer 1<br>
+4. RSSB official syllabus + multiple exam-pattern analyses confirming OSI Model as "High-Yield Area"<br>
+<i>Baki MCQs RSSB-format me banaye gaye practice questions hain (Assertion-Reason, Match-the-Following, etc.) — concept-accurate hain par exact paper se verified nahi, isliye unhe "Standard MCQ" ya specific format name se tag kiya gaya hai, "Verified PYQ" nahi.</i>
+</div>
+
+<!-- ============ OSI MODEL ============ -->
+<section id="osi">
+  <div class="sec-head"><h2>1. OSI Model — 7 Layers</h2><span class="sec-mark">~3 marks</span></div>
+  <div class="sec-weight">OSI = Open Systems Interconnection — sabse zyada repeat hone wala networking topic. Naam + function + ek example protocol/device har layer ka yaad rakhna hai.</div>
+
+  <div class="def"><b>OSI Model</b> ek <b>conceptual/reference model</b> hai jo ISO (International Organization for Standardization) ne 1984 me banaya. Ye batata hai ki network communication kaise 7 alag-alag layers me hota hai, har layer ka apna specific kaam (function) hai, aur har layer sirf apne upar/neeche wali layer se baat karti hai.</div>
+
+  <div class="mnemonic">📌 Mnemonic (Top → Bottom): <b>"All People Seem To Need Data Processing"</b><br>Application → Presentation → Session → Transport → Network → Data Link → Physical</div>
+  <div class="mnemonic">📌 Mnemonic (Bottom → Top): <b>"Please Do Not Throw Sausage Pizza Away"</b><br>Physical → Data Link → Network → Transport → Session → Presentation → Application</div>
+
+  <div class="svgbox">
+    <svg viewBox="0 0 640 420" width="100%" height="420" xmlns="http://www.w3.org/2000/svg">
+      <style>
+        .layerbox{stroke:#22293580;stroke-width:1;rx:6;}
+        .ltext{font-family:Consolas,monospace;font-size:13px;fill:#fff;font-weight:bold;}
+        .lnum{font-family:Consolas,monospace;font-size:11px;fill:#0c0f14;font-weight:bold;}
+        .lfunc{font-family:Consolas,monospace;font-size:10.5px;fill:#9aa3b0;}
+        .numcircle{fill:#56e8e0;}
+      </style>
+      <!-- Layer 7 Application -->
+      <rect x="40" y="10" width="560" height="50" fill="#1b2a2a" class="layerbox"/>
+      <circle cx="65" cy="35" r="14" class="numcircle"/><text x="65" y="39" text-anchor="middle" class="lnum">7</text>
+      <text x="95" y="30" class="ltext">Application Layer</text>
+      <text x="95" y="46" class="lfunc">User ke saath direct interface — HTTP, FTP, SMTP, DNS</text>
+
+      <!-- Layer 6 Presentation -->
+      <rect x="40" y="64" width="560" height="50" fill="#26221b" class="layerbox"/>
+      <circle cx="65" cy="89" r="14" fill="#e8c156"/><text x="65" y="93" text-anchor="middle" class="lnum">6</text>
+      <text x="95" y="84" class="ltext">Presentation Layer</text>
+      <text x="95" y="100" class="lfunc">Data translation, encryption/decryption, compression</text>
+
+      <!-- Layer 5 Session -->
+      <rect x="40" y="118" width="560" height="50" fill="#241b29" class="layerbox"/>
+      <circle cx="65" cy="143" r="14" fill="#b18cff"/><text x="65" y="147" text-anchor="middle" class="lnum">5</text>
+      <text x="95" y="138" class="ltext">Session Layer</text>
+      <text x="95" y="154" class="lfunc">Session establish/maintain/terminate, sync, dialog control</text>
+
+      <!-- Layer 4 Transport -->
+      <rect x="40" y="172" width="560" height="50" fill="#1b2a2a" class="layerbox"/>
+      <circle cx="65" cy="197" r="14" class="numcircle"/><text x="65" y="201" text-anchor="middle" class="lnum">4</text>
+      <text x="95" y="192" class="ltext">Transport Layer</text>
+      <text x="95" y="208" class="lfunc">End-to-end delivery, segmentation, TCP (reliable) / UDP (fast)</text>
+
+      <!-- Layer 3 Network -->
+      <rect x="40" y="226" width="560" height="50" fill="#26221b" class="layerbox"/>
+      <circle cx="65" cy="251" r="14" fill="#e8c156"/><text x="65" y="255" text-anchor="middle" class="lnum">3</text>
+      <text x="95" y="246" class="ltext">Network Layer</text>
+      <text x="95" y="262" class="lfunc">Logical addressing (IP) + routing — Router, Packet</text>
+
+      <!-- Layer 2 Data Link -->
+      <rect x="40" y="280" width="560" height="50" fill="#241b29" class="layerbox"/>
+      <circle cx="65" cy="305" r="14" fill="#b18cff"/><text x="65" y="309" text-anchor="middle" class="lnum">2</text>
+      <text x="95" y="300" class="ltext">Data Link Layer</text>
+      <text x="95" y="316" class="lfunc">Physical addressing (MAC), framing, error detection — Switch</text>
+
+      <!-- Layer 1 Physical -->
+      <rect x="40" y="334" width="560" height="50" fill="#1b2a2a" class="layerbox"/>
+      <circle cx="65" cy="359" r="14" class="numcircle"/><text x="65" y="363" text-anchor="middle" class="lnum">1</text>
+      <text x="95" y="354" class="ltext">Physical Layer</text>
+      <text x="95" y="370" class="lfunc">Raw bits transmission (0/1), cables, Hub, connectors</text>
+
+      <text x="320" y="404" text-anchor="middle" class="lfunc" fill="#7c8696">Data flows top→bottom while sending, bottom→top while receiving</text>
+    </svg>
+  </div>
+
+  <div><span class="prio prio-high" style="font-size:11px;">🔴 HIGH PRIORITY — yeh poora table pakka yaad karo (Layer name + Function + 1 device/protocol example)</span></div>
+  <table>
+    <tr><th>#</th><th>Layer</th><th>PDU</th><th>Main Function</th><th>Examples (Protocol/Device)</th></tr>
+    <tr><td>7</td><td>Application</td><td>Data</td><td>User-facing services — interface between network & application software</td><td>HTTP, FTP, SMTP, DNS, Telnet</td></tr>
+    <tr><td>6</td><td>Presentation</td><td>Data</td><td>Data translation, format conversion, encryption/decryption, compression</td><td>SSL/TLS, JPEG, MPEG, ASCII</td></tr>
+    <tr><td>5</td><td>Session</td><td>Data</td><td>Establish, manage & terminate sessions between two systems; sync & dialog control</td><td>NetBIOS, PPTP, RPC</td></tr>
+    <tr><td>4</td><td>Transport</td><td>Segment</td><td>End-to-end (process-to-process) delivery, reliability, flow control, error control</td><td>TCP (reliable), UDP (connectionless/fast)</td></tr>
+    <tr><td>3</td><td>Network</td><td>Packet</td><td>Logical addressing (IP) & routing — best path select karna</td><td>IP, ICMP, Router</td></tr>
+    <tr><td>2</td><td>Data Link</td><td>Frame</td><td>Physical/MAC addressing, framing, error detection (not correction), media access control</td><td>Ethernet, Switch, Bridge, MAC address</td></tr>
+    <tr><td>1</td><td>Physical</td><td>Bit</td><td>Raw bit stream transmission over physical medium — voltage, light, radio signal</td><td>Hub, Cables, Connectors, NIC</td></tr>
+  </table>
+
+  <div class="note">💡 <b>Important fact:</b> OSI ek <b>reference/theoretical model</b> hai — actual internet **TCP/IP model (4 layers)** pe chalta hai. OSI sirf samajhne ke liye banaya gaya tha.</div>
+  <div class="pyq">✅ <b>Verified Fact (RSMSSB Informatics Assistant 2023, Q134):</b> Har NIC card ka MAC address <b>48-bit</b> hota hai — Data Link Layer (Layer 2) se directly related fact, confirmed real exam me pucha gaya.</div>
+  <div class="trap">⚠️ <b>Common Trap:</b> "Error detection" Data Link layer karti hai, lekin <b>error correction</b> generally upar ki layers (Transport) ka kaam hai — exam me confuse karte hain.</div>
+  <div class="trap">⚠️ <b>Common Trap:</b> Router = Network Layer (Layer 3) device, Switch = Data Link Layer (Layer 2) device, Hub = Physical Layer (Layer 1) device — yeh teeno layer-wise alag-alag aate hain, mix mt karna.</div>
+</section>
+
+<section id="osi-mcq">
+  <div class="sec-head"><h2>OSI Model — Practice MCQs</h2><span class="sec-mark">Q1–Q12</span></div>
+
+  <div class="mcq" data-q="1">
+    <div class="qhead"><span class="qtype">✅ Verified PYQ (RSMSSB Informatics Assistant 2023, Q122)</span><span>Q1</span></div>
+    <div class="qtext">OSI model me total kitni layers hoti hain?</div>
+    <div class="opts">
+      <div class="opt">5</div>
+      <div class="opt" data-correct="true">7</div>
+      <div class="opt">6</div>
+      <div class="opt">4</div>
+    </div>
+    <div class="expl"><b>Ans:</b> OSI = 7 layers (Physical, Data Link, Network, Transport, Session, Presentation, Application). Yeh exact question RSMSSB Informatics Assistant 2023 (exam date 21 Jan 2024) ke Q122 me confirmed mila hai, official answer key se verify kiya.</div>
+  </div>
+
+  <div class="mcq" data-q="1b">
+    <div class="qhead"><span class="qtype">✅ Verified PYQ (RSMSSB Informatics Assistant 2018, Q29)</span><span>Q1-B</span></div>
+    <div class="qtext">Layer 1 of the Open Systems Interconnection (OSI) model is —</div>
+    <div class="opts">
+      <div class="opt" data-correct="true">Physical Layer</div>
+      <div class="opt">Link Layer</div>
+      <div class="opt">Transport Layer</div>
+      <div class="opt">Network Layer</div>
+    </div>
+    <div class="expl"><b>Ans:</b> Physical Layer — sabse niche wali layer, raw bits transmit karti hai. Yeh exact question RSMSSB Informatics Assistant 2018 ke Q29 me confirmed mila, official answer key se verify kiya.</div>
+  </div>
+
+  <div class="mcq" data-q="2">
+    <div class="qhead"><span class="qtype">Standard MCQ</span><span>Q2</span></div>
+    <div class="qtext">Logical addressing (IP Address) kis layer ka kaam hai?</div>
+    <div class="opts">
+      <div class="opt">Data Link Layer</div>
+      <div class="opt" data-correct="true">Network Layer</div>
+      <div class="opt">Transport Layer</div>
+      <div class="opt">Physical Layer</div>
+    </div>
+    <div class="expl"><b>Ans:</b> Network Layer (Layer 3) — IP addressing + routing.</div>
+  </div>
+
+  <div class="mcq" data-q="3">
+    <div class="qhead"><span class="qtype">Standard MCQ</span><span>Q3</span></div>
+    <div class="qtext">Data encryption aur compression kis layer me hota hai?</div>
+    <div class="opts">
+      <div class="opt">Application</div>
+      <div class="opt" data-correct="true">Presentation</div>
+      <div class="opt">Session</div>
+      <div class="opt">Transport</div>
+    </div>
+    <div class="expl"><b>Ans:</b> Presentation Layer (Layer 6).</div>
+  </div>
+
+  <div class="mcq" data-q="4">
+    <div class="qhead"><span class="qtype">Match the Following</span><span>Q4</span></div>
+    <div class="qtext">
+      Match Layer with its PDU:<br>
+      (A) Transport Layer &nbsp; (B) Network Layer &nbsp; (C) Data Link Layer &nbsp; (D) Physical Layer<br>
+      (1) Bit &nbsp; (2) Frame &nbsp; (3) Packet &nbsp; (4) Segment
+    </div>
+    <div class="opts">
+      <div class="opt">A-1, B-2, C-3, D-4</div>
+      <div class="opt" data-correct="true">A-4, B-3, C-2, D-1</div>
+      <div class="opt">A-3, B-4, C-1, D-2</div>
+      <div class="opt">A-2, B-1, C-4, D-3</div>
+    </div>
+    <div class="expl"><b>Ans:</b> Transport→Segment, Network→Packet, Data Link→Frame, Physical→Bit.</div>
+  </div>
+
+  <div class="mcq" data-q="5">
+    <div class="qhead"><span class="qtype">Assertion-Reason</span><span>Q5</span></div>
+    <div class="qtext">
+      <b>Assertion (A):</b> Router Network Layer (Layer 3) device hai.<br>
+      <b>Reason (R):</b> Router logical IP addressing ke basis par data ko route karta hai.
+    </div>
+    <div class="opts">
+      <div class="opt" data-correct="true">A aur R dono sahi hain, aur R, A ki sahi explanation hai</div>
+      <div class="opt">A sahi hai, R galat hai</div>
+      <div class="opt">A galat hai, R sahi hai</div>
+      <div class="opt">A aur R dono galat hain</div>
+    </div>
+    <div class="expl"><b>Ans:</b> Both correct — Router IP addresses dekh kar best path choose karta hai (Layer 3 function).</div>
+  </div>
+
+  <div class="mcq" data-q="6">
+    <div class="qhead"><span class="qtype">Standard MCQ</span><span>Q6</span></div>
+    <div class="qtext">OSI model kis organization ne develop kiya?</div>
+    <div class="opts">
+      <div class="opt">IEEE</div>
+      <div class="opt" data-correct="true">ISO</div>
+      <div class="opt">ITU</div>
+      <div class="opt">W3C</div>
+    </div>
+    <div class="expl"><b>Ans:</b> ISO (International Organization for Standardization), 1984.</div>
+  </div>
+
+  <div class="mcq" data-q="7">
+    <div class="qhead"><span class="qtype">Multi-Statement</span><span>Q7</span></div>
+    <div class="qtext">
+      Statement I: TCP, Transport layer ka connection-oriented & reliable protocol hai.<br>
+      Statement II: UDP, Transport layer ka connectionless & fast (but unreliable) protocol hai.<br>
+      Kaunsa/kaunse statement sahi hai/hain?
+    </div>
+    <div class="opts">
+      <div class="opt">Sirf Statement I</div>
+      <div class="opt">Sirf Statement II</div>
+      <div class="opt" data-correct="true">Dono Statement sahi hain</div>
+      <div class="opt">Dono Statement galat hain</div>
+    </div>
+    <div class="expl"><b>Ans:</b> Dono sahi — TCP reliable/connection-oriented, UDP fast/connectionless, dono Transport layer (Layer 4) ke protocol hain.</div>
+  </div>
+
+  <div class="mcq" data-q="8">
+    <div class="qhead"><span class="qtype">Pair NOT Correctly Matched</span><span>Q8</span></div>
+    <div class="qtext">Niche diye gaye pairs me se kaunsa pair <b>galat</b> (NOT correctly matched) hai?</div>
+    <div class="opts">
+      <div class="opt">Physical Layer — Hub</div>
+      <div class="opt">Data Link Layer — Switch</div>
+      <div class="opt" data-correct="true">Transport Layer — Router</div>
+      <div class="opt">Network Layer — IP Address</div>
+    </div>
+    <div class="expl"><b>Ans:</b> Router Network layer device hai, Transport layer ka nahi — yeh pair galat hai.</div>
+  </div>
+
+  <div class="mcq" data-q="9">
+    <div class="qhead"><span class="qtype">Standard MCQ</span><span>Q9</span></div>
+    <div class="qtext">Session layer ka primary function kya hai?</div>
+    <div class="opts">
+      <div class="opt">Bits ko transmit karna</div>
+      <div class="opt">IP addressing</div>
+      <div class="opt" data-correct="true">Session establish, maintain aur terminate karna, dialog control</div>
+      <div class="opt">Data ko encrypt karna</div>
+    </div>
+    <div class="expl"><b>Ans:</b> Session Layer (5) — sessions setup/manage/teardown + synchronization.</div>
+  </div>
+
+  <div class="mcq" data-q="10">
+    <div class="qhead"><span class="qtype">Standard MCQ</span><span>Q10</span></div>
+    <div class="qtext">"All People Seem To Need Data Processing" mnemonic kis cheez ko yaad rakhne ke liye use hota hai?</div>
+    <div class="opts">
+      <div class="opt">TCP/IP layers bottom-to-top</div>
+      <div class="opt" data-correct="true">OSI layers top-to-bottom</div>
+      <div class="opt">OSI layers bottom-to-top</div>
+      <div class="opt">Network devices ki list</div>
+    </div>
+    <div class="expl"><b>Ans:</b> OSI layers top→bottom: Application, Presentation, Session, Transport, Network, Data Link, Physical.</div>
+  </div>
+
+  <div class="mcq" data-q="osi11">
+    <div class="qhead"><span class="qtype">📋 Verified Recurring Pattern (RSSB-family: LDC/Informatics Assistant)</span><span>Q11</span></div>
+    <div class="qtext">Which layer of the OSI model is responsible for node-to-node delivery and uses MAC addresses to identify hardware devices?</div>
+    <div class="opts">
+      <div class="opt">Physical Layer</div>
+      <div class="opt" data-correct="true">Data Link Layer</div>
+      <div class="opt">Network Layer</div>
+      <div class="opt">Transport Layer</div>
+    </div>
+    <div class="expl"><b>Ans:</b> Data Link Layer — node-to-node delivery within same network segment, MAC address use hoti hai. Yeh exact-pattern question RSSB-family (RSMSSB LDC, Informatics Assistant, CET) papers me repeatedly confirmed mila hai — research se verify kiya gaya.</div>
+  </div>
+</section>
+
+<!-- ============ WIFI ============ -->
+<section id="wifi">
+  <div class="sec-head"><h2>2. WiFi — IEEE 802.11</h2><span class="sec-mark">~1 mark</span></div>
+
+  <div class="def"><b>WiFi (Wireless Fidelity)</b> ek wireless networking technology hai jo <b>IEEE 802.11</b> standard ke under devices ko bina cable ke local area network (LAN) se radio waves ke through connect karti hai. Range typically <b>short distance (indoor ~30-100m)</b> ke liye use hoti hai — homes, offices, cafes.</div>
+
+  <div class="pyq">🔎 <b>Research Note:</b> OSI Model officially RSSB Computer Anudeshak syllabus me explicitly listed hai ("TCP/IP & OSI/ISO reference models, functions of different layers") aur multiple exam-pattern analyses isse <b>High-Yield Area</b> confirm karte hain. Layer-function questions (jaise upar) RSSB-family boards (LDC, Informatics Assistant, CET) me bar-bar recurring pattern me aate hain — isliye yeh table/MCQs strongly justified hain.</div>
+
+  <div class="must-know">
+    <div class="mk-title">🔴 MUST KNOW (yeh 4 baatein pakki yaad rakho — exam me bar-bar trap inhi pe banta hai)</div>
+    <ul>
+      <li>WiFi = <b>IEEE 802.11</b> (number trap: 802.16 se confuse mat karna — wo WiMax hai)</li>
+      <li>WiFi <b>short range</b> hai (LAN), WiMax <b>long range</b> hai (MAN) — basic difference</li>
+      <li><b>WPA3</b> sabse secure WiFi security protocol hai (latest)</li>
+      <li>WiFi collision avoid karne ke liye <b>CSMA/CA</b> use karta hai (wired Ethernet ka CSMA/CD se alag)</li>
+    </ul>
+  </div>
+
+  <div class="pyq">✅ <b>Verified Fact (RSMSSB Informatics Assistant 2023, Q101):</b> "In LAN, connectivity can be created using Wi-Fi, or ___ cables" — Answer: <b>Ethernet</b>. Iska matlab: LAN banane ke 2 tarike hain — wireless (WiFi) ya wired (Ethernet cables).</div>
+
+  <div class="svgbox">
+    <svg viewBox="0 0 600 220" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="300" cy="110" r="14" fill="#56e8e0"/>
+      <text x="300" y="115" text-anchor="middle" font-size="11" fill="#0c0f14" font-weight="bold" font-family="Consolas">AP</text>
+      <circle cx="300" cy="110" r="60" fill="none" stroke="#56e8e0" stroke-dasharray="4 4" opacity="0.5"/>
+      <circle cx="300" cy="110" r="95" fill="none" stroke="#56e8e0" stroke-dasharray="4 4" opacity="0.3"/>
+      <!-- devices -->
+      <rect x="60" y="40" width="36" height="24" rx="3" fill="#e8c156"/><text x="78" y="80" text-anchor="middle" font-size="10" fill="#9aa3b0" font-family="Consolas">Laptop</text>
+      <rect x="500" y="40" width="20" height="32" rx="3" fill="#b18cff"/><text x="510" y="85" text-anchor="middle" font-size="10" fill="#9aa3b0" font-family="Consolas">Mobile</text>
+      <rect x="60" y="160" width="30" height="22" rx="3" fill="#b18cff"/><text x="75" y="195" text-anchor="middle" font-size="10" fill="#9aa3b0" font-family="Consolas">Tablet</text>
+      <rect x="495" y="160" width="34" height="22" rx="3" fill="#e8c156"/><text x="512" y="195" text-anchor="middle" font-size="10" fill="#9aa3b0" font-family="Consolas">Printer</text>
+      <text x="300" y="20" text-anchor="middle" font-size="11" fill="#7c8696" font-family="Consolas">WiFi BSS — Access Point (AP) ke around devices connect hote hain</text>
+    </svg>
+  </div>
+
+  <div class="note">📌 <b>Key Terms</b> <span class="prio prio-med">MEDIUM</span><br>
+  • <b>SSID</b> (Service Set Identifier) — WiFi network ka naam.<br>
+  • <b>BSS</b> (Basic Service Set) — ek Access Point + uske connected devices.<br>
+  • <b>ESS</b> (Extended Service Set) — multiple BSS jo aapas me connected hain.<br>
+  • <b>CSMA/CA</b> (Carrier Sense Multiple Access / Collision Avoidance) — WiFi me data collision avoid karne ka method (Ethernet me CSMA/CD use hota hai — yeh important difference hai).</div>
+
+  <div class="note">🔐 <b>Security Protocols (sirf yeh order yaad rakho)</b> <span class="prio prio-med">MEDIUM</span><br>
+  WEP (weakest) → WPA → WPA2 → <b>WPA3</b> (sabse secure, latest)</div>
+
+  <div class="trap">⚠️ <b>Common Trap</b> <span class="prio prio-high">HIGH</span> — WiFi (wireless) collision avoidance ke liye <b>CSMA/CA</b> use karta hai, jabki traditional wired Ethernet <b>CSMA/CD</b> (Collision Detection) use karta hai. Exam me dono confuse karte hain.</div>
+</section>
+
+<section id="wifi-mcq">
+  <div class="sec-head"><h2>WiFi — Practice MCQs</h2><span class="sec-mark">Q11–Q15</span></div>
+
+  <div class="mcq" data-q="11">
+    <div class="qhead"><span class="qtype">Standard MCQ</span><span>Q11</span></div>
+    <div class="qtext">WiFi kis IEEE standard ke under aata hai?</div>
+    <div class="opts">
+      <div class="opt">802.3</div>
+      <div class="opt" data-correct="true">802.11</div>
+      <div class="opt">802.16</div>
+      <div class="opt">802.15</div>
+    </div>
+    <div class="expl"><b>Ans:</b> WiFi = IEEE 802.11.</div>
+  </div>
+
+  <div class="mcq" data-q="12">
+    <div class="qhead"><span class="qtype">Standard MCQ</span><span>Q12</span></div>
+    <div class="qtext">WiFi network ka naam (identifier) ko kya kehte hain?</div>
+    <div class="opts">
+      <div class="opt">BSS</div>
+      <div class="opt" data-correct="true">SSID</div>
+      <div class="opt">MAC</div>
+      <div class="opt">ESS</div>
+    </div>
+    <div class="expl"><b>Ans:</b> SSID = Service Set Identifier, network ka naam.</div>
+  </div>
+
+  <div class="mcq" data-q="13">
+    <div class="qhead"><span class="qtype">Standard MCQ</span><span>Q13</span></div>
+    <div class="qtext">WiFi me data collision avoid karne ke liye kaunsa method use hota hai?</div>
+    <div class="opts">
+      <div class="opt">CSMA/CD</div>
+      <div class="opt" data-correct="true">CSMA/CA</div>
+      <div class="opt">TDMA</div>
+      <div class="opt">FDMA</div>
+    </div>
+    <div class="expl"><b>Ans:</b> CSMA/CA — Collision Avoidance (wireless me detection possible nahi, isliye avoidance approach).</div>
+  </div>
+
+  <div class="mcq" data-q="14">
+    <div class="qhead"><span class="qtype">Assertion-Reason</span><span>Q14 <span class="prio prio-high">HIGH</span></span></div>
+    <div class="qtext">
+      <b>Assertion (A):</b> WiFi WiMax ke comparison me kam range cover karta hai.<br>
+      <b>Reason (R):</b> WiFi IEEE 802.11 (WLAN) standard follow karta hai jabki WiMax IEEE 802.16 (WMAN) standard follow karta hai.
+    </div>
+    <div class="opts">
+      <div class="opt" data-correct="true">A aur R dono sahi hain, R sahi explanation hai</div>
+      <div class="opt">A sahi, R galat</div>
+      <div class="opt">A galat, R sahi</div>
+      <div class="opt">Dono galat</div>
+    </div>
+    <div class="expl"><b>Ans:</b> WiFi = LAN-level (short range, 802.11), WiMax = MAN-level (long range, 802.16) — isi basic standard difference ki wajah se range alag hoti hai.</div>
+  </div>
+
+  <div class="mcq" data-q="15">
+    <div class="qhead"><span class="qtype">Standard MCQ</span><span>Q15 <span class="prio prio-high">HIGH</span></span></div>
+    <div class="qtext">Sabse secure WiFi security protocol kaunsa hai?</div>
+    <div class="opts">
+      <div class="opt">WEP</div>
+      <div class="opt">WPA</div>
+      <div class="opt">WPA2</div>
+      <div class="opt" data-correct="true">WPA3</div>
+    </div>
+    <div class="expl"><b>Ans:</b> WPA3 (2018) — sabse latest aur secure.</div>
+  </div>
+</section>
+
+<!-- ============ WIMAX ============ -->
+<section id="wimax">
+  <div class="sec-head"><h2>3. WiMax — IEEE 802.16</h2><span class="sec-mark">~1 mark</span></div>
+
+  <div class="def"><b>WiMax (Worldwide Interoperability for Microwave Access)</b> ek wireless broadband technology hai jo <b>IEEE 802.16</b> standard ke under aati hai. Ye <b>long-range (city-wide / 50 km tak)</b> high-speed wireless internet access provide karti hai — WiFi ke comparison me bahut zyada range.</div>
+
+  <div class="svgbox">
+    <svg viewBox="0 0 600 200" width="100%" height="200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="280" y="60" width="40" height="90" fill="#e8c156"/>
+      <text x="300" y="155" text-anchor="middle" font-size="11" fill="#0c0f14" font-weight="bold" font-family="Consolas" dy="14">Tower</text>
+      <circle cx="300" cy="105" r="80" fill="none" stroke="#e8c156" stroke-dasharray="5 5" opacity="0.5"/>
+      <circle cx="300" cy="105" r="140" fill="none" stroke="#e8c156" stroke-dasharray="5 5" opacity="0.3"/>
+      <rect x="40" y="20" width="34" height="24" rx="3" fill="#56e8e0"/><text x="57" y="60" text-anchor="middle" font-size="10" fill="#9aa3b0" font-family="Consolas">House 1</text>
+      <rect x="520" y="30" width="34" height="24" rx="3" fill="#56e8e0"/><text x="537" y="70" text-anchor="middle" font-size="10" fill="#9aa3b0" font-family="Consolas">Office</text>
+      <rect x="40" y="150" width="34" height="24" rx="3" fill="#56e8e0"/><text x="57" y="190" text-anchor="middle" font-size="10" fill="#9aa3b0" font-family="Consolas">House 2</text>
+      <text x="300" y="15" text-anchor="middle" font-size="11" fill="#7c8696" font-family="Consolas">WiMax — ek hi tower se kilometers tak coverage (Metropolitan Area)</text>
+    </svg>
+  </div>
+
+  <div class="note">📌 <b>Key Features:</b><br>
+  • Coverage: <b>up to ~50 km</b> (city-wide / MAN level), WiFi sirf ~30-100m tak.<br>
+  • Speed: <b>up to ~70 Mbps</b> theoretical.<br>
+  • Use: Rural/remote areas me broadband internet jahan cable/fiber laana costly hai.<br>
+  • Based on IEEE <b>802.16</b> standard (WiFi 802.11 se confuse na karein).</div>
+
+  <div class="trap">⚠️ <b>Common Trap:</b> 802.11 = WiFi (short range LAN), 802.16 = WiMax (long range MAN/broadband). Exam me numbers swap karke confuse karte hain — "802.16 WiFi hai" jaisa galat statement aata hai.</div>
+</section>
+
+<section id="wimax-mcq">
+  <div class="sec-head"><h2>WiMax — Practice MCQs</h2><span class="sec-mark">Q16–Q17</span></div>
+
+  <div class="mcq" data-q="16">
+    <div class="qhead"><span class="qtype">Standard MCQ</span><span>Q16</span></div>
+    <div class="qtext">WiMax kis IEEE standard ke under aata hai?</div>
+    <div class="opts">
+      <div class="opt">802.11</div>
+      <div class="opt" data-correct="true">802.16</div>
+      <div class="opt">802.3</div>
+      <div class="opt">802.15</div>
+    </div>
+    <div class="expl"><b>Ans:</b> WiMax = IEEE 802.16.</div>
+  </div>
+
+  <div class="mcq" data-q="17">
+    <div class="qhead"><span class="qtype">Pair NOT Correctly Matched</span><span>Q17</span></div>
+    <div class="qtext">Kaunsa pair galat (NOT correctly matched) hai?</div>
+    <div class="opts">
+      <div class="opt">WiFi — IEEE 802.11</div>
+      <div class="opt" data-correct="true">WiMax — IEEE 802.11</div>
+      <div class="opt">WiMax — IEEE 802.16</div>
+      <div class="opt">WiFi — Short range LAN</div>
+    </div>
+    <div class="expl"><b>Ans:</b> WiMax IEEE 802.16 hai, 802.11 nahi — wo WiFi ka standard hai.</div>
+  </div>
+</section>
+
+<!-- ============ COMPARISON ============ -->
+<section id="compare">
+  <div class="sec-head"><h2>4. WiFi vs WiMax — Quick Comparison</h2></div>
+  <table>
+    <tr><th>Feature</th><th>WiFi (802.11)</th><th>WiMax (802.16)</th></tr>
+    <tr><td>Full Form</td><td>Wireless Fidelity</td><td>Worldwide Interoperability for Microwave Access</td></tr>
+    <tr><td>Range</td><td>Short (~30–100 m, indoor)</td><td>Long (~up to 50 km, city-wide)</td></tr>
+    <tr><td>Network Type</td><td>WLAN (Wireless LAN)</td><td>WMAN (Wireless Metropolitan Area Network)</td></tr>
+    <tr><td>Speed</td><td>Up to 9.6 Gbps (WiFi 6)</td><td>Up to ~70 Mbps</td></tr>
+    <tr><td>Typical Use</td><td>Home, office, café</td><td>City/rural broadband, ISP backbone</td></tr>
+  </table>
+</section>
+
+<!-- ============ CONFIRMED REAL PYQ ============ -->
+<section id="realpyq">
+  <div class="sec-head"><h2>5. ✅ Confirmed Actual PYQ</h2><span class="sec-mark" style="background:var(--green);color:#0c0f14;">VERIFIED</span></div>
+  <div class="pyq">📄 <b>Source:</b> Rajasthan Basic Computer Instructor, 18 June 2022 — <b>Paper-2 (Booklet 118B), Q.32</b> — verified against official answer key (Q32 → Option C).</div>
+
+  <div class="mcq" data-q="pyq1">
+    <div class="qhead"><span class="qtype" style="color:var(--green);">✅ ACTUAL PYQ — Multi-Statement</span><span>Paper-2, Q32</span></div>
+    <div class="qtext">
+      The correct statement regarding WiFi and Wi-Max technology is/are —<br>
+      (I) WiFi uses radio waves to create wireless connection, WiMax uses spectrum to deliver connection.<br>
+      (II) WiFi is defined under IEEE 802.11x standards, while WiMax is defined under IEEE 803.16y standards.<br>
+      (III) WiMax covers comparatively larger area than WiFi.
+    </div>
+    <div class="opts">
+      <div class="opt">Only (II)</div>
+      <div class="opt">Only (I) and (II)</div>
+      <div class="opt" data-correct="true">Only (I) and (III)</div>
+      <div class="opt">(I), (II) and (III)</div>
+    </div>
+    <div class="expl"><b>Official Ans: (C) — Only (I) and (III).</b><br>Statement (I) sahi hai — WiFi radio waves use karta hai, WiMax spectrum-based delivery deta hai.<br>Statement (III) sahi hai — WiMax (MAN-level) WiFi (LAN-level) se bahut bada area cover karta hai.<br>Statement (II) <b>galat</b> hai — question me "IEEE <u>803</u>.16y" likha hai jo sahi nahi hai; correct standard hai <b>IEEE 802.16</b> (not 803, not "16y"). Yahi wo number-trap hai jo upar notes me bhi highlight kiya gaya tha (802.11 vs 802.16) — yaha ek level upar 802 ko 803 bana diya gaya, isliye poora statement II invalid ho jaata hai.</div>
+  </div>
+</section>
+
+<!-- ============ MIXED TEST ============ -->
+<section id="mixed">
+  <div class="sec-head"><h2>6. Mixed PYQ-Style Test</h2><span class="sec-mark">Q18–Q20</span></div>
+
+  <div class="mcq" data-q="18">
+    <div class="qhead"><span class="qtype">Multi-Statement</span><span>Q18</span></div>
+    <div class="qtext">
+      Statement I: WiFi short range ke liye suitable hai.<br>
+      Statement II: WiMax long range broadband ke liye suitable hai.<br>
+      Statement III: Dono WiFi aur WiMax same IEEE standard (802.11) use karte hain.<br>
+      Kaunse statement sahi hain?
+    </div>
+    <div class="opts">
+      <div class="opt" data-correct="true">Statement I aur II sahi, III galat</div>
+      <div class="opt">Sirf Statement III sahi</div>
+      <div class="opt">Sab teen sahi</div>
+      <div class="opt">Sab teen galat</div>
+    </div>
+    <div class="expl"><b>Ans:</b> I aur II sahi hain. III galat hai — WiFi=802.11, WiMax=802.16 (alag standards).</div>
+  </div>
+
+  <div class="mcq" data-q="19">
+    <div class="qhead"><span class="qtype">Match the Following</span><span>Q19</span></div>
+    <div class="qtext">
+      Match karo:<br>
+      (A) OSI Layer 3 &nbsp; (B) OSI Layer 2 &nbsp; (C) WiFi &nbsp; (D) WiMax<br>
+      (1) IEEE 802.16 &nbsp; (2) Data Link &nbsp; (3) Network &nbsp; (4) IEEE 802.11
+    </div>
+    <div class="opts">
+      <div class="opt" data-correct="true">A-3, B-2, C-4, D-1</div>
+      <div class="opt">A-2, B-3, C-1, D-4</div>
+      <div class="opt">A-1, B-4, C-2, D-3</div>
+      <div class="opt">A-4, B-1, C-3, D-2</div>
+    </div>
+    <div class="expl"><b>Ans:</b> Layer 3=Network, Layer 2=Data Link, WiFi=802.11, WiMax=802.16.</div>
+  </div>
+
+  <div class="mcq" data-q="20">
+    <div class="qhead"><span class="qtype">Assertion-Reason</span><span>Q20</span></div>
+    <div class="qtext">
+      <b>Assertion (A):</b> Switch, Data Link layer (Layer 2) ka device hai.<br>
+      <b>Reason (R):</b> Switch MAC address ke basis par data frames ko forward karta hai.
+    </div>
+    <div class="opts">
+      <div class="opt" data-correct="true">A aur R dono sahi hain, R sahi explanation hai</div>
+      <div class="opt">A sahi, R galat</div>
+      <div class="opt">A galat, R sahi</div>
+      <div class="opt">Dono galat</div>
+    </div>
+    <div class="expl"><b>Ans:</b> Switch MAC (physical) address use karta hai jo Data Link layer ka function hai — A & R dono correct, R sahi explanation hai.</div>
+  </div>
+</section>
+
+<div class="endnote">Himanshu — yeh deck strictly Computer Anudeshak 2026 syllabus (OSI + WiFi + WiMax) cover karta hai. Sab MCQs sirf upar diye gaye theory pe based hain. All the best! 🚀</div>
+
+</div><!-- /wrap -->
+
+<div class="score-badge">Score: <b id="scoreVal">0</b> / <span id="totalVal">23</span></div>
+<div class="dlbar"><button class="dlbtn" onclick="downloadPage()">⬇ Download Notes</button></div>
+
+<script>
+let score = 0;
+let answered = new Set();
+document.querySelectorAll('.mcq').forEach(mcq=>{
+  const opts = mcq.querySelectorAll('.opt');
+  const expl = mcq.querySelector('.expl');
+  const qid = mcq.getAttribute('data-q');
+  opts.forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      if(answered.has(qid)) return;
+      answered.add(qid);
+      const isCorrect = opt.hasAttribute('data-correct');
+      opts.forEach(o=>{
+        if(o.hasAttribute('data-correct')) o.classList.add('correct');
+        else if(o===opt) o.classList.add('wrong');
+      });
+      if(isCorrect){ score++; document.getElementById('scoreVal').textContent = score; }
+      expl.classList.add('show');
+    });
+  });
+});
+
+function downloadPage(){
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Networking_WiFi_WiMax_OSI_Notes.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>

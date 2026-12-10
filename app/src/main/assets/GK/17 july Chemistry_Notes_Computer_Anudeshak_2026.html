@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General Science - Chemistry Notes | Computer Anudeshak 2026</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#161d2e; --panel2:#1c2540; --accent:#5eead4; --accent2:#f0abfc;
+    --text:#e8ecf5; --muted:#9aa5c0; --good:#34d399; --warn:#fbbf24; --bad:#fb7185;
+    --border:#2a3350;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'Segoe UI', Roboto, Arial, sans-serif; background:linear-gradient(180deg,#0b0f19,#0f1420 400px, #0f1420);
+    color:var(--text); line-height:1.6;
+  }
+  header{
+    padding:28px 20px 20px; text-align:center; background:radial-gradient(circle at 50% 0%, #1e2a4a, #0f1420 70%);
+    border-bottom:1px solid var(--border);
+  }
+  header h1{margin:0 0 6px; font-size:1.6rem; color:var(--accent);}
+  header p{margin:0; color:var(--muted); font-size:0.95rem;}
+  .badges{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:12px;}
+  .badge{background:var(--panel2); border:1px solid var(--border); padding:5px 12px; border-radius:20px; font-size:0.8rem; color:var(--accent2);}
+  #downloadBtn{
+    margin-top:16px; background:linear-gradient(135deg,var(--accent),#22d3ee); color:#03251f; border:none;
+    padding:12px 26px; font-size:1rem; font-weight:700; border-radius:10px; cursor:pointer; box-shadow:0 6px 20px rgba(94,234,212,0.25);
+  }
+  #downloadBtn:hover{filter:brightness(1.08);}
+  nav{
+    position:sticky; top:0; z-index:50; background:#0d1220ee; backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border); padding:10px 14px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center;
+  }
+  nav a{color:var(--muted); text-decoration:none; font-size:0.82rem; padding:6px 10px; border-radius:8px; border:1px solid transparent;}
+  nav a:hover{color:var(--accent); border-color:var(--border); background:var(--panel);}
+  main{max-width:900px; margin:0 auto; padding:20px 16px 60px;}
+  .weightage-box{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; margin:20px 0;
+  }
+  .weightage-box h2{margin-top:0; color:var(--accent2); font-size:1.1rem;}
+  table{width:100%; border-collapse:collapse; margin:10px 0;}
+  th,td{padding:8px 10px; text-align:left; border-bottom:1px solid var(--border); font-size:0.9rem;}
+  th{color:var(--accent); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.03em;}
+  .bar-wrap{background:#0c1120; border-radius:6px; overflow:hidden; height:10px; width:100%;}
+  .bar{height:100%; background:linear-gradient(90deg,var(--accent),#22d3ee);}
+  section.topic{
+    background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:22px 20px; margin:26px 0;
+    scroll-margin-top:70px;
+  }
+  section.topic h2{
+    color:#fff; font-size:1.3rem; margin-top:0; display:flex; align-items:center; gap:10px;
+    border-bottom:2px solid var(--accent); padding-bottom:10px;
+  }
+  .imp-tag{font-size:0.7rem; background:var(--bad); color:#fff; padding:3px 8px; border-radius:12px; font-weight:700;}
+  .imp-tag.high{background:var(--bad);}
+  .imp-tag.med{background:var(--warn); color:#3a2a00;}
+  h3{color:var(--accent2); font-size:1.05rem; margin-bottom:6px; margin-top:22px;}
+  .def{
+    background:var(--panel2); border-left:4px solid var(--accent); padding:10px 14px; border-radius:8px; margin:10px 0; font-size:0.92rem;
+  }
+  .def b{color:var(--accent);}
+  ul,ol{padding-left:22px; font-size:0.94rem;}
+  li{margin-bottom:5px;}
+  .hi{color:var(--accent2); font-weight:600;}
+  .diagram{background:#0c1120; border:1px solid var(--border); border-radius:12px; padding:12px; margin:14px 0; text-align:center;}
+  .diagram svg{max-width:100%; height:auto;}
+  .diagram-caption{font-size:0.78rem; color:var(--muted); margin-top:6px;}
+  .table-scroll{overflow-x:auto;}
+  .chem-table td, .chem-table th{font-size:0.85rem;}
+  .quiz{
+    background:#0c1120; border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin:14px 0;
+  }
+  .quiz-title{color:var(--warn); font-weight:700; font-size:0.85rem; margin-bottom:10px; text-transform:uppercase; letter-spacing:0.03em;}
+  .q{margin-bottom:16px; padding-bottom:14px; border-bottom:1px dashed var(--border);}
+  .q:last-child{border-bottom:none; margin-bottom:0; padding-bottom:0;}
+  .q p.qtext{font-weight:600; margin:0 0 8px; font-size:0.92rem;}
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:6px;}
+  .opt{
+    background:var(--panel2); border:1px solid var(--border); border-radius:8px; padding:7px 10px; cursor:pointer; font-size:0.85rem;
+    transition:0.15s;
+  }
+  .opt:hover{border-color:var(--accent);}
+  .opt.correct{background:rgba(52,211,153,0.18); border-color:var(--good); color:var(--good); font-weight:700;}
+  .opt.wrong{background:rgba(251,113,133,0.18); border-color:var(--bad); color:var(--bad); font-weight:700;}
+  .tag-pyq{font-size:0.68rem; background:#3730a3; color:#c7d2fe; padding:2px 7px; border-radius:6px; margin-left:6px;}
+  .tag-new{font-size:0.68rem; background:#065f46; color:#a7f3d0; padding:2px 7px; border-radius:6px; margin-left:6px;}
+  footer{text-align:center; padding:30px 16px; color:var(--muted); font-size:0.8rem; border-top:1px solid var(--border);}
+  @media(max-width:520px){.opts{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧪 General Science – Chemistry</h1>
+  <p>Computer Anudeshak 2026 (Paper-I, Rajasthan GK/GS Section) ke liye Complete Hinglish Notes</p>
+  <div class="badges">
+    <span class="badge">Periodic Table</span>
+    <span class="badge">Acids/Bases/Salts</span>
+    <span class="badge">pH Scale</span>
+    <span class="badge">Metals/Nonmetals</span>
+    <span class="badge">Common Chemicals</span>
+  </div>
+  <br>
+  <button id="downloadBtn" onclick="downloadPage()">⬇ Download These Notes (HTML)</button>
+</header>
+
+<nav>
+  <a href="#weightage">📊 Weightage</a>
+  <a href="#periodic">Periodic Table</a>
+  <a href="#acids">Acids/Bases/Salts</a>
+  <a href="#ph">pH Scale</a>
+  <a href="#metals">Metals/Nonmetals</a>
+  <a href="#chemicals">Chemical Names</a>
+  <a href="#final">Final Mixed Test</a>
+</nav>
+
+<main>
+
+<div class="weightage-box" id="weightage">
+  <h2>📊 Topic-wise Weightage (Exam Importance)</h2>
+  <p style="color:var(--muted); font-size:0.88rem;">Rajasthan competitive exams (Anudeshak/RSSB pattern) ke previous papers dekhkar aur naye pattern research ke basis par yeh estimated weightage hai — General Science ka hissa Rajasthan GK section me hota hai, jisme 3-5 questions Chemistry se aate hain.</p>
+  <table>
+    <tr><th>Topic</th><th>Importance</th><th>Weightage</th></tr>
+    <tr><td>Acids, Bases & Salts + pH Scale</td><td>🔥 Very High</td><td><div class="bar-wrap"><div class="bar" style="width:90%"></div></div></td></tr>
+    <tr><td>Common Chemicals (Chemical Names)</td><td>🔥 Very High</td><td><div class="bar-wrap"><div class="bar" style="width:85%"></div></div></td></tr>
+    <tr><td>Periodic Table (Groups/Periods)</td><td>⚡ High</td><td><div class="bar-wrap"><div class="bar" style="width:75%"></div></div></td></tr>
+    <tr><td>Metals & Nonmetals Properties</td><td>⚡ High</td><td><div class="bar-wrap"><div class="bar" style="width:70%"></div></div></td></tr>
+  </table>
+  <p style="font-size:0.85rem; color:var(--muted);">Note: Human body/biology (jaise enzymes, hormones) previous paper me bhi 5-6 question aaye the — GS ka mix rehta hai, isliye chemistry ke basics 100% pakke karo, kyunki yeh guaranteed scoring area hai.</p>
+</div>
+
+<!-- ================= PERIODIC TABLE ================= -->
+<section class="topic" id="periodic">
+  <h2>1️⃣ Periodic Table <span class="imp-tag high">High Weightage</span></h2>
+
+  <div class="def"><b>Periodic Table Kya Hai:</b> Yeh saare known elements (118) ko unke atomic number ke increasing order me arrange karta hai. Isko <span class="hi">Modern Periodic Table</span> kehte hain, jo <b>Henry Moseley</b> ne banaya (based on Mendeleev's original table).</div>
+
+  <h3>Groups aur Periods</h3>
+  <ul>
+    <li><b>Groups (18 total):</b> Vertical columns. Same group ke elements ki <span class="hi">valence electrons same</span> hoti hain, isliye chemical properties similar hoti hain.</li>
+    <li><b>Periods (7 total):</b> Horizontal rows. Same period me left se right jaane par <span class="hi">atomic number badhta hai</span> aur properties gradually change hoti hain.</li>
+  </ul>
+
+  <div class="diagram">
+    <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="700" height="300" fill="#0c1120"/>
+      <text x="350" y="25" fill="#5eead4" font-size="16" text-anchor="middle" font-weight="bold">Periodic Table Trends</text>
+      <!-- grid representing groups/periods -->
+      <g stroke="#2a3350" stroke-width="1">
+        <line x1="60" y1="50" x2="60" y2="250"/>
+        <line x1="640" y1="50" x2="640" y2="250"/>
+        <line x1="60" y1="50" x2="640" y2="50"/>
+        <line x1="60" y1="250" x2="640" y2="250"/>
+      </g>
+      <!-- arrows -->
+      <line x1="80" y1="60" x2="620" y2="60" stroke="#f0abfc" stroke-width="2" marker-end="url(#arrow)"/>
+      <text x="350" y="45" fill="#f0abfc" font-size="12" text-anchor="middle">Period (Left → Right): Atomic size ↓, Metallic character ↓, Nonmetallic ↑</text>
+      <line x1="70" y1="70" x2="70" y2="240" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrow2)"/>
+      <text x="20" y="150" fill="#fbbf24" font-size="11" text-anchor="middle" transform="rotate(-90 20,150)">Group (Top → Bottom): Atomic size ↑, Metallic character ↑</text>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f0abfc"/></marker>
+        <marker id="arrow2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L4,8 L8,0 z" fill="#fbbf24"/></marker>
+      </defs>
+      <!-- boxes for element types -->
+      <rect x="90" y="90" width="140" height="50" fill="#1c2540" stroke="#5eead4"/>
+      <text x="160" y="120" fill="#e8ecf5" font-size="12" text-anchor="middle">Metals (Left side)</text>
+      <rect x="270" y="90" width="140" height="50" fill="#1c2540" stroke="#fb7185"/>
+      <text x="340" y="120" fill="#e8ecf5" font-size="12" text-anchor="middle">Metalloids (Zig-zag line)</text>
+      <rect x="450" y="90" width="140" height="50" fill="#1c2540" stroke="#22d3ee"/>
+      <text x="520" y="120" fill="#e8ecf5" font-size="12" text-anchor="middle">Nonmetals (Right side)</text>
+      <text x="350" y="200" fill="#9aa5c0" font-size="11" text-anchor="middle">Group 1 = Alkali Metals | Group 2 = Alkaline Earth Metals</text>
+      <text x="350" y="220" fill="#9aa5c0" font-size="11" text-anchor="middle">Group 17 = Halogens | Group 18 = Noble Gases</text>
+    </svg>
+    <div class="diagram-caption">Fig 1: Periodic Table trends — atomic size, metallic/nonmetallic character</div>
+  </div>
+
+  <h3>Important Groups (Yaad rakho)</h3>
+  <div class="table-scroll">
+  <table class="chem-table">
+    <tr><th>Group No.</th><th>Naam</th><th>Examples</th></tr>
+    <tr><td>1</td><td>Alkali Metals</td><td>Li, Na, K, Rb, Cs</td></tr>
+    <tr><td>2</td><td>Alkaline Earth Metals</td><td>Be, Mg, Ca, Sr, Ba</td></tr>
+    <tr><td>17</td><td>Halogens</td><td>F, Cl, Br, I</td></tr>
+    <tr><td>18</td><td>Noble/Inert Gases</td><td>He, Ne, Ar, Kr, Xe</td></tr>
+  </table>
+  </div>
+
+  <h3>Atomic Number vs Mass Number</h3>
+  <div class="def"><b>Atomic Number (Z):</b> Protons ki sankhya. <br><b>Mass Number (A):</b> Protons + Neutrons ki sankhya.</div>
+
+  <div class="quiz">
+    <div class="quiz-title">Practice MCQs – Periodic Table</div>
+
+    <div class="q">
+      <p class="qtext">Q1. Modern Periodic Table elements ko kis basis par arrange karta hai? <span class="tag-new">New Pattern</span></p>
+      <div class="opts" data-answer="B">
+        <div class="opt">A) Atomic Mass</div>
+        <div class="opt">B) Atomic Number</div>
+        <div class="opt">C) Valency</div>
+        <div class="opt">D) Density</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q2. Periodic Table me kul kitne groups hote hain?</p>
+      <div class="opts" data-answer="C">
+        <div class="opt">A) 7</div>
+        <div class="opt">B) 16</div>
+        <div class="opt">C) 18</div>
+        <div class="opt">D) 20</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q3. Group 17 ke elements ko kya kaha jata hai?</p>
+      <div class="opts" data-answer="A">
+        <div class="opt">A) Halogens</div>
+        <div class="opt">B) Noble Gases</div>
+        <div class="opt">C) Alkali Metals</div>
+        <div class="opt">D) Transition Metals</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q4. Ek period me left se right jaane par atomic size kaise change hota hai?</p>
+      <div class="opts" data-answer="B">
+        <div class="opt">A) Badhta hai</div>
+        <div class="opt">B) Ghatata hai</div>
+        <div class="opt">C) Same rehta hai</div>
+        <div class="opt">D) Pehle badhta phir ghatata hai</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q5. Noble gases kis group me hain?</p>
+      <div class="opts" data-answer="D">
+        <div class="opt">A) Group 1</div>
+        <div class="opt">B) Group 2</div>
+        <div class="opt">C) Group 17</div>
+        <div class="opt">D) Group 18</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ACIDS BASES SALTS ================= -->
+<section class="topic" id="acids">
+  <h2>2️⃣ Acids, Bases & Salts <span class="imp-tag high">Very High Weightage</span></h2>
+
+  <div class="def"><b>Acid:</b> Woh padarth jo pani me ghulne par <span class="hi">H⁺ ions</span> chhodta hai. Swaad khatta hota hai. Blue litmus ko laal karta hai.</div>
+  <div class="def"><b>Base:</b> Woh padarth jo pani me ghulne par <span class="hi">OH⁻ ions</span> chhodta hai. Swaad kadwa aur chhune me sabun jaisa. Laal litmus ko blue karta hai.</div>
+  <div class="def"><b>Salt:</b> Acid aur Base ki reaction se banta hai, saath me paani bhi banta hai — isko <span class="hi">Neutralisation Reaction</span> kehte hain.<br>
+  <code>Acid + Base → Salt + Water</code></div>
+
+  <h3>Types of Acids</h3>
+  <ul>
+    <li><b>Organic Acids:</b> Living things se milte hain — jaise Citric acid (nimbu), Acetic acid (sirka), Lactic acid (dahi/doodh).</li>
+    <li><b>Mineral (Inorganic) Acids:</b> Man-made — jaise HCl, H₂SO₄, HNO₃.</li>
+    <li><b>Strong Acids:</b> Pura ionize hote hain (HCl, H₂SO₄, HNO₃).</li>
+    <li><b>Weak Acids:</b> Kam ionize hote hain (Acetic acid, Citric acid).</li>
+  </ul>
+
+  <h3>Common Acids aur Unke Sources (bahut important)</h3>
+  <div class="table-scroll">
+  <table class="chem-table">
+    <tr><th>Acid</th><th>Formula</th><th>Milta Hai</th></tr>
+    <tr><td>Citric Acid</td><td>C₆H₈O₇</td><td>Nimbu, santra (citrus fruits)</td></tr>
+    <tr><td>Acetic Acid</td><td>CH₃COOH</td><td>Sirka (vinegar)</td></tr>
+    <tr><td>Lactic Acid</td><td>C₃H₆O₃</td><td>Khatta doodh/dahi</td></tr>
+    <tr><td>Tartaric Acid</td><td>C₄H₆O₆</td><td>Imli, angoor</td></tr>
+    <tr><td>Oxalic Acid</td><td>C₂H₂O₄</td><td>Tamatar, palak</td></tr>
+    <tr><td>Ascorbic Acid (Vit-C)</td><td>C₆H₈O₆</td><td>Amla, santra</td></tr>
+    <tr><td>Formic Acid</td><td>HCOOH</td><td>Chionti (ant) ke dank me</td></tr>
+    <tr><td>Hydrochloric Acid</td><td>HCl</td><td>Human stomach (pet me digestion)</td></tr>
+    <tr><td>Carbonic Acid</td><td>H₂CO₃</td><td>Soda water</td></tr>
+    <tr><td>Sulphuric Acid</td><td>H₂SO₄</td><td>Venus planet ke clouds (atmosphere)</td></tr>
+  </table>
+  </div>
+
+  <div class="def"><b>🪐 Extra Fact (PYQ 2022 - Senior Computer Instructor Paper):</b> Venus planet ka atmosphere <span class="hi">thick white aur yellowish clouds</span> se bana hai, jo <b>Sulphuric Acid (H₂SO₄)</b> ke bane hote hain. Yeh cross-subject fact hai (Chemistry + Geography/Space) — exam me directly puchha ja chuka hai.</div>
+
+  <h3>Common Bases</h3>
+  <div class="table-scroll">
+  <table class="chem-table">
+    <tr><th>Base</th><th>Formula</th><th>Use</th></tr>
+    <tr><td>Sodium Hydroxide (Caustic Soda)</td><td>NaOH</td><td>Soap banane me</td></tr>
+    <tr><td>Calcium Hydroxide (Slaked Lime)</td><td>Ca(OH)₂</td><td>Whitewashing</td></tr>
+    <tr><td>Ammonium Hydroxide</td><td>NH₄OH</td><td>Cleaning agent</td></tr>
+    <tr><td>Magnesium Hydroxide</td><td>Mg(OH)₂</td><td>Antacid (Milk of Magnesia)</td></tr>
+  </table>
+  </div>
+
+  <h3>Indicators (Litmus test)</h3>
+  <ul>
+    <li>Blue Litmus + Acid → <span class="hi">Red</span></li>
+    <li>Red Litmus + Base → <span class="hi">Blue</span></li>
+    <li>Phenolphthalein: Acid me colorless, Base me pink</li>
+  </ul>
+
+  <div class="quiz">
+    <div class="quiz-title">Practice MCQs – Acids, Bases, Salts</div>
+
+    <div class="q">
+      <p class="qtext">Q1. Nimbu me kaunsa acid paya jata hai?</p>
+      <div class="opts" data-answer="A">
+        <div class="opt">A) Citric Acid</div>
+        <div class="opt">B) Acetic Acid</div>
+        <div class="opt">C) Lactic Acid</div>
+        <div class="opt">D) Oxalic Acid</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q2. Sirka (Vinegar) me kaunsa acid hota hai?</p>
+      <div class="opts" data-answer="B">
+        <div class="opt">A) Citric Acid</div>
+        <div class="opt">B) Acetic Acid</div>
+        <div class="opt">C) Formic Acid</div>
+        <div class="opt">D) Tartaric Acid</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q3. Human stomach me digestion ke liye kaunsa acid hota hai?</p>
+      <div class="opts" data-answer="C">
+        <div class="opt">A) Sulphuric Acid</div>
+        <div class="opt">B) Nitric Acid</div>
+        <div class="opt">C) Hydrochloric Acid</div>
+        <div class="opt">D) Acetic Acid</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q4. Acid + Base reaction se kya banta hai? <span class="tag-new">New Pattern</span></p>
+      <div class="opts" data-answer="A">
+        <div class="opt">A) Salt + Water</div>
+        <div class="opt">B) Sirf Water</div>
+        <div class="opt">C) Sirf Salt</div>
+        <div class="opt">D) Gas</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q5. Blue litmus paper acid me daalne se kya rang hoga?</p>
+      <div class="opts" data-answer="D">
+        <div class="opt">A) Blue rahega</div>
+        <div class="opt">B) Green</div>
+        <div class="opt">C) Yellow</div>
+        <div class="opt">D) Red</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q6. Chionti ke dank me kaunsa acid hota hai?</p>
+      <div class="opts" data-answer="B">
+        <div class="opt">A) Citric Acid</div>
+        <div class="opt">B) Formic Acid</div>
+        <div class="opt">C) Tartaric Acid</div>
+        <div class="opt">D) Lactic Acid</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q7. Venus planet ka atmosphere thick white aur yellowish clouds se bana hai, jo kis acid ke bane hote hain? <span class="tag-pyq">PYQ 2022</span></p>
+      <div class="opts" data-answer="B">
+        <div class="opt">A) Nitric Acid</div>
+        <div class="opt">B) Sulphuric Acid</div>
+        <div class="opt">C) Hydrochloric Acid</div>
+        <div class="opt">D) Magnesium Hydroxide</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= pH SCALE ================= -->
+<section class="topic" id="ph">
+  <h2>3️⃣ pH Scale <span class="imp-tag high">Very High Weightage</span></h2>
+
+  <div class="def"><b>pH Scale:</b> Yeh 0 se 14 tak hoti hai aur kisi solution ki acidity ya basicity (alkalinity) measure karti hai. "pH" ka matlab hai <span class="hi">"potential of Hydrogen"</span>. Yeh concept <b>S.P.L. Sorensen</b> ne diya tha.</div>
+
+  <div class="diagram">
+    <svg viewBox="0 0 700 160" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="700" height="160" fill="#0c1120"/>
+      <defs>
+        <linearGradient id="phgrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ef4444"/>
+          <stop offset="35%" stop-color="#f97316"/>
+          <stop offset="50%" stop-color="#22c55e"/>
+          <stop offset="65%" stop-color="#22d3ee"/>
+          <stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+      </defs>
+      <rect x="40" y="60" width="620" height="30" rx="6" fill="url(#phgrad)"/>
+      <text x="40" y="50" fill="#fb7185" font-size="12">0 (Strong Acid)</text>
+      <text x="325" y="50" fill="#34d399" font-size="12" text-anchor="middle">7 (Neutral)</text>
+      <text x="660" y="50" fill="#a78bfa" font-size="12" text-anchor="end">14 (Strong Base)</text>
+      <line x1="358" y1="60" x2="358" y2="90" stroke="#fff" stroke-width="2"/>
+      <text x="150" y="115" fill="#9aa5c0" font-size="11">Lemon ≈2 · Vinegar ≈3 · Milk ≈6.5</text>
+      <text x="450" y="115" fill="#9aa5c0" font-size="11">Pure Water = 7 · Baking Soda ≈9 · Soap ≈10</text>
+      <text x="350" y="140" fill="#9aa5c0" font-size="11" text-anchor="middle">Human Blood pH ≈ 7.35–7.45 (slightly basic)</text>
+    </svg>
+    <div class="diagram-caption">Fig 2: pH Scale — Acid (0-6), Neutral (7), Base (8-14)</div>
+  </div>
+
+  <h3>Yaad rakhne wale pH Values</h3>
+  <div class="table-scroll">
+  <table class="chem-table">
+    <tr><th>Substance</th><th>Approx pH</th></tr>
+    <tr><td>Gastric juice (stomach acid)</td><td>1.5-2</td></tr>
+    <tr><td>Lemon Juice</td><td>2-3</td></tr>
+    <tr><td>Vinegar</td><td>3</td></tr>
+    <tr><td>Tomato juice</td><td>4</td></tr>
+    <tr><td>Black coffee</td><td>5</td></tr>
+    <tr><td>Milk</td><td>6.5-6.8</td></tr>
+    <tr><td>Pure Water</td><td>7 (Neutral)</td></tr>
+    <tr><td>Human Blood</td><td>7.35-7.45</td></tr>
+    <tr><td>Sea Water</td><td>8</td></tr>
+    <tr><td>Baking Soda solution</td><td>9</td></tr>
+    <tr><td>Soap solution</td><td>10</td></tr>
+    <tr><td>Ammonia solution</td><td>11-12</td></tr>
+    <tr><td>Bleach / NaOH</td><td>13-14</td></tr>
+  </table>
+  </div>
+
+  <div class="quiz">
+    <div class="quiz-title">Practice MCQs – pH Scale</div>
+
+    <div class="q">
+      <p class="qtext">Q1. pH Scale kis range me hoti hai?</p>
+      <div class="opts" data-answer="B">
+        <div class="opt">A) 0 se 10</div>
+        <div class="opt">B) 0 se 14</div>
+        <div class="opt">C) 1 se 100</div>
+        <div class="opt">D) -7 se 7</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q2. Pure water ka pH value kya hota hai?</p>
+      <div class="opts" data-answer="C">
+        <div class="opt">A) 0</div>
+        <div class="opt">B) 5</div>
+        <div class="opt">C) 7</div>
+        <div class="opt">D) 14</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q3. Human blood ka pH approximately kitna hota hai? <span class="tag-new">New Pattern</span></p>
+      <div class="opts" data-answer="A">
+        <div class="opt">A) 7.35 - 7.45</div>
+        <div class="opt">B) 6.0 - 6.5</div>
+        <div class="opt">C) 8.5 - 9.0</div>
+        <div class="opt">D) 5.0 - 5.5</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q4. pH value jitni kam ho (0 ke kareeb), solution kaisa hoga?</p>
+      <div class="opts" data-answer="D">
+        <div class="opt">A) Strong Base</div>
+        <div class="opt">B) Neutral</div>
+        <div class="opt">C) Weak Base</div>
+        <div class="opt">D) Strong Acid</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q5. pH concept sabse pehle kisne diya tha?</p>
+      <div class="opts" data-answer="A">
+        <div class="opt">A) S.P.L. Sorensen</div>
+        <div class="opt">B) Mendeleev</div>
+        <div class="opt">C) Rutherford</div>
+        <div class="opt">D) Dalton</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METALS NONMETALS ================= -->
+<section class="topic" id="metals">
+  <h2>4️⃣ Metals & Nonmetals – Key Properties <span class="imp-tag med">High Weightage</span></h2>
+
+  <div class="def"><b>Metals:</b> Elements jo generally chamakdar (lustrous), malleable (peet kar sheet bana sakte hain), ductile (taar khinch sakte hain), aur heat/electricity ke good conductor hote hain.</div>
+  <div class="def"><b>Nonmetals:</b> Elements jo generally dull hote hain (except iodine), brittle hote hain, aur heat/electricity ke bad conductor hote hain (except graphite).</div>
+
+  <h3>Metals vs Nonmetals — Comparison Table</h3>
+  <div class="table-scroll">
+  <table class="chem-table">
+    <tr><th>Property</th><th>Metals</th><th>Nonmetals</th></tr>
+    <tr><td>Lustre (chamak)</td><td>Chamakdar</td><td>Dull (iodine exception)</td></tr>
+    <tr><td>State</td><td>Zyadatar solid (Mercury liquid)</td><td>Solid, liquid ya gas (Bromine liquid)</td></tr>
+    <tr><td>Malleability</td><td>Malleable (sheet ban sakte)</td><td>Brittle (tootjaate hain)</td></tr>
+    <tr><td>Ductility</td><td>Ductile (taar bante hain)</td><td>Non-ductile</td></tr>
+    <tr><td>Conductivity</td><td>Good conductor</td><td>Bad conductor (graphite except)</td></tr>
+    <tr><td>Melting/Boiling Point</td><td>Generally high</td><td>Generally low</td></tr>
+    <tr><td>Density</td><td>High</td><td>Low</td></tr>
+    <tr><td>Oxide nature</td><td>Basic oxide</td><td>Acidic oxide</td></tr>
+    <tr><td>Sonorous (dhwani)</td><td>Haan (bajte hain)</td><td>Nahi</td></tr>
+  </table>
+  </div>
+
+  <h3>Exceptions Yaad Rakho (exam favourite)</h3>
+  <ul>
+    <li><b>Mercury (Hg):</b> Room temperature par liquid metal hai.</li>
+    <li><b>Iodine:</b> Nonmetal hone ke baad bhi chamakdar (lustrous) hai.</li>
+    <li><b>Graphite:</b> Nonmetal hone ke baad bhi electricity conduct karta hai.</li>
+    <li><b>Diamond:</b> Carbon ka allotrope, sabse hard natural substance, par electricity conduct nahi karta.</li>
+    <li><b>Sodium & Potassium:</b> Itne reactive hain ki kerosene me store kiye jaate hain.</li>
+  </ul>
+
+  <div class="quiz">
+    <div class="quiz-title">Practice MCQs – Metals & Nonmetals</div>
+
+    <div class="q">
+      <p class="qtext">Q1. Room temperature par kaunsa metal liquid state me hota hai?</p>
+      <div class="opts" data-answer="B">
+        <div class="opt">A) Sodium</div>
+        <div class="opt">B) Mercury</div>
+        <div class="opt">C) Iron</div>
+        <div class="opt">D) Gold</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q2. Kaunsa nonmetal electricity conduct karta hai?</p>
+      <div class="opts" data-answer="C">
+        <div class="opt">A) Sulphur</div>
+        <div class="opt">B) Iodine</div>
+        <div class="opt">C) Graphite</div>
+        <div class="opt">D) Phosphorus</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q3. Sabse hard natural substance kaunsa hai? <span class="tag-new">New Pattern</span></p>
+      <div class="opts" data-answer="A">
+        <div class="opt">A) Diamond</div>
+        <div class="opt">B) Iron</div>
+        <div class="opt">C) Graphite</div>
+        <div class="opt">D) Quartz</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q4. Metals ke oxide generally kaise hote hain?</p>
+      <div class="opts" data-answer="D">
+        <div class="opt">A) Acidic</div>
+        <div class="opt">B) Neutral</div>
+        <div class="opt">C) Amphoteric</div>
+        <div class="opt">D) Basic</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q5. Sodium ko kis me store kiya jata hai kyunki yeh bahut reactive hai?</p>
+      <div class="opts" data-answer="A">
+        <div class="opt">A) Kerosene</div>
+        <div class="opt">B) Water</div>
+        <div class="opt">C) Air</div>
+        <div class="opt">D) Alcohol</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMON CHEMICALS ================= -->
+<section class="topic" id="chemicals">
+  <h2>5️⃣ Common Chemicals – Everyday Substances <span class="imp-tag high">Very High Weightage</span></h2>
+
+  <div class="def">Yeh topic <span class="hi">sabse zyada scoring</span> hai — sirf chemical name ↔ formula ↔ common name yaad karna hai. Har saal 2-3 direct question aate hain.</div>
+
+  <div class="table-scroll">
+  <table class="chem-table">
+    <tr><th>Common Name</th><th>Chemical Name</th><th>Formula</th></tr>
+    <tr><td>Table Salt / Namak</td><td>Sodium Chloride</td><td>NaCl</td></tr>
+    <tr><td>Caustic Soda</td><td>Sodium Hydroxide</td><td>NaOH</td></tr>
+    <tr><td>Baking Soda</td><td>Sodium Bicarbonate</td><td>NaHCO₃</td></tr>
+    <tr><td>Washing Soda</td><td>Sodium Carbonate</td><td>Na₂CO₃</td></tr>
+    <tr><td>Marble/Chalk/Limestone</td><td>Calcium Carbonate</td><td>CaCO₃</td></tr>
+    <tr><td>Quick Lime</td><td>Calcium Oxide</td><td>CaO</td></tr>
+    <tr><td>Slaked Lime</td><td>Calcium Hydroxide</td><td>Ca(OH)₂</td></tr>
+    <tr><td>Plaster of Paris</td><td>Calcium Sulphate Hemihydrate</td><td>CaSO₄·½H₂O</td></tr>
+    <tr><td>Gypsum</td><td>Calcium Sulphate Dihydrate</td><td>CaSO₄·2H₂O</td></tr>
+    <tr><td>Muriatic Acid</td><td>Hydrochloric Acid</td><td>HCl</td></tr>
+    <tr><td>Oil of Vitriol</td><td>Sulphuric Acid</td><td>H₂SO₄</td></tr>
+    <tr><td>Aqua Fortis</td><td>Nitric Acid</td><td>HNO₃</td></tr>
+    <tr><td>Laughing Gas</td><td>Nitrous Oxide</td><td>N₂O</td></tr>
+    <tr><td>Dry Ice</td><td>Solid Carbon Dioxide</td><td>CO₂</td></tr>
+    <tr><td>Alcohol (drinking)</td><td>Ethanol/Ethyl Alcohol</td><td>C₂H₅OH</td></tr>
+    <tr><td>Vinegar</td><td>Dilute Acetic Acid</td><td>CH₃COOH</td></tr>
+    <tr><td>Blue Vitriol</td><td>Copper Sulphate</td><td>CuSO₄</td></tr>
+    <tr><td>Green Vitriol</td><td>Ferrous Sulphate</td><td>FeSO₄</td></tr>
+    <tr><td>Epsom Salt</td><td>Magnesium Sulphate</td><td>MgSO₄</td></tr>
+    <tr><td>Alum / Fitkari</td><td>Potassium Aluminium Sulphate</td><td>KAl(SO₄)₂</td></tr>
+    <tr><td>Bleaching Powder</td><td>Calcium Oxychloride</td><td>CaOCl₂</td></tr>
+    <tr><td>Heavy Water</td><td>Deuterium Oxide</td><td>D₂O</td></tr>
+    <tr><td>Milk of Magnesia</td><td>Magnesium Hydroxide</td><td>Mg(OH)₂</td></tr>
+    <tr><td>Saltpetre</td><td>Potassium Nitrate</td><td>KNO₃</td></tr>
+  </table>
+  </div>
+
+  <div class="quiz">
+    <div class="quiz-title">Practice MCQs – Common Chemicals</div>
+
+    <div class="q">
+      <p class="qtext">Q1. Washing Soda ka chemical naam kya hai?</p>
+      <div class="opts" data-answer="B">
+        <div class="opt">A) Sodium Bicarbonate</div>
+        <div class="opt">B) Sodium Carbonate</div>
+        <div class="opt">C) Sodium Chloride</div>
+        <div class="opt">D) Sodium Hydroxide</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q2. Baking Soda ka formula kya hai?</p>
+      <div class="opts" data-answer="C">
+        <div class="opt">A) Na₂CO₃</div>
+        <div class="opt">B) NaOH</div>
+        <div class="opt">C) NaHCO₃</div>
+        <div class="opt">D) NaCl</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q3. Plaster of Paris kis se banta hai?</p>
+      <div class="opts" data-answer="A">
+        <div class="opt">A) Calcium Sulphate Hemihydrate</div>
+        <div class="opt">B) Calcium Carbonate</div>
+        <div class="opt">C) Calcium Chloride</div>
+        <div class="opt">D) Calcium Oxide</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q4. Marble/Chalk ka chemical naam kya hai? <span class="tag-new">New Pattern</span></p>
+      <div class="opts" data-answer="D">
+        <div class="opt">A) Calcium Oxide</div>
+        <div class="opt">B) Calcium Sulphate</div>
+        <div class="opt">C) Calcium Hydroxide</div>
+        <div class="opt">D) Calcium Carbonate</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q5. "Laughing Gas" kise kehte hain?</p>
+      <div class="opts" data-answer="A">
+        <div class="opt">A) Nitrous Oxide</div>
+        <div class="opt">B) Carbon Dioxide</div>
+        <div class="opt">C) Nitrogen</div>
+        <div class="opt">D) Oxygen</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q6. Blue Vitriol ka chemical naam kya hai?</p>
+      <div class="opts" data-answer="B">
+        <div class="opt">A) Ferrous Sulphate</div>
+        <div class="opt">B) Copper Sulphate</div>
+        <div class="opt">C) Magnesium Sulphate</div>
+        <div class="opt">D) Zinc Sulphate</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q7. Heavy Water ka chemical formula kya hai?</p>
+      <div class="opts" data-answer="C">
+        <div class="opt">A) H₂O</div>
+        <div class="opt">B) H₂O₂</div>
+        <div class="opt">C) D₂O</div>
+        <div class="opt">D) HDO</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL MIXED TEST ================= -->
+<section class="topic" id="final">
+  <h2>🏁 Final Mixed Practice Test (All Topics)</h2>
+  <div class="quiz">
+    <div class="quiz-title">Mixed MCQs (Previous Year style + New Pattern)</div>
+
+    <div class="q">
+      <p class="qtext">Q1. Human body me digestion ke liye kaunsa acid banta hai? <span class="tag-pyq">PYQ Style</span></p>
+      <div class="opts" data-answer="A">
+        <div class="opt">A) HCl</div>
+        <div class="opt">B) H₂SO₄</div>
+        <div class="opt">C) HNO₃</div>
+        <div class="opt">D) CH₃COOH</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q2. Kaunsa element Group 1 me hai aur bahut reactive hai?</p>
+      <div class="opts" data-answer="B">
+        <div class="opt">A) Calcium</div>
+        <div class="opt">B) Sodium</div>
+        <div class="opt">C) Iron</div>
+        <div class="opt">D) Aluminium</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q3. Antacid tablets me kaunsa base use hota hai jo acidity kam karta hai?</p>
+      <div class="opts" data-answer="D">
+        <div class="opt">A) NaOH</div>
+        <div class="opt">B) KOH</div>
+        <div class="opt">C) Ca(OH)₂</div>
+        <div class="opt">D) Mg(OH)₂</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q4. pH = 7 wala solution kaisa hota hai?</p>
+      <div class="opts" data-answer="C">
+        <div class="opt">A) Acidic</div>
+        <div class="opt">B) Basic</div>
+        <div class="opt">C) Neutral</div>
+        <div class="opt">D) Amphoteric</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q5. Alkaline Earth Metals kaunse group me hain?</p>
+      <div class="opts" data-answer="A">
+        <div class="opt">A) Group 2</div>
+        <div class="opt">B) Group 1</div>
+        <div class="opt">C) Group 17</div>
+        <div class="opt">D) Group 18</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q6. Namak (common salt) ka chemical formula kya hai?</p>
+      <div class="opts" data-answer="D">
+        <div class="opt">A) Na₂CO₃</div>
+        <div class="opt">B) NaOH</div>
+        <div class="opt">C) NaHCO₃</div>
+        <div class="opt">D) NaCl</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q7. Kaunsa nonmetal chamakdar hota hai (exception)?</p>
+      <div class="opts" data-answer="B">
+        <div class="opt">A) Sulphur</div>
+        <div class="opt">B) Iodine</div>
+        <div class="opt">C) Phosphorus</div>
+        <div class="opt">D) Carbon</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q8. Dahi/khatte doodh me kaunsa acid hota hai?</p>
+      <div class="opts" data-answer="A">
+        <div class="opt">A) Lactic Acid</div>
+        <div class="opt">B) Citric Acid</div>
+        <div class="opt">C) Formic Acid</div>
+        <div class="opt">D) Malic Acid</div>
+      </div>
+    </div>
+
+    <div class="q">
+      <p class="qtext">Q9. Venus grah ka atmosphere kis acid ke ghane badalon (dense clouds) se bana hai? <span class="tag-pyq">PYQ 2022</span></p>
+      <div class="opts" data-answer="C">
+        <div class="opt">A) Hydrochloric Acid</div>
+        <div class="opt">B) Nitric Acid</div>
+        <div class="opt">C) Sulphuric Acid</div>
+        <div class="opt">D) Carbonic Acid</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Made for Computer Anudeshak 2026 preparation • Chemistry Section • All the best! 🍀
+</footer>
+
+<script>
+  // MCQ click handling
+  document.querySelectorAll('.opts').forEach(function(optsDiv){
+    const answerLetter = optsDiv.getAttribute('data-answer');
+    const opts = optsDiv.querySelectorAll('.opt');
+    opts.forEach(function(opt, idx){
+      opt.addEventListener('click', function(){
+        if(optsDiv.classList.contains('answered')) return;
+        optsDiv.classList.add('answered');
+        const letters = ['A','B','C','D'];
+        opts.forEach(function(o, i){
+          if(letters[i] === answerLetter){
+            o.classList.add('correct');
+          } else if(o === opt){
+            o.classList.add('wrong');
+          }
+        });
+      });
+    });
+  });
+
+  function downloadPage(){
+    const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], {type:'text/html'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Chemistry_Notes_Computer_Anudeshak_2026.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+
+</body>
+</html>

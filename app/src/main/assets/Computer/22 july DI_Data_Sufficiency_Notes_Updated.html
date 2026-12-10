@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Interpretation & Data Sufficiency - RSSB Computer Anudeshak 2026</title>
+<style>
+:root{
+  --cyan:#00e5ff; --gold:#ffd166; --violet:#b388ff; --bg:#0a0e17; --panel:#111827;
+  --panel2:#161e2e; --text:#dbe4f0; --muted:#8592a8; --green:#3ddc84; --red:#ff6b6b;
+}
+*{box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;margin:0;padding:0 0 60px;}
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap');
+header{padding:26px 5vw;background:linear-gradient(135deg,#0d1420,#141c2e);border-bottom:2px solid var(--cyan);position:sticky;top:0;z-index:50;}
+header h1{margin:0;color:var(--cyan);font-size:1.5em;text-shadow:0 0 12px rgba(0,229,255,.4);}
+header p{color:var(--muted);margin:6px 0 0;font-size:.85em;}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.btn{background:var(--panel2);color:var(--gold);border:1px solid var(--gold);padding:8px 16px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:.8em;font-weight:600;}
+.btn:hover{background:var(--gold);color:#0a0e17;}
+.btn.cyan{border-color:var(--cyan);color:var(--cyan);}
+.btn.cyan:hover{background:var(--cyan);color:#0a0e17;}
+#score{background:var(--panel);border:1px solid var(--violet);border-radius:8px;padding:8px 16px;color:var(--violet);font-size:.85em;position:fixed;top:14px;right:16px;z-index:100;box-shadow:0 0 14px rgba(179,136,255,.3);}
+main{max-width:980px;margin:0 auto;padding:0 5vw;}
+.weightage{background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:18px 20px;margin:26px 0;}
+.weightage h2{color:var(--gold);margin-top:0;font-size:1.05em;}
+.wbar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:.8em;}
+.wbar .lbl{width:190px;color:var(--text);}
+.wbar .track{flex:1;background:#1c2536;border-radius:6px;height:14px;overflow:hidden;}
+.wbar .fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));}
+.wbar .pct{width:40px;text-align:right;color:var(--gold);}
+section.topic{background:var(--panel);border:1px solid #223049;border-radius:14px;padding:22px 24px;margin:22px 0;}
+section.topic h2{color:var(--cyan);border-bottom:1px solid #223049;padding-bottom:8px;font-size:1.2em;}
+h3{color:var(--gold);font-size:1em;margin-top:22px;}
+.def{background:var(--panel2);border-left:4px solid var(--violet);padding:12px 16px;border-radius:6px;margin:10px 0;font-size:.92em;}
+.def b{color:var(--violet);}
+.tip{background:#12241c;border-left:4px solid var(--green);padding:10px 16px;border-radius:6px;margin:10px 0;font-size:.88em;color:#bfe9cf;}
+.formula{background:#1a1330;border:1px dashed var(--violet);padding:10px 16px;border-radius:6px;margin:10px 0;font-size:.9em;color:var(--gold);}
+table.dt{width:100%;border-collapse:collapse;margin:12px 0;font-size:.85em;}
+table.dt th,table.dt td{border:1px solid #26344a;padding:6px 10px;text-align:center;}
+table.dt th{background:#182338;color:var(--cyan);}
+svg{background:#0d1420;border-radius:8px;border:1px solid #223049;display:block;margin:14px auto;max-width:100%;}
+.mcq{background:#0d1420;border:1px solid #26344a;border-radius:10px;padding:14px 16px;margin:14px 0;}
+.mcq .qtag{font-size:.7em;padding:2px 8px;border-radius:10px;margin-right:8px;}
+.tag-pyq{background:#3a2a12;color:var(--gold);border:1px solid var(--gold);}
+.tag-new{background:#0e2a3a;color:var(--cyan);border:1px solid var(--cyan);}
+.mcq p.q{margin:6px 0 10px;font-weight:600;}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.opt{background:var(--panel2);border:1px solid #2b3852;border-radius:6px;padding:8px 10px;cursor:pointer;font-size:.85em;}
+.opt:hover{border-color:var(--cyan);}
+.opt.correct{background:#12321f;border-color:var(--green);color:var(--green);}
+.opt.wrong{background:#331414;border-color:var(--red);color:var(--red);}
+.expl{margin-top:10px;font-size:.82em;color:var(--muted);display:none;padding:8px 10px;background:#141c2e;border-radius:6px;}
+.divider{text-align:center;color:var(--muted);margin:30px 0;font-size:.75em;}
+::selection{background:var(--violet);color:#fff;}
+</style>
+</head>
+<body>
+
+<div id="score">Score: <span id="sc">0</span> / <span id="tot">0</span></div>
+
+<header>
+  <h1>📊 Data Interpretation &amp; Data Sufficiency</h1>
+  <p>RSSB Computer Anudeshak 2026 (Advt. 07/2026) — Paper-1, Mental Ability Section | Hinglish Notes</p>
+  <div class="toolbar">
+    <button class="btn cyan" onclick="downloadPage()">⬇ Download this page</button>
+    <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+  </div>
+</header>
+
+<main>
+
+<div class="weightage">
+  <h2>🎯 Topic Weightage (RSSB Paper-1 Mental Ability, 2026 official syllabus ke hisaab se)</h2>
+  <div class="wbar"><span class="lbl">Table Reading</span><div class="track"><div class="fill" style="width:22%"></div></div><span class="pct">22%</span></div>
+  <div class="wbar"><span class="lbl">Bar Graph</span><div class="track"><div class="fill" style="width:18%"></div></div><span class="pct">18%</span></div>
+  <div class="wbar"><span class="lbl">Pie Chart</span><div class="track"><div class="fill" style="width:22%"></div></div><span class="pct">22%</span></div>
+  <div class="wbar"><span class="lbl">Line Graph</span><div class="track"><div class="fill" style="width:14%"></div></div><span class="pct">14%</span></div>
+  <div class="wbar"><span class="lbl">% Increase/Decrease</span><div class="track"><div class="fill" style="width:10%"></div></div><span class="pct">10%</span></div>
+  <div class="wbar"><span class="lbl">Data Sufficiency</span><div class="track"><div class="fill" style="width:14%"></div></div><span class="pct">14%</span></div>
+  <p style="font-size:.78em;color:var(--muted);margin-top:12px">Note: 2026 syllabus me "Data Interpretation, Data Sufficiency" explicitly Mental Ability section me listed hai (official notification confirm karta hai). RSSB 2022 Paper-118A me DI ka pura ek block (Q81-Q86) tha — pie chart family expenditure, bar chart region-wise, triangle counting. Isliye DI high-priority scoring topic hai — kam time me zyada marks.</p>
+</div>
+
+<!-- ============ TABLE READING ============ -->
+<section class="topic" id="table">
+<h2>1️⃣ Table Reading (सारणी विश्लेषण)</h2>
+<div class="def"><b>Definition:</b> Table Reading me data rows aur columns me diya hota hai (jaise saal-wise vehicle registration, subject-wise marks). Question sirf table se value nikaalne, compare karne, ya % calculate karne ko kehta hai — koi graph nahi hota, seedha number reading hoti hai.</div>
+
+<h3>Kaise Solve Kare</h3>
+<div class="tip">Step 1: Pehle heading aur units dekho (लाखों में / % me / ₹ me). Step 2: Jo row/column chahiye sirf usi par focus karo — pura table mat padho. Step 3: Agar "% increase" poocha hai toh formula yaad rakho neeche diya hai.</div>
+
+<div class="formula">% Change = [(Nayi value − Purani value) / Purani value] × 100</div>
+
+<h3>Example Table (2022 PYQ style — registered vehicles in a city, in lakhs)</h3>
+<table class="dt">
+<tr><th>Vehicle</th><th>1990-91</th><th>2000-01</th><th>2010-11</th></tr>
+<tr><td>Car</td><td>4.77</td><td>9.27</td><td>25.38</td></tr>
+<tr><td>Bus</td><td>1.02</td><td>1.71</td><td>3.51</td></tr>
+<tr><td>Truck</td><td>2.46</td><td>5.04</td><td>11.04</td></tr>
+<tr><td>Bike</td><td>0.81</td><td>2.85</td><td>45.27</td></tr>
+<tr><td>Others</td><td>0.12</td><td>1.08</td><td>11.82</td></tr>
+<tr><td><b>Total</b></td><td>9.18</td><td>19.95</td><td>97.02</td></tr>
+</table>
+<div class="tip">Yahan Total ka % increase 2000-01→2010-11 = (97.02−19.95)/19.95 ×100 ≈ 386.4%. Aisi calculation ratio se bhi shortcut ho sakti hai — options me approx value dekh kar match karo, poora decimal calculate karne ki zaroorat nahi.</div>
+
+<div class="mcq" data-correct="3">
+  <span class="qtag tag-pyq">PYQ 2022 (118A Q100 - Table)</span>
+  <p class="q">Agar 2000-01 se 2010-11 tak kul vehicles ke number me increase ka percentage, 1990-91 se 2000-01 tak ke total vehicles ke number me increase ke percentage ke barabar ho, toh 2010-11 me vehicles ki total sankhya (lakhs me) kya hogi?</p>
+  <div class="opts">
+    <div class="opt">(A) 42</div>
+    <div class="opt">(B) 42.5</div>
+    <div class="opt">(C) 43.95</div>
+    <div class="opt">(D) 43.36</div>
+  </div>
+  <div class="expl">1990-91→2000-01 % increase = (19.95-9.18)/9.18×100 ≈117.32%. 2000-01 base(19.95) par same % lagane se ≈19.95×2.1732≈43.36 lakh. Answer (D).</div>
+</div>
+</section>
+
+<!-- ============ BAR GRAPH ============ -->
+<section class="topic" id="bar">
+<h2>2️⃣ Bar Graph (दंड आरेख)</h2>
+<div class="def"><b>Definition:</b> Bar graph me categories (X-axis) ke against values (Y-axis) bars ki height/length se dikhayi jaati hain. Comparison aur trend dono easily dikhte hain.</div>
+
+<h3>SVG Diagram — Sample Bar Graph (Quarterly Sales)</h3>
+<svg viewBox="0 0 420 240" width="420" height="240">
+  <line x1="40" y1="20" x2="40" y2="200" stroke="#8592a8" stroke-width="1"/>
+  <line x1="40" y1="200" x2="400" y2="200" stroke="#8592a8" stroke-width="1"/>
+  <rect x="70" y="120" width="40" height="80" fill="#00e5ff"/>
+  <rect x="150" y="90" width="40" height="110" fill="#ffd166"/>
+  <rect x="230" y="60" width="40" height="140" fill="#b388ff"/>
+  <rect x="310" y="40" width="40" height="160" fill="#3ddc84"/>
+  <text x="90" y="215" fill="#dbe4f0" font-size="12" text-anchor="middle">Q1</text>
+  <text x="170" y="215" fill="#dbe4f0" font-size="12" text-anchor="middle">Q2</text>
+  <text x="250" y="215" fill="#dbe4f0" font-size="12" text-anchor="middle">Q3</text>
+  <text x="330" y="215" fill="#dbe4f0" font-size="12" text-anchor="middle">Q4</text>
+  <text x="90" y="112" fill="#00e5ff" font-size="12" text-anchor="middle">80</text>
+  <text x="170" y="82" fill="#ffd166" font-size="12" text-anchor="middle">110</text>
+  <text x="250" y="52" fill="#b388ff" font-size="12" text-anchor="middle">140</text>
+  <text x="330" y="32" fill="#3ddc84" font-size="12" text-anchor="middle">160</text>
+</svg>
+
+<h3>Common Question Types</h3>
+<div class="tip">1) Highest/Lowest bar identify karna. 2) Do bars ke beech difference. 3) Average nikalna (sabka sum / count of bars). 4) "Region-wise family expenditure %" type — grouped bars ke sath % combine bhi hota hai.</div>
+
+<div class="mcq" data-correct="0">
+  <span class="qtag tag-new">New Pattern</span>
+  <p class="q">Upar diye bar graph me, Q1 aur Q4 ke sales ka average kitna hai?</p>
+  <div class="opts">
+    <div class="opt">(A) 120</div>
+    <div class="opt">(B) 100</div>
+    <div class="opt">(C) 140</div>
+    <div class="opt">(D) 130</div>
+  </div>
+  <div class="expl">(80+160)/2 = 120. Answer (A).</div>
+</div>
+</section>
+
+<!-- ============ PIE CHART ============ -->
+<section class="topic" id="pie">
+<h2>3️⃣ Pie Chart (वृत्त आरेख)</h2>
+<div class="def"><b>Definition:</b> Pie chart poore circle (360°) ko categories me baantta hai — har category ka hissa uske % ke proportional angle se dikhta hai. Formula: <b>Angle = (Value/Total) × 360°</b> aur ulta: <b>% = Angle/360 × 100</b>.</div>
+
+<div class="formula">1% = 3.6° &nbsp;|&nbsp; Angle → % : divide by 3.6 &nbsp;|&nbsp; % → Angle : multiply by 3.6</div>
+
+<h3>SVG Diagram — Sample Pie (Family Expenditure)</h3>
+<svg viewBox="0 0 300 220" width="300" height="220">
+  <circle cx="150" cy="100" r="80" fill="#161e2e" stroke="#223049"/>
+  <!-- A 28% cyan -->
+  <path d="M150,100 L150,20 A80,80 0 0 1 226,60 Z" fill="#00e5ff"/>
+  <!-- B 30% gold -->
+  <path d="M150,100 L226,60 A80,80 0 0 1 194,175 Z" fill="#ffd166"/>
+  <!-- F 15% violet -->
+  <path d="M150,100 L194,175 A80,80 0 0 1 106,175 Z" fill="#b388ff"/>
+  <!-- E 12% green -->
+  <path d="M150,100 L106,175 A80,80 0 0 1 76,127 Z" fill="#3ddc84"/>
+  <!-- D 8% red -->
+  <path d="M150,100 L76,127 A80,80 0 0 1 70,90 Z" fill="#ff6b6b"/>
+  <!-- C 7% remaining -->
+  <path d="M150,100 L70,90 A80,80 0 0 1 150,20 Z" fill="#5a6b85"/>
+  <text x="150" y="10" fill="#dbe4f0" font-size="11" text-anchor="middle">A 28%</text>
+  <text x="245" y="65" fill="#dbe4f0" font-size="11">B 30%</text>
+  <text x="150" y="210" fill="#dbe4f0" font-size="11" text-anchor="middle">F 15%</text>
+  <text x="55" y="135" fill="#dbe4f0" font-size="11">E 12%</text>
+  <text x="30" y="90" fill="#dbe4f0" font-size="11">D 8%</text>
+  <text x="55" y="55" fill="#dbe4f0" font-size="11">C 7%</text>
+</svg>
+
+<div class="tip">RSSB 2022 me pie chart "Family Expenditure" ka poora set (G,F,E,D,C,A,B fields) aaya tha — questions the: central angle nikalo, do fields ke total expenditure ka difference, aur ratio-based comparison. Yeh pattern repeat hone ki high chance hai.</div>
+
+<div class="mcq" data-correct="1">
+  <span class="qtag tag-pyq">PYQ 2022 (118A Q83 - Pie Chart)</span>
+  <p class="q">Pie chart me C field ka central angle kya hoga, agar C = 5%?</p>
+  <div class="opts">
+    <div class="opt">(A) 1.8°</div>
+    <div class="opt">(B) 18°</div>
+    <div class="opt">(C) 20°</div>
+    <div class="opt">(D) 5°</div>
+  </div>
+  <div class="expl">5 × 3.6 = 18°. Answer (B).</div>
+</div>
+
+<div class="mcq" data-correct="3">
+  <span class="qtag tag-new">New Pattern (based on our diagram above)</span>
+  <p class="q">Upar diye pie chart me (A=28%, B=30%, C=7%, D=8%, E=12%, F=15%), agar family ka kul expenditure ₹56,000 ho, toh (B+C) aur (F+E) ke expenses ka antar kya hoga?</p>
+  <div class="opts">
+    <div class="opt">(A) ₹4480</div>
+    <div class="opt">(B) ₹4380</div>
+    <div class="opt">(C) ₹4580</div>
+    <div class="opt">(D) ₹5600</div>
+  </div>
+  <div class="expl">B+C = 30%+7% = 37% of 56000 = ₹20,720. F+E = 15%+12% = 27% of 56000 = ₹15,120. Difference = 20,720 − 15,120 = ₹5,600. Answer (D). Shortcut: sirf % ka difference nikaal kar total pe multiply karo — (37−27)%×56000 = 10%×56000 = ₹5,600, same answer, kam calculation.</div>
+</div>
+</section>
+
+<!-- ============ LINE GRAPH ============ -->
+<section class="topic" id="line">
+<h2>4️⃣ Line Graph (रेखा आरेख)</h2>
+<div class="def"><b>Definition:</b> Line graph time-series data (jaise saal-dar-saal) ka trend dikhata hai. Points ko lines se connect kiya jaata hai — upward slope = increase, downward = decrease, flat = no change.</div>
+
+<h3>SVG Diagram — Sample Line Graph (Revenue over years)</h3>
+<svg viewBox="0 0 420 220" width="420" height="220">
+  <line x1="40" y1="10" x2="40" y2="190" stroke="#8592a8"/>
+  <line x1="40" y1="190" x2="400" y2="190" stroke="#8592a8"/>
+  <polyline points="60,150 140,120 220,140 300,70 380,50" fill="none" stroke="#00e5ff" stroke-width="2.5"/>
+  <circle cx="60" cy="150" r="4" fill="#ffd166"/>
+  <circle cx="140" cy="120" r="4" fill="#ffd166"/>
+  <circle cx="220" cy="140" r="4" fill="#ffd166"/>
+  <circle cx="300" cy="70" r="4" fill="#ffd166"/>
+  <circle cx="380" cy="50" r="4" fill="#ffd166"/>
+  <text x="60" y="205" fill="#dbe4f0" font-size="11" text-anchor="middle">2021</text>
+  <text x="140" y="205" fill="#dbe4f0" font-size="11" text-anchor="middle">2022</text>
+  <text x="220" y="205" fill="#dbe4f0" font-size="11" text-anchor="middle">2023</text>
+  <text x="300" y="205" fill="#dbe4f0" font-size="11" text-anchor="middle">2024</text>
+  <text x="380" y="205" fill="#dbe4f0" font-size="11" text-anchor="middle">2025</text>
+</svg>
+
+<div class="tip">Ques type: "Kis saal se kis saal ke beech max increase/decrease hua?" — slope steepest jahan wahan max change. Yahan 2023→2024 sabse steep upward slope hai.</div>
+
+<div class="mcq" data-correct="2">
+  <span class="qtag tag-new">New Pattern</span>
+  <p class="q">Upar diye line graph me, revenue me sabse zyada decrease kis period me hua?</p>
+  <div class="opts">
+    <div class="opt">(A) 2021-22</div>
+    <div class="opt">(B) 2024-25</div>
+    <div class="opt">(C) 2022-23</div>
+    <div class="opt">(D) 2023-24</div>
+  </div>
+  <div class="expl">Graph ke actual values (bottom se height): 2021≈50, 2022≈80, 2023≈60, 2024≈130, 2025≈150. Year-wise change: 2021→22: +30, 2022→23: −20 (yehi decrease hai), 2023→24: +70, 2024→25: +20. Sabse zyada decrease 2022-23 ke beech hua. Answer (C).</div>
+</div>
+</section>
+
+<!-- ============ % INCREASE/DECREASE ============ -->
+<section class="topic" id="pct">
+<h2>5️⃣ % Increase / Decrease from Data</h2>
+<div class="def"><b>Definition:</b> Kisi bhi do numeric values ke beech relative change nikaalna. Yeh DI ka sabse common calculation-based sub-topic hai — table, bar, pie, line sabme use hota hai.</div>
+
+<div class="formula">
+% Increase = (New − Old)/Old × 100 &nbsp;(positive answer)<br>
+% Decrease = (Old − New)/Old × 100 &nbsp;(positive answer, base hamesha OLD value)<br>
+Reverse: New Value = Old × (1 ± %/100)
+</div>
+
+<div class="tip">Shortcut: Agar value X se pehle a% badhi ho aur fir b% ghati ho, to net % change = a − b − (ab/100). Successive % ke liye yeh formula bahut time bachaata hai.</div>
+
+<div class="mcq" data-correct="0">
+  <span class="qtag tag-pyq">PYQ Numeracy Style (Reverse %)</span>
+  <p class="q">70 ko kisi sankhya me jodne par, prapt sankhya 150 ke 70% ke barabar ho jaati hai. Sankhya kya hai?</p>
+  <div class="opts">
+    <div class="opt">(A) 35</div>
+    <div class="opt">(B) 50</div>
+    <div class="opt">(C) 70</div>
+    <div class="opt">(D) 100</div>
+  </div>
+  <div class="expl">150 ka 70% = 105. Number + 70 = 105 → Number = 35. Answer (A).</div>
+</div>
+
+<div class="mcq" data-correct="1">
+  <span class="qtag tag-new">New Pattern</span>
+  <p class="q">Ek item ka price pehle 20% badha, fir naye price par 10% discount diya gaya. Net % change kya hua?</p>
+  <div class="opts">
+    <div class="opt">(A) +10%</div>
+    <div class="opt">(B) +8%</div>
+    <div class="opt">(C) −8%</div>
+    <div class="opt">(D) +12%</div>
+  </div>
+  <div class="expl">a=20, b=−10 → Net = 20 + (−10) + (20×−10)/100 = 20−10−2 = 8%. Answer (B).</div>
+</div>
+</section>
+
+<!-- ============ DATA SUFFICIENCY ============ -->
+<section class="topic" id="ds">
+<h2>6️⃣ Data Sufficiency (आंकड़ों की पर्याप्तता)</h2>
+<div class="def"><b>Definition:</b> Ek question diya jaata hai aur uske sath 1 ya zyada "Statements" (I, II, III). Aapko yeh decide karna hai ki kaunse statement(s) akele ya combine hokar question ka answer dene ke liye <b>sufficient (paryapt)</b> hain — actual answer calculate karne ki zaroorat nahi, sirf sufficiency judge karni hai.</div>
+
+<h3>Standard Answer Choices</h3>
+<table class="dt">
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td>A</td><td>Kewal Statement I paryapt hai</td></tr>
+<tr><td>B</td><td>Kewal Statement II paryapt hai</td></tr>
+<tr><td>C</td><td>I aur II dono ek sath paryapt hain (akele nahi)</td></tr>
+<tr><td>D</td><td>Na I na II paryapt hai / dono milkar bhi nahi</td></tr>
+</table>
+
+<div class="tip">Golden Rule: Har statement ko ALAG-ALAG (independently) pehle test karo. Agar koi ek akela sufficient nikle, to doosre ki zaroorat hi nahi — turant answer mil jaata hai. Sirf tab combine karo jab dono akele insufficient ho.</div>
+
+<h3>Worked Example (RSSB style — village doctors)</h3>
+<div class="def">
+<b>Question:</b> Ek gaanv me kitne doctors kaam kar rahe hain?<br>
+<b>Statement I:</b> Har ek hazaar gaanv-waasiyon par ek doctor hai.<br>
+<b>Statement II:</b> Gaanv me 20 wards hain. Har ward me doctors ki sankhya, total wards ki sankhya ke barabar hai.
+</div>
+<div class="tip">
+Statement I akela: doctor ratio pata hai lekin total population nahi di — INSUFFICIENT.<br>
+Statement II akela: "har ward me doctors = total wards (20)" → 20 wards × 20 doctors/ward = 400 doctors — SUFFICIENT akele hi!<br>
+Answer: Only II is sufficient (Option B).
+</div>
+
+<div class="mcq" data-correct="1">
+  <span class="qtag tag-pyq">PYQ 2022 (118A Q68 style)</span>
+  <p class="q">Ek gaanv me kitne doctors kaam kar rahe hain, yeh jaanne ke liye kaunsa statement paryapt hai — I: Har ek hazaar gaanv-waasiyon par ek doctor hai. II: Gaanv me 20 wards hain, har ward me doctors ki sankhya total wards ke barabar hai.</p>
+  <div class="opts">
+    <div class="opt">(A) Only I sufficient</div>
+    <div class="opt">(B) Only II sufficient</div>
+    <div class="opt">(C) Both I and II together sufficient</div>
+    <div class="opt">(D) Neither I nor II sufficient</div>
+  </div>
+  <div class="expl">Statement II se seedha 20×20=400 doctors mil jaate hain, population ki zaroorat nahi. Answer (B).</div>
+</div>
+
+<div class="mcq" data-correct="2">
+  <span class="qtag tag-new">New Pattern</span>
+  <p class="q">X, Y ka kaunsa rishtedaar hai? Statement I: X, Y ke pita ka iklauta beta hai. Statement II: Y, X ki maa ki iklauti beti hai.</p>
+  <div class="opts">
+    <div class="opt">(A) Only I sufficient</div>
+    <div class="opt">(B) Only II sufficient</div>
+    <div class="opt">(C) Both I and II together sufficient</div>
+    <div class="opt">(D) Neither I nor II sufficient</div>
+  </div>
+  <div class="expl">Statement I akela: X, Y ke pita ka iklauta beta hai — matlab X aur Y bhai-behen hain, lekin X ka gender pata nahi (X beta hai — "iklauta beta" se X male confirm ho jaata hai actually). Phir bhi Y ka gender pata nahi, sirf itna pata hai X, Y ka bhai hai. Statement II akela: Y, X ki maa ki iklauti beti hai — Y, X ki behen hai (Y female), par X ka gender pata nahi. Dono statements milkar: X = Y ka bhai (I se) AND Y = X ki behen (II se) — dono confirm karte hain ki X aur Y bhai-behen hain with genders clear. Answer (C) Both I and II together sufficient.</div>
+</div>
+</section>
+
+<h3>More Verified PYQs (Senior Computer Instructor 2022, Paper 119A)</h3>
+<div class="mcq" data-correct="0">
+  <span class="qtag tag-pyq">PYQ 2022 (119A Q99)</span>
+  <p class="q">What is the code for 'No'? Statement I: "Pa Sic Lo Ne" means "But No And None" and "Pa Lo Le Ne" means "If None And But". Statement II: "Le Se Ne Sic" means "If No None Will" and "Le Pi Se Be" means "Not None If All".</p>
+  <div class="opts">
+    <div class="opt">(A) Only I is sufficient</div>
+    <div class="opt">(B) Only II is sufficient</div>
+    <div class="opt">(C) Both I and II together sufficient</div>
+    <div class="opt">(D) Neither I nor II sufficient</div>
+  </div>
+  <div class="expl">Statement I: "Pa Sic Lo Ne"="But No And None" (4 code words ↔ 4 meanings). "Pa Lo Le Ne"="If None And But" (4 code words ↔ 4 meanings). Common code words in both: Pa, Lo, Ne. Common meaning-words in both phrases: But, And, None. So the code word NOT common to both — "Sic" — must match the meaning word NOT common to both — "No". Isse Sic = No uniquely mil jaata hai. Statement I akela sufficient hai. Statement II is irrelevant (No/But/And/None involved nahi). Answer (A) Only I is sufficient.</div>
+</div>
+
+<div class="mcq" data-correct="1">
+  <span class="qtag tag-pyq">PYQ 2022 (118A Q69 - DS)</span>
+  <p class="q">Statements: (I) K is 200 km away from L. (II) M is 300 km away from L. Question: What is the shortest distance between K and M?</p>
+  <div class="opts">
+    <div class="opt">(A) Only I is sufficient</div>
+    <div class="opt">(B) Only II is sufficient</div>
+    <div class="opt">(C) Both I and II together sufficient</div>
+    <div class="opt">(D) Neither I nor II sufficient</div>
+  </div>
+  <div class="expl">Dono statements milkar bhi K aur M ki relative direction/position pata nahi chalti (sirf dono ke L se distance pata hai, angle nahi) — isliye shortest distance exactly nahi nikal sakte. Answer (D) Neither I nor II (na akela na milkar) sufficient hai. Yeh trap-type DS question hai jisme "dikhta sufficient hai" par geometry ki wajah se nahi hai — hamesha check karo ki direction/angle diya hai ya nahi.</div>
+</div>
+
+<div class="divider">— अंत / End of Deck — सभी टॉपिक कवर हो गए ✅ (2 papers ke verified PYQs included) —</div>
+
+</main>
+
+<script>
+let total=0, scored=0;
+document.querySelectorAll('.mcq').forEach(mcq=>{
+  total++;
+  const correctIdx = parseInt(mcq.dataset.correct);
+  const opts = mcq.querySelectorAll('.opt');
+  const expl = mcq.querySelector('.expl');
+  opts.forEach((opt,i)=>{
+    opt.addEventListener('click',()=>{
+      if(opt.dataset.locked) return;
+      opts.forEach(o=>o.dataset.locked=true);
+      opts[correctIdx].classList.add('correct');
+      if(i!==correctIdx){ opt.classList.add('wrong'); }
+      else { scored++; document.getElementById('sc').textContent=scored; }
+      document.getElementById('tot').textContent=total;
+      expl.style.display='block';
+    });
+  });
+});
+document.getElementById('tot').textContent=total;
+
+function downloadPage(){
+  const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'DI_Data_Sufficiency_Notes.html';
+  a.click();
+}
+</script>
+</body>
+</html>

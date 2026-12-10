@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA - BST + 2-Traversal Trick | Computer Anudeshak 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --card: #111827;
+    --card2: #1a2235;
+    --border: #1e2d45;
+    --cyan: #00d4ff;
+    --green: #00ff88;
+    --orange: #ff6b35;
+    --red: #ff4757;
+    --yellow: #ffd700;
+    --purple: #a855f7;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0f1f3d 50%, #0a0e1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  header h1 {
+    font-size: clamp(24px, 4vw, 42px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+
+  header h1 span {
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .meta-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .meta-chip strong {
+    color: var(--orange);
+  }
+
+  .tab-bar {
+    display: flex;
+    gap: 0;
+    margin-top: 24px;
+    border-bottom: none;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  .tab-btn.active {
+    color: var(--cyan);
+    border-bottom-color: var(--cyan);
+  }
+
+  .tab-btn:hover:not(.active) {
+    color: var(--text);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── WEIGHTAGE SECTION ── */
+  .weightage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 700px) {
+    .weightage-grid { grid-template-columns: 1fr; }
+  }
+
+  .w-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+
+  .w-card h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .topic-bar {
+    margin-bottom: 16px;
+  }
+
+  .topic-bar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .topic-bar-top span:first-child {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .topic-bar-top span:last-child {
+    font-size: 12px;
+    font-weight: 700;
+    font-family: var(--mono);
+  }
+
+  .bar-track {
+    height: 7px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    width: 0;
+  }
+
+  .fill-cyan { background: linear-gradient(90deg, var(--cyan), #00a8cc); }
+  .fill-green { background: linear-gradient(90deg, var(--green), #00cc66); }
+  .fill-orange { background: linear-gradient(90deg, var(--orange), #ff9a00); }
+  .fill-purple { background: linear-gradient(90deg, var(--purple), #7b2fff); }
+  .fill-red { background: linear-gradient(90deg, var(--red), #cc2233); }
+  .fill-yellow { background: linear-gradient(90deg, var(--yellow), #ffaa00); }
+
+  .total-marks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    border: 2px solid rgba(255,107,53,0.3);
+    border-radius: 10px;
+    background: rgba(255,107,53,0.06);
+    text-align: center;
+  }
+
+  .total-marks .big-num {
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--orange);
+    font-family: var(--mono);
+    line-height: 1;
+  }
+
+  .total-marks .big-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .priority-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .ptag {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .ptag.must { background: rgba(255,71,87,0.15); color: var(--red); border: 1px solid rgba(255,71,87,0.3); }
+  .ptag.high { background: rgba(255,107,53,0.15); color: var(--orange); border: 1px solid rgba(255,107,53,0.3); }
+  .ptag.med { background: rgba(0,212,255,0.1); color: var(--cyan); border: 1px solid rgba(0,212,255,0.2); }
+
+  /* ── NOTES SECTION ── */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+
+  .note-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .note-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .note-header:hover {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .note-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .note-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+
+  .note-header h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .note-header .note-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  .chevron {
+    color: var(--muted);
+    transition: transform 0.3s;
+    font-size: 18px;
+  }
+
+  .note-card.open .chevron {
+    transform: rotate(180deg);
+  }
+
+  .note-body {
+    display: none;
+    padding: 0 20px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .note-card.open .note-body {
+    display: block;
+  }
+
+  .def-box {
+    background: var(--card2);
+    border-left: 3px solid var(--cyan);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+
+  .def-box .def-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .def-box p {
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .rule-box {
+    background: rgba(0,255,136,0.05);
+    border: 1px solid rgba(0,255,136,0.2);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+
+  .rule-box .rule-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .warn-box {
+    background: rgba(255,107,53,0.06);
+    border: 1px solid rgba(255,107,53,0.25);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 12px 0;
+  }
+
+  .warn-box .warn-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--orange);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .prop-list {
+    list-style: none;
+    margin: 10px 0;
+  }
+
+  .prop-list li {
+    font-size: 14px;
+    padding: 5px 0 5px 20px;
+    color: var(--text);
+    position: relative;
+  }
+
+  .prop-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+  }
+
+  .prop-list li strong {
+    color: #fff;
+  }
+
+  .code-block {
+    background: #080c14;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 12px 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #ccd6f6;
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.6;
+  }
+
+  .code-block .kw { color: var(--cyan); }
+  .code-block .cm { color: var(--muted); }
+  .code-block .val { color: var(--green); }
+  .code-block .fn { color: var(--yellow); }
+
+  .case-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .case-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+
+  .case-card .case-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .case-card .case-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .case-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .traversal-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 13px;
+  }
+
+  .traversal-table th {
+    background: rgba(0,212,255,0.1);
+    color: var(--cyan);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .traversal-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(30,45,69,0.5);
+    color: var(--text);
+    vertical-align: top;
+  }
+
+  .traversal-table tr:last-child td { border-bottom: none; }
+  .traversal-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .badge-yes { background: rgba(0,255,136,0.1); color: var(--green); }
+  .badge-no { background: rgba(255,71,87,0.1); color: var(--red); }
+  .badge-key { background: rgba(0,212,255,0.1); color: var(--cyan); }
+  .badge-warn { background: rgba(255,215,0,0.1); color: var(--yellow); }
+
+  .svg-diagram-box {
+    background: #080c14;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 10px 10px;
+    margin: 12px 0;
+  }
+  .svg-diagram-box .diag-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; text-align: center; margin-bottom: 4px;
+  }
+  .before-after-grid {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 8px; align-items: center; margin: 14px 0;
+  }
+  .ba-arrow { font-size: 22px; color: var(--yellow); text-align: center; font-weight: 700; }
+  .traversal-result-row {
+    display: flex; align-items: baseline; gap: 8px;
+    padding: 6px 14px; border-radius: 6px; margin: 4px 0;
+    font-size: 13px; background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .trav-name { font-weight: 700; font-size: 11px; letter-spacing: 0.5px; min-width: 130px; }
+  .trav-seq  { font-family: var(--mono); font-size: 12px; color: var(--text); }
+  .trav-seq .troot { font-weight: 700; }
+  .step-trace {
+    background: #080c14; border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px 16px; margin: 12px 0;
+    font-size: 13px; line-height: 2; font-family: var(--mono);
+  }
+  .step-trace .st-step { color: var(--cyan); font-weight: 700; }
+  .step-trace .st-val  { color: var(--green); font-weight: 700; }
+  .step-trace .st-note { color: var(--muted); }
+  .step-trace .st-res  { color: var(--yellow); font-weight: 700; }
+  .step-trace .st-del  { color: var(--red); font-weight: 700; }
+  .step-trace .st-succ { color: var(--orange); font-weight: 700; }
+
+  .trick-box {
+    background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(0,212,255,0.06));
+    border: 1px solid rgba(168,85,247,0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+
+  .trick-box .trick-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--purple);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .trick-box .trick-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .trick-box p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .steps-list {
+    counter-reset: steps;
+    list-style: none;
+    margin: 10px 0;
+  }
+
+  .steps-list li {
+    counter-increment: steps;
+    font-size: 13px;
+    color: var(--text);
+    padding: 6px 0 6px 36px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .steps-list li::before {
+    content: counter(steps);
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 22px;
+    height: 22px;
+    background: rgba(0,212,255,0.15);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 50%;
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+  }
+
+  /* ── MCQ SECTION ── */
+  .mcq-filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-btn.active, .filter-btn:hover {
+    background: rgba(0,212,255,0.1);
+    border-color: rgba(0,212,255,0.4);
+    color: var(--cyan);
+  }
+
+  .mcq-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .mcq-card:hover { border-color: rgba(0,212,255,0.2); }
+
+  .mcq-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .mcq-qnum {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    font-family: var(--mono);
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .mcq-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mtag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  .mtag-pyq { background: rgba(255,107,53,0.12); color: var(--orange); border: 1px solid rgba(255,107,53,0.2); }
+  .mtag-new { background: rgba(0,255,136,0.1); color: var(--green); border: 1px solid rgba(0,255,136,0.2); }
+  .mtag-bst { background: rgba(0,212,255,0.08); color: var(--cyan); border: 1px solid rgba(0,212,255,0.15); }
+  .mtag-trav { background: rgba(168,85,247,0.1); color: var(--purple); border: 1px solid rgba(168,85,247,0.2); }
+  .mtag-trick { background: rgba(255,215,0,0.08); color: var(--yellow); border: 1px solid rgba(255,215,0,0.15); }
+
+  .mcq-question {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .mcq-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .mcq-options { grid-template-columns: 1fr; }
+  }
+
+  .opt-btn {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--text);
+    transition: all 0.2s;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .opt-btn:hover {
+    border-color: rgba(0,212,255,0.3);
+    background: rgba(0,212,255,0.04);
+  }
+
+  .opt-btn.correct {
+    background: rgba(0,255,136,0.08);
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  .opt-btn.wrong {
+    background: rgba(255,71,87,0.08);
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .opt-btn.disabled { pointer-events: none; }
+
+  .opt-label {
+    font-weight: 700;
+    font-family: var(--mono);
+    font-size: 12px;
+    min-width: 18px;
+    margin-top: 1px;
+  }
+
+  .mcq-explain {
+    background: rgba(0,255,136,0.05);
+    border: 1px solid rgba(0,255,136,0.15);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    display: none;
+    margin-top: 8px;
+  }
+
+  .mcq-explain strong { color: var(--green); }
+
+  .mcq-progress {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .score-display {
+    display: flex;
+    gap: 20px;
+  }
+
+  .score-item {
+    text-align: center;
+  }
+
+  .score-item .num {
+    font-size: 28px;
+    font-weight: 800;
+    font-family: var(--mono);
+    line-height: 1;
+  }
+
+  .score-item .lbl {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .reset-btn {
+    background: rgba(255,71,87,0.1);
+    border: 1px solid rgba(255,71,87,0.2);
+    color: var(--red);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: auto;
+    transition: all 0.2s;
+  }
+
+  .reset-btn:hover {
+    background: rgba(255,71,87,0.18);
+  }
+
+  .progress-track {
+    flex: 1;
+    min-width: 150px;
+  }
+
+  .progress-track .pt-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  /* Quick reference chip */
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+
+  .qr-chip {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  .qr-chip .qrc-top {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .qr-chip .qrc-val {
+    font-size: 18px;
+    font-weight: 800;
+    font-family: var(--mono);
+  }
+
+  .qr-chip .qrc-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .highlight {
+    background: linear-gradient(90deg, rgba(255,215,0,0.15), transparent);
+    border-left: 3px solid var(--yellow);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 10px 0;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  .formula-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(30,45,69,0.5);
+    font-size: 13px;
+  }
+
+  .formula-row:last-child { border-bottom: none; }
+
+  .formula-row .fw {
+    font-weight: 700;
+    color: var(--yellow);
+    font-family: var(--mono);
+    min-width: 140px;
+  }
+
+  .formula-row .fa {
+    color: var(--muted);
+  }
+
+  p.note-p {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 8px 0;
+    line-height: 1.7;
+  }
+
+  p.note-p strong {
+    color: var(--text);
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">📄 PAPER 2 · DSA · TODAY</div>
+  <h1>BST + <span>2-Traversal Trick</span></h1>
+  <div class="header-meta">
+    <div class="meta-chip">🎯 Target: <strong>20 MCQs</strong></div>
+    <div class="meta-chip">📊 Exam Weight: <strong>~17 marks</strong></div>
+    <div class="meta-chip">🔥 Priority: <strong style="color:var(--red)">MUST DO</strong></div>
+    <div class="meta-chip">📅 Exam: <strong>Computer Anudeshak 2026</strong></div>
+  </div>
+  <div class="tab-bar" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+    <div style="display:flex; gap:0;">
+      <button class="tab-btn active" onclick="switchTab('weightage')">📊 Weightage</button>
+      <button class="tab-btn" onclick="switchTab('notes')">📒 Notes</button>
+      <button class="tab-btn" onclick="switchTab('mcq')">⚡ MCQ Practice</button>
+      <button class="tab-btn" onclick="switchTab('quickref')">⚡ Quick Ref</button>
+    </div>
+    <div style="display:flex; gap:8px; padding-bottom:8px;">
+      <button onclick="downloadHTML()" style="background:rgba(0,212,255,0.12); border:1px solid rgba(0,212,255,0.4); color:#00d4ff; font-family:'Inter',sans-serif; font-size:12px; font-weight:700; padding:7px 16px; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:6px;">⬇ Download HTML</button>
+      <button onclick="window.print()" style="background:rgba(0,255,136,0.1); border:1px solid rgba(0,255,136,0.3); color:#00ff88; font-family:'Inter',sans-serif; font-size:12px; font-weight:700; padding:7px 16px; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:6px;">🖨 Save as PDF</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== WEIGHTAGE TAB ===== -->
+<div class="tab-panel active" id="tab-weightage">
+  <div class="weightage-grid">
+    <div class="w-card">
+      <h3>📊 Topic-wise Marks Weightage (Est.)</h3>
+
+      <div class="topic-bar">
+        <div class="topic-bar-top">
+          <span>BST Insert / Delete Operations</span>
+          <span style="color:var(--cyan)">5–6 marks</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-cyan" data-w="90"></div></div>
+      </div>
+
+      <div class="topic-bar">
+        <div class="topic-bar-top">
+          <span>Tree Traversals (Pre/In/Post/Level)</span>
+          <span style="color:var(--green)">4–5 marks</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-green" data-w="78"></div></div>
+      </div>
+
+      <div class="topic-bar">
+        <div class="topic-bar-top">
+          <span>2-Traversal → Find 3rd Trick</span>
+          <span style="color:var(--orange)">4–5 marks</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-orange" data-w="75"></div></div>
+      </div>
+
+      <div class="topic-bar">
+        <div class="topic-bar-top">
+          <span>BST Properties & Search</span>
+          <span style="color:var(--purple)">2–3 marks</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-purple" data-w="50"></div></div>
+      </div>
+
+      <div class="topic-bar">
+        <div class="topic-bar-top">
+          <span>Root Change / Inorder Successor</span>
+          <span style="color:var(--red)">2–3 marks</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-red" data-w="45"></div></div>
+      </div>
+
+      <div class="topic-bar">
+        <div class="topic-bar-top">
+          <span>Counting BSTs / Height Formulae</span>
+          <span style="color:var(--yellow)">1–2 marks</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill fill-yellow" data-w="28"></div></div>
+      </div>
+    </div>
+
+    <div class="w-card" style="display:flex; flex-direction:column; gap:16px;">
+      <div class="total-marks">
+        <div class="big-num">~17</div>
+        <div class="big-label">Estimated Exam Marks</div>
+        <div class="priority-tags">
+          <span class="ptag must">🔴 MUST DO</span>
+          <span class="ptag high">🟠 High Frequency</span>
+          <span class="ptag med">🔵 PYQ Trend</span>
+        </div>
+      </div>
+
+      <div class="w-card" style="border: 1px solid rgba(0,255,136,0.2); background: rgba(0,255,136,0.03);">
+        <h3>🧠 Exam Trend Analysis</h3>
+        <ul class="prop-list" style="margin-top:8px;">
+          <li>BST Delete (3 cases) — <strong>highest frequency</strong></li>
+          <li>Given Preorder+Inorder → find Postorder</li>
+          <li>Inorder of BST = sorted order (guaranteed MCQ)</li>
+          <li>Root of tree from Preorder/Postorder</li>
+          <li>Unique tree from 2 traversals (yes/no type)</li>
+          <li>Time complexity of BST operations</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NOTES TAB ===== -->
+<div class="tab-panel" id="tab-notes">
+  <div class="section-label">PAPER 2 · DSA</div>
+  <div class="section-title">Binary Search Tree (BST) — Complete Notes</div>
+
+  <!-- CARD 1: BST Definition -->
+  <div class="note-card open">
+    <div class="note-header" onclick="toggleCard(this)">
+      <div class="note-header-left">
+        <div class="note-icon" style="background:rgba(0,212,255,0.1); color:var(--cyan)">🌳</div>
+        <div>
+          <div class="note-header h2">BST — Definition & Properties</div>
+          <div class="note-sub">Core definition | Conditions | Key properties</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="note-body">
+      <div class="def-box">
+        <div class="def-label">📖 Definition</div>
+        <p>A <strong>Binary Search Tree (BST)</strong> is a binary tree in which every node satisfies: all values in the <strong>left subtree &lt; root</strong>, and all values in the <strong>right subtree &gt; root</strong>. Both subtrees are also BSTs recursively.</p>
+      </div>
+
+      <p class="note-p">BST ek aise binary tree hai jisme har node ke liye:</p>
+
+      <div class="rule-box">
+        <div class="rule-label">✅ BST 3 Main Conditions (Exam Ready)</div>
+        <ul class="prop-list">
+          <li><strong>Left Subtree:</strong> Sabhi nodes ki value &lt; Root ki value</li>
+          <li><strong>Right Subtree:</strong> Sabhi nodes ki value &gt; Root ki value</li>
+          <li><strong>No Duplicates:</strong> Duplicate values allowed nahi (generally)</li>
+        </ul>
+      </div>
+
+      <div class="svg-diagram-box">
+        <div class="diag-label" style="color:var(--orange)">🌳 BST Structure — Example Tree</div>
+        <div id="bst-prop-tree"></div>
+        <div style="display:flex;gap:24px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
+          <span style="font-size:12px;color:var(--muted)"><span style="color:var(--cyan)">●</span> Left subtree: {20,30,40} all &lt; 50 ✓</span>
+          <span style="font-size:12px;color:var(--muted)"><span style="color:var(--green)">●</span> Right subtree: {60,70,80} all &gt; 50 ✓</span>
+        </div>
+      </div>
+
+      <div class="qr-grid">
+        <div class="qr-chip">
+          <div class="qrc-top">Inorder Output</div>
+          <div class="qrc-val" style="color:var(--green); font-size:14px;">Sorted Ascending</div>
+          <div class="qrc-desc">Always gives elements in increasing order</div>
+        </div>
+        <div class="qr-chip">
+          <div class="qrc-top">Search Avg.</div>
+          <div class="qrc-val" style="color:var(--cyan)">O(log n)</div>
+          <div class="qrc-desc">Balanced BST — worst case O(n)</div>
+        </div>
+        <div class="qr-chip">
+          <div class="qrc-top">Max Height</div>
+          <div class="qrc-val" style="color:var(--orange)">n-1</div>
+          <div class="qrc-desc">Skewed / degenerate BST (linked list shape)</div>
+        </div>
+        <div class="qr-chip">
+          <div class="qrc-top">Min Height</div>
+          <div class="qrc-val" style="color:var(--purple)">⌊log₂n⌋</div>
+          <div class="qrc-desc">Completely balanced BST</div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-label">⚠️ Exam Trick — "Is This A BST?"</div>
+        <p class="note-p" style="color:var(--text); margin:0;">Inorder traversal karo → agar output sorted (ascending) hai → BST hai. Yeh sabse fast check hai exam MCQ solve karne ke liye!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 2: BST Insert -->
+  <div class="note-card">
+    <div class="note-header" onclick="toggleCard(this)">
+      <div class="note-header-left">
+        <div class="note-icon" style="background:rgba(0,255,136,0.1); color:var(--green)">➕</div>
+        <div>
+          <div class="note-header h2">BST Insert Operation</div>
+          <div class="note-sub">Step-by-step insertion | Algorithm | Example</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="note-body">
+      <div class="def-box">
+        <div class="def-label">📖 Definition</div>
+        <p>BST insertion always finds the correct position by comparing with each node from root to leaf, then inserts as a new leaf node. The structure never adds nodes in between.</p>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-label">📋 Insert Algorithm (STEPS)</div>
+        <ol class="steps-list">
+          <li>Start from <strong>Root</strong></li>
+          <li>Agar value &lt; current node → <strong>Left jaao</strong></li>
+          <li>Agar value &gt; current node → <strong>Right jaao</strong></li>
+          <li>NULL position mila → <strong>Wahan insert karo</strong></li>
+        </ol>
+      </div>
+
+      <p class="note-p"><strong>Example:</strong> Insert 15, 10, 20, 8, 12 in empty BST:</p>
+
+      <div class="step-trace">
+<span class="st-step">Step 1:</span> Insert <span class="st-val">15</span> → Empty tree → <span class="st-res">ROOT = 15</span>
+<span class="st-step">Step 2:</span> Insert <span class="st-val">10</span> → 10 &lt; 15 → <span class="st-note">go LEFT</span> → insert as Left child of 15
+<span class="st-step">Step 3:</span> Insert <span class="st-val">20</span> → 20 &gt; 15 → <span class="st-note">go RIGHT</span> → insert as Right child of 15
+<span class="st-step">Step 4:</span> Insert <span class="st-val">8</span>  → 8 &lt; 15 → <span class="st-note">go LEFT</span> → 8 &lt; 10 → <span class="st-note">go LEFT</span> → Left child of 10
+<span class="st-step">Step 5:</span> Insert <span class="st-val">12</span> → 12 &lt; 15 → <span class="st-note">go LEFT</span> → 12 &gt; 10 → <span class="st-note">go RIGHT</span> → Right child of 10</div>
+
+      <div class="svg-diagram-box">
+        <div class="diag-label" style="color:var(--green)">✅ Final BST after Inserting: 15, 10, 20, 8, 12</div>
+        <div id="bst-insert-tree"></div>
+        <div style="text-align:center;margin-top:8px;font-size:12px;font-family:var(--mono);color:var(--green)">
+          Inorder: 8 → 10 → 12 → 15 → 20 &nbsp;(Sorted ✓)
+        </div>
+      </div>
+
+      <div class="highlight">
+        🔑 <strong>Key:</strong> Time complexity of insert = O(h) where h = height of tree. Balanced BST → O(log n). Skewed BST → O(n).
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 3: BST Delete -->
+  <div class="note-card">
+    <div class="note-header" onclick="toggleCard(this)">
+      <div class="note-header-left">
+        <div class="note-icon" style="background:rgba(255,71,87,0.1); color:var(--red)">🗑️</div>
+        <div>
+          <div class="note-header h2">BST Delete Operation (3 Cases)</div>
+          <div class="note-sub">Most asked topic | Case 1, 2, 3 | Inorder Successor/Predecessor</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="note-body">
+      <div class="def-box">
+        <div class="def-label">📖 Definition</div>
+        <p>Deletion from BST has <strong>3 cases</strong> based on the number of children the node-to-delete has. This is the most important and frequently asked topic in competitive exams.</p>
+      </div>
+
+      <div class="case-grid">
+        <div class="case-card" style="border-color: rgba(0,255,136,0.3);">
+          <div class="case-num" style="color:var(--green)">Case 1</div>
+          <div class="case-title">Node is a LEAF</div>
+          <p>0 children. Simply delete karo. Parent ki pointer = NULL. Easiest case.</p>
+        </div>
+        <div class="case-card" style="border-color: rgba(0,212,255,0.3);">
+          <div class="case-num" style="color:var(--cyan)">Case 2</div>
+          <div class="case-title">Node has ONE Child</div>
+          <p>Parent ko directly us child se connect karo. Node ko remove karo. Child promote ho jata hai.</p>
+        </div>
+        <div class="case-card" style="border-color: rgba(255,107,53,0.3);">
+          <div class="case-num" style="color:var(--orange)">Case 3</div>
+          <div class="case-title">Node has TWO Children</div>
+          <p>Find <strong>Inorder Successor</strong> (smallest in right subtree) OR <strong>Inorder Predecessor</strong> (largest in left subtree). Replace value. Delete that node.</p>
+        </div>
+      </div>
+
+      <div class="step-trace">
+<span class="st-step">Delete 30:</span> Node 30 has TWO children (20 and 40) → <span class="st-note">Case 3</span>
+→ Inorder Successor = <span class="st-succ">smallest in right subtree of 30 = 40</span>
+→ <span class="st-res">Replace value 30 with 40</span>
+→ Delete original node 40 (it was a leaf → Case 1)
+→ <span class="st-note">Inorder Predecessor = 20 (also valid)</span></div>
+
+      <div class="before-after-grid">
+        <div class="svg-diagram-box">
+          <div class="diag-label" style="color:var(--red)">BEFORE — Delete Node 30</div>
+          <div id="bst-del-before"></div>
+        </div>
+        <div class="ba-arrow">→</div>
+        <div class="svg-diagram-box">
+          <div class="diag-label" style="color:var(--green)">AFTER — 30 Replaced by 40</div>
+          <div id="bst-del-after"></div>
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-label">🔍 Inorder Successor vs Predecessor</div>
+        <ul class="prop-list">
+          <li><strong>Inorder Successor:</strong> Right subtree ka sabse CHHOTA (leftmost) node</li>
+          <li><strong>Inorder Predecessor:</strong> Left subtree ka sabse BADA (rightmost) node</li>
+          <li>Dono use kar sakte ho for Case 3 deletion</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 4: Root Change -->
+  <div class="note-card">
+    <div class="note-header" onclick="toggleCard(this)">
+      <div class="note-header-left">
+        <div class="note-icon" style="background:rgba(255,215,0,0.1); color:var(--yellow)">👑</div>
+        <div>
+          <div class="note-header h2">Root Change in BST</div>
+          <div class="note-sub">When root changes | After deletion | New root identification</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="note-body">
+      <div class="def-box">
+        <div class="def-label">📖 When Does Root Change?</div>
+        <p>The root of a BST changes when the <strong>root itself is deleted</strong> (Case 3 — two children). The new root becomes either the <strong>Inorder Successor</strong> or <strong>Inorder Predecessor</strong> of the original root.</p>
+      </div>
+
+      <div class="step-trace">
+<span class="st-del">Delete ROOT 50:</span> Has two children → Case 3
+→ Inorder Successor = <span class="st-succ">smallest in right subtree = 60</span>
+→ <span class="st-res">60 becomes the new ROOT</span>
+→ Delete original node 60 from its old position</div>
+
+      <div class="before-after-grid">
+        <div class="svg-diagram-box">
+          <div class="diag-label" style="color:var(--red)">BEFORE — Delete Root 50</div>
+          <div id="bst-root-before"></div>
+        </div>
+        <div class="ba-arrow">→</div>
+        <div class="svg-diagram-box">
+          <div class="diag-label" style="color:var(--yellow)">AFTER — New Root = 60</div>
+          <div id="bst-root-after"></div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-label">⚠️ Important Exam Points</div>
+        <ul class="prop-list">
+          <li>Root change sirf tab hota hai jab ROOT delete hota hai</li>
+          <li>New root = Inorder Successor (min of right) ya Inorder Predecessor (max of left)</li>
+          <li>Inorder sequence delete ke baad bhi sorted rehti hai</li>
+          <li>Tree ki BST property maintain rehti hai deletion ke baad</li>
+        </ul>
+      </div>
+
+      <div class="highlight">
+        🔑 Agar puchha jaye "which node becomes the new root after deleting root X?" → Answer is always its Inorder Successor or Predecessor (both valid).
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 5: Tree Traversals -->
+  <div class="note-card">
+    <div class="note-header" onclick="toggleCard(this)">
+      <div class="note-header-left">
+        <div class="note-icon" style="background:rgba(168,85,247,0.1); color:var(--purple)">🔄</div>
+        <div>
+          <div class="note-header h2">Tree Traversals — All 4 Types</div>
+          <div class="note-sub">Preorder | Inorder | Postorder | Level Order</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="note-body">
+      <table class="traversal-table">
+        <thead>
+          <tr>
+            <th>Traversal</th>
+            <th>Order</th>
+            <th>Mnemonic</th>
+            <th>Root Position</th>
+            <th>Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong style="color:var(--cyan)">Preorder</strong></td>
+            <td>Root → Left → Right</td>
+            <td>NLR</td>
+            <td><span class="badge badge-key">First</span></td>
+            <td>Copy tree, Prefix expr</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--green)">Inorder</strong></td>
+            <td>Left → Root → Right</td>
+            <td>LNR</td>
+            <td><span class="badge badge-key">Middle</span></td>
+            <td>Sorted output (BST)</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--orange)">Postorder</strong></td>
+            <td>Left → Right → Root</td>
+            <td>LRN</td>
+            <td><span class="badge badge-key">Last</span></td>
+            <td>Delete tree, Postfix expr</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--yellow)">Level Order</strong></td>
+            <td>Row by Row (BFS)</td>
+            <td>BFS</td>
+            <td><span class="badge badge-key">First</span></td>
+            <td>Shortest path, BFS</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="svg-diagram-box">
+        <div class="diag-label" style="color:var(--cyan)">Reference Tree — Used in All Traversal Examples</div>
+        <div id="bst-traversal-tree"></div>
+      </div>
+      <div style="margin: 10px 0;">
+        <div class="traversal-result-row">
+          <span class="trav-name" style="color:var(--orange)">Preorder (NLR)</span>
+          <span class="trav-seq"><span class="troot" style="color:var(--orange)">50</span>, 30, 20, 40, 70, 60, 80</span>
+          <span style="font-size:11px;color:var(--muted);margin-left:auto;">Root first</span>
+        </div>
+        <div class="traversal-result-row">
+          <span class="trav-name" style="color:var(--green)">Inorder (LNR)</span>
+          <span class="trav-seq">20, 30, 40, <span class="troot" style="color:var(--orange)">50</span>, 60, 70, 80</span>
+          <span style="font-size:11px;color:var(--green);margin-left:auto;">✦ SORTED!</span>
+        </div>
+        <div class="traversal-result-row">
+          <span class="trav-name" style="color:var(--cyan)">Postorder (LRN)</span>
+          <span class="trav-seq">20, 40, 30, 60, 80, 70, <span class="troot" style="color:var(--orange)">50</span></span>
+          <span style="font-size:11px;color:var(--muted);margin-left:auto;">Root last</span>
+        </div>
+        <div class="traversal-result-row">
+          <span class="trav-name" style="color:var(--yellow)">Level Order (BFS)</span>
+          <span class="trav-seq"><span class="troot" style="color:var(--orange)">50</span>, 30, 70, 20, 40, 60, 80</span>
+          <span style="font-size:11px;color:var(--muted);margin-left:auto;">Row by row</span>
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <div class="rule-label">🧠 Memory Trick (Yaad karo)</div>
+        <ul class="prop-list">
+          <li><strong>Pre</strong>order → Root <strong>Pre</strong>fix (PEHLE)</li>
+          <li><strong>In</strong>order → Root <strong>In</strong> middle (BEECH MEIN)</li>
+          <li><strong>Post</strong>order → Root <strong>Post</strong>fix (BAAD MEIN)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD 6: 2-Traversal Trick (MOST IMPORTANT) -->
+  <div class="note-card open" style="border-color: rgba(168,85,247,0.4);">
+    <div class="note-header" onclick="toggleCard(this)">
+      <div class="note-header-left">
+        <div class="note-icon" style="background:rgba(168,85,247,0.15); color:var(--purple)">🎯</div>
+        <div>
+          <div class="note-header h2" style="color:var(--purple)">2-Traversal Trick — Find 3rd Traversal</div>
+          <div class="note-sub">⭐ MOST IMPORTANT | Given 2 → Find 3rd | Step-by-step method</div>
+        </div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="note-body">
+      <div class="trick-box">
+        <div class="trick-label">🎯 The Golden Rule</div>
+        <div class="trick-title">Given any 2 traversals → Find the Tree → Find the 3rd</div>
+        <p>Key insight: Inorder + (Preorder OR Postorder) = Unique tree. Preorder + Postorder alone may not give unique tree!</p>
+      </div>
+
+      <table class="traversal-table">
+        <thead>
+          <tr><th>Given</th><th>Find Root</th><th>Unique Tree?</th><th>Can Find 3rd?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Inorder + Preorder</strong></td>
+            <td>First element of Preorder</td>
+            <td><span class="badge badge-yes">✅ Always</span></td>
+            <td><span class="badge badge-yes">✅ Yes</span></td>
+          </tr>
+          <tr>
+            <td><strong>Inorder + Postorder</strong></td>
+            <td>Last element of Postorder</td>
+            <td><span class="badge badge-yes">✅ Always</span></td>
+            <td><span class="badge badge-yes">✅ Yes</span></td>
+          </tr>
+          <tr>
+            <td><strong>Preorder + Postorder</strong></td>
+            <td>First/Last elements</td>
+            <td><span class="badge badge-no">❌ Not Always</span></td>
+            <td><span class="badge badge-warn">⚠️ Only Full BT</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Method 1 -->
+      <div style="background: rgba(0,212,255,0.05); border:1px solid rgba(0,212,255,0.2); border-radius:10px; padding:16px; margin:14px 0;">
+        <div style="font-size:14px; font-weight:800; color:var(--cyan); margin-bottom:10px;">Method 1: Preorder + Inorder → Find Postorder</div>
+        <ol class="steps-list">
+          <li><strong>Root = First element of Preorder</strong></li>
+          <li>Root ko Inorder mein dhundho → Left mein sab Left subtree, Right mein sab Right subtree</li>
+          <li>Preorder mein bhi Left/Right split karo (size ke according)</li>
+          <li><strong>Recursively repeat</strong> for each subtree</li>
+          <li>Postorder: Pehle left subtree, phir right subtree, phir root (LRN)</li>
+        </ol>
+
+        <div class="step-trace">
+<span class="st-step">Step 1:</span> Root = <span class="st-val">A</span> (first of Preorder: <span class="st-val">A</span> B D E C F G)
+<span class="st-step">Step 2:</span> Find A in Inorder: D B E | <span class="st-val">A</span> | F C G
+         Left nodes: {D,B,E} (3)  Right nodes: {F,C,G} (3)
+<span class="st-step">Step 3:</span> Left Preorder: B D E &nbsp;&nbsp; Right Preorder: C F G
+<span class="st-step">Step 4:</span> Left  → Pre=BDE, In=DBE → Root=<span class="st-val">B</span>, Left=D, Right=E
+         Right → Pre=CFG, In=FCG → Root=<span class="st-val">C</span>, Left=F, Right=G</div>
+        <div class="svg-diagram-box">
+          <div class="diag-label" style="color:var(--cyan)">Reconstructed Tree</div>
+          <div id="trav-trick-tree1"></div>
+        </div>
+        <div class="traversal-result-row" style="margin-top:8px;">
+          <span class="trav-name" style="color:var(--green)">✅ Postorder (LRN)</span>
+          <span class="trav-seq" style="color:var(--green); font-weight:700;">D E B F G C A</span>
+        </div>
+      </div>
+
+      <!-- Method 2 -->
+      <div style="background: rgba(0,255,136,0.04); border:1px solid rgba(0,255,136,0.2); border-radius:10px; padding:16px; margin:14px 0;">
+        <div style="font-size:14px; font-weight:800; color:var(--green); margin-bottom:10px;">Method 2: Postorder + Inorder → Find Preorder</div>
+        <ol class="steps-list">
+          <li><strong>Root = LAST element of Postorder</strong></li>
+          <li>Root ko Inorder mein dhundho → Split left/right</li>
+          <li>Postorder bhi split karo (same size)</li>
+          <li>Recursively repeat</li>
+          <li>Preorder: Root, then left subtree, then right subtree (NLR)</li>
+        </ol>
+
+        <div class="step-trace">
+<span class="st-step">Step 1:</span> Root = <span class="st-val">A</span> (LAST of Postorder: D E B F G C <span class="st-val">A</span>)
+<span class="st-step">Step 2:</span> Find A in Inorder: D B E | <span class="st-val">A</span> | F C G
+         Left: {D,B,E} (3)  Right: {F,C,G} (3)
+<span class="st-step">Step 3:</span> Left Postorder: D E B &nbsp;&nbsp; Right Postorder: F G C
+<span class="st-step">Step 4:</span> Left  → Post=DEB, In=DBE → Root=<span class="st-val">B</span>, L=D, R=E
+         Right → Post=FGC, In=FCG → Root=<span class="st-val">C</span>, L=F, R=G</div>
+        <div class="svg-diagram-box">
+          <div class="diag-label" style="color:var(--green)">Same Tree — Reconstructed from Postorder+Inorder</div>
+          <div id="trav-trick-tree2"></div>
+        </div>
+        <div class="traversal-result-row" style="margin-top:8px;">
+          <span class="trav-name" style="color:var(--cyan)">✅ Preorder (NLR)</span>
+          <span class="trav-seq" style="color:var(--cyan); font-weight:700;">A B D E C F G</span>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <div class="warn-label">⚠️ Trap Question (Exam Mein Aata Hai!)</div>
+        <p class="note-p" style="color:var(--text); margin:0;">
+          <strong>Q: Can we uniquely determine a tree from Preorder + Postorder?</strong><br>
+          <span style="color:var(--orange)">Answer: NO — not always. Only possible if it's a FULL binary tree (every node has 0 or 2 children).</span><br>
+          Inorder zaroori hai for unique reconstruction (unless full binary tree condition given).
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== MCQ TAB ===== -->
+<div class="tab-panel" id="tab-mcq">
+  <div class="mcq-progress">
+    <div class="score-display">
+      <div class="score-item">
+        <div class="num" id="score-correct" style="color:var(--green)">0</div>
+        <div class="lbl">Correct</div>
+      </div>
+      <div class="score-item">
+        <div class="num" id="score-wrong" style="color:var(--red)">0</div>
+        <div class="lbl">Wrong</div>
+      </div>
+      <div class="score-item">
+        <div class="num" id="score-total" style="color:var(--muted)">0</div>
+        <div class="lbl">Attempted</div>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="pt-label" id="progress-text">0 / 20 questions attempted</div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+    <button class="reset-btn" onclick="resetMCQ()">↺ Reset Quiz</button>
+  </div>
+
+  <div class="mcq-filters">
+    <button class="filter-btn active" onclick="filterMCQ('all', this)">All (20)</button>
+    <button class="filter-btn" onclick="filterMCQ('bst', this)">BST (8)</button>
+    <button class="filter-btn" onclick="filterMCQ('trav', this)">Traversal (6)</button>
+    <button class="filter-btn" onclick="filterMCQ('trick', this)">2-Traversal Trick (6)</button>
+  </div>
+
+  <div id="mcq-list">
+
+    <!-- Q1 -->
+    <div class="mcq-card" data-cat="bst">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.01</div>
+        <div class="mcq-tags"><span class="mtag mtag-pyq">PYQ</span><span class="mtag mtag-bst">BST</span></div>
+      </div>
+      <div class="mcq-question">Which traversal of a Binary Search Tree gives elements in sorted (ascending) order?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q1')"><span class="opt-label">A</span> Preorder</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q1')"><span class="opt-label">B</span> Inorder</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q1')"><span class="opt-label">C</span> Postorder</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q1')"><span class="opt-label">D</span> Level Order</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: B — Inorder (LNR)</strong><br>BST ki Inorder traversal (Left→Root→Right) hamesha sorted ascending order mein elements deti hai. Yeh BST ki fundamental property hai. Exam mein guarantee question hai!</div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="mcq-card" data-cat="bst">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.02</div>
+        <div class="mcq-tags"><span class="mtag mtag-pyq">PYQ</span><span class="mtag mtag-bst">BST</span></div>
+      </div>
+      <div class="mcq-question">In a BST, when deleting a node that has TWO children, it is replaced by:</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q2')"><span class="opt-label">A</span> Inorder Predecessor only</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q2')"><span class="opt-label">B</span> Inorder Successor only</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q2')"><span class="opt-label">C</span> Either Inorder Successor or Predecessor</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q2')"><span class="opt-label">D</span> Level order successor</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: C</strong><br>Case 3 (two children deletion) mein dono valid hain: <br>→ <strong>Inorder Successor</strong> = smallest node in right subtree (rightmost path ka leftmost node)<br>→ <strong>Inorder Predecessor</strong> = largest node in left subtree (leftmost path ka rightmost node)<br>Both replace karke BST property maintain rehti hai.</div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="mcq-card" data-cat="bst">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.03</div>
+        <div class="mcq-tags"><span class="mtag mtag-pyq">PYQ</span><span class="mtag mtag-bst">BST</span></div>
+      </div>
+      <div class="mcq-question">Insert keys 50, 30, 70, 20, 40 into empty BST. What is the Inorder traversal?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q3')"><span class="opt-label">A</span> 50, 30, 70, 20, 40</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q3')"><span class="opt-label">B</span> 20, 30, 40, 50, 70</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q3')"><span class="opt-label">C</span> 20, 40, 30, 70, 50</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q3')"><span class="opt-label">D</span> 50, 70, 30, 40, 20</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: B — 20, 30, 40, 50, 70</strong><br>BST ka Inorder hamesha sorted ascending order deta hai. Keys = {50, 30, 70, 20, 40} → Sorted = 20, 30, 40, 50, 70. Tree ka structure banane ki zaroorat nahi — bas sort karo!</div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="mcq-card" data-cat="bst">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.04</div>
+        <div class="mcq-tags"><span class="mtag mtag-new">NEW Pattern</span><span class="mtag mtag-bst">BST</span></div>
+      </div>
+      <div class="mcq-question">A BST becomes a degenerate (skewed) tree when:</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q4')"><span class="opt-label">A</span> All nodes have two children</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q4')"><span class="opt-label">B</span> Elements are inserted in sorted order</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q4')"><span class="opt-label">C</span> Tree has minimum height</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q4')"><span class="opt-label">D</span> All leaf nodes are at same level</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: B</strong><br>Agar elements sorted order mein insert karo (e.g., 1,2,3,4,5) → BST ek linked list ki tarah ban jaata hai (right-skewed). Height = n-1 ho jaati hai, aur search O(n) ho jaata hai. Yeh BST ka worst case hai!</div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="mcq-card" data-cat="bst">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.05</div>
+        <div class="mcq-tags"><span class="mtag mtag-pyq">PYQ</span><span class="mtag mtag-bst">BST</span></div>
+      </div>
+      <div class="mcq-question">What is the time complexity of searching in a balanced BST with n nodes?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q5')"><span class="opt-label">A</span> O(n)</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q5')"><span class="opt-label">B</span> O(log n)</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q5')"><span class="opt-label">C</span> O(n log n)</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q5')"><span class="opt-label">D</span> O(1)</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: B — O(log n)</strong><br>Balanced BST mein height = log n hoti hai. Search mein har step mein half tree eliminate ho jaata hai (binary search principle). Worst case (skewed BST) = O(n).</div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="mcq-card" data-cat="bst">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.06</div>
+        <div class="mcq-tags"><span class="mtag mtag-new">NEW Pattern</span><span class="mtag mtag-bst">BST</span></div>
+      </div>
+      <div class="mcq-question">In BST with keys {10, 20, 30, 40, 50}, what is the Inorder Predecessor of 30?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q6')"><span class="opt-label">A</span> 10</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q6')"><span class="opt-label">B</span> 20</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q6')"><span class="opt-label">C</span> 40</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q6')"><span class="opt-label">D</span> 50</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: B — 20</strong><br>Inorder Predecessor of a node = immediately previous element in Inorder traversal. Inorder of this BST = 10, 20, 30, 40, 50. Node 30 se pehle 20 hai → Predecessor = 20. (It's the largest element in 30's left subtree)</div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="mcq-card" data-cat="bst">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.07</div>
+        <div class="mcq-tags"><span class="mtag mtag-new">NEW Pattern</span><span class="mtag mtag-bst">BST</span></div>
+      </div>
+      <div class="mcq-question">Maximum number of nodes in a BST of height h (root at height 0) is:</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q7')"><span class="opt-label">A</span> 2h</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q7')"><span class="opt-label">B</span> h²</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q7')"><span class="opt-label">C</span> 2^(h+1) − 1</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q7')"><span class="opt-label">D</span> 2^h</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: C — 2^(h+1) − 1</strong><br>Complete binary tree formula. Height h → levels 0 to h → each level i has 2^i nodes max. Total = 2^0 + 2^1 + ... + 2^h = 2^(h+1) - 1. Example: h=2 → max nodes = 7.</div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="mcq-card" data-cat="bst">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.08</div>
+        <div class="mcq-tags"><span class="mtag mtag-pyq">PYQ</span><span class="mtag mtag-bst">BST</span></div>
+      </div>
+      <div class="mcq-question">Which of the following is NOT a valid property of a Binary Search Tree?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q8')"><span class="opt-label">A</span> Left subtree nodes < Root</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q8')"><span class="opt-label">B</span> Right subtree nodes > Root</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q8')"><span class="opt-label">C</span> Both subtrees are also BSTs</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q8')"><span class="opt-label">D</span> BST is always a balanced tree</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: D</strong><br>BST hamesha balanced nahi hota! Sorted order mein insert karo → degenerate/skewed tree banta hai jo balanced nahi hai. Balanced BST ke liye AVL Tree ya Red-Black Tree use karte hain. Options A, B, C sab valid BST properties hain.</div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="mcq-card" data-cat="trav">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.09</div>
+        <div class="mcq-tags"><span class="mtag mtag-pyq">PYQ</span><span class="mtag mtag-trav">Traversal</span></div>
+      </div>
+      <div class="mcq-question">For the tree with Preorder: 50 30 20 40 70 60 80 — what is the Postorder traversal?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q9')"><span class="opt-label">A</span> 20, 30, 40, 50, 60, 70, 80</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q9')"><span class="opt-label">B</span> 20, 40, 30, 60, 80, 70, 50</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q9')"><span class="opt-label">C</span> 50, 30, 70, 20, 40, 60, 80</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q9')"><span class="opt-label">D</span> 80, 70, 60, 50, 40, 30, 20</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: B</strong><br>Tree structure: 50 is root, 30 is left (with children 20,40), 70 is right (with children 60,80). Postorder (LRN): Process 20→40→30 (left subtree), then 60→80→70 (right subtree), then 50 (root). = 20, 40, 30, 60, 80, 70, 50</div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="mcq-card" data-cat="trav">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.10</div>
+        <div class="mcq-tags"><span class="mtag mtag-pyq">PYQ</span><span class="mtag mtag-trav">Traversal</span></div>
+      </div>
+      <div class="mcq-question">In which traversal is the root processed LAST?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q10')"><span class="opt-label">A</span> Preorder</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q10')"><span class="opt-label">B</span> Inorder</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q10')"><span class="opt-label">C</span> Postorder</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q10')"><span class="opt-label">D</span> Level Order</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: C — Postorder (LRN)</strong><br>• Preorder: Root FIRST (NLR)<br>• Inorder: Root in MIDDLE (LNR)<br>• Postorder: Root LAST (LRN)<br>• Level Order: Root FIRST but level by level<br>Memory trick: Post = Root aata hai BAAD MEIN (post = after)</div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="mcq-card" data-cat="trav">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.11</div>
+        <div class="mcq-tags"><span class="mtag mtag-new">NEW Pattern</span><span class="mtag mtag-trav">Traversal</span></div>
+      </div>
+      <div class="mcq-question">Level Order traversal of a binary tree uses which data structure internally?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q11')"><span class="opt-label">A</span> Stack</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q11')"><span class="opt-label">B</span> Queue</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q11')"><span class="opt-label">C</span> Array</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q11')"><span class="opt-label">D</span> Linked List</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: B — Queue</strong><br>Level Order traversal = BFS (Breadth First Search). BFS Queue use karta hai (FIFO). Root enqueue karo, process karo, children enqueue karo — repeat. Stack recursive DFS traversals (Pre/In/Post) ke liye use hota hai.</div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="mcq-card" data-cat="trav">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.12</div>
+        <div class="mcq-tags"><span class="mtag mtag-new">NEW Pattern</span><span class="mtag mtag-trav">Traversal</span></div>
+      </div>
+      <div class="mcq-question">Preorder traversal is used for which of the following applications?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q12')"><span class="opt-label">A</span> Deleting a tree</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q12')"><span class="opt-label">B</span> Evaluating postfix expressions</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q12')"><span class="opt-label">C</span> Creating a copy of the tree</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q12')"><span class="opt-label">D</span> Sorting elements</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: C</strong><br>Applications: <br>• <strong>Preorder</strong>: Copy tree, Prefix expression, Print directory structure<br>• <strong>Inorder</strong>: Sorted output (BST), Infix expression<br>• <strong>Postorder</strong>: Delete tree, Postfix expression, Calculate size<br>• <strong>Level Order</strong>: BFS, shortest path</div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="mcq-card" data-cat="trav">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.13</div>
+        <div class="mcq-tags"><span class="mtag mtag-pyq">PYQ</span><span class="mtag mtag-trav">Traversal</span></div>
+      </div>
+      <div class="mcq-question">A tree has Inorder: 4 2 5 1 6 3 7 and Preorder: 1 2 4 5 3 6 7. What is the root of the tree?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q13')"><span class="opt-label">A</span> 1</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q13')"><span class="opt-label">B</span> 4</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q13')"><span class="opt-label">C</span> 7</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q13')"><span class="opt-label">D</span> 2</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: A — 1</strong><br>Rule: Root = FIRST element of Preorder. Preorder: <strong>1</strong> 2 4 5 3 6 7 → Root = 1. Similarly, Root = LAST element of Postorder. Level Order ka bhi first element = Root.</div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="mcq-card" data-cat="trav">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.14</div>
+        <div class="mcq-tags"><span class="mtag mtag-new">NEW Pattern</span><span class="mtag mtag-trav">Traversal</span></div>
+      </div>
+      <div class="mcq-question">Inorder traversal of tree: Inorder: 4 2 5 1 6 3 7. Given Preorder: 1 2 4 5 3 6 7. Find Postorder.</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q14')"><span class="opt-label">A</span> 1 2 4 5 3 6 7</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q14')"><span class="opt-label">B</span> 4 5 2 6 7 3 1</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q14')"><span class="opt-label">C</span> 4 2 5 1 6 3 7</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q14')"><span class="opt-label">D</span> 7 6 5 4 3 2 1</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: B — 4 5 2 6 7 3 1</strong><br>Root=1. Inorder: 4 2 5 | 1 | 6 3 7 → Left={4,2,5}, Right={6,3,7}.<br>Left: Pre=2 4 5, In=4 2 5 → Root=2, L=4, R=5. Post: 4 5 2<br>Right: Pre=3 6 7, In=6 3 7 → Root=3, L=6, R=7. Post: 6 7 3<br>Full Postorder: 4 5 2 | 6 7 3 | 1 = <strong>4 5 2 6 7 3 1</strong></div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="mcq-card" data-cat="trick">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.15</div>
+        <div class="mcq-tags"><span class="mtag mtag-pyq">PYQ</span><span class="mtag mtag-trick">2-Traversal Trick</span></div>
+      </div>
+      <div class="mcq-question">Which combination of traversals UNIQUELY determines a binary tree?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q15')"><span class="opt-label">A</span> Preorder + Postorder</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q15')"><span class="opt-label">B</span> Inorder + Preorder</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q15')"><span class="opt-label">C</span> Preorder + Level Order</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q15')"><span class="opt-label">D</span> Postorder + Level Order</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: B — Inorder + Preorder</strong><br>GOLDEN RULE: Inorder zaroori hai unique tree reconstruction ke liye!<br>• Inorder + Preorder → Unique ✅<br>• Inorder + Postorder → Unique ✅<br>• Preorder + Postorder → NOT unique (multiple trees possible) ❌<br>• Preorder + Level Order → NOT unique ❌</div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="mcq-card" data-cat="trick">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.16</div>
+        <div class="mcq-tags"><span class="mtag mtag-pyq">PYQ</span><span class="mtag mtag-trick">2-Traversal Trick</span></div>
+      </div>
+      <div class="mcq-question">Given Preorder: A B D E C F G and Inorder: D B E A F C G, what is the Postorder?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q16')"><span class="opt-label">A</span> A B D E C F G</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q16')"><span class="opt-label">B</span> D B E A F C G</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q16')"><span class="opt-label">C</span> D E B F G C A</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q16')"><span class="opt-label">D</span> G C F A E B D</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: C — D E B F G C A</strong><br>Root=A (first of Pre). Inorder: DBE|A|FCG → Left={D,B,E}, Right={F,C,G}<br>Left: Pre=BDE, In=DBE → Root=B, L=D, R=E → Post: D E B<br>Right: Pre=CFG, In=FCG → Root=C, L=F, R=G → Post: F G C<br>Full Postorder: <strong>D E B F G C A</strong></div>
+    </div>
+
+    <!-- Q17 -->
+    <div class="mcq-card" data-cat="trick">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.17</div>
+        <div class="mcq-tags"><span class="mtag mtag-pyq">PYQ</span><span class="mtag mtag-trick">2-Traversal Trick</span></div>
+      </div>
+      <div class="mcq-question">Given Postorder: D E B F G C A and Inorder: D B E A F C G, what is the Preorder?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q17')"><span class="opt-label">A</span> A B D E C F G</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q17')"><span class="opt-label">B</span> D B E A F C G</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q17')"><span class="opt-label">C</span> D E B F G C A</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q17')"><span class="opt-label">D</span> A C B G F E D</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: A — A B D E C F G</strong><br>Root=A (LAST of Postorder). Inorder: DBE|A|FCG → Left={D,B,E}, Right={F,C,G}<br>Left: Post=DEB, In=DBE → Root=B, L=D, R=E → Pre: B D E<br>Right: Post=FGC, In=FCG → Root=C, L=F, R=G → Pre: C F G<br>Full Preorder: <strong>A | B D E | C F G = A B D E C F G</strong></div>
+    </div>
+
+    <!-- Q18 -->
+    <div class="mcq-card" data-cat="trick">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.18</div>
+        <div class="mcq-tags"><span class="mtag mtag-new">NEW Pattern</span><span class="mtag mtag-trick">2-Traversal Trick</span></div>
+      </div>
+      <div class="mcq-question">Preorder + Postorder uniquely determines a binary tree only when:</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q18')"><span class="opt-label">A</span> Tree is a BST</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q18')"><span class="opt-label">B</span> Tree is a Full Binary Tree</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q18')"><span class="opt-label">C</span> Tree has only leaf nodes</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q18')"><span class="opt-label">D</span> Tree is balanced</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: B — Full Binary Tree</strong><br>Full Binary Tree = every node has either 0 or 2 children. In this case, Preorder + Postorder uniquely determines the tree because there's no ambiguity about left/right placement. For any other tree type, Preorder + Postorder may give multiple valid trees. <strong>TRAP QUESTION — exam mein aata hai!</strong></div>
+    </div>
+
+    <!-- Q19 -->
+    <div class="mcq-card" data-cat="trick">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.19</div>
+        <div class="mcq-tags"><span class="mtag mtag-new">NEW Pattern</span><span class="mtag mtag-trick">2-Traversal Trick</span></div>
+      </div>
+      <div class="mcq-question">How do you find the root of a tree from its traversals? Match correctly: (i) Preorder (ii) Postorder (iii) Inorder</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q19')"><span class="opt-label">A</span> (i)First element, (ii)Last element, (iii)Middle element</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q19')"><span class="opt-label">B</span> (i)Last element, (ii)First element, (iii)Middle element</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q19')"><span class="opt-label">C</span> All traversals have root at first position</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q19')"><span class="opt-label">D</span> Root can be anywhere in traversal</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: A</strong><br>• <strong>Preorder (NLR)</strong>: Root = FIRST element (Root is processed first)<br>• <strong>Postorder (LRN)</strong>: Root = LAST element (Root is processed last)<br>• <strong>Inorder (LNR)</strong>: Root = MIDDLE element (after all left nodes, before all right nodes)<br>Yeh fundamental rule hai — har reconstruction mein use hota hai.</div>
+    </div>
+
+    <!-- Q20 -->
+    <div class="mcq-card" data-cat="trick">
+      <div class="mcq-top">
+        <div class="mcq-qnum">Q.20</div>
+        <div class="mcq-tags"><span class="mtag mtag-pyq">PYQ</span><span class="mtag mtag-trick">2-Traversal Trick</span></div>
+      </div>
+      <div class="mcq-question">A BST has Inorder: 1 2 3 4 5 6 7 and Preorder: 4 2 1 3 6 5 7. What is the root, and what are its left and right children?</div>
+      <div class="mcq-options">
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q20')"><span class="opt-label">A</span> Root=1, Left=null, Right=2</button>
+        <button class="opt-btn" onclick="answerQ(this,'correct','Q20')"><span class="opt-label">B</span> Root=4, Left=2, Right=6</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q20')"><span class="opt-label">C</span> Root=4, Left=1, Right=7</button>
+        <button class="opt-btn" onclick="answerQ(this,'wrong','Q20')"><span class="opt-label">D</span> Root=3, Left=2, Right=5</button>
+      </div>
+      <div class="mcq-explain"><strong>✅ Answer: B — Root=4, Left=2, Right=6</strong><br>Root=4 (first of Preorder). Inorder: 1 2 3 | 4 | 5 6 7 → Left subtree={1,2,3}, Right subtree={5,6,7}.<br>Left Pre=2 1 3 → Root of left = 2 (direct child of 4 from left).<br>Right Pre=6 5 7 → Root of right = 6 (direct child of 4 from right).<br>Tree: 4's left child=2, right child=6. ✓</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== QUICK REF TAB ===== -->
+<div class="tab-panel" id="tab-quickref">
+  <div class="section-label">EXAM DAY</div>
+  <div class="section-title">⚡ Quick Reference Sheet</div>
+
+  <div class="weightage-grid">
+    <div class="w-card">
+      <h3>🔢 Formulae & Complexities</h3>
+      <div class="formula-row">
+        <span class="fw">Insert / Search / Delete</span>
+        <span class="fa">O(h) | Balanced: O(log n) | Skewed: O(n)</span>
+      </div>
+      <div class="formula-row">
+        <span class="fw">Max nodes (height h)</span>
+        <span class="fa">2^(h+1) − 1</span>
+      </div>
+      <div class="formula-row">
+        <span class="fw">Min height (n nodes)</span>
+        <span class="fa">⌊log₂n⌋</span>
+      </div>
+      <div class="formula-row">
+        <span class="fw">Max height (n nodes)</span>
+        <span class="fa">n − 1 (skewed/degenerate)</span>
+      </div>
+      <div class="formula-row">
+        <span class="fw">Catalan Number C(n)</span>
+        <span class="fa">No. of distinct BSTs with n keys</span>
+      </div>
+      <div class="formula-row">
+        <span class="fw">Total distinct BSTs</span>
+        <span class="fa">C(n) = (2n)! / (n+1)! × n!</span>
+      </div>
+    </div>
+
+    <div class="w-card">
+      <h3>🧠 Traversal Summary</h3>
+      <div class="formula-row">
+        <span class="fw" style="color:var(--cyan)">Preorder (NLR)</span>
+        <span class="fa">Root → L → R | Root = FIRST</span>
+      </div>
+      <div class="formula-row">
+        <span class="fw" style="color:var(--green)">Inorder (LNR)</span>
+        <span class="fa">L → Root → R | Root = MIDDLE</span>
+      </div>
+      <div class="formula-row">
+        <span class="fw" style="color:var(--orange)">Postorder (LRN)</span>
+        <span class="fa">L → R → Root | Root = LAST</span>
+      </div>
+      <div class="formula-row">
+        <span class="fw" style="color:var(--yellow)">Level Order</span>
+        <span class="fa">BFS | Uses Queue | Row by Row</span>
+      </div>
+      <div class="formula-row">
+        <span class="fw" style="color:var(--purple)">BST Inorder</span>
+        <span class="fa">Always SORTED Ascending ✓</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-card" style="margin-bottom:20px;">
+    <h3>🎯 2-Traversal Trick Cheatsheet</h3>
+    <table class="traversal-table" style="margin:0;">
+      <thead>
+        <tr><th>Given Traversals</th><th>Find Root From</th><th>Unique Tree?</th><th>Can Find 3rd?</th><th>Condition</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:var(--cyan)">Inorder + Preorder</strong></td>
+          <td>First of Preorder</td>
+          <td><span class="badge badge-yes">✅ Yes</span></td>
+          <td><span class="badge badge-yes">✅ Always</span></td>
+          <td>No special condition</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--green)">Inorder + Postorder</strong></td>
+          <td>Last of Postorder</td>
+          <td><span class="badge badge-yes">✅ Yes</span></td>
+          <td><span class="badge badge-yes">✅ Always</span></td>
+          <td>No special condition</td>
+        </tr>
+        <tr>
+          <td><strong style="color:var(--red)">Preorder + Postorder</strong></td>
+          <td>First/Last</td>
+          <td><span class="badge badge-no">❌ Not Always</span></td>
+          <td><span class="badge badge-warn">⚠️ Conditional</span></td>
+          <td>Only Full Binary Tree</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="w-card">
+    <h3>🗑️ BST Deletion Cases (Quick Recall)</h3>
+    <div class="case-grid">
+      <div class="case-card" style="border-color: rgba(0,255,136,0.3);">
+        <div class="case-num" style="color:var(--green)">Case 1 — Leaf Node</div>
+        <div class="case-title">0 Children</div>
+        <p>Simply delete. Parent's pointer → NULL</p>
+      </div>
+      <div class="case-card" style="border-color: rgba(0,212,255,0.3);">
+        <div class="case-num" style="color:var(--cyan)">Case 2 — One Child</div>
+        <div class="case-title">1 Child</div>
+        <p>Parent connects directly to grandchild. Bypass deleted node.</p>
+      </div>
+      <div class="case-card" style="border-color: rgba(255,107,53,0.3);">
+        <div class="case-num" style="color:var(--orange)">Case 3 — Two Children</div>
+        <div class="case-title">2 Children</div>
+        <p>Replace with Inorder Successor (min of right) OR Inorder Predecessor (max of left)</p>
+      </div>
+    </div>
+    <div class="highlight" style="margin-top:14px;">
+      🔑 <strong>Root Ko Delete Karna:</strong> Root always has two children case (mostly) → New root = Inorder Successor of old root = Smallest element in right subtree
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+  // ── Tab switching ──
+  function switchTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-'+id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ── Note card toggle ──
+  function toggleCard(header) {
+    header.parentElement.classList.toggle('open');
+  }
+
+  // ── Animate bars on load ──
+  function animateBars() {
+    document.querySelectorAll('.bar-fill').forEach(bar => {
+      const w = bar.getAttribute('data-w');
+      setTimeout(() => { bar.style.width = w + '%'; }, 200);
+    });
+  }
+
+  // ── MCQ Logic ──
+  let correct = 0, wrong = 0, attempted = 0;
+  const answered = {};
+  const TOTAL = 20;
+
+  function answerQ(btn, result, qid) {
+    if (answered[qid]) return;
+    answered[qid] = true;
+    attempted++;
+
+    const options = btn.closest('.mcq-options').querySelectorAll('.opt-btn');
+    options.forEach(o => o.classList.add('disabled'));
+
+    if (result === 'correct') {
+      btn.classList.add('correct');
+      correct++;
+    } else {
+      btn.classList.add('wrong');
+      wrong++;
+      // Show correct option
+      options.forEach(o => {
+        if (o.getAttribute('onclick').includes("'correct'")) {
+          o.classList.add('correct');
+        }
+      });
+    }
+
+    // Show explanation
+    btn.closest('.mcq-card').querySelector('.mcq-explain').style.display = 'block';
+
+    updateScore();
+  }
+
+  function updateScore() {
+    document.getElementById('score-correct').textContent = correct;
+    document.getElementById('score-wrong').textContent = wrong;
+    document.getElementById('score-total').textContent = attempted;
+    document.getElementById('progress-text').textContent = `${attempted} / ${TOTAL} questions attempted`;
+    document.getElementById('progress-fill').style.width = (attempted / TOTAL * 100) + '%';
+  }
+
+  function resetMCQ() {
+    correct = 0; wrong = 0; attempted = 0;
+    Object.keys(answered).forEach(k => delete answered[k]);
+    document.querySelectorAll('.opt-btn').forEach(b => {
+      b.classList.remove('correct','wrong','disabled');
+    });
+    document.querySelectorAll('.mcq-explain').forEach(e => e.style.display = 'none');
+    updateScore();
+  }
+
+  function filterMCQ(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.mcq-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  // ── SVG Tree Renderer ──
+  function drawSVGTree(id, root, {W=420, H=210, gap=60}={}) {
+    const el = document.getElementById(id);
+    if(!el) return;
+    const R = 20;
+    function layout(n, d, lo, hi) {
+      if(!n) return;
+      n._x = (lo+hi)/2; n._y = 38 + d*gap;
+      layout(n.l, d+1, lo, (lo+hi)/2);
+      layout(n.r, d+1, (lo+hi)/2, hi);
+    }
+    layout(root, 0, 0, W);
+    const all = [];
+    function collect(n){ if(!n) return; all.push(n); collect(n.l); collect(n.r); }
+    collect(root);
+    let out = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+      <defs><filter id="gf${id}"><feGaussianBlur stdDeviation="3.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+    // edges
+    all.forEach(n=>{
+      if(n.l) out+=`<line x1="${n._x}" y1="${n._y}" x2="${n.l._x}" y2="${n.l._y}" stroke="#1e2d45" stroke-width="2.5" stroke-linecap="round"/>`;
+      if(n.r) out+=`<line x1="${n._x}" y1="${n._y}" x2="${n.r._x}" y2="${n.r._y}" stroke="#1e2d45" stroke-width="2.5" stroke-linecap="round"/>`;
+    });
+    // nodes
+    all.forEach(n=>{
+      const c=n.c||'#00d4ff', f=n.f||'#111827';
+      const glow = n.glow ? `filter="url(#gf${id})"` : '';
+      out+=`<circle cx="${n._x}" cy="${n._y}" r="${R}" fill="${f}" stroke="${c}" stroke-width="2.5" ${glow}/>`;
+      out+=`<text x="${n._x}" y="${n._y+5}" text-anchor="middle" fill="${c}" font-size="13" font-weight="700" font-family="'JetBrains Mono',monospace">${n.v}</text>`;
+      if(n.tag) out+=`<text x="${n._x}" y="${n._y-27}" text-anchor="middle" fill="${c}" font-size="9" font-weight="800" font-family="'Inter',sans-serif" letter-spacing="0.8">${n.tag}</text>`;
+    });
+    out+=`</svg>`;
+    el.innerHTML = out;
+  }
+
+  // ── Draw all trees ──
+  function renderAllTrees() {
+    // 1. BST Properties (50,30,70,20,40,60,80)
+    drawSVGTree('bst-prop-tree', {
+      v:'50', c:'#ff6b35', f:'#1a1208', tag:'ROOT', glow:true,
+      l:{v:'30', c:'#00d4ff', f:'#081218',
+        l:{v:'20', c:'#64748b'}, r:{v:'40', c:'#64748b'}},
+      r:{v:'70', c:'#00ff88', f:'#081812',
+        l:{v:'60', c:'#64748b'}, r:{v:'80', c:'#64748b'}}
+    }, {W:420, H:205, gap:58});
+
+    // 2. Insert tree (15,10,20,8,12)
+    drawSVGTree('bst-insert-tree', {
+      v:'15', c:'#ff6b35', f:'#1a1208', tag:'ROOT', glow:true,
+      l:{v:'10', c:'#00d4ff', f:'#081218',
+        l:{v:'8',  c:'#64748b'},
+        r:{v:'12', c:'#00ff88', f:'#081812', tag:'LAST INSERT'}},
+      r:{v:'20', c:'#64748b'}
+    }, {W:340, H:190, gap:60});
+
+    // 3. Delete Before (50, 30→red, 20, 40→successor, 70)
+    drawSVGTree('bst-del-before', {
+      v:'50', c:'#ff6b35', f:'#1a1208', tag:'ROOT',
+      l:{v:'30', c:'#ff4757', f:'#180a0b', tag:'DELETE', glow:true,
+        l:{v:'20', c:'#64748b'},
+        r:{v:'40', c:'#ffd700', f:'#181408', tag:'SUCCESSOR'}},
+      r:{v:'70', c:'#64748b'}
+    }, {W:340, H:195, gap:60});
+
+    // 4. Delete After (50, 40→green, 20, 70)
+    drawSVGTree('bst-del-after', {
+      v:'50', c:'#ff6b35', f:'#1a1208', tag:'ROOT',
+      l:{v:'40', c:'#00ff88', f:'#081812', tag:'REPLACED', glow:true,
+        l:{v:'20', c:'#64748b'}},
+      r:{v:'70', c:'#64748b'}
+    }, {W:340, H:185, gap:60});
+
+    // 5. Root Change Before (50→red del, 30, 70, 20, 40, 60→successor, 80)
+    drawSVGTree('bst-root-before', {
+      v:'50', c:'#ff4757', f:'#180a0b', tag:'DELETE', glow:true,
+      l:{v:'30', c:'#00d4ff', f:'#081218',
+        l:{v:'20', c:'#64748b'}, r:{v:'40', c:'#64748b'}},
+      r:{v:'70', c:'#00ff88', f:'#081812',
+        l:{v:'60', c:'#ffd700', f:'#181408', tag:'SUCC.', glow:true},
+        r:{v:'80', c:'#64748b'}}
+    }, {W:380, H:205, gap:58});
+
+    // 6. Root Change After (60→new root, 30, 70, 20, 40, 80)
+    drawSVGTree('bst-root-after', {
+      v:'60', c:'#ffd700', f:'#181408', tag:'NEW ROOT', glow:true,
+      l:{v:'30', c:'#00d4ff', f:'#081218',
+        l:{v:'20', c:'#64748b'}, r:{v:'40', c:'#64748b'}},
+      r:{v:'70', c:'#00ff88', f:'#081812',
+        r:{v:'80', c:'#64748b'}}
+    }, {W:380, H:205, gap:58});
+
+    // 7. Traversal reference tree (same as BST prop tree)
+    drawSVGTree('bst-traversal-tree', {
+      v:'50', c:'#ff6b35', f:'#1a1208', tag:'ROOT', glow:true,
+      l:{v:'30', c:'#00d4ff', f:'#081218',
+        l:{v:'20', c:'#64748b'}, r:{v:'40', c:'#64748b'}},
+      r:{v:'70', c:'#00ff88', f:'#081812',
+        l:{v:'60', c:'#64748b'}, r:{v:'80', c:'#64748b'}}
+    }, {W:420, H:205, gap:58});
+
+    // 8. 2-Traversal Tree (A,B,C,D,E,F,G)
+    const abcTree = {
+      v:'A', c:'#ff6b35', f:'#1a1208', tag:'ROOT', glow:true,
+      l:{v:'B', c:'#00d4ff', f:'#081218',
+        l:{v:'D', c:'#64748b'}, r:{v:'E', c:'#64748b'}},
+      r:{v:'C', c:'#00ff88', f:'#081812',
+        l:{v:'F', c:'#64748b'}, r:{v:'G', c:'#64748b'}}
+    };
+    drawSVGTree('trav-trick-tree1', abcTree, {W:380, H:195, gap:58});
+    drawSVGTree('trav-trick-tree2', abcTree, {W:380, H:195, gap:58});
+  }
+
+  renderAllTrees();
+
+  // ── Download ──
+  function downloadHTML() {
+    const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'BST_2Traversal_Notes_CA2026.html';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  // Init
+  animateBars();
+
+  // Re-animate bars when switching to weightage tab
+  document.querySelector('.tab-btn').addEventListener('click', () => {
+    setTimeout(animateBars, 100);
+  });
+</script>
+</body>
+</html>

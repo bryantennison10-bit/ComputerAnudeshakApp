@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Part-2: Advanced — Computer Anudeshak 2026</title>
+<style>
+:root{
+  --bg:#0b0e14; --panel:#121722; --border:#232b3a;
+  --cyan:#5eead4; --gold:#f5c542; --violet:#a78bfa;
+  --text:#e6edf3; --muted:#8b96a5;
+}
+*{box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;margin:0;padding:0 0 60px;}
+header{padding:28px 20px;border-bottom:2px solid var(--border);position:relative;background:linear-gradient(135deg,#0b0e14,#151b28);}
+header h1{color:var(--cyan);margin:0 0 6px;font-size:1.5rem;}
+header p{color:var(--muted);margin:0;font-size:.85rem;}
+#downloadBtn{position:absolute;top:24px;right:20px;background:var(--gold);color:#0b0e14;border:none;padding:10px 18px;border-radius:6px;font-weight:700;cursor:pointer;font-family:inherit;}
+#downloadBtn:hover{opacity:.85;}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px;}
+.weightage{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0;}
+.wcard{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:8px;padding:10px 16px;flex:1;min-width:160px;}
+.wcard b{color:var(--gold);display:block;font-size:1.3rem;}
+.wcard span{color:var(--muted);font-size:.78rem;}
+h2.topic{color:var(--violet);border-bottom:1px solid var(--border);padding-bottom:8px;margin-top:44px;font-size:1.25rem;}
+h3{color:var(--cyan);font-size:1.02rem;margin-top:26px;}
+p,li{line-height:1.6;font-size:.93rem;}
+.def{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin:12px 0;}
+.def b{color:var(--gold);}
+.numeric{background:#101826;border:1px solid #2d3a52;border-left:4px solid var(--cyan);border-radius:8px;padding:12px 16px;margin:12px 0;}
+.numeric b{color:var(--cyan);}
+svg{background:var(--panel);border:1px solid var(--border);border-radius:8px;margin:14px 0;max-width:100%;height:auto;}
+.mcq{background:#0f1420;border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin:10px 0;}
+.mcq .q{color:var(--text);font-weight:600;margin-bottom:8px;}
+.tag{display:inline-block;font-size:.68rem;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:middle;}
+.tag.pyq{background:#1e3a2f;color:#7ee0a8;border:1px solid #2d5c44;}
+.tag.new{background:#2a2340;color:var(--violet);border:1px solid #4a3d70;}
+.tag.num{background:#1a2a3a;color:var(--cyan);border:1px solid #2d4a5c;}
+.tag.bonus{background:#1a2a3a;color:var(--cyan);border:1px solid #2d4a5c;}
+.bonusbox{border-left:4px solid var(--cyan) !important;position:relative;}
+.bonusbox::before{content:"🎯 SENIOR-LEVEL — Basic paper me kam aata hai, Senior paper me zaroori hai";display:block;color:var(--cyan);font-size:.72rem;margin-bottom:8px;font-weight:700;}
+.opts{list-style:none;padding:0;margin:0;}
+.opts li{padding:7px 10px;border:1px solid var(--border);border-radius:6px;margin:5px 0;cursor:pointer;font-size:.88rem;}
+.opts li:hover{border-color:var(--cyan);}
+.opts li.correct{background:#173325;border-color:#3ecf8e;color:#3ecf8e;}
+.opts li.wrong{background:#3a1a1a;border-color:#e0575d;color:#e0575d;}
+.reveal{color:var(--muted);font-size:.8rem;margin-top:6px;display:none;}
+#scoreBox{position:fixed;bottom:16px;right:16px;background:var(--panel);border:1px solid var(--gold);border-radius:8px;padding:10px 16px;font-size:.85rem;color:var(--gold);z-index:99;}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.85rem;}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;}
+th{color:var(--gold);background:#151b28;}
+.hi{color:var(--muted);}
+code{background:#1a2130;padding:2px 6px;border-radius:4px;color:var(--cyan);}
+</style>
+</head>
+<body>
+<header>
+<h1>🖥️ OS Part-2 — Advanced (Numericals + Deadlock + Distributed OS)</h1>
+<p>Computer Anudeshak 2026 · Paper-II · Page Replacement, Disk Scheduling, File Allocation, Deadlock, RPC/Client-Server, RTOS, Shell, Booting</p>
+<button id="downloadBtn" onclick="downloadPage()">⬇ Download HTML</button>
+</header>
+
+<div class="wrap">
+
+<div class="weightage">
+  <div class="wcard"><b>High</b><span>Page replacement + disk scheduling numericals — bahut common MCQ type</span></div>
+  <div class="wcard"><b>New</b><span>Deadlock, RPC, RTOS — 2026 syllabus me naye add</span></div>
+  <div class="wcard"><b>1/3</b><span>Negative marking — numericals me galti se bacho</span></div>
+</div>
+
+<p class="hi">Ye Part-2 deck Part-1 (Virtual Memory/Paging/File-systems/Semaphore/UVEPROM) ko complete karta hai — jo gaps the wo yahan cover hain: numerical practice, page replacement algorithms, file allocation methods, disk scheduling calculations, deadlock, aur naye syllabus items (RPC, Real-Time OS, Bourne shell, booting).</p>
+
+<!-- ============ PAGE REPLACEMENT ============ -->
+<h2 class="topic">1. Page Replacement Algorithms</h2>
+<div class="def"><b>Kyu chahiye:</b> Jab page fault hota hai aur saare frames bhare hain, to koi ek page RAM se hatana padta hai — decide karta hai <b>Page Replacement Algorithm</b>. Goal: page faults minimize karna.</div>
+
+<h3>FIFO (First In First Out)</h3>
+<p>Sabse purana page (jo pehle load hua tha) hataya jata hai — queue jaisa.</p>
+
+<h3>LRU (Least Recently Used)</h3>
+<p>Wo page hataya jata hai jo <b>sabse lambe time se use nahi hua</b> — past ko dekhta hai (recency).</p>
+
+<h3>Optimal (OPT / MIN)</h3>
+<p>Wo page hataya jata hai jo <b>future me sabse door use hoga</b> (ya kabhi nahi) — theoretical best, practically implement nahi ho sakta (future pata nahi hota), sirf comparison ke liye use hota hai.</p>
+
+<div class="numeric bonusbox"><b>Worked Numerical (3 frames):</b> Reference string: <code>7, 0, 1, 2, 0, 3, 0, 4, 2, 3</code>
+<p><b>FIFO:</b> Faults = 9 (frames bharte-bharte constant replace hota rehta hai; Belady's Anomaly is famous FIFO ke saath)<br>
+<b>LRU:</b> Faults = 8<br>
+<b>Optimal:</b> Faults = 7 (sabse kam faults — best possible)</p>
+<p class="hi">Trick: Optimal hamesha sabse kam ya barabar faults dega FIFO/LRU se. Exam me "kaunsa best hai" → Optimal. "Real system me use hota" → LRU (FIFO simplest but Belady's Anomaly issue).</p></div>
+
+<div class="def bonusbox"><b>Belady's Anomaly:</b> FIFO algorithm me kabhi-kabhi <b>frames badhane par bhi page faults badh jate hain</b> — ye ek anomaly/paradox hai, sirf FIFO me hoti hai (LRU/Optimal me nahi).</div>
+
+<div class="mcq"><div class="q">Q1. Which page replacement algorithm suffers from Belady's Anomaly? <span class="tag bonus">Senior-level</span></div>
+<ul class="opts" data-answer="0">
+<li>FIFO</li>
+<li>LRU</li>
+<li>Optimal</li>
+<li>None of these</li>
+</ul><div class="reveal">Sahi Ans: FIFO.</div></div>
+
+<div class="mcq"><div class="q">Q2. Which page replacement algorithm gives the minimum number of page faults for any reference string? <span class="tag new">New Pattern</span></div>
+<ul class="opts" data-answer="2">
+<li>FIFO</li>
+<li>LRU</li>
+<li>Optimal</li>
+<li>Second Chance</li>
+</ul><div class="reveal">Sahi Ans: Optimal — but practically implementable nahi hai kyunki future reference pata nahi hota.</div></div>
+
+<div class="mcq"><div class="q">Q3. Reference string: 1,2,3,4,1,2,5,1,2,3,4,5 with 4 frames. Total page faults using FIFO = ? <span class="tag bonus">Senior-level</span></div>
+<ul class="opts" data-answer="1">
+<li>9</li>
+<li>10</li>
+<li>7</li>
+<li>12</li>
+</ul><div class="reveal">Sahi Ans: 10 (classic Belady's Anomaly example — 3 frames pe faults 9 hote hain, 4 frames pe badh kar 10 ho jaate hain).</div></div>
+
+<!-- ============ ADDRESS TRANSLATION NUMERICAL ============ -->
+<h2 class="topic">2. Paging Numericals — Address Translation</h2>
+<div class="numeric"><b>Formula:</b><br>
+Number of bits for offset = log₂(page size)<br>
+Number of bits for page number = log₂(total logical address space / page size)<br>
+Number of pages = Logical Address Space / Page Size<br>
+Number of frames = Physical Memory Size / Page (Frame) Size</div>
+
+<div class="numeric"><b>Worked example:</b> Logical address space = 2²⁴ bytes, page size = 2¹² bytes.<br>
+→ Page number bits = 24 − 12 = <b>12 bits</b><br>
+→ Offset bits = <b>12 bits</b><br>
+→ Total pages = 2²⁴/2¹² = <b>2¹² = 4096 pages</b></div>
+
+<div class="mcq"><div class="q">Q4. If logical address space is 2³² bytes and page size is 2¹⁰ bytes, how many bits are needed for the page number? <span class="tag num">Numerical</span></div>
+<ul class="opts" data-answer="2">
+<li>10 bits</li>
+<li>16 bits</li>
+<li>22 bits</li>
+<li>32 bits</li>
+</ul><div class="reveal">Sahi Ans: 22 bits → 32 − 10 = 22 (offset = 10 bits, page number = 22 bits).</div></div>
+
+<div class="mcq"><div class="q">Q5. A system has 16 MB physical memory and page/frame size of 4 KB. Total number of frames = ? <span class="tag num">Numerical</span></div>
+<ul class="opts" data-answer="1">
+<li>2048</li>
+<li>4096</li>
+<li>1024</li>
+<li>8192</li>
+</ul><div class="reveal">Sahi Ans: 4096 → 16MB/4KB = (16×1024)/4 = 4096.</div></div>
+
+<!-- ============ FILE ALLOCATION METHODS ============ -->
+<h2 class="topic">3. File Allocation Methods</h2>
+<div class="def"><b>Contiguous Allocation:</b> File ke saare blocks disk par ek continuous (lagataar) sequence me store hote hain. Fast access (sequential + direct dono), but external fragmentation aur file-growth problem hoti hai.</div>
+<div class="def"><b>Linked Allocation:</b> Har block me next block ka pointer hota hai — file ek linked-list ki tarah scattered blocks me store hoti hai. Fragmentation nahi, but direct/random access slow (sequentially traverse karna padta hai), pointer overhead.</div>
+<div class="def"><b>Indexed Allocation:</b> Ek special "index block" me saare data blocks ke pointers store hote hain. Direct access fast, no external fragmentation, but index block ke liye extra space chahiye.</div>
+
+<table>
+<tr><th>Method</th><th>Random Access</th><th>Fragmentation</th><th>Overhead</th></tr>
+<tr><td>Contiguous</td><td>Fast</td><td>External</td><td>Low</td></tr>
+<tr><td>Linked</td><td>Slow</td><td>None</td><td>Pointer per block</td></tr>
+<tr><td>Indexed</td><td>Fast</td><td>None</td><td>Index block space</td></tr>
+</table>
+
+<svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg">
+<text x="20" y="20" fill="#f5c542" font-size="12" font-weight="bold">Contiguous</text>
+<rect x="20" y="30" width="30" height="30" fill="#1e293b" stroke="#f5c542"/><rect x="52" y="30" width="30" height="30" fill="#1e293b" stroke="#f5c542"/><rect x="84" y="30" width="30" height="30" fill="#1e293b" stroke="#f5c542"/>
+<text x="180" y="20" fill="#5eead4" font-size="12" font-weight="bold">Linked</text>
+<rect x="180" y="30" width="30" height="30" fill="#1e293b" stroke="#5eead4"/><text x="188" y="80" fill="#8b96a5" font-size="9">ptr→</text>
+<rect x="260" y="60" width="30" height="30" fill="#1e293b" stroke="#5eead4"/><text x="268" y="110" fill="#8b96a5" font-size="9">ptr→</text>
+<rect x="340" y="20" width="30" height="30" fill="#1e293b" stroke="#5eead4"/>
+<path d="M210 45 L260 75" stroke="#5eead4" stroke-width="1.5"/>
+<path d="M290 75 L340 35" stroke="#5eead4" stroke-width="1.5"/>
+<text x="450" y="20" fill="#a78bfa" font-size="12" font-weight="bold">Indexed</text>
+<rect x="450" y="30" width="30" height="80" fill="#1e293b" stroke="#a78bfa"/><text x="452" y="70" fill="#8b96a5" font-size="8">index</text>
+<rect x="530" y="20" width="25" height="25" fill="#1e293b" stroke="#a78bfa"/>
+<rect x="530" y="55" width="25" height="25" fill="#1e293b" stroke="#a78bfa"/>
+<rect x="530" y="90" width="25" height="25" fill="#1e293b" stroke="#a78bfa"/>
+<path d="M480 40 L530 33" stroke="#a78bfa" stroke-width="1.2"/>
+<path d="M480 60 L530 67" stroke="#a78bfa" stroke-width="1.2"/>
+<path d="M480 80 L530 102" stroke="#a78bfa" stroke-width="1.2"/>
+</svg>
+
+<div class="mcq"><div class="q">Q6. Which file allocation method suffers from external fragmentation? <span class="tag new">New Pattern</span></div>
+<ul class="opts" data-answer="0">
+<li>Contiguous</li>
+<li>Linked</li>
+<li>Indexed</li>
+<li>None</li>
+</ul><div class="reveal">Sahi Ans: Contiguous.</div></div>
+
+<div class="mcq"><div class="q">Q7. Which allocation method uses a separate block to hold all pointers to a file's data blocks? <span class="tag new">New Pattern</span></div>
+<ul class="opts" data-answer="2">
+<li>Contiguous</li>
+<li>Linked</li>
+<li>Indexed</li>
+<li>Sequential</li>
+</ul><div class="reveal">Sahi Ans: Indexed.</div></div>
+
+<!-- ============ DISK SCHEDULING ============ -->
+<h2 class="topic">4. Disk Scheduling — Numericals</h2>
+<div class="def"><b>Goal:</b> Disk head ki total movement (seek time) minimize karna jab multiple I/O requests queue me ho.</div>
+
+<table>
+<tr><th>Algorithm</th><th>Logic</th></tr>
+<tr><td>FCFS</td><td>Jis order me request aayi, usi order me service</td></tr>
+<tr><td>SSTF</td><td>Sabse nazdeek (Shortest Seek Time First) request pehle</td></tr>
+<tr><td>SCAN (Elevator)</td><td>Head ek direction me end tak jata hai, phir reverse</td></tr>
+<tr><td>C-SCAN</td><td>SCAN jaisa, par end pe jump karke start se dubara same direction</td></tr>
+<tr><td>LOOK</td><td>SCAN jaisa but end tak nahi jata — last request tak hi jaake reverse</td></tr>
+<tr><td>C-LOOK</td><td>C-SCAN jaisa but last request tak hi jaake jump</td></tr>
+</table>
+
+<div class="numeric bonusbox"><b>Worked Numerical:</b> Disk queue: <code>98, 183, 37, 122, 14, 124, 65, 67</code>. Head starts at <b>53</b>.<br>
+<b>FCFS total head movement</b> = |53-98|+|98-183|+|183-37|+|37-122|+|122-14|+|14-124|+|124-65|+|65-67|<br>
+= 45+85+146+85+108+110+59+2 = <b>640 cylinders</b></p>
+<p><b>SSTF:</b> Har step pe nearest request choose karo → 53→65→67→37→14→98→122→124→183<br>
+Movement = 12+2+30+23+84+24+2+59 = <b>236 cylinders</b> (much shorter — SSTF is greedy & efficient)</p></div>
+
+<div class="mcq"><div class="q">Q8. In SCAN disk scheduling algorithm, the disk arm moves in one direction, servicing requests, until it reaches — <span class="tag new">New Pattern</span></div>
+<ul class="opts" data-answer="0">
+<li>The end of the disk, then reverses</li>
+<li>The nearest request only</li>
+<li>The first request in queue</li>
+<li>A random cylinder</li>
+</ul><div class="reveal">Sahi Ans: The end of the disk, then reverses — isiliye "Elevator Algorithm" bhi kehte hain.</div></div>
+
+<div class="mcq"><div class="q">Q9. Which disk scheduling algorithm can cause starvation of requests far from the head's current position? <span class="tag new">New Pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>FCFS</li>
+<li>SSTF</li>
+<li>SCAN</li>
+<li>C-SCAN</li>
+</ul><div class="reveal">Sahi Ans: SSTF — greedy nature ke karan door wali requests ko baar-baar skip kar sakta hai.</div></div>
+
+<!-- ============ DEADLOCK ============ -->
+<h2 class="topic">5. Deadlock</h2>
+<div class="def"><b>Deadlock:</b> Aisi situation jisme do ya zyada processes ek dusre ke resource release hone ka wait karte reh jaate hain — koi bhi aage nahi badh pata, sab permanently block ho jaate hain.</div>
+
+<h3>4 Necessary Conditions (Coffman Conditions)</h3>
+<p>1. <b>Mutual Exclusion</b> — resource ek time pe sirf ek process use kar sakta hai<br>
+2. <b>Hold and Wait</b> — process resource pakde rakhta hai aur aur resource ka wait karta hai<br>
+3. <b>No Preemption</b> — resource forcefully chheena nahi ja sakta<br>
+4. <b>Circular Wait</b> — processes ek circular chain me ek dusre ka wait kar rahe hon</p>
+<p class="hi">Trick: Deadlock hone ke liye <b>chaaron</b> conditions ek saath true honi chahiye — koi ek bhi break ho to deadlock avoid ho jata hai.</p>
+
+<div class="def"><b>Banker's Algorithm:</b> Deadlock <b>avoidance</b> algorithm (Dijkstra) — resources allocate karne se pehle check karta hai ki system "safe state" me rahega ya nahi. Agar allocation se unsafe state banti hai to request deny kar deta hai.</div>
+
+<div class="def"><b>Deadlock handling ke 4 approaches:</b> Prevention, Avoidance (Banker's Algo), Detection & Recovery, Ignorance (Ostrich algorithm — most real OS jaise UNIX/Windows yehi use karte hain).</div>
+
+<div class="mcq"><div class="q">Q10. Which of the following is NOT a necessary condition for deadlock? <span class="tag new">New Pattern</span></div>
+<ul class="opts" data-answer="3">
+<li>Mutual Exclusion</li>
+<li>Hold and Wait</li>
+<li>Circular Wait</li>
+<li>Preemption</li>
+</ul><div class="reveal">Sahi Ans: Preemption — deadlock ke liye "No Preemption" condition chahiye, Preemption khud nahi.</div></div>
+
+<div class="mcq"><div class="q">Q11. Banker's Algorithm is used for — <span class="tag new">New Pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>Deadlock detection</li>
+<li>Deadlock avoidance</li>
+<li>Deadlock prevention</li>
+<li>Page replacement</li>
+</ul><div class="reveal">Sahi Ans: Deadlock avoidance.</div></div>
+
+<!-- ============ RPC / CLIENT-SERVER / DISTRIBUTED ============ -->
+<h2 class="topic">6. Client-Server Architecture, RPC & Distributed OS</h2>
+<div class="def"><b>Client-Server Architecture:</b> Distributed system model jisme "client" processes service request karte hain aur "server" processes wo service provide karte hain — communication network ke through.</div>
+<div class="def"><b>RPC (Remote Procedure Call):</b> Ek protocol jo ek program ko doosre address space (aksar doosre computer, network par) me function/procedure call karne deta hai — jaise wo local call ho, developer ko network details handle nahi karni padti.</div>
+
+<p><b>Real-Time OS (RTOS):</b> Aisa OS jo tasks ko <b>strict time constraints</b> ke andar complete karne ki guarantee deta hai. Do types: <b>Hard RTOS</b> (deadline miss = system failure, jaise pacemaker) aur <b>Soft RTOS</b> (deadline miss acceptable, performance thoda degrade hota hai, jaise video streaming). RTOS me <b>clock synchronization</b> aur precise <b>task scheduling</b> critical hote hain.</p>
+
+<div class="mcq"><div class="q">Q12. RPC allows a program to — <span class="tag new">New Pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>Compile code remotely</li>
+<li>Execute a procedure on a remote system as if it were local</li>
+<li>Encrypt network traffic</li>
+<li>Replace TCP with UDP</li>
+</ul><div class="reveal">Sahi Ans: Execute a procedure on a remote system as if it were local.</div></div>
+
+<div class="mcq"><div class="q">Q13. In a Hard Real-Time OS, missing a deadline results in — <span class="tag new">New Pattern</span></div>
+<ul class="opts" data-answer="0">
+<li>System/task failure (critical)</li>
+<li>Minor quality degradation only</li>
+<li>No effect</li>
+<li>Automatic retry with no consequence</li>
+</ul><div class="reveal">Sahi Ans: System/task failure (critical) — jaise medical/aerospace control systems.</div></div>
+
+<!-- ============ BOOTING / SHELL / BACKUP ============ -->
+<h2 class="topic">7. System Booting, User Accounts, Backup & Bourne Shell</h2>
+<div class="def"><b>Booting:</b> Computer start hone par OS ko memory me load karne ka process. <b>BIOS/UEFI</b> → POST (Power-On Self Test) → Bootloader → Kernel load → Init/user login.</div>
+<p><b>Bootstrap loader</b> chhota program hai jo ROM/BIOS me store hota hai — ye pehla program hai jo OS ko load karta hai (PYQ 2022 confirmed: "tiny bootstrap loader is situated in ROM").</p>
+
+<div class="def"><b>Bourne Shell (sh):</b> Linux/Unix ka original command-line shell aur scripting language — file management, process control, aur automation scripts (.sh files) likhne ke liye use hota hai. Basic syntax: variables (<code>var=value</code>), conditions (<code>if...fi</code>), loops (<code>for...done</code>).</p>
+<div class="def"><b>Backup & Restore:</b> Data loss se bachne ke liye periodic copies banana (backup) aur failure ke baad data wapas laana (restore). Types: Full backup, Incremental backup, Differential backup.</div>
+
+<div class="mcq"><div class="q">Q14. A tiny bootstrap loader program is situated in — <span class="tag pyq">PYQ 2022 (Q75)</span></div>
+<ul class="opts" data-answer="1">
+<li>Hard disk</li>
+<li>ROM</li>
+<li>BIOS only cache</li>
+<li>None of these</li>
+</ul><div class="reveal">Sahi Ans: ROM.</div></div>
+
+<div class="mcq"><div class="q">Q15. Which backup type only copies data changed since the last full backup? <span class="tag new">New Pattern</span></div>
+<ul class="opts" data-answer="1">
+<li>Full backup</li>
+<li>Differential backup</li>
+<li>Mirror backup</li>
+<li>Snapshot backup</li>
+</ul><div class="reveal">Sahi Ans: Differential backup (Incremental copies changes since LAST backup of any type; Differential copies changes since last FULL backup — dono me confuse mat hona).</div></div>
+
+<h2 class="topic">8. Senior-Level Additions <span class="tag bonus">Senior</span></h2>
+<p class="hi">Ye section Senior Computer Instructor paper me dekhe gaye extra topics cover karta hai jo Basic paper me kam aate hain.</p>
+
+<h3>CPU Process States</h3>
+<div class="def"><b>Process Lifecycle States:</b> New → Ready → Running → (Waiting/Blocked) → Terminated. Kabhi-kabhi ek extra state <b>Suspended</b> bhi hota hai (jab process memory se disk pe swap ho jaata hai).</div>
+<p><b>Blocked/Waiting state:</b> Jab process kisi I/O ya event ka wait karta hai. I/O complete hone ke baad wo seedha <b>Ready</b> state me jata hai (Running me nahi — pehle scheduler dobara select karega).</p>
+
+<div class="mcq"><div class="q">Q16. When a process is in a "Blocked" state it waits for some I/O service. When the service is completed it goes to the — <span class="tag pyq">PYQ Senior 2022 (Q31)</span></div>
+<ul class="opts" data-answer="3">
+<li>Terminated State</li>
+<li>Suspended State</li>
+<li>Running State</li>
+<li>Ready State</li>
+</ul><div class="reveal">Sahi Ans: Ready State — I/O poora hone ke baad process seedha Running nahi, Ready queue me jaata hai, scheduler dobara CPU allot karega.</div></div>
+
+<h3>K-Map / Prime Implicants (Digital Logic)</h3>
+<div class="def"><b>K-Map (Karnaugh Map):</b> Boolean expressions simplify karne ka graphical method. <b>Prime Implicant</b> = wo group jo kam se kam ek minterm cover karta hai jise koi aur bada group cover nahi kar sakta. <b>Essential Prime Implicant</b> = wo prime implicant jo kisi minterm ko cover karne wala <b>akela</b> group ho — usko final expression me lena hi padega.</div>
+
+<div class="mcq"><div class="q">Q17. In K-Map, those groups which cover at least one minterm that can't be covered by any other Prime Implicant is called — <span class="tag pyq">PYQ Senior 2022 (Q63)</span></div>
+<ul class="opts" data-answer="1">
+<li>Prime Implicit</li>
+<li>Essential Prime Implicit</li>
+<li>Redundant Prime Implicit</li>
+<li>Selective Prime Implicit</li>
+</ul><div class="reveal">Sahi Ans: Essential Prime Implicant.</div></div>
+
+<h3>Algorithm Complexity — Big-O / Big-Ω</h3>
+<div class="def"><b>Big-O (O):</b> Upper bound — worst case growth rate.<br><b>Big-Omega (Ω):</b> Lower bound — best case growth rate.<br><b>Big-Theta (Θ):</b> Tight bound — jab upper aur lower dono match karein.</div>
+<p class="hi">Trick: f(n) ∈ Ω(g(n)) ka matlab hai f(n), g(n) se <b>slow nahi</b> grow karta (g niche se bound karta hai). Compare karte waqt growth rate order yaad rakho: log n &lt; √n &lt; n &lt; n log n &lt; n² &lt; 2ⁿ.</p>
+
+<div class="mcq"><div class="q">Q18. For defining the best time complexity, let f(n) = log(n) and g(n) = √n. Which is true? <span class="tag pyq">PYQ Senior 2022 (Q99)</span></div>
+<ul class="opts" data-answer="1">
+<li>f(n) ∈ Ω(g(n)), but g(n) ∉ Ω(f(n))</li>
+<li>f(n) ∉ Ω(g(n)), but g(n) ∈ Ω(f(n))</li>
+<li>f(n) ∉ Ω(g(n)), and g(n) ∉ Ω(f(n))</li>
+<li>f(n) ∈ Ω(g(n)), and g(n) ∈ Ω(f(n))</li>
+</ul><div class="reveal">Sahi Ans: f(n) ∉ Ω(g(n)), but g(n) ∈ Ω(f(n)) — kyunki log(n), √n se slow grow karta hai, isliye log(n) √n ka lower bound nahi ban sakta, lekin √n, log(n) ka lower bound ban sakta hai.</div></div>
+
+<h3>Hashing</h3>
+<div class="def"><b>Chained Hashing (Separate Chaining):</b> Collision hone par same index pe linked list bana di jaati hai. <b>Open Addressing:</b> Collision hone par doosri empty slot dhoondhi jaati hai (linear/quadratic probing).</div>
+<p><b>Chained hashing ka advantage</b> open addressing ke upar: worst-case search complexity kam hoti hai (chain me sirf collided elements traverse karne padte hain, poore table me nahi).</p>
+
+<div class="mcq"><div class="q">Q19. An advantage of chained hash table (external hashing) over the open addressing scheme is — <span class="tag pyq">PYQ Senior 2022 (Q89)</span></div>
+<ul class="opts" data-answer="0">
+<li>Worst case complexity of search operations is less</li>
+<li>Space used is less</li>
+<li>Deletion is easier</li>
+<li>None of the above</li>
+</ul><div class="reveal">Sahi Ans: Worst case complexity of search operations is less.</div></div>
+
+<h3>Disk Scheduling / CPU Scheduling — Matching Type (Senior pattern)</h3>
+<div class="def">Senior paper me disk-scheduling/CPU-scheduling ke naam List-I me diye jaate hain aur unki algorithm-type List-II me match karni hoti hai — jaise Disk Scheduling→SCAN, Batch Processing→FIFO, Time Sharing→Round Robin, Interrupt Processing→LIFO.</div>
+
+<div class="mcq"><div class="q">Q20. Match: A. Disk Scheduling, B. Batch Processing, C. Time Sharing, D. Interrupt Processing → 1. Round Robin, 2. Scan, 3. LIFO, 4. FIFO <span class="tag pyq">PYQ Senior 2022 (Q98)</span></div>
+<ul class="opts" data-answer="2">
+<li>A-3, B-4, C-2, D-1</li>
+<li>A-4, B-3, C-2, D-1</li>
+<li>A-2, B-4, C-1, D-3</li>
+<li>A-3, B-4, C-1, D-2</li>
+</ul><div class="reveal">Sahi Ans: A-2 (Disk Sched→Scan), B-4 (Batch→FIFO), C-1 (Time Sharing→Round Robin), D-3 (Interrupt→LIFO).</div></div>
+
+</div>
+
+<div id="scoreBox">Score: <span id="scoreVal">0</span> / <span id="totalVal">0</span></div>
+
+<script>
+let score=0, total=0;
+document.querySelectorAll('.mcq').forEach(mcq=>{
+  const opts=mcq.querySelector('.opts');
+  const answer=parseInt(opts.dataset.answer);
+  const reveal=mcq.querySelector('.reveal');
+  const items=opts.querySelectorAll('li');
+  let answered=false;
+  items.forEach((li,idx)=>{
+    li.addEventListener('click',()=>{
+      if(answered) return;
+      answered=true; total++;
+      if(idx===answer){li.classList.add('correct');score++;}
+      else{li.classList.add('wrong');items[answer].classList.add('correct');}
+      reveal.style.display='block';
+      document.getElementById('scoreVal').textContent=score;
+      document.getElementById('totalVal').textContent=total;
+    });
+  });
+});
+function downloadPage(){
+  const html='<!DOCTYPE html>'+document.documentElement.outerHTML;
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='OS_Part2_Advanced_ComputerAnudeshak2026.html';
+  a.click();
+}
+</script>
+</body>
+</html>

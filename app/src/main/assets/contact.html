@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Informatic Assistant/Computer Anudeshak Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14; --card:#131a24; --border:#1f2b3a;
+    --cyan:#00e5ff; --gold:#ffcc4d; --violet:#b388ff; --text:#dbe4ee; --muted:#7c8ba1;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:radial-gradient(circle at 20% 0%, #0d1420 0%, var(--bg) 60%); color:var(--text); font-family:'JetBrains Mono', monospace; min-height:100vh;}
+  header{padding:30px 20px 16px; text-align:center; border-bottom:1px solid var(--border);}
+  header h1{margin:0 0 8px; font-size:clamp(18px,4vw,26px); background:linear-gradient(90deg, var(--cyan), var(--gold), var(--violet)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; font-weight:800;}
+  nav{text-align:center; margin-top:10px;}
+  nav a{color:var(--muted); text-decoration:none; font-size:12.5px; margin:0 10px;}
+  nav a:hover{color:var(--cyan);}
+  main{max-width:600px; margin:0 auto; padding:40px 22px 60px;}
+  .card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:26px; text-align:center;}
+  .card p{color:var(--muted); font-size:13px; margin-bottom:26px;}
+  .links{display:flex; flex-direction:column; gap:14px;}
+  .links a{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    background:#0f151f; border:1px solid var(--border); border-radius:10px;
+    padding:12px; color:var(--text); text-decoration:none; font-size:13.5px; font-weight:700;
+    transition:.2s;
+  }
+  .links a:hover{border-color:var(--cyan); color:var(--cyan);}
+  footer{text-align:center; color:var(--muted); font-size:11px; padding:20px; border-top:1px solid var(--border); margin-top:20px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Contact</h1>
+  <nav><a href="index.html">Home</a><a href="about.html">About</a><a href="privacy.html">Privacy Policy</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+  <div class="card">
+    <p>Koi sawaal, correction, ya topic suggestion ho toh reach out karo:</p>
+    <div class="links">
+      <a href="mailto:himanshusuman555@gmail.com">📧 himanshusuman555@gmail.com</a>
+      <a href="https://instagram.com/himanshuandtheedits" target="_blank" rel="noopener">📸 Instagram — @himanshuandtheedits</a>
+      <a href="https://www.linkedin.com/in/himanshu-suman-ba20b3134/" target="_blank" rel="noopener">💼 LinkedIn — Himanshu Suman</a>
+    </div>
+  </div>
+</main>
+<footer>Compiled by Himanshu Suman • static site, no server needed</footer>
+</body>
+</html>

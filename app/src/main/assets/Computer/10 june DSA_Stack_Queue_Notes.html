@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA – Stack & Queue | Computer Anudeshak 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2333;
+    --border: #30363d;
+    --accent-stack: #f7931a;
+    --accent-queue: #58a6ff;
+    --accent-green: #3fb950;
+    --accent-red: #f85149;
+    --accent-yellow: #d29922;
+    --accent-purple: #bc8cff;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 0 0 60px 0;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #1a1f2e 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(247,147,26,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(88,166,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(247,147,26,0.12);
+    border: 1px solid rgba(247,147,26,0.3);
+    color: var(--accent-stack);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    font-family: var(--mono);
+  }
+  .hero h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--accent-stack), var(--accent-queue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .target-pills {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--mono);
+  }
+  .pill-red { background: rgba(248,81,73,0.15); border: 1px solid rgba(248,81,73,0.35); color: var(--accent-red); }
+  .pill-blue { background: rgba(88,166,255,0.12); border: 1px solid rgba(88,166,255,0.3); color: var(--accent-queue); }
+  .pill-green { background: rgba(63,185,80,0.12); border: 1px solid rgba(63,185,80,0.3); color: var(--accent-green); }
+
+  /* ── NAV TABS ── */
+  .tab-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    padding: 0 16px;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--sans);
+    padding: 14px 18px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent-queue); border-bottom-color: var(--accent-queue); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 24px 20px; max-width: 860px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  .card-stack { border-left: 3px solid var(--accent-stack); }
+  .card-queue { border-left: 3px solid var(--accent-queue); }
+  .card-green { border-left: 3px solid var(--accent-green); }
+  .card-yellow { border-left: 3px solid var(--accent-yellow); }
+  .card-purple { border-left: 3px solid var(--accent-purple); }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-family: var(--mono);
+  }
+  .ct-stack { color: var(--accent-stack); }
+  .ct-queue { color: var(--accent-queue); }
+  .ct-green { color: var(--accent-green); }
+  .ct-yellow { color: var(--accent-yellow); }
+  .ct-purple { color: var(--accent-purple); }
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 16px 0 8px;
+    color: var(--text);
+  }
+
+  /* ── DEFINITION BOX ── */
+  .def-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  .def-box strong { color: var(--accent-green); }
+
+  /* ── CONDITION BOXES ── */
+  .cond-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .cond-box {
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+  }
+  .overflow-box {
+    background: rgba(248,81,73,0.1);
+    border: 1px solid rgba(248,81,73,0.35);
+  }
+  .underflow-box {
+    background: rgba(88,166,255,0.1);
+    border: 1px solid rgba(88,166,255,0.35);
+  }
+  .cond-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .cond-formula {
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 8px 0;
+  }
+  .overflow-box .cond-label { color: var(--accent-red); }
+  .overflow-box .cond-formula { color: var(--accent-red); }
+  .underflow-box .cond-label { color: var(--accent-queue); }
+  .underflow-box .cond-formula { color: var(--accent-queue); }
+  .cond-meaning { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ── STACK VISUAL ── */
+  .stack-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 16px 0;
+    gap: 0;
+  }
+  .stack-cell {
+    width: 180px;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    font-family: var(--mono);
+    font-size: 13px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .stack-cell:first-child {
+    border-radius: 6px 6px 0 0;
+    background: rgba(247,147,26,0.15);
+    border-color: var(--accent-stack);
+    color: var(--accent-stack);
+    font-weight: 700;
+  }
+  .stack-cell:last-child { border-radius: 0 0 6px 6px; }
+  .stack-top-label {
+    position: absolute;
+    right: -70px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: var(--accent-stack);
+    font-family: var(--mono);
+    white-space: nowrap;
+  }
+  .stack-arrow {
+    font-size: 20px;
+    color: var(--accent-stack);
+    line-height: 1;
+    margin: -1px 0;
+  }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: #010409;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: var(--mono);
+    font-size: 13px;
+    overflow-x: auto;
+    margin: 10px 0;
+    line-height: 1.9;
+  }
+  .kw { color: #ff7b72; }
+  .fn { color: #d2a8ff; }
+  .str { color: #a5d6ff; }
+  .cmt { color: #8b949e; font-style: italic; }
+  .num { color: #f0883e; }
+  .var { color: #79c0ff; }
+
+  /* ── TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13.5px;
+  }
+  th {
+    background: var(--surface2);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(48,54,61,0.6);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .td-stack { color: var(--accent-stack); font-family: var(--mono); font-weight: 700; }
+  .td-queue { color: var(--accent-queue); font-family: var(--mono); font-weight: 700; }
+
+  /* ── CIRCULAR QUEUE VISUAL ── */
+  .cq-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 16px 0;
+  }
+  .cq-ring {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .cq-cell {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--surface2);
+    position: relative;
+  }
+  .cq-cell.front {
+    border-color: var(--accent-green);
+    background: rgba(63,185,80,0.12);
+    color: var(--accent-green);
+  }
+  .cq-cell.rear {
+    border-color: var(--accent-stack);
+    background: rgba(247,147,26,0.12);
+    color: var(--accent-stack);
+  }
+  .cq-cell.empty {
+    color: var(--muted);
+    font-size: 10px;
+  }
+  .cq-index {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 4px;
+    font-family: var(--mono);
+  }
+  .cq-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+  .cq-leg { display: flex; align-items: center; gap: 6px; }
+  .cq-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* ── FORMULA HIGHLIGHT ── */
+  .formula {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .formula-icon { font-size: 16px; }
+
+  /* ── MCQ SECTION ── */
+  .mcq-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .mcq-card.correct { border-color: var(--accent-green); }
+  .mcq-card.wrong { border-color: var(--accent-red); }
+
+  .mcq-q {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+  .mcq-num {
+    font-family: var(--mono);
+    color: var(--accent-yellow);
+    font-size: 12px;
+    margin-right: 4px;
+  }
+  .mcq-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media(max-width: 480px) {
+    .mcq-options { grid-template-columns: 1fr; }
+    .cond-row { grid-template-columns: 1fr; }
+  }
+  .mcq-opt {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s;
+    text-align: left;
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.4;
+  }
+  .mcq-opt:hover:not(:disabled) {
+    background: rgba(88,166,255,0.08);
+    border-color: rgba(88,166,255,0.4);
+  }
+  .mcq-opt.selected-correct {
+    background: rgba(63,185,80,0.15);
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+    font-weight: 600;
+  }
+  .mcq-opt.selected-wrong {
+    background: rgba(248,81,73,0.12);
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+  }
+  .mcq-opt.show-correct {
+    background: rgba(63,185,80,0.1);
+    border-color: rgba(63,185,80,0.5);
+    color: var(--accent-green);
+  }
+  .mcq-opt:disabled { cursor: default; }
+
+  .mcq-explanation {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: rgba(63,185,80,0.07);
+    border-left: 3px solid var(--accent-green);
+    border-radius: 0 6px 6px 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    display: none;
+  }
+  .mcq-explanation.visible { display: block; }
+
+  .score-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .score-display {
+    font-size: 2.5rem;
+    font-weight: 800;
+    font-family: var(--mono);
+    color: var(--accent-green);
+  }
+  .score-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .progress-track {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 3px;
+    margin: 12px 0;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-stack), var(--accent-queue));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+  .reset-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: var(--sans);
+    margin-top: 12px;
+    transition: all 0.2s;
+  }
+  .reset-btn:hover { border-color: var(--accent-queue); color: var(--accent-queue); }
+
+  /* ── HIGHLIGHT BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--mono);
+    text-transform: uppercase;
+  }
+  .badge-imp { background: rgba(248,81,73,0.15); color: var(--accent-red); border: 1px solid rgba(248,81,73,0.3); }
+  .badge-tip { background: rgba(63,185,80,0.12); color: var(--accent-green); border: 1px solid rgba(63,185,80,0.3); }
+  .badge-exam { background: rgba(210,153,34,0.15); color: var(--accent-yellow); border: 1px solid rgba(210,153,34,0.3); }
+
+  /* ── ALERT BOX ── */
+  .alert {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 13.5px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .alert-yellow {
+    background: rgba(210,153,34,0.1);
+    border: 1px solid rgba(210,153,34,0.3);
+    color: var(--accent-yellow);
+  }
+  .alert-red {
+    background: rgba(248,81,73,0.08);
+    border: 1px solid rgba(248,81,73,0.25);
+    color: var(--accent-red);
+  }
+  .alert-blue {
+    background: rgba(88,166,255,0.08);
+    border: 1px solid rgba(88,166,255,0.25);
+    color: #79c0ff;
+  }
+  .alert-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .alert-content { flex: 1; }
+  .alert-title { font-weight: 700; font-size: 12px; letter-spacing: 0.5px; margin-bottom: 3px; }
+  .alert-body { font-size: 13px; opacity: 0.85; line-height: 1.5; }
+
+  /* ── LIST ── */
+  .info-list { list-style: none; margin: 8px 0; }
+  .info-list li {
+    padding: 5px 0 5px 20px;
+    position: relative;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(48,54,61,0.3);
+  }
+  .info-list li:last-child { border-bottom: none; }
+  .info-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent-queue);
+    font-size: 12px;
+  }
+
+  /* CHEATSHEET */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media(max-width: 540px) { .cheat-grid { grid-template-columns: 1fr; } }
+  .cheat-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .cheat-item h4 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-family: var(--mono);
+  }
+  .cheat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(48,54,61,0.4);
+    font-size: 13px;
+  }
+  .cheat-row:last-child { border-bottom: none; }
+  .cheat-val { font-family: var(--mono); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Paper 2 · DSA · Today</div>
+  <h1>Stack & Queue</h1>
+  <p>Computer Anudeshak 2026 | RSSB Exam Prep | Hinglish Notes</p>
+  <div class="target-pills">
+    <span class="pill pill-red">MUST DO</span>
+    <span class="pill pill-blue">20 MCQs Target</span>
+    <span class="pill pill-green">Overflow / Underflow / Circular Queue</span>
+  </div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('stack')">📚 Stack</button>
+  <button class="tab-btn" onclick="showTab('queue')">🔄 Queue</button>
+  <button class="tab-btn" onclick="showTab('circular')">⭕ Circular Queue</button>
+  <button class="tab-btn" onclick="showTab('compare')">⚖️ Compare</button>
+  <button class="tab-btn" onclick="showTab('mcq')">🎯 20 MCQs</button>
+  <button class="tab-btn" onclick="showTab('cheat')">⚡ Cheatsheet</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ STACK ═══ -->
+<div id="tab-stack" class="section active">
+
+  <div class="card card-stack">
+    <div class="card-title ct-stack">Stack — Kya Hota Hai?</div>
+    <h2>Stack (LIFO Data Structure)</h2>
+    <div class="def-box">
+      Stack ek linear data structure hai jisme elements ek hi end se <strong>insert</strong> aur <strong>delete</strong> hote hain, jis end ko <strong>TOP</strong> kehte hain.<br><br>
+      <strong>LIFO = Last In, First Out</strong> — Jo element sabse baad aaya, wo sabse pehle nikalta hai.
+    </div>
+
+    <div class="alert alert-yellow">
+      <span class="alert-icon">📌</span>
+      <div class="alert-content">
+        <div class="alert-title">Real Life Example</div>
+        <div class="alert-body">Plates ki stack — upar wali plate pehle uthegi. Browser back button, Ctrl+Z (Undo), Function Call Stack — sab stack use karte hain.</div>
+      </div>
+    </div>
+
+    <!-- Stack Visual -->
+    <h3>Stack ka Visual Representation</h3>
+    <div class="stack-visual">
+      <div class="stack-cell">50 (TOP → index 4 = MAX-1)<span class="stack-top-label">← TOP (PUSH/POP yahan)</span></div>
+      <div class="stack-cell">40 (index 3)</div>
+      <div class="stack-cell">30 (index 2)</div>
+      <div class="stack-cell">20 (index 1)</div>
+      <div class="stack-cell">10 (index 0) ← BOTTOM</div>
+    </div>
+  </div>
+
+  <!-- Operations -->
+  <div class="card card-stack">
+    <div class="card-title ct-stack">Stack Operations</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Operation</th>
+          <th>Kya Karta Hai</th>
+          <th>Condition Check</th>
+          <th>Time Complexity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-stack">PUSH(x)</td>
+          <td>Stack mein element daalta hai (upar se)</td>
+          <td>Pehle Overflow check karo</td>
+          <td>O(1)</td>
+        </tr>
+        <tr>
+          <td class="td-stack">POP()</td>
+          <td>Top element ko hata kar return karta hai</td>
+          <td>Pehle Underflow check karo</td>
+          <td>O(1)</td>
+        </tr>
+        <tr>
+          <td class="td-stack">PEEK / TOP</td>
+          <td>Top element ko sirf dekhta hai, remove nahi karta</td>
+          <td>Empty check karo</td>
+          <td>O(1)</td>
+        </tr>
+        <tr>
+          <td class="td-stack">isEmpty()</td>
+          <td>Stack khali hai ya nahi check karta hai</td>
+          <td>top == -1 ho to TRUE</td>
+          <td>O(1)</td>
+        </tr>
+        <tr>
+          <td class="td-stack">isFull()</td>
+          <td>Stack full hai ya nahi check karta hai</td>
+          <td>top == MAX-1 ho to TRUE</td>
+          <td>O(1)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- OVERFLOW / UNDERFLOW — MOST IMPORTANT -->
+  <div class="card card-stack">
+    <div class="card-title ct-stack">🔴 OVERFLOW &amp; UNDERFLOW — EXAM MOST IMPORTANT</div>
+
+    <div class="cond-row">
+      <div class="cond-box overflow-box">
+        <div class="cond-label">OVERFLOW</div>
+        <div class="cond-formula">top == MAX - 1</div>
+        <div class="cond-meaning">Stack full hai, aur PUSH karne ki koshish ho rahi hai</div>
+        <div style="margin-top:10px; font-size:12px; color: var(--accent-red);">❌ PUSH fail hoga</div>
+      </div>
+      <div class="cond-box underflow-box">
+        <div class="cond-label">UNDERFLOW</div>
+        <div class="cond-formula">top == -1</div>
+        <div class="cond-meaning">Stack khali hai, aur POP karne ki koshish ho rahi hai</div>
+        <div style="margin-top:10px; font-size:12px; color: var(--accent-queue);">❌ POP fail hoga</div>
+      </div>
+    </div>
+
+    <div class="alert alert-red">
+      <span class="alert-icon">⚠️</span>
+      <div class="alert-content">
+        <div class="alert-title">Yaad Rakho — Exam Pattern</div>
+        <div class="alert-body">
+          • Initially (empty stack mein) → <strong>top = -1</strong><br>
+          • PUSH karne par → <strong>top = top + 1</strong> hota hai, phir stack[top] = element<br>
+          • POP karne par → pehle stack[top] return hota hai, phir <strong>top = top - 1</strong><br>
+          • MAX size 5 hai to valid indices: 0,1,2,3,4 → full hone par top = 4 = MAX-1
+        </div>
+      </div>
+    </div>
+
+    <!-- Pseudo code -->
+    <h3>PUSH Algorithm (Pseudocode)</h3>
+    <div class="code-block">
+<span class="fn">PUSH</span>(<span class="var">stack</span>, <span class="var">element</span>, <span class="var">MAX</span>):
+  <span class="kw">IF</span> <span class="var">top</span> == <span class="var">MAX</span> - <span class="num">1</span>:            <span class="cmt">// Overflow check</span>
+    <span class="fn">PRINT</span> <span class="str">"Stack OVERFLOW!"</span>
+    <span class="kw">RETURN</span>
+  <span class="kw">ELSE</span>:
+    <span class="var">top</span> = <span class="var">top</span> + <span class="num">1</span>
+    <span class="var">stack</span>[<span class="var">top</span>] = <span class="var">element</span>
+    </div>
+
+    <h3>POP Algorithm (Pseudocode)</h3>
+    <div class="code-block">
+<span class="fn">POP</span>(<span class="var">stack</span>):
+  <span class="kw">IF</span> <span class="var">top</span> == -<span class="num">1</span>:                  <span class="cmt">// Underflow check</span>
+    <span class="fn">PRINT</span> <span class="str">"Stack UNDERFLOW!"</span>
+    <span class="kw">RETURN</span>
+  <span class="kw">ELSE</span>:
+    <span class="var">element</span> = <span class="var">stack</span>[<span class="var">top</span>]
+    <span class="var">top</span> = <span class="var">top</span> - <span class="num">1</span>
+    <span class="kw">RETURN</span> <span class="var">element</span>
+    </div>
+  </div>
+
+  <!-- Applications -->
+  <div class="card card-yellow">
+    <div class="card-title ct-yellow">Stack ke Applications <span class="badge badge-exam">Exam Aata Hai</span></div>
+    <ul class="info-list">
+      <li><strong>Expression Evaluation</strong> — Infix to Postfix/Prefix conversion</li>
+      <li><strong>Balanced Parentheses</strong> — Brackets matching check karna</li>
+      <li><strong>Function Call Stack</strong> — Recursive functions mein use hota hai</li>
+      <li><strong>Undo Operation</strong> — Text editors mein Ctrl+Z</li>
+      <li><strong>Browser History</strong> — Back button functionality</li>
+      <li><strong>DFS (Depth First Search)</strong> — Graph traversal mein</li>
+      <li><strong>Tower of Hanoi</strong> — Classic stack problem</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ QUEUE ═══ -->
+<div id="tab-queue" class="section">
+
+  <div class="card card-queue">
+    <div class="card-title ct-queue">Queue — Kya Hota Hai?</div>
+    <h2>Queue (FIFO Data Structure)</h2>
+    <div class="def-box">
+      Queue ek linear data structure hai jisme elements ek end (<strong>REAR</strong>) se insert aur doosre end (<strong>FRONT</strong>) se delete hote hain.<br><br>
+      <strong>FIFO = First In, First Out</strong> — Jo pehle aaya, wo pehle nikalta hai.
+    </div>
+
+    <div class="alert alert-blue">
+      <span class="alert-icon">📌</span>
+      <div class="alert-content">
+        <div class="alert-title">Real Life Example</div>
+        <div class="alert-body">Bank ki line, Print Queue, CPU Scheduling (Round Robin), BFS (Breadth First Search) — sab queue use karte hain.</div>
+      </div>
+    </div>
+
+    <h3>Queue ka Visual</h3>
+    <div style="overflow-x:auto; margin: 14px 0;">
+      <table style="width:auto; margin:0 auto;">
+        <thead>
+          <tr>
+            <th style="text-align:center; color:var(--accent-green)">FRONT (Delete yahan)</th>
+            <th style="text-align:center">Index 0</th>
+            <th style="text-align:center">Index 1</th>
+            <th style="text-align:center">Index 2</th>
+            <th style="text-align:center">Index 3</th>
+            <th style="text-align:center; color:var(--accent-stack)">REAR (Insert yahan)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="text-align:center; color:var(--accent-green); font-family:var(--mono)">→</td>
+            <td style="text-align:center; background:rgba(63,185,80,0.15); border:1px solid var(--accent-green); font-family:var(--mono); font-weight:700; color:var(--accent-green); border-radius:6px;">10</td>
+            <td style="text-align:center; background:var(--surface2); border:1px solid var(--border); font-family:var(--mono); border-radius:6px;">20</td>
+            <td style="text-align:center; background:var(--surface2); border:1px solid var(--border); font-family:var(--mono); border-radius:6px;">30</td>
+            <td style="text-align:center; background:rgba(247,147,26,0.15); border:1px solid var(--accent-stack); font-family:var(--mono); font-weight:700; color:var(--accent-stack); border-radius:6px;">40</td>
+            <td style="text-align:center; color:var(--accent-stack); font-family:var(--mono)">→</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Queue Operations -->
+  <div class="card card-queue">
+    <div class="card-title ct-queue">Queue Operations</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Operation</th>
+          <th>Kya Karta Hai</th>
+          <th>Pointer Change</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="td-queue">ENQUEUE(x)</td>
+          <td>Element ko REAR se insert karo</td>
+          <td>rear = rear + 1</td>
+        </tr>
+        <tr>
+          <td class="td-queue">DEQUEUE()</td>
+          <td>Element ko FRONT se remove karo</td>
+          <td>front = front + 1</td>
+        </tr>
+        <tr>
+          <td class="td-queue">PEEK / FRONT</td>
+          <td>Front element dekhna (remove mat karo)</td>
+          <td>No change</td>
+        </tr>
+        <tr>
+          <td class="td-queue">isEmpty()</td>
+          <td>Queue khali hai?</td>
+          <td>front == rear + 1 OR front == -1</td>
+        </tr>
+        <tr>
+          <td class="td-queue">isFull()</td>
+          <td>Queue full hai?</td>
+          <td>rear == MAX - 1</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="cond-row" style="margin-top:14px;">
+      <div class="cond-box overflow-box">
+        <div class="cond-label">OVERFLOW</div>
+        <div class="cond-formula">rear == MAX - 1</div>
+        <div class="cond-meaning">Queue full — ENQUEUE fail</div>
+      </div>
+      <div class="cond-box underflow-box">
+        <div class="cond-label">UNDERFLOW</div>
+        <div class="cond-formula">front == -1 OR front &gt; rear</div>
+        <div class="cond-meaning">Queue empty — DEQUEUE fail</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Types -->
+  <div class="card card-purple">
+    <div class="card-title ct-purple">Queue ke Types <span class="badge badge-exam">Exam Aata Hai</span></div>
+    <table>
+      <thead>
+        <tr><th>Type</th><th>Description</th><th>Key Point</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--accent-purple); font-family:var(--mono); font-weight:700;">Simple Queue</td>
+          <td>Normal FIFO queue, ek direction mein kaam karta hai</td>
+          <td>Memory waste problem hoti hai</td>
+        </tr>
+        <tr>
+          <td style="color:var(--accent-purple); font-family:var(--mono); font-weight:700;">Circular Queue</td>
+          <td>Last position se phir first position par connect ho jata hai</td>
+          <td>Memory waste solve hoti hai</td>
+        </tr>
+        <tr>
+          <td style="color:var(--accent-purple); font-family:var(--mono); font-weight:700;">Priority Queue</td>
+          <td>Har element ki priority hoti hai; high priority pehle serve</td>
+          <td>OS Scheduling mein use</td>
+        </tr>
+        <tr>
+          <td style="color:var(--accent-purple); font-family:var(--mono); font-weight:700;">Deque (Double-ended)</td>
+          <td>Dono ends se insert aur delete ho sakta hai</td>
+          <td>Input restricted / Output restricted</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Applications -->
+  <div class="card card-yellow">
+    <div class="card-title ct-yellow">Queue ke Applications</div>
+    <ul class="info-list">
+      <li><strong>CPU Scheduling</strong> — Round Robin algorithm</li>
+      <li><strong>Print Spooling</strong> — Printer job queue</li>
+      <li><strong>BFS</strong> — Graph/Tree Breadth First Search</li>
+      <li><strong>Keyboard Buffer</strong> — Keystroke queue</li>
+      <li><strong>Traffic Management</strong> — Cars at signals</li>
+      <li><strong>Waiting Lists</strong> — Ticket booking systems</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════ CIRCULAR QUEUE ═══ -->
+<div id="tab-circular" class="section">
+
+  <div class="card card-queue">
+    <div class="card-title ct-queue">Circular Queue — Concept</div>
+    <h2>Circular Queue Kyu?</h2>
+    <div class="def-box">
+      Simple Queue mein problem: Jab front se elements delete hote hain to front ke pehle wali jagah <strong>waste ho jaati hai</strong>, even agar rear = MAX-1 ho gaya ho, naya element insert nahi hoga.<br><br>
+      <strong>Circular Queue</strong> mein last index ke baad phir index 0 aata hai — yaani <strong>rear ka next = (rear + 1) % MAX</strong>
+    </div>
+
+    <h3>Circular Queue Visual (MAX = 6)</h3>
+    <div class="cq-visual">
+      <div class="cq-ring">
+        <div>
+          <div class="cq-cell empty">[0]<br><span style="font-size:9px;">empty</span></div>
+          <div class="cq-index">0</div>
+        </div>
+        <div>
+          <div class="cq-cell empty">[1]<br><span style="font-size:9px;">empty</span></div>
+          <div class="cq-index">1</div>
+        </div>
+        <div>
+          <div class="cq-cell front">20<br><span style="font-size:9px;">FRONT</span></div>
+          <div class="cq-index">2</div>
+        </div>
+        <div>
+          <div class="cq-cell" style="border-color:var(--border);">30</div>
+          <div class="cq-index">3</div>
+        </div>
+        <div>
+          <div class="cq-cell" style="border-color:var(--border);">40</div>
+          <div class="cq-index">4</div>
+        </div>
+        <div>
+          <div class="cq-cell rear">50<br><span style="font-size:9px;">REAR</span></div>
+          <div class="cq-index">5</div>
+        </div>
+      </div>
+      <div class="cq-legend">
+        <div class="cq-leg"><div class="cq-dot" style="background:var(--accent-green);"></div><span style="font-size:12px; color:var(--accent-green);">FRONT = 2</span></div>
+        <div class="cq-leg"><div class="cq-dot" style="background:var(--accent-stack);"></div><span style="font-size:12px; color:var(--accent-stack);">REAR = 5</span></div>
+        <div class="cq-leg"><div class="cq-dot" style="background:var(--border); width:10px; height:10px; border-radius:50%;"></div><span style="font-size:12px; color:var(--muted);">Empty slots (0,1)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulas -->
+  <div class="card card-queue">
+    <div class="card-title ct-queue">🔑 Key Formulas — MOST IMPORTANT</div>
+
+    <h3>Pointer Update (Modulo Use — Circular ke liye)</h3>
+    <div class="formula">
+      <span class="alert-icon">⚙️</span>
+      <span style="color:var(--accent-queue);">rear = <strong>(rear + 1) % MAX</strong></span>
+      <span style="color:var(--muted); font-size:12px; margin-left:10px;">— ENQUEUE karte waqt</span>
+    </div>
+    <div class="formula">
+      <span class="alert-icon">⚙️</span>
+      <span style="color:var(--accent-green);">front = <strong>(front + 1) % MAX</strong></span>
+      <span style="color:var(--muted); font-size:12px; margin-left:10px;">— DEQUEUE karte waqt</span>
+    </div>
+
+    <h3>Overflow &amp; Underflow Conditions (Circular Queue)</h3>
+    <table>
+      <thead>
+        <tr><th>Condition</th><th>Formula</th><th>Matlab</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--accent-red); font-weight:700;">OVERFLOW</td>
+          <td style="font-family:var(--mono); color:var(--accent-red);">(rear + 1) % MAX == front</td>
+          <td>Queue full hai</td>
+        </tr>
+        <tr>
+          <td style="color:var(--accent-queue); font-weight:700;">UNDERFLOW</td>
+          <td style="font-family:var(--mono); color:var(--accent-queue);">front == -1</td>
+          <td>Queue bilkul khali hai</td>
+        </tr>
+        <tr>
+          <td style="color:var(--accent-green); font-weight:700;">Size</td>
+          <td style="font-family:var(--mono); color:var(--accent-green);">(rear - front + MAX) % MAX</td>
+          <td>Current elements count</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alert alert-yellow">
+      <span class="alert-icon">💡</span>
+      <div class="alert-content">
+        <div class="alert-title">Trick: Circular Queue mein MAX = N ke liye sirf N-1 elements store hote hain</div>
+        <div class="alert-body">Ek slot waste hota hai overflow detect karne ke liye. Agar MAX = 5 hai to maximum 4 elements hi store ho sakte hain!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Operations Step by Step -->
+  <div class="card card-green">
+    <div class="card-title ct-green">ENQUEUE &amp; DEQUEUE — Step by Step</div>
+
+    <h3>ENQUEUE Algorithm</h3>
+    <div class="code-block">
+<span class="fn">ENQUEUE</span>(<span class="var">queue</span>, <span class="var">element</span>, <span class="var">MAX</span>):
+  <span class="kw">IF</span> (<span class="var">rear</span> + <span class="num">1</span>) % <span class="var">MAX</span> == <span class="var">front</span>:   <span class="cmt">// Overflow check</span>
+    <span class="fn">PRINT</span> <span class="str">"Queue OVERFLOW!"</span>
+    <span class="kw">RETURN</span>
+  <span class="kw">ELSE IF</span> <span class="var">front</span> == -<span class="num">1</span>:              <span class="cmt">// Empty queue</span>
+    <span class="var">front</span> = <span class="num">0</span>; <span class="var">rear</span> = <span class="num">0</span>
+  <span class="kw">ELSE</span>:
+    <span class="var">rear</span> = (<span class="var">rear</span> + <span class="num">1</span>) % <span class="var">MAX</span>         <span class="cmt">// Circular increment</span>
+  <span class="var">queue</span>[<span class="var">rear</span>] = <span class="var">element</span>
+    </div>
+
+    <h3>DEQUEUE Algorithm</h3>
+    <div class="code-block">
+<span class="fn">DEQUEUE</span>(<span class="var">queue</span>, <span class="var">MAX</span>):
+  <span class="kw">IF</span> <span class="var">front</span> == -<span class="num">1</span>:                  <span class="cmt">// Underflow check</span>
+    <span class="fn">PRINT</span> <span class="str">"Queue UNDERFLOW!"</span>
+    <span class="kw">RETURN</span>
+  <span class="var">element</span> = <span class="var">queue</span>[<span class="var">front</span>]
+  <span class="kw">IF</span> <span class="var">front</span> == <span class="var">rear</span>:               <span class="cmt">// Akhri element delete</span>
+    <span class="var">front</span> = -<span class="num">1</span>; <span class="var">rear</span> = -<span class="num">1</span>
+  <span class="kw">ELSE</span>:
+    <span class="var">front</span> = (<span class="var">front</span> + <span class="num">1</span>) % <span class="var">MAX</span>       <span class="cmt">// Circular increment</span>
+  <span class="kw">RETURN</span> <span class="var">element</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ COMPARE ═══ -->
+<div id="tab-compare" class="section">
+
+  <div class="card" style="border-left: 3px solid var(--accent-purple);">
+    <div class="card-title ct-purple">Stack vs Queue vs Circular Queue — Full Comparison</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th style="color:var(--accent-stack);">Stack</th>
+          <th style="color:var(--accent-queue);">Queue</th>
+          <th style="color:var(--accent-green);">Circular Queue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Principle</td>
+          <td>LIFO</td>
+          <td>FIFO</td>
+          <td>FIFO + Circular</td>
+        </tr>
+        <tr>
+          <td>Insert End</td>
+          <td>TOP (ek end)</td>
+          <td>REAR</td>
+          <td>REAR (circular)</td>
+        </tr>
+        <tr>
+          <td>Delete End</td>
+          <td>TOP (ek end)</td>
+          <td>FRONT</td>
+          <td>FRONT (circular)</td>
+        </tr>
+        <tr>
+          <td>Overflow Condition</td>
+          <td style="font-family:var(--mono); color:var(--accent-red);">top == MAX-1</td>
+          <td style="font-family:var(--mono); color:var(--accent-red);">rear == MAX-1</td>
+          <td style="font-family:var(--mono); color:var(--accent-red);">(rear+1)%MAX==front</td>
+        </tr>
+        <tr>
+          <td>Underflow Condition</td>
+          <td style="font-family:var(--mono); color:var(--accent-queue);">top == -1</td>
+          <td style="font-family:var(--mono); color:var(--accent-queue);">front == -1</td>
+          <td style="font-family:var(--mono); color:var(--accent-queue);">front == -1</td>
+        </tr>
+        <tr>
+          <td>Memory Waste</td>
+          <td>No waste</td>
+          <td>❌ Hoti hai</td>
+          <td>✅ Nahi hoti</td>
+        </tr>
+        <tr>
+          <td>Pointer Count</td>
+          <td>1 (top)</td>
+          <td>2 (front, rear)</td>
+          <td>2 (front, rear)</td>
+        </tr>
+        <tr>
+          <td>Applications</td>
+          <td>Undo, DFS, Recursion</td>
+          <td>BFS, Printing, OS</td>
+          <td>CPU Scheduling, Buffers</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card card-yellow">
+    <div class="card-title ct-yellow">Expression Types — Stack Application</div>
+
+    <div class="def-box" style="margin-bottom:12px;">
+      Stack ka sabse important application: <strong>Infix → Postfix conversion</strong> aur expression evaluation
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Expression Type</th><th>Format</th><th>Example</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="color:var(--accent-stack); font-weight:700;">Infix</td>
+          <td>Operator operands ke beech (A op B)</td>
+          <td style="font-family:var(--mono);">A + B</td>
+        </tr>
+        <tr>
+          <td style="color:var(--accent-queue); font-weight:700;">Prefix (Polish)</td>
+          <td>Operator pehle (op A B)</td>
+          <td style="font-family:var(--mono);">+ A B</td>
+        </tr>
+        <tr>
+          <td style="color:var(--accent-green); font-weight:700;">Postfix (Reverse Polish)</td>
+          <td>Operator baad mein (A B op)</td>
+          <td style="font-family:var(--mono);">A B +</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="alert alert-blue" style="margin-top:12px;">
+      <span class="alert-icon">💡</span>
+      <div class="alert-content">
+        <div class="alert-title">Quick Tip</div>
+        <div class="alert-body">Postfix ko evaluate karne ke liye Stack use hota hai — operand aaya to PUSH karo, operator aaya to 2 elements POP karo, result PUSH karo.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ MCQ ═══ -->
+<div id="tab-mcq" class="section">
+
+  <div class="score-bar">
+    <div class="score-display" id="score-display">0 / 20</div>
+    <div class="score-label">Sahi Jawab / Total MCQs</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <div style="font-size:12px; color:var(--muted); margin-top:4px;" id="attempts-label">0 attempts</div>
+    <button class="reset-btn" onclick="resetMCQ()">🔄 Reset All MCQs</button>
+  </div>
+
+  <div id="mcq-container"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ CHEATSHEET ═══ -->
+<div id="tab-cheat" class="section">
+
+  <div class="card" style="border-color: var(--accent-yellow); background: rgba(210,153,34,0.05);">
+    <div class="card-title ct-yellow">⚡ LAST MINUTE CHEATSHEET — Exam Se Pehle Yaad Karo</div>
+
+    <div class="cheat-grid">
+      <div class="cheat-item">
+        <h4>Stack Conditions</h4>
+        <div class="cheat-row">
+          <span>Initial (empty)</span>
+          <span class="cheat-val" style="color:var(--accent-queue);">top = -1</span>
+        </div>
+        <div class="cheat-row">
+          <span>OVERFLOW check</span>
+          <span class="cheat-val" style="color:var(--accent-red);">top == MAX-1</span>
+        </div>
+        <div class="cheat-row">
+          <span>UNDERFLOW check</span>
+          <span class="cheat-val" style="color:var(--accent-red);">top == -1</span>
+        </div>
+        <div class="cheat-row">
+          <span>After PUSH</span>
+          <span class="cheat-val" style="color:var(--accent-stack);">top = top+1</span>
+        </div>
+        <div class="cheat-row">
+          <span>After POP</span>
+          <span class="cheat-val" style="color:var(--accent-stack);">top = top-1</span>
+        </div>
+        <div class="cheat-row">
+          <span>Principle</span>
+          <span class="cheat-val">LIFO</span>
+        </div>
+      </div>
+
+      <div class="cheat-item">
+        <h4>Queue Conditions</h4>
+        <div class="cheat-row">
+          <span>Initial (empty)</span>
+          <span class="cheat-val" style="color:var(--accent-queue);">front=rear=-1</span>
+        </div>
+        <div class="cheat-row">
+          <span>OVERFLOW (simple)</span>
+          <span class="cheat-val" style="color:var(--accent-red);">rear == MAX-1</span>
+        </div>
+        <div class="cheat-row">
+          <span>OVERFLOW (circular)</span>
+          <span class="cheat-val" style="color:var(--accent-red);">(r+1)%N==front</span>
+        </div>
+        <div class="cheat-row">
+          <span>UNDERFLOW</span>
+          <span class="cheat-val" style="color:var(--accent-red);">front == -1</span>
+        </div>
+        <div class="cheat-row">
+          <span>Circular ENQUEUE</span>
+          <span class="cheat-val" style="color:var(--accent-queue);">rear=(r+1)%N</span>
+        </div>
+        <div class="cheat-row">
+          <span>Principle</span>
+          <span class="cheat-val">FIFO</span>
+        </div>
+      </div>
+
+      <div class="cheat-item">
+        <h4>Stack Applications</h4>
+        <div class="cheat-row"><span>Expression Conversion</span><span class="cheat-val" style="color:var(--accent-stack);">✓</span></div>
+        <div class="cheat-row"><span>Bracket Matching</span><span class="cheat-val" style="color:var(--accent-stack);">✓</span></div>
+        <div class="cheat-row"><span>Recursion / Function calls</span><span class="cheat-val" style="color:var(--accent-stack);">✓</span></div>
+        <div class="cheat-row"><span>DFS Graph Traversal</span><span class="cheat-val" style="color:var(--accent-stack);">✓</span></div>
+        <div class="cheat-row"><span>Undo / Browser back</span><span class="cheat-val" style="color:var(--accent-stack);">✓</span></div>
+        <div class="cheat-row"><span>Tower of Hanoi</span><span class="cheat-val" style="color:var(--accent-stack);">✓</span></div>
+      </div>
+
+      <div class="cheat-item">
+        <h4>Queue Applications</h4>
+        <div class="cheat-row"><span>CPU Scheduling</span><span class="cheat-val" style="color:var(--accent-queue);">✓</span></div>
+        <div class="cheat-row"><span>BFS Graph Traversal</span><span class="cheat-val" style="color:var(--accent-queue);">✓</span></div>
+        <div class="cheat-row"><span>Print Spooling</span><span class="cheat-val" style="color:var(--accent-queue);">✓</span></div>
+        <div class="cheat-row"><span>Keyboard Buffer</span><span class="cheat-val" style="color:var(--accent-queue);">✓</span></div>
+        <div class="cheat-row"><span>Circular: Buffers</span><span class="cheat-val" style="color:var(--accent-queue);">✓</span></div>
+        <div class="cheat-row"><span>Priority: OS Scheduling</span><span class="cheat-val" style="color:var(--accent-queue);">✓</span></div>
+      </div>
+    </div>
+
+    <!-- Quick formulas summary -->
+    <h3 style="margin-top:20px; color: var(--accent-yellow);">⚡ Ek Nazar Mein Formulas</h3>
+    <div class="code-block" style="line-height:2.2;">
+<span class="cmt">// STACK</span>
+Stack OVERFLOW  : <span class="var">top</span> == <span class="var">MAX</span> - <span class="num">1</span>
+Stack UNDERFLOW : <span class="var">top</span> == -<span class="num">1</span>
+After PUSH      : <span class="var">top</span>++  →  <span class="var">stack</span>[<span class="var">top</span>] = <span class="var">x</span>
+After POP       : <span class="var">val</span> = <span class="var">stack</span>[<span class="var">top</span>]  →  <span class="var">top</span>--
+
+<span class="cmt">// SIMPLE QUEUE</span>
+Queue OVERFLOW  : <span class="var">rear</span> == <span class="var">MAX</span> - <span class="num">1</span>
+Queue UNDERFLOW : <span class="var">front</span> == -<span class="num">1</span>  OR  <span class="var">front</span> > <span class="var">rear</span>
+ENQUEUE         : <span class="var">rear</span>++  →  <span class="var">queue</span>[<span class="var">rear</span>] = <span class="var">x</span>
+DEQUEUE         : <span class="var">val</span> = <span class="var">queue</span>[<span class="var">front</span>]  →  <span class="var">front</span>++
+
+<span class="cmt">// CIRCULAR QUEUE</span>
+CQ OVERFLOW     : (<span class="var">rear</span> + <span class="num">1</span>) % <span class="var">MAX</span> == <span class="var">front</span>
+CQ UNDERFLOW    : <span class="var">front</span> == -<span class="num">1</span>
+CQ ENQUEUE      : <span class="var">rear</span> = (<span class="var">rear</span> + <span class="num">1</span>) % <span class="var">MAX</span>
+CQ DEQUEUE      : <span class="var">front</span> = (<span class="var">front</span> + <span class="num">1</span>) % <span class="var">MAX</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── TAB NAVIGATION ───────────────────────────────────────────────────────
+function showTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ─── MCQ DATA ─────────────────────────────────────────────────────────────
+const mcqs = [
+  {
+    q: "Stack mein data access hota hai:",
+    opts: ["FIFO order mein", "LIFO order mein", "Random order mein", "Priority ke basis par"],
+    ans: 1,
+    exp: "Stack LIFO (Last In First Out) follow karta hai — jo element sabse baad push hua woh sabse pehle pop hoga."
+  },
+  {
+    q: "Stack OVERFLOW condition kab occur hoti hai?",
+    opts: ["Jab top = -1 ho", "Jab top = MAX-1 ho", "Jab stack khali ho", "Jab POP ki jaaye empty stack se"],
+    ans: 1,
+    exp: "Overflow: top == MAX-1 — matlab stack puri bhar gayi, aur aur PUSH nahi ho sakta."
+  },
+  {
+    q: "Stack UNDERFLOW condition kab occur hoti hai?",
+    opts: ["Jab top = MAX ho", "Jab top = 0 ho", "Jab top = -1 ho", "Jab rear = MAX-1 ho"],
+    ans: 2,
+    exp: "Underflow: top == -1 — matlab stack bilkul khali hai aur POP karne ki koshish ho rahi hai."
+  },
+  {
+    q: "SIZE = 5 wali stack mein initially top ki value kya hoti hai?",
+    opts: ["0", "4", "-1", "5"],
+    ans: 2,
+    exp: "Empty stack mein top = -1 hota hai. Yeh convention hai ki -1 = stack empty."
+  },
+  {
+    q: "MAX = 6 wali stack mein overflow kab hogi?",
+    opts: ["top = 5", "top = 6", "top = 4", "top = -1"],
+    ans: 0,
+    exp: "MAX=6 matlab valid indices 0 to 5. Full hone par top = 5 = MAX-1 = 6-1 = 5."
+  },
+  {
+    q: "PUSH operation ke baad 'top' pointer ki value mein kya change aata hai?",
+    opts: ["top ghata kar 1 hota hai", "top badh kar 1 hota hai", "top = 0 ho jaata hai", "top change nahi hota"],
+    ans: 1,
+    exp: "PUSH mein: top = top + 1, phir stack[top] = element. Top 1 badhta hai."
+  },
+  {
+    q: "Undo operation (Ctrl+Z) kisme implement hota hai?",
+    opts: ["Queue", "Stack", "Circular Queue", "Priority Queue"],
+    ans: 1,
+    exp: "Undo/Redo Stack use karta hai. Har action PUSH hota hai. Undo matlab POP karo."
+  },
+  {
+    q: "Queue kin principle par kaam karta hai?",
+    opts: ["LIFO", "FILO", "FIFO", "LILO"],
+    ans: 2,
+    exp: "Queue FIFO — First In First Out. Jo pehle aaya, pehle gaya. Line mein pehle wala pehle serve."
+  },
+  {
+    q: "Queue mein element kahan se INSERT hota hai?",
+    opts: ["FRONT se", "REAR se", "MIDDLE se", "TOP se"],
+    ans: 1,
+    exp: "Queue mein insertion REAR (peeche) se aur deletion FRONT (aage) se hoti hai."
+  },
+  {
+    q: "Circular Queue mein REAR pointer update kaise hota hai?",
+    opts: ["rear = rear + 1", "rear = rear - 1", "rear = (rear + 1) % MAX", "rear = (rear - 1) % MAX"],
+    ans: 2,
+    exp: "Circular Queue mein: rear = (rear + 1) % MAX. Isse last se phir first pe aa jaata hai — circular behavior."
+  },
+  {
+    q: "Circular Queue mein OVERFLOW kab hoti hai? (MAX = N)",
+    opts: ["rear == N-1", "front == -1", "(rear + 1) % N == front", "front == rear"],
+    ans: 2,
+    exp: "(rear + 1) % N == front — matlab queue fill ho gayi. Ek slot intentionally empty rakha jaata hai overflow detect karne ke liye."
+  },
+  {
+    q: "Simple Queue ki main problem kya hai jo Circular Queue solve karti hai?",
+    opts: ["Slow insertion", "Memory wastage", "No FIFO order", "No front pointer"],
+    ans: 1,
+    exp: "Simple queue mein deleted positions (front se pehle) reuse nahi hoti — memory waste. Circular queue mein woh positions reuse hoti hain."
+  },
+  {
+    q: "BFS (Breadth First Search) algorithm mein kaunsa data structure use hota hai?",
+    opts: ["Stack", "Priority Queue", "Queue", "Deque"],
+    ans: 2,
+    exp: "BFS mein Queue use hoti hai (FIFO), jabki DFS mein Stack (LIFO) ya recursion use hota hai."
+  },
+  {
+    q: "Postfix expression evaluate karne ke liye kaunsa DS use hota hai?",
+    opts: ["Queue", "Stack", "Array", "Linked List"],
+    ans: 1,
+    exp: "Postfix evaluation: operand aaye to PUSH, operator aaye to 2 elements POP karo, result calculate karo aur PUSH karo."
+  },
+  {
+    q: "MAX = 5 wali Circular Queue mein maximum kitne elements store ho sakte hain?",
+    opts: ["5", "4", "3", "6"],
+    ans: 1,
+    exp: "Circular Queue mein MAX-1 = 4 elements. Ek slot overflow detection ke liye waste hota hai."
+  },
+  {
+    q: "Stack ka TIME COMPLEXITY sabhi operations (push, pop, peek) ke liye?",
+    opts: ["O(n)", "O(log n)", "O(1)", "O(n²)"],
+    ans: 2,
+    exp: "Stack ke sabhi basic operations O(1) — constant time. Direct TOP access hota hai."
+  },
+  {
+    q: "Infix expression 'A + B' ko Postfix mein convert karo:",
+    opts: ["A + B", "+ A B", "A B +", "B A +"],
+    ans: 2,
+    exp: "Infix: A + B → Postfix: A B + (operator baad mein aata hai Postfix mein)"
+  },
+  {
+    q: "Deque (Double-ended Queue) mein elements kahan se insert/delete ho sakte hain?",
+    opts: ["Sirf FRONT se", "Sirf REAR se", "Dono ends se", "Middle se"],
+    ans: 2,
+    exp: "Deque = Double-Ended Queue. Dono ends (front aur rear) se insert aur delete ho sakta hai."
+  },
+  {
+    q: "Stack mein 3 elements PUSH kiye: 10, 20, 30. POP karein to kaunsa element milega?",
+    opts: ["10", "20", "30", "Koi nahi"],
+    ans: 2,
+    exp: "LIFO: Last In First Out. 30 sabse baad push hua, isliye pehle POP hoga."
+  },
+  {
+    q: "CPU Scheduling mein Round Robin algorithm kaunsa data structure use karta hai?",
+    opts: ["Stack", "Circular Queue", "Simple Queue", "Priority Queue"],
+    ans: 1,
+    exp: "Round Robin scheduling Circular Queue use karta hai — processes ko circular order mein time slice milti hai."
+  }
+];
+
+// ─── RENDER MCQs ──────────────────────────────────────────────────────────
+let scores = {};
+let attempts = 0;
+
+function renderMCQs() {
+  const container = document.getElementById('mcq-container');
+  container.innerHTML = '';
+
+  mcqs.forEach((mcq, i) => {
+    const card = document.createElement('div');
+    card.className = 'mcq-card';
+    card.id = `mcq-${i}`;
+
+    const opts = mcq.opts.map((opt, j) => `
+      <button class="mcq-opt" id="opt-${i}-${j}" onclick="selectOpt(${i}, ${j})" data-idx="${j}">
+        <span style="font-family:var(--mono); color:var(--muted); margin-right:6px;">${String.fromCharCode(65+j)}.</span>${opt}
+      </button>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="mcq-q">
+        <span class="mcq-num">Q${i+1}.</span>${mcq.q}
+      </div>
+      <div class="mcq-options">${opts}</div>
+      <div class="mcq-explanation" id="exp-${i}">
+        <strong style="color:var(--accent-green);">✓ Explanation:</strong> ${mcq.exp}
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+  updateScore();
+}
+
+function selectOpt(qIdx, optIdx) {
+  const mcq = mcqs[qIdx];
+  const card = document.getElementById(`mcq-${qIdx}`);
+  const allOpts = card.querySelectorAll('.mcq-opt');
+
+  // Already answered?
+  if (card.dataset.answered) return;
+  card.dataset.answered = '1';
+  attempts++;
+
+  allOpts.forEach(btn => btn.disabled = true);
+
+  if (optIdx === mcq.ans) {
+    allOpts[optIdx].classList.add('selected-correct');
+    card.classList.add('correct');
+    scores[qIdx] = true;
+  } else {
+    allOpts[optIdx].classList.add('selected-wrong');
+    allOpts[mcq.ans].classList.add('show-correct');
+    card.classList.add('wrong');
+    scores[qIdx] = false;
+  }
+
+  document.getElementById(`exp-${qIdx}`).classList.add('visible');
+  updateScore();
+}
+
+function updateScore() {
+  const correct = Object.values(scores).filter(Boolean).length;
+  const total = 20;
+  document.getElementById('score-display').textContent = `${correct} / ${total}`;
+  document.getElementById('progress-fill').style.width = `${(correct / total) * 100}%`;
+  document.getElementById('attempts-label').textContent = `${attempts} questions attempted`;
+
+  const scoreEl = document.getElementById('score-display');
+  const pct = correct / attempts;
+  if (attempts === 0) { scoreEl.style.color = 'var(--accent-green)'; return; }
+  if (pct >= 0.8) scoreEl.style.color = 'var(--accent-green)';
+  else if (pct >= 0.6) scoreEl.style.color = 'var(--accent-yellow)';
+  else scoreEl.style.color = 'var(--accent-red)';
+}
+
+function resetMCQ() {
+  scores = {};
+  attempts = 0;
+  renderMCQs();
+}
+
+renderMCQs();
+</script>
+</body>
+</html>

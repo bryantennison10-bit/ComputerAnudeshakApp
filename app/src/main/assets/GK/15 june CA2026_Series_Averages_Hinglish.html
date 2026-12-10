@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CA 2026 | Paper 1 – Number Series + Averages (Hinglish)</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:  #09152A;
+  --card:  #102035;
+  --card2: #152843;
+  --teal:  #00D4AA;
+  --teal2: #00F5C4;
+  --amber: #FFB347;
+  --red:   #FF6B6B;
+  --blue:  #4BA3FF;
+  --txt:   #DFF0FF;
+  --sub:   #7090B8;
+  --bdr:   rgba(0,212,170,.18);
+  --bdr2:  rgba(255,255,255,.07);
+  --r:     13px;
+  --r2:    8px;
+}
+body { font-family:'Inter',sans-serif; background:var(--navy); color:var(--txt); min-height:100vh; line-height:1.65; }
+.wrap { max-width:1060px; margin:0 auto; padding:0 22px; }
+
+.topbar { background:rgba(9,21,42,.96); border-bottom:1px solid var(--bdr); padding:13px 0; position:sticky; top:0; z-index:100; backdrop-filter:blur(14px); }
+.topbar-inner { display:flex; justify-content:space-between; align-items:center; }
+.brand { font-family:'Rajdhani',sans-serif; font-size:1.05rem; font-weight:700; color:var(--teal); letter-spacing:.04em; }
+.brand span { color:var(--sub); font-weight:500; }
+.btn-dl {
+  display:flex; align-items:center; gap:7px;
+  background:linear-gradient(135deg,#00D4AA,#009C7D);
+  color:#091528; border:none; border-radius:var(--r2);
+  padding:9px 20px; font-family:'Rajdhani',sans-serif;
+  font-weight:700; font-size:.95rem; letter-spacing:.04em;
+  cursor:pointer; transition:all .2s; box-shadow:0 4px 18px rgba(0,212,170,.3);
+}
+.btn-dl:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(0,212,170,.45); }
+.btn-dl svg { width:16px; height:16px; }
+
+.hero { padding:46px 0 34px; border-bottom:1px solid var(--bdr2); }
+.badge-must {
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(255,107,107,.12); border:1px solid rgba(255,107,107,.35);
+  color:var(--red); padding:4px 14px; border-radius:20px;
+  font-size:.72rem; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; margin-bottom:14px;
+}
+.hero h1 {
+  font-family:'Rajdhani',sans-serif; font-size:2.7rem; font-weight:700;
+  line-height:1.08; margin-bottom:10px;
+  background:linear-gradient(110deg,#fff 0%,#00D4AA 55%,#FFB347 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.hero-sub { color:var(--sub); font-size:.92rem; margin-bottom:26px; }
+.stat-row { display:flex; gap:14px; flex-wrap:wrap; }
+.stat-chip { background:var(--card); border:1px solid var(--bdr2); border-radius:var(--r2); padding:13px 20px; min-width:120px; }
+.stat-chip .lbl { color:var(--sub); font-size:.68rem; text-transform:uppercase; letter-spacing:.09em; margin-bottom:5px; }
+.stat-chip .val { font-family:'Rajdhani',sans-serif; font-size:1.55rem; font-weight:700; line-height:1; }
+.val-t { color:var(--teal); }
+.val-a { color:var(--amber); }
+.val-r { color:var(--red); }
+
+.wt-section { padding:36px 0; border-bottom:1px solid var(--bdr2); }
+.eyebrow { font-size:.68rem; text-transform:uppercase; letter-spacing:.13em; color:var(--teal); font-weight:700; margin-bottom:6px; }
+.sec-title { font-family:'Rajdhani',sans-serif; font-size:1.75rem; font-weight:700; margin-bottom:24px; }
+.wt-grid { display:grid; grid-template-columns:220px 1fr; gap:36px; align-items:center; }
+.donut-wrap { position:relative; width:200px; height:200px; }
+.donut-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; }
+.donut-center .big { font-family:'Rajdhani',sans-serif; font-size:2.1rem; font-weight:700; color:var(--teal); line-height:1; }
+.donut-center .sm { font-size:.68rem; color:var(--sub); letter-spacing:.08em; text-transform:uppercase; }
+.wt-legend { display:flex; flex-direction:column; gap:18px; }
+.leg-item { display:flex; align-items:center; gap:14px; }
+.leg-dot { width:11px; height:11px; border-radius:50%; flex-shrink:0; }
+.leg-txt { flex:1; }
+.leg-txt .name { font-size:.88rem; font-weight:500; color:var(--txt); }
+.leg-txt .desc { font-size:.74rem; color:var(--sub); margin-top:2px; }
+.prog { height:5px; background:var(--bdr2); border-radius:3px; margin-top:7px; overflow:hidden; }
+.prog-fill { height:100%; border-radius:3px; transition:width 1.3s cubic-bezier(.4,0,.2,1); width:0%; }
+.leg-pct { font-family:'Rajdhani',sans-serif; font-size:1.3rem; font-weight:700; min-width:44px; text-align:right; }
+
+.tab-sec { padding-top:34px; }
+.tab-nav { display:flex; gap:2px; border-bottom:1px solid var(--bdr2); margin-bottom:30px; overflow-x:auto; scrollbar-width:none; }
+.tab-nav::-webkit-scrollbar { display:none; }
+.tb { font-family:'Rajdhani',sans-serif; font-weight:600; font-size:.95rem; letter-spacing:.05em; padding:12px 24px; background:none; border:none; border-bottom:2.5px solid transparent; color:var(--sub); cursor:pointer; transition:all .2s; white-space:nowrap; margin-bottom:-1px; }
+.tb.on { color:var(--teal); border-bottom-color:var(--teal); }
+.tb:hover:not(.on) { color:var(--txt); }
+.tp { display:none; padding-bottom:40px; }
+.tp.on { display:block; }
+
+.th-block { margin-bottom:30px; }
+.th-block h3 { font-family:'Rajdhani',sans-serif; font-size:1.2rem; font-weight:700; margin-bottom:14px; padding-bottom:9px; border-bottom:1px solid var(--bdr); display:flex; align-items:center; gap:8px; }
+.def-card { background:var(--card); border:1px solid var(--bdr2); border-left:3px solid var(--teal); border-radius:var(--r); padding:18px 20px; margin-bottom:12px; }
+.def-card.am { border-left-color:var(--amber); }
+.def-card.bl { border-left-color:var(--blue); }
+.dtitle { font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1rem; margin-bottom:7px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; }
+.tag { font-size:.63rem; padding:2px 8px; border-radius:4px; text-transform:uppercase; letter-spacing:.07em; font-weight:700; background:rgba(0,212,170,.12); color:var(--teal); }
+.tag.am { background:rgba(255,179,71,.12); color:var(--amber); }
+.def-card p { font-size:.87rem; color:var(--sub); line-height:1.75; }
+.fml-box { margin-top:11px; background:rgba(0,212,170,.06); border-radius:7px; padding:11px 16px; font-family:'Rajdhani',sans-serif; font-size:1rem; font-weight:700; color:var(--teal); text-align:center; letter-spacing:.02em; }
+.fml-box.am { background:rgba(255,179,71,.06); color:var(--amber); }
+
+.types-g { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:13px; margin-bottom:24px; }
+.ty-card { background:var(--card2); border:1px solid var(--bdr2); border-radius:var(--r); padding:16px; transition:border-color .2s,transform .2s; }
+.ty-card:hover { border-color:rgba(0,212,170,.4); transform:translateY(-2px); }
+.ty-n { font-size:.65rem; text-transform:uppercase; letter-spacing:.12em; color:var(--teal); font-weight:700; margin-bottom:6px; }
+.ty-card h4 { font-family:'Rajdhani',sans-serif; font-size:1rem; font-weight:700; margin-bottom:5px; }
+.ty-card p { font-size:.8rem; color:var(--sub); line-height:1.6; }
+.ty-ex { margin-top:9px; font-size:.78rem; color:var(--teal); font-family:'Rajdhani',sans-serif; font-weight:700; }
+
+.steps { counter-reset:step; list-style:none; display:flex; flex-direction:column; gap:11px; margin-bottom:24px; }
+.steps li { counter-increment:step; display:flex; gap:13px; align-items:flex-start; }
+.steps li::before { content:counter(step); min-width:28px; height:28px; border-radius:50%; background:var(--teal); color:#091528; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.85rem; display:grid; place-items:center; flex-shrink:0; }
+.steps li .st { font-size:.87rem; color:var(--sub); padding-top:4px; line-height:1.65; }
+.steps li .st b { color:var(--txt); }
+
+.trick { background:linear-gradient(135deg,rgba(0,212,170,.07),rgba(75,163,255,.03)); border:1px solid var(--bdr); border-radius:var(--r); padding:16px 20px; margin-bottom:13px; }
+.trick.am { background:linear-gradient(135deg,rgba(255,179,71,.07),rgba(9,21,42,0)); border-color:rgba(255,179,71,.28); }
+.trick.bl { background:linear-gradient(135deg,rgba(75,163,255,.07),rgba(9,21,42,0)); border-color:rgba(75,163,255,.28); }
+.trick-lbl { font-size:.67rem; text-transform:uppercase; letter-spacing:.11em; color:var(--teal); font-weight:700; margin-bottom:7px; display:flex; align-items:center; gap:6px; }
+.trick-lbl.am { color:var(--amber); }
+.trick-lbl.bl { color:var(--blue); }
+.trick p { font-size:.88rem; color:var(--txt); line-height:1.75; }
+
+.ftbl { width:100%; border-collapse:collapse; margin-bottom:22px; font-size:.84rem; }
+.ftbl th { background:var(--card2); padding:10px 14px; text-align:left; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.75rem; letter-spacing:.07em; text-transform:uppercase; color:var(--sub); border-bottom:1px solid var(--bdr2); }
+.ftbl td { padding:10px 14px; border-bottom:1px solid var(--bdr2); color:var(--sub); vertical-align:middle; }
+.ftbl td:first-child { font-weight:600; color:var(--txt); }
+.ftbl tr:last-child td { border-bottom:none; }
+.ftbl .f { font-family:'Rajdhani',sans-serif; color:var(--amber); font-weight:700; font-size:.93rem; }
+
+.mcq-h { font-family:'Rajdhani',sans-serif; font-size:1.5rem; font-weight:700; margin:28px 0 18px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.cnt-badge { font-size:.7rem; padding:3px 11px; border-radius:20px; font-weight:700; letter-spacing:.05em; background:var(--teal); color:#091528; }
+.cnt-badge.am { background:var(--amber); }
+.mc { background:var(--card); border:1px solid var(--bdr2); border-radius:var(--r); padding:22px; margin-bottom:15px; transition:border-color .2s; }
+.mc:hover { border-color:rgba(0,212,170,.28); }
+.mc-top { display:flex; gap:12px; align-items:flex-start; margin-bottom:15px; }
+.mc-num { min-width:34px; height:34px; background:linear-gradient(135deg,#00D4AA,#009C7D); border-radius:8px; display:grid; place-items:center; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.88rem; color:#091528; flex-shrink:0; }
+.mc-num.am { background:linear-gradient(135deg,#FFB347,#C9801A); }
+.mc-q { font-size:.9rem; color:var(--txt); line-height:1.68; }
+.series-str { display:inline-block; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); padding:7px 16px; border-radius:7px; font-family:'Rajdhani',sans-serif; font-size:1.1rem; font-weight:700; color:#fff; letter-spacing:.05em; margin:9px 0 4px; }
+.mc-meta { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+.diff { font-size:.63rem; padding:2px 8px; border-radius:4px; text-transform:uppercase; letter-spacing:.07em; font-weight:700; }
+.de { background:rgba(0,212,170,.12); color:var(--teal); }
+.dm { background:rgba(255,179,71,.12); color:var(--amber); }
+.dh { background:rgba(255,107,107,.12); color:var(--red); }
+.pyq { font-size:.63rem; padding:2px 8px; border-radius:4px; background:rgba(75,163,255,.15); color:var(--blue); font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:13px; }
+.opt { background:var(--card2); border:1px solid var(--bdr2); border-radius:var(--r2); padding:9px 14px; text-align:left; cursor:pointer; font-family:'Inter',sans-serif; font-size:.84rem; color:var(--sub); transition:all .18s; display:flex; align-items:center; gap:9px; width:100%; }
+.opt:hover { background:rgba(0,212,170,.07); border-color:rgba(0,212,170,.4); color:var(--txt); }
+.opt.ok { background:rgba(0,212,170,.12); border-color:var(--teal); color:var(--teal); }
+.opt.no { background:rgba(255,107,107,.09); border-color:rgba(255,107,107,.4); color:var(--red); }
+.opt-l { min-width:20px; height:20px; border-radius:50%; border:1.5px solid currentColor; display:grid; place-items:center; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:.75rem; flex-shrink:0; }
+.show-ans { display:flex; align-items:center; gap:7px; font-size:.8rem; color:var(--teal); font-weight:700; cursor:pointer; background:none; border:none; font-family:'Rajdhani',sans-serif; letter-spacing:.05em; padding:0; transition:opacity .2s; }
+.show-ans:hover { opacity:.75; }
+.ans-p { display:none; margin-top:14px; background:rgba(0,212,170,.05); border:1px solid var(--bdr); border-radius:var(--r2); padding:15px 18px; }
+.ans-p.am { background:rgba(255,179,71,.05); border-color:rgba(255,179,71,.2); }
+.ans-p.open { display:block; }
+.ans-lbl { font-size:.66rem; text-transform:uppercase; letter-spacing:.11em; color:var(--teal); font-weight:700; margin-bottom:7px; }
+.ans-lbl.am { color:var(--amber); }
+.ans-val { font-family:'Rajdhani',sans-serif; font-size:1.15rem; font-weight:700; color:var(--teal); margin-bottom:8px; }
+.ans-val.am { color:var(--amber); }
+.sol { font-size:.84rem; color:var(--sub); line-height:1.75; }
+.sol b { color:var(--txt); }
+
+.qrev { background:linear-gradient(135deg,rgba(0,212,170,.07),rgba(9,21,42,0)); border:1px solid var(--bdr); border-radius:var(--r); padding:24px; margin:28px 0; }
+.qrev h3 { font-family:'Rajdhani',sans-serif; font-size:1.3rem; font-weight:700; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+.rev-g { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:11px; }
+.ri { display:flex; gap:10px; align-items:flex-start; font-size:.84rem; color:var(--sub); line-height:1.6; }
+.ri::before { content:'✦'; color:var(--teal); font-size:.75rem; padding-top:3px; flex-shrink:0; }
+.ri b { color:var(--txt); }
+
+.bank-hdr { font-family:'Rajdhani',sans-serif; font-size:1.08rem; font-weight:700; padding:12px 18px; border-radius:var(--r2); margin:22px 0 16px; display:flex; align-items:center; gap:10px; }
+.bank-hdr.t { background:rgba(0,212,170,.08); border:1px solid var(--bdr); color:var(--teal); }
+.bank-hdr.am { background:rgba(255,179,71,.08); border:1px solid rgba(255,179,71,.2); color:var(--amber); }
+
+.bank-intro { background:var(--card); border:1px solid var(--bdr2); border-radius:var(--r); padding:24px; margin-bottom:26px; }
+.bank-intro h2 { font-family:'Rajdhani',sans-serif; font-size:1.5rem; font-weight:700; margin-bottom:8px; }
+.bank-intro p { font-size:.87rem; color:var(--sub); margin-bottom:16px; }
+.bank-stats { display:flex; gap:12px; flex-wrap:wrap; }
+.bs { border-radius:var(--r2); padding:10px 18px; text-align:center; }
+.bs .n { font-family:'Rajdhani',sans-serif; font-size:1.5rem; font-weight:700; line-height:1; }
+.bs .l { font-size:.68rem; text-transform:uppercase; letter-spacing:.07em; color:var(--sub); margin-top:3px; }
+
+.footer { padding:36px 0; text-align:center; color:var(--sub); font-size:.78rem; border-top:1px solid var(--bdr2); margin-top:8px; }
+
+@media print {
+  .topbar, .tab-nav, .btn-dl, .show-ans { display:none !important; }
+  body { background:#fff; color:#000; font-size:11pt; }
+  .hero h1 { -webkit-text-fill-color:#000; }
+  .tp { display:block !important; }
+  .mc { border:1px solid #ddd; page-break-inside:avoid; }
+  .ans-p { display:block !important; background:#f9f9f9; border:1px solid #ddd; }
+  .def-card, .ty-card, .trick { border:1px solid #ddd; background:#fafafa; }
+  .sol, .sub { color:#444; }
+  @page { margin:15mm; }
+}
+
+@media(max-width:700px) {
+  .hero h1 { font-size:1.9rem; }
+  .wt-grid { grid-template-columns:1fr; }
+  .donut-wrap { margin:0 auto; }
+  .types-g { grid-template-columns:1fr 1fr; }
+  .opts { grid-template-columns:1fr; }
+  .stat-row { gap:10px; }
+  .stat-chip { min-width:100px; padding:11px 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">CA 2026 <span>/ Paper 1 / Numeracy</span></div>
+    <button class="btn-dl" onclick="dlPage()">
+      <svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+      </svg>
+      PDF Download Karo
+    </button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="badge-must">🔥 ZAROOR KARO — Paper 1 — Aaj Ka Topic</div>
+    <h1>Number Series + Averages</h1>
+    <p class="hero-sub">Computer Anudeshak 2026 · Numeracy · Number Series (Galat Term) + Averages Classic 13th Result Type — Puri Theory + 18 MCQs</p>
+    <div class="stat-row">
+      <div class="stat-chip">
+        <div class="lbl">Target MCQs</div>
+        <div class="val val-t">15</div>
+      </div>
+      <div class="stat-chip">
+        <div class="lbl">Exam Marks</div>
+        <div class="val val-a">~20</div>
+      </div>
+      <div class="stat-chip">
+        <div class="lbl">Priority</div>
+        <div class="val val-r">ZAROOR</div>
+      </div>
+      <div class="stat-chip">
+        <div class="lbl">MCQs Isme</div>
+        <div class="val val-t">18</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEIGHTAGE -->
+<div class="wt-section">
+  <div class="wrap">
+    <div class="eyebrow">📊 PYQ Trend Analysis</div>
+    <div class="sec-title">Topic ka Weightage Kitna Hai?</div>
+    <div class="wt-grid">
+      <div>
+        <div class="donut-wrap">
+          <canvas id="donut" width="200" height="200"></canvas>
+          <div class="donut-center">
+            <div class="big">~20</div>
+            <div class="sm">Est. Marks</div>
+          </div>
+        </div>
+      </div>
+      <div class="wt-legend">
+        <div class="leg-item">
+          <div class="leg-dot" style="background:#00D4AA"></div>
+          <div class="leg-txt">
+            <div class="name">Number Series — Galat Term</div>
+            <div class="desc">Series mein jo number galat hai usse dhundho</div>
+            <div class="prog"><div class="prog-fill" data-w="55" style="background:#00D4AA"></div></div>
+          </div>
+          <div class="leg-pct" style="color:#00D4AA">55%</div>
+        </div>
+        <div class="leg-item">
+          <div class="leg-dot" style="background:#FFB347"></div>
+          <div class="leg-txt">
+            <div class="name">Averages — 13th Result Type</div>
+            <div class="desc">Group averages se beech wala number nikalo</div>
+            <div class="prog"><div class="prog-fill" data-w="30" style="background:#FFB347"></div></div>
+          </div>
+          <div class="leg-pct" style="color:#FFB347">30%</div>
+        </div>
+        <div class="leg-item">
+          <div class="leg-dot" style="background:#4BA3FF"></div>
+          <div class="leg-txt">
+            <div class="name">Averages — Replacement & General</div>
+            <div class="desc">Salary, age, score replacement wale sawaal</div>
+            <div class="prog"><div class="prog-fill" data-w="15" style="background:#4BA3FF"></div></div>
+          </div>
+          <div class="leg-pct" style="color:#4BA3FF">15%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-sec">
+  <div class="wrap">
+    <div class="tab-nav">
+      <button class="tb on" onclick="sw('series',this)">📈 Number Series</button>
+      <button class="tb" onclick="sw('avg',this)">⚖️ Averages</button>
+      <button class="tb" onclick="sw('bank',this)">🎯 Full MCQ Bank</button>
+    </div>
+
+    <!-- ═══════ TAB 1 : NUMBER SERIES ═══════ -->
+    <div id="tp-series" class="tp on">
+
+      <div class="th-block">
+        <h3>📌 Definition Kya Hai?</h3>
+        <div class="def-card">
+          <div class="dtitle">Number Series — Galat Term Type <span class="tag">Core Concept</span></div>
+          <p>Number Series ek aisi sequence hoti hai jisme numbers kisi specific rule ya pattern ke according arrange hote hain. <b>Galat Term (Wrong Term)</b> wale sawaalon mein ek number is pattern ko follow nahi karta — tumhara kaam hai <b>us galat number ko pakadna</b>.</p>
+          <div class="fml-box">Step 1: Pattern Pakdo → Step 2: Har Term Check Karo → Step 3: Galat Term Mark Karo</div>
+        </div>
+      </div>
+
+      <div class="th-block">
+        <h3>🔢 8 Types of Series — Yaad Rakhna Zaroori Hai</h3>
+        <div class="types-g">
+          <div class="ty-card">
+            <div class="ty-n">Type 01</div>
+            <h4>AP (Arithmetic)</h4>
+            <p>Har consecutive terms ka difference same hota hai.</p>
+            <div class="ty-ex">2, 5, 8, 11, 14 → diff = +3</div>
+          </div>
+          <div class="ty-card">
+            <div class="ty-n">Type 02</div>
+            <h4>GP (Geometric)</h4>
+            <p>Har consecutive terms ka ratio same hota hai.</p>
+            <div class="ty-ex">3, 6, 12, 24, 48 → ×2 each</div>
+          </div>
+          <div class="ty-card">
+            <div class="ty-n">Type 03</div>
+            <h4>Difference Series</h4>
+            <p>Terms ke beech ka difference khud ek AP ya GP hota hai.</p>
+            <div class="ty-ex">1, 3, 7, 13, 21 → diffs: 2,4,6,8</div>
+          </div>
+          <div class="ty-card">
+            <div class="ty-n">Type 04</div>
+            <h4>Perfect Square</h4>
+            <p>Terms perfect squares (n²) hote hain, aksar prime ka square bhi.</p>
+            <div class="ty-ex">4, 9, 25, 49, 121 → 2²,3²,5²,7²,11²</div>
+          </div>
+          <div class="ty-card">
+            <div class="ty-n">Type 05</div>
+            <h4>Perfect Cube</h4>
+            <p>Terms perfect cubes (n³) hote hain ya cube ± constant.</p>
+            <div class="ty-ex">8, 27, 64, 125, 216 → 2³,3³,4³...</div>
+          </div>
+          <div class="ty-card">
+            <div class="ty-n">Type 06</div>
+            <h4>Fibonacci Type</h4>
+            <p>Har term = pehle ke do terms ka sum.</p>
+            <div class="ty-ex">1, 1, 2, 3, 5, 8, 13, 21 → a+b=c</div>
+          </div>
+          <div class="ty-card">
+            <div class="ty-n">Type 07</div>
+            <h4>Mixed (×n ± k)</h4>
+            <p>Pehle n se multiply karo, phir constant k add/subtract karo.</p>
+            <div class="ty-ex">3, 7, 15, 31, 63 → ×2+1 each</div>
+          </div>
+          <div class="ty-card">
+            <div class="ty-n">Type 08</div>
+            <h4>Prime Difference</h4>
+            <p>Consecutive differences prime numbers hote hain: 2,3,5,7,11,13...</p>
+            <div class="ty-ex">100, 102, 105, 110, 117, 128...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="th-block">
+        <h3>⚡ Galat Term Dhundhne ka Step-by-Step Tarika</h3>
+        <ol class="steps">
+          <li><div class="st"><b>Pehle 1st-order differences nikalo:</b> Ek term mein se agla term minus karo. Agar differences same hain → AP type hai. Kaam ho gaya!</div></li>
+          <li><div class="st"><b>Ratios check karo:</b> Har term ko pehle wale se divide karo. Agar ratio same hai → GP type.</div></li>
+          <li><div class="st"><b>2nd-order differences:</b> Agar 1st differences same nahi hain, to un differences ke bhi differences nikalo. Agar ab same ho jayein to n², n(n+1) pattern hai.</div></li>
+          <li><div class="st"><b>n², n³ check karo:</b> Har term ka square root ya cube root lo, dekho koi sequence ban rahi hai kya.</div></li>
+          <li><div class="st"><b>×2±1, ×3±k try karo:</b> Exam mein bahut common! Check karo — agla term = (pehla × 2) ± chota sa number?</div></li>
+          <li><div class="st"><b>Fibonacci rule dekho:</b> Kya har term = uske pehle wale do terms ka sum hai?</div></li>
+          <li><div class="st"><b>Break pakdo:</b> Jahan pattern toot raha hai wahi = <b>Galat Term</b>. Aas-paas wali terms se cross-verify karo.</div></li>
+        </ol>
+      </div>
+
+      <div class="th-block">
+        <h3>💡 Power Tricks — Exam Mein Kaam Aayenge</h3>
+        <div class="trick">
+          <div class="trick-lbl">⚡ TRICK 01 — Prime Difference Pattern</div>
+          <p>Agar differences hain <b>2, 3, 5, 7, 11, 13...</b> (prime numbers), to ye prime-diff series hai. Agar koi difference next prime se match nahi karta — wahi term galat hai. Prime numbers yaad rakhna!!</p>
+        </div>
+        <div class="trick">
+          <div class="trick-lbl">⚡ TRICK 02 — ×2 ± chota number (Exam ka Favourite!)</div>
+          <p><b>×2+1:</b> 3→7→15→31→63 | <b>×2–1:</b> 7→13→25→49→97 | <b>×2+3:</b> 1→5→13→29→61<br>Dono taraf se verify karo: (pehla × 2) ± k = agla. Jahan nahi bana = galat term.</p>
+        </div>
+        <div class="trick">
+          <div class="trick-lbl">⚡ TRICK 03 — n(n+1) Pattern</div>
+          <p><b>2, 6, 12, 20, 30, 42...</b> = n×(n+1). Matlab: 1×2, 2×3, 3×4... Differences ek-ek karke 2 se badhte hain: 4,6,8,10... Agar increasing even differences dikh rahi hain to ye pattern socho.</p>
+        </div>
+        <div class="trick">
+          <div class="trick-lbl">⚡ TRICK 04 — Pehle Do Ka Product</div>
+          <p><b>2, 3, 6, 18, 108, 1944...</b> Har term = pichle do terms ka product: 2×3=6, 3×6=18, 6×18=108. Rare hai lekin Hard questions mein aata hai.</p>
+        </div>
+        <div class="trick">
+          <div class="trick-lbl">⚡ TRICK 05 — Jab Kuch Samajh Na Aaye</div>
+          <p>Galat term aksar <b>position 5, 6 ya 7</b> par rakhi jaati hai. Last 3-4 terms ko dono directions se carefully check karo. Poora series mat dekho.</p>
+        </div>
+      </div>
+
+      <!-- SERIES MCQs -->
+      <div class="mcq-h">📈 Number Series — Practice MCQs <span class="cnt-badge">8 Sawaal</span></div>
+
+      <!-- Q1 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num">Q1</div>
+          <div>
+            <div class="mc-q">Is series mein <b>GALAT TERM</b> kaunsi hai?<br>
+            <span class="series-str">2, 6, 12, 20, 30, 42, 56, 72, 90, 106</span></div>
+            <div class="mc-meta"><span class="diff de">Easy</span><span class="pyq">PYQ Pattern</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 42</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">B</span> 72</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">C</span> 106</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 90</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p">
+          <div class="ans-lbl">✓ Sahi Jawab</div>
+          <div class="ans-val">C → 106 (hona chahiye tha 110)</div>
+          <div class="sol"><b>Pattern: n × (n+1)</b><br>1×2=2, 2×3=6, 3×4=12, 4×5=20, 5×6=30, 6×7=42, 7×8=56, 8×9=72, 9×10=90, 10×11=<b>110</b><br>∴ 106 <b>GALAT</b> hai, sahi answer 110 hona chahiye tha.</div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num">Q2</div>
+          <div>
+            <div class="mc-q">Is series mein <b>GALAT TERM</b> kaunsi hai?<br>
+            <span class="series-str">3, 7, 15, 31, 61, 127, 255</span></div>
+            <div class="mc-meta"><span class="diff dm">Medium</span><span class="pyq">×2+1 Pattern</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 15</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">B</span> 61</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">C</span> 127</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 31</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p">
+          <div class="ans-lbl">✓ Sahi Jawab</div>
+          <div class="ans-val">B → 61 (hona chahiye tha 63)</div>
+          <div class="sol"><b>Pattern: ×2 + 1</b><br>3×2+1=7 ✓ → 7×2+1=15 ✓ → 15×2+1=31 ✓ → 31×2+1=<b>63</b> (61 nahi) ✗ → 63×2+1=127 ✓<br>∴ <b>61 GALAT hai</b>, sahi 63 hona chahiye tha.</div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num">Q3</div>
+          <div>
+            <div class="mc-q">Is series mein <b>GALAT TERM</b> kaunsi hai?<br>
+            <span class="series-str">125, 127, 130, 135, 142, 153, 165</span></div>
+            <div class="mc-meta"><span class="diff dm">Medium</span><span class="pyq">Prime Difference</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 130</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">B</span> 153</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">C</span> 165</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 142</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p">
+          <div class="ans-lbl">✓ Sahi Jawab</div>
+          <div class="ans-val">C → 165 (hona chahiye tha 166)</div>
+          <div class="sol"><b>Pattern:</b> Differences = <b>2, 3, 5, 7, 11, 13</b> (consecutive prime numbers!)<br>125+2=127, 127+3=130, 130+5=135, 135+7=142, 142+11=153, 153+13=<b>166</b><br>∴ <b>165 GALAT hai</b>, sahi 166 hona chahiye tha.</div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num">Q4</div>
+          <div>
+            <div class="mc-q">Is series mein <b>GALAT TERM</b> kaunsi hai?<br>
+            <span class="series-str">8, 27, 64, 125, 216, 344, 512</span></div>
+            <div class="mc-meta"><span class="diff de">Easy</span><span class="pyq">Cube Series</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 27</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">B</span> 216</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">C</span> 344</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 512</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p">
+          <div class="ans-lbl">✓ Sahi Jawab</div>
+          <div class="ans-val">C → 344 (hona chahiye tha 343)</div>
+          <div class="sol"><b>Pattern: Perfect Cubes (n³)</b><br>2³=8, 3³=27, 4³=64, 5³=125, 6³=216, 7³=<b>343</b>, 8³=512<br>∴ <b>344 GALAT hai</b>, sahi 343 (= 7³) hona chahiye tha.</div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num">Q5</div>
+          <div>
+            <div class="mc-q">Is series mein <b>GALAT TERM</b> kaunsi hai?<br>
+            <span class="series-str">1, 1, 2, 3, 5, 8, 14, 21</span></div>
+            <div class="mc-meta"><span class="diff de">Easy</span><span class="pyq">Fibonacci Type</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 3</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">B</span> 8</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">C</span> 14</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 21</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p">
+          <div class="ans-lbl">✓ Sahi Jawab</div>
+          <div class="ans-val">C → 14 (hona chahiye tha 13)</div>
+          <div class="sol"><b>Pattern: Fibonacci (har term = pichle do ka sum)</b><br>1+1=2 ✓, 1+2=3 ✓, 2+3=5 ✓, 3+5=8 ✓, 5+8=<b>13</b> (14 nahi) ✗, 8+13=21 ✓<br>∴ <b>14 GALAT hai</b>, sahi 13 hona chahiye tha.</div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num">Q6</div>
+          <div>
+            <div class="mc-q">Is series mein <b>GALAT TERM</b> kaunsi hai?<br>
+            <span class="series-str">7, 13, 25, 49, 97, 193, 386</span></div>
+            <div class="mc-meta"><span class="diff dm">Medium</span><span class="pyq">×2−1 Pattern</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 49</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">B</span> 193</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">C</span> 386</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 97</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p">
+          <div class="ans-lbl">✓ Sahi Jawab</div>
+          <div class="ans-val">C → 386 (hona chahiye tha 385)</div>
+          <div class="sol"><b>Pattern: ×2 − 1</b><br>7×2−1=13 ✓ → 13×2−1=25 ✓ → 25×2−1=49 ✓ → 49×2−1=97 ✓ → 97×2−1=193 ✓ → 193×2−1=<b>385</b><br>∴ <b>386 GALAT hai</b>, sahi 385 hona chahiye tha.</div>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num">Q7</div>
+          <div>
+            <div class="mc-q">Is series mein <b>GALAT TERM</b> kaunsi hai?<br>
+            <span class="series-str">1, 4, 9, 16, 25, 35, 49</span></div>
+            <div class="mc-meta"><span class="diff de">Easy</span><span class="pyq">Square Series</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 25</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">B</span> 35</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">C</span> 16</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 49</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p">
+          <div class="ans-lbl">✓ Sahi Jawab</div>
+          <div class="ans-val">B → 35 (hona chahiye tha 36)</div>
+          <div class="sol"><b>Pattern: n² (perfect squares)</b><br>1²=1, 2²=4, 3²=9, 4²=16, 5²=25, 6²=<b>36</b>, 7²=49<br>∴ <b>35 GALAT hai</b>, sahi 36 hona chahiye tha.</div>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num">Q8</div>
+          <div>
+            <div class="mc-q">Is series mein <b>GALAT TERM</b> kaunsi hai?<br>
+            <span class="series-str">1, 5, 14, 30, 55, 91, 142</span></div>
+            <div class="mc-meta"><span class="diff dh">Hard</span><span class="pyq">Naya Pattern</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 14</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">B</span> 91</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">C</span> 142</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 55</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p">
+          <div class="ans-lbl">✓ Sahi Jawab</div>
+          <div class="ans-val">C → 142 (hona chahiye tha 140)</div>
+          <div class="sol"><b>Pattern:</b> Differences = <b>4, 9, 16, 25, 36, 49</b> = 2², 3², 4², 5², 6², 7² (squares!)<br>1+4=5, 5+9=14, 14+16=30, 30+25=55, 55+36=91, 91+49=<b>140</b><br>∴ <b>142 GALAT hai</b>, sahi 140 hona chahiye tha.</div>
+        </div>
+      </div>
+
+      <div class="qrev">
+        <h3>⚡ Quick Revision — Number Series</h3>
+        <div class="rev-g">
+          <div class="ri">Hamesha <b>pehle 1st differences</b> nikalo. Same hain to AP type.</div>
+          <div class="ri">Ratios same hain to <b>GP type</b>. ×2, ×3 dekho.</div>
+          <div class="ri">Differences ke differences = 2nd order. <b>n², n(n+1)</b> pakad lo.</div>
+          <div class="ri"><b>×2±1</b> exam mein sabse zyada aata hai. Dono taraf verify karo.</div>
+          <div class="ri">Prime differences: <b>2,3,5,7,11,13...</b> Primes yaad karna compulsory.</div>
+          <div class="ri">Fibonacci: har term = <b>pichle do ka sum</b>. 3 terms cross-check karo.</div>
+        </div>
+      </div>
+
+    </div><!-- /tab-series -->
+
+    <!-- ═══════ TAB 2 : AVERAGES ═══════ -->
+    <div id="tp-avg" class="tp">
+
+      <div class="th-block">
+        <h3>📌 Average Kya Hota Hai?</h3>
+        <div class="def-card am">
+          <div class="dtitle">Average (Arithmetic Mean) <span class="tag am">Core Formula</span></div>
+          <p>Average kisi data ka <b>representative/beech wala value</b> hota hai. Total sum ko number of values se divide karte hain — yehi average hai.</p>
+          <div class="fml-box am">Average = Total Sum ÷ n</div>
+          <div class="fml-box am" style="margin-top:8px">Total Sum = Average × n</div>
+        </div>
+      </div>
+
+      <div class="th-block">
+        <h3>📋 Sabhi Important Formulas — Ek Nazar Mein</h3>
+        <table class="ftbl">
+          <thead>
+            <tr><th>Sawaal Ka Type</th><th>Formula / Tarika</th><th>Kab Use Karo</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Basic Average</td><td><span class="f">Avg = Sum ÷ n</span></td><td>Direct calculation ke liye</td></tr>
+            <tr><td>Naya Number Add (13th type)</td><td><span class="f">Naya no. = New_Avg × New_n − Old_Avg × Old_n</span></td><td>Jab group mein ek naya number add ho</td></tr>
+            <tr><td>Beech Wala (Classic 13th)</td><td><span class="f">Middle = Total sum − Group1 sum − Group2 sum</span></td><td>7th of 13, 13th of 25, etc.</td></tr>
+            <tr><td>Replacement</td><td><span class="f">Naya value = Purana value ± (Δ avg × n)</span></td><td>Jab ek person dusre se replace ho</td></tr>
+            <tr><td>Error Correction</td><td><span class="f">New Avg = Old Avg + (Sahi − Galat) ÷ n</span></td><td>Data mein galti ho gayi ho</td></tr>
+            <tr><td>Consecutive integers</td><td><span class="f">Avg = (Pehla + Aakhri) ÷ 2</span></td><td>Koi bhi AP sequence</td></tr>
+            <tr><td>Weighted Average</td><td><span class="f">Avg = (n₁×a₁ + n₂×a₂) ÷ (n₁ + n₂)</span></td><td>Do groups ek saath merge hon</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="th-block">
+        <h3>🎯 Classic "13th Result" Problem — Puri Explanation</h3>
+        <div class="def-card am">
+          <div class="dtitle">13th Result Type Hota Kya Hai? <span class="tag am">Exam Ka Darling</span></div>
+          <p>In sawaalon mein tumhe <b>poore set ka average</b> diya hota hai (maan lo 13 results), plus <b>sub-groups ka average</b> (pehle 6 aur aakhri 6). Tumhe <b>beech wala value</b> (yahan 7th result) nikalna hota hai jo dono groups ko connect karta hai.</p>
+        </div>
+        <div class="trick am">
+          <div class="trick-lbl am">🔑 STANDARD 13TH RESULT FORMULA</div>
+          <p>
+            <b>13 results ka Average = A &nbsp;|&nbsp; Pehle 6 ka avg = B &nbsp;|&nbsp; Aakhri 6 ka avg = C</b><br><br>
+            ⓵ Total sum = 13 × A<br>
+            ⓶ Pehle 6 ka sum = 6 × B<br>
+            ⓷ Aakhri 6 ka sum = 6 × C<br>
+            ⓸ <b>7th result = 13A − 6B − 6C</b>
+          </p>
+        </div>
+        <div class="trick am">
+          <div class="trick-lbl am">🔑 VARIATION — Naya Number Add Ho Jaye</div>
+          <p>
+            <b>12 numbers ka Avg = A &nbsp;|&nbsp; 13th number add hua &nbsp;|&nbsp; Naya avg = B</b><br><br>
+            ⓵ Purana sum = 12 × A<br>
+            ⓶ Naya sum = 13 × B<br>
+            ⓸ <b>13th number = 13B − 12A</b>
+          </p>
+        </div>
+      </div>
+
+      <div class="th-block">
+        <h3>🔄 Replacement & Error Correction</h3>
+        <div class="trick bl">
+          <div class="trick-lbl bl">🔑 REPLACEMENT TYPE</div>
+          <p>
+            Ek person jaata hai, dusra aata hai. Average thoda change ho jaata hai (ΔAvg).<br><br>
+            <b>Naya value = Purana value + (ΔAvg × group size n)</b><br>
+            Agar avg ↑ → aane wala zyada ka hai<br>
+            Agar avg ↓ → aane wala kam ka hai
+          </p>
+        </div>
+        <div class="trick bl">
+          <div class="trick-lbl bl">🔑 ERROR CORRECTION TYPE</div>
+          <p>
+            Ek value galat enter ho gayi. Sahi average nikalna hai.<br><br>
+            <b>Naya Sum = (Purana Avg × n) − Galat value + Sahi value</b><br>
+            <b>Naya Avg = Naya Sum ÷ n</b><br>
+            Shortcut: New Avg = Old Avg + (Sahi − Galat) ÷ n
+          </p>
+        </div>
+        <div class="trick bl">
+          <div class="trick-lbl bl">🔑 CONSECUTIVE ODD/EVEN NUMBERS SHORTCUT</div>
+          <p>
+            Agar consecutive numbers (odd/even) hain aur count odd hai to:<br>
+            <b>Beech wala (middle) term = Average of the set</b><br>
+            Example: 5 consecutive odd, avg 61 → middle = 61, series = 57, 59, <b>61</b>, 63, 65.
+          </p>
+        </div>
+      </div>
+
+      <!-- AVERAGES MCQs -->
+      <div class="mcq-h">⚖️ Averages — Practice MCQs <span class="cnt-badge am">10 Sawaal</span></div>
+
+      <!-- A1 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num am">A1</div>
+          <div>
+            <div class="mc-q">12 numbers ka average 48 hai. Ek 13th number add kiya, naya average 50 ho gaya. 13th number kya tha?</div>
+            <div class="mc-meta"><span class="diff de">Easy</span><span class="pyq">13th Result</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 70</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">B</span> 72</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">C</span> 74</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 76</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p am">
+          <div class="ans-lbl am">✓ Sahi Jawab</div>
+          <div class="ans-val am">C → 74</div>
+          <div class="sol"><b>Purana sum</b> = 12 × 48 = 576<br><b>Naya sum</b> = 13 × 50 = 650<br><b>13th number</b> = 650 − 576 = <b>74</b></div>
+        </div>
+      </div>
+
+      <!-- A2 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num am">A2</div>
+          <div>
+            <div class="mc-q"><b>13 results</b> ka average 68 hai. Pehle 6 ka avg = 70, aakhri 6 ka avg = 65. 7th result kya hai?</div>
+            <div class="mc-meta"><span class="diff dm">Medium</span><span class="pyq">Classic 13th Type</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">A</span> 74</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">B</span> 76</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">C</span> 78</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 72</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p am">
+          <div class="ans-lbl am">✓ Sahi Jawab</div>
+          <div class="ans-val am">A → 74</div>
+          <div class="sol"><b>Total sum</b> = 13 × 68 = 884<br><b>Pehle 6 ka sum</b> = 6 × 70 = 420<br><b>Aakhri 6 ka sum</b> = 6 × 65 = 390<br><b>7th result</b> = 884 − 420 − 390 = <b>74</b></div>
+        </div>
+      </div>
+
+      <!-- A3 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num am">A3</div>
+          <div>
+            <div class="mc-q">40 students ka average marks 72 hai. Baad mein pata chala ek student ke marks <b>84 ki jagah 48</b> likh diye gaye. Sahi average kya hoga?</div>
+            <div class="mc-meta"><span class="diff de">Easy</span><span class="pyq">Error Correction</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 72.6</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">B</span> 72.9</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">C</span> 73.2</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 73.5</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p am">
+          <div class="ans-lbl am">✓ Sahi Jawab</div>
+          <div class="ans-val am">B → 72.9</div>
+          <div class="sol"><b>Correction</b> = 84 − 48 = +36 (purane sum mein 36 add karna hai)<br><b>Naya sum</b> = 40 × 72 + 36 = 2880 + 36 = 2916<br><b>Sahi avg</b> = 2916 ÷ 40 = <b>72.9</b></div>
+        </div>
+      </div>
+
+      <!-- A4 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num am">A4</div>
+          <div>
+            <div class="mc-q"><b>5 consecutive odd numbers</b> ka average 61 hai. Sabse bada number kaunsa hoga?</div>
+            <div class="mc-meta"><span class="diff de">Easy</span><span class="pyq">Consecutive Type</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 63</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">B</span> 65</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">C</span> 67</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 69</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p am">
+          <div class="ans-lbl am">✓ Sahi Jawab</div>
+          <div class="ans-val am">B → 65</div>
+          <div class="sol"><b>Shortcut:</b> Odd count mein consecutive numbers ka middle term = average<br>3rd number (middle) = 61<br>Sequence: 57, 59, <b>61</b>, 63, 65 → <b>Sabse bada = 65</b></div>
+        </div>
+      </div>
+
+      <!-- A5 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num am">A5</div>
+          <div>
+            <div class="mc-q">Ek cricketer ka <b>15 innings</b> mein average 43 hai. 16th inning mein 91 runs banaaye. Ab naya average kya hoga?</div>
+            <div class="mc-meta"><span class="diff de">Easy</span><span class="pyq">PYQ Pattern</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 44</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">B</span> 45</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">C</span> 46</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 47</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p am">
+          <div class="ans-lbl am">✓ Sahi Jawab</div>
+          <div class="ans-val am">C → 46</div>
+          <div class="sol"><b>15 innings ka total</b> = 15 × 43 = 645<br><b>16th inning ke baad total</b> = 645 + 91 = 736<br><b>Naya average</b> = 736 ÷ 16 = <b>46</b></div>
+        </div>
+      </div>
+
+      <!-- A6 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num am">A6</div>
+          <div>
+            <div class="mc-q"><b>24 students</b> ki class ka average weight 35 kg hai. Teacher ka weight bhi add kiya to average 35.4 kg ho gaya. Teacher ka weight kya hai?</div>
+            <div class="mc-meta"><span class="diff dm">Medium</span><span class="pyq">Inclusion Type</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 42 kg</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">B</span> 45 kg</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">C</span> 48 kg</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 50 kg</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p am">
+          <div class="ans-lbl am">✓ Sahi Jawab</div>
+          <div class="ans-val am">B → 45 kg</div>
+          <div class="sol"><b>24 students ka sum</b> = 24 × 35 = 840 kg<br><b>Teacher ke saath sum (25 log)</b> = 25 × 35.4 = 885 kg<br><b>Teacher ka weight</b> = 885 − 840 = <b>45 kg</b></div>
+        </div>
+      </div>
+
+      <!-- A7 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num am">A7</div>
+          <div>
+            <div class="mc-q"><b>20 workers</b> ki average salary ₹8,000 hai. Manager ki salary bhi jodne par average ₹8,400 ho jaata hai. Manager ki salary kya hai?</div>
+            <div class="mc-meta"><span class="diff dm">Medium</span><span class="pyq">PYQ Exact Type</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> ₹14,400</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">B</span> ₹16,000</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">C</span> ₹16,400</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> ₹18,000</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p am">
+          <div class="ans-lbl am">✓ Sahi Jawab</div>
+          <div class="ans-val am">C → ₹16,400</div>
+          <div class="sol"><b>20 workers ka total</b> = 20 × 8,000 = ₹1,60,000<br><b>Manager ke saath total (21 log)</b> = 21 × 8,400 = ₹1,76,400<br><b>Manager ki salary</b> = 1,76,400 − 1,60,000 = <b>₹16,400</b></div>
+        </div>
+      </div>
+
+      <!-- A8 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num am">A8</div>
+          <div>
+            <div class="mc-q">Ek student ka kuch subjects mein average 58 hai. <b>Pehla subject = 42 marks</b>, <b>aakhri subject = 98 marks</b>, aur baaki subjects ka average = 56. Total kitne subjects hain?</div>
+            <div class="mc-meta"><span class="diff dh">Hard</span><span class="pyq">Naya Pattern</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 12</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">B</span> 14</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">C</span> 16</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 18</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p am">
+          <div class="ans-lbl am">✓ Sahi Jawab</div>
+          <div class="ans-val am">B → 14 subjects</div>
+          <div class="sol">Maano total subjects = n<br><b>Total sum</b> = 58n<br><b>Beech wale (n−2) subjects ka sum</b> = 56(n−2)<br>58n = 42 + 98 + 56(n−2)<br>58n = 140 + 56n − 112 = 56n + 28<br>2n = 28 → <b>n = 14</b></div>
+        </div>
+      </div>
+
+      <!-- A9 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num am">A9</div>
+          <div>
+            <div class="mc-q">Agar <b>x, x+2, x+4, x+6, x+8</b> ka average 30 hai, to x ki value kya hai?</div>
+            <div class="mc-meta"><span class="diff de">Easy</span><span class="pyq">Algebraic Type</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 24</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">B</span> 26</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">C</span> 28</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 30</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p am">
+          <div class="ans-lbl am">✓ Sahi Jawab</div>
+          <div class="ans-val am">B → x = 26</div>
+          <div class="sol"><b>Shortcut:</b> Consecutive sequence mein middle term = average<br>x+4 = 30 → <b>x = 26</b><br>Series: 26, 28, <b>30</b>, 32, 34 → Average = 30 ✓</div>
+        </div>
+      </div>
+
+      <!-- A10 -->
+      <div class="mc">
+        <div class="mc-top">
+          <div class="mc-num am">A10</div>
+          <div>
+            <div class="mc-q">10 students ki average age 15 saal hai. Teacher ke aane par average 16 ho jaata hai. Teacher ki age kya hai?</div>
+            <div class="mc-meta"><span class="diff de">Easy</span><span class="pyq">Age Type</span></div>
+          </div>
+        </div>
+        <div class="opts">
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">A</span> 24 saal</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">B</span> 25 saal</button>
+          <button class="opt" onclick="pick(this,'ok')"><span class="opt-l">C</span> 26 saal</button>
+          <button class="opt" onclick="pick(this,'no')"><span class="opt-l">D</span> 28 saal</button>
+        </div>
+        <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+        <div class="ans-p am">
+          <div class="ans-lbl am">✓ Sahi Jawab</div>
+          <div class="ans-val am">C → 26 saal</div>
+          <div class="sol"><b>11 log ka total</b> = 11 × 16 = 176<br><b>10 students ka total</b> = 10 × 15 = 150<br><b>Teacher ki age</b> = 176 − 150 = <b>26 saal</b></div>
+        </div>
+      </div>
+
+      <div class="qrev" style="border-color:rgba(255,179,71,.28);background:linear-gradient(135deg,rgba(255,179,71,.07),rgba(9,21,42,0))">
+        <h3 style="color:var(--amber)">⚡ Quick Revision — Averages</h3>
+        <div class="rev-g">
+          <div class="ri" style="--teal:var(--amber)">Golden Rule: <b>Sum = Average × n</b> — ye formula sab jagah kaam aata hai.</div>
+          <div class="ri">13th type mein: <b>Total − Group1 − Group2 = Beech wala</b>.</div>
+          <div class="ri">Naya number add ho to: <b>13th = 13B − 12A</b> directly.</div>
+          <div class="ri">Replacement mein: <b>Naya = Purana ± (ΔAvg × n)</b>.</div>
+          <div class="ri">Error correction mein: <b>New Avg = Old Avg + (Sahi−Galat)÷n</b>.</div>
+          <div class="ri">Consecutive odd/even (odd count) mein: <b>Middle = Average</b>.</div>
+        </div>
+      </div>
+
+    </div><!-- /tab-avg -->
+
+    <!-- ═══════ TAB 3 : MCQ BANK ═══════ -->
+    <div id="tp-bank" class="tp">
+      <div class="bank-intro">
+        <h2>🎯 Full MCQ Bank — Ek Jagah Saare Sawaal</h2>
+        <p>Ye saare 18 MCQs ek saath practice karo. Ek sawaal = 1 minute maximum. 18 sawaal = 18 minute mein poora mock!</p>
+        <div class="bank-stats">
+          <div class="bs" style="background:rgba(0,212,170,.08);">
+            <div class="n" style="color:var(--teal)">8</div>
+            <div class="l">Number Series</div>
+          </div>
+          <div class="bs" style="background:rgba(255,179,71,.08);">
+            <div class="n" style="color:var(--amber)">10</div>
+            <div class="l">Averages</div>
+          </div>
+          <div class="bs" style="background:rgba(75,163,255,.08);">
+            <div class="n" style="color:var(--blue)">18</div>
+            <div class="l">Total MCQs</div>
+          </div>
+        </div>
+      </div>
+      <div class="bank-hdr t">📈 Number Series — Galat Term (8 Sawaal)</div>
+      <div id="bk-s"></div>
+      <div class="bank-hdr am">⚖️ Averages — Sabhi Types (10 Sawaal)</div>
+      <div id="bk-a"></div>
+    </div><!-- /tab-bank -->
+
+  </div>
+</div>
+
+<div class="footer">
+  <div class="wrap">
+    Computer Anudeshak 2026 · Paper 1 Study Notes (Hinglish) · Number Series + Averages · 18 Practice MCQs<br>
+    <span style="color:rgba(255,255,255,.25)">Exam Date: 23 August 2026 · Ye file revise karte rehna bhai! All the best 🔥</span>
+  </div>
+</div>
+
+<script>
+function sw(id, btn) {
+  document.querySelectorAll('.tp').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b => b.classList.remove('on'));
+  document.getElementById('tp-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+function pick(btn, t) {
+  btn.closest('.opts').querySelectorAll('.opt').forEach(b => b.classList.remove('ok','no'));
+  btn.classList.add(t);
+  const card = btn.closest('.mc');
+  const p = card.querySelector('.ans-p');
+  const tog = card.querySelector('.show-ans');
+  if (p && !p.classList.contains('open')) { p.classList.add('open'); tog.textContent = '▼ Solution Chupaao'; }
+}
+
+function tog(btn) {
+  const p = btn.nextElementSibling;
+  p.classList.toggle('open');
+  btn.textContent = p.classList.contains('open') ? '▼ Solution Chupaao' : '▶ Solution Dekho';
+}
+
+window.addEventListener('load', () => {
+  const c = document.getElementById('donut');
+  const ctx = c.getContext('2d');
+  const CX = 100, CY = 100, R = 82, LW = 20;
+  const segs = [{ p: .55, col: '#00D4AA' }, { p: .30, col: '#FFB347' }, { p: .15, col: '#4BA3FF' }];
+  let t = 0;
+  const run = setInterval(() => {
+    ctx.clearRect(0, 0, 200, 200);
+    ctx.beginPath(); ctx.arc(CX, CY, R, 0, Math.PI*2);
+    ctx.strokeStyle = 'rgba(255,255,255,.04)'; ctx.lineWidth = LW; ctx.stroke();
+    let s = -Math.PI / 2;
+    segs.forEach((sg, i) => {
+      const e = s + Math.PI * 2 * sg.p * Math.min(t, 1);
+      ctx.beginPath(); ctx.arc(CX, CY, R, s, e);
+      ctx.strokeStyle = sg.col; ctx.lineWidth = LW;
+      ctx.lineCap = i === 0 ? 'round' : 'butt'; ctx.stroke();
+      s = e + 0.025;
+    });
+    t += 0.028;
+    if (t > 1) { clearInterval(run); }
+  }, 16);
+
+  setTimeout(() => {
+    document.querySelectorAll('.prog-fill').forEach(el => {
+      el.style.width = el.dataset.w + '%';
+    });
+  }, 400);
+});
+
+const SD = [
+  { n:'Q1', q:'Is series mein GALAT TERM kaunsi hai? <span class="series-str">2, 6, 12, 20, 30, 42, 56, 72, 90, 106</span>', opts:['42','72','106','90'], ans:2, sol:'Pattern: n×(n+1). 10×11=<b>110</b> hona chahiye tha, 106 nahi. Galat = 106', tag:'n(n+1)', diff:'Easy' },
+  { n:'Q2', q:'Is series mein GALAT TERM kaunsi hai? <span class="series-str">3, 7, 15, 31, 61, 127, 255</span>', opts:['15','61','127','31'], ans:1, sol:'Pattern: ×2+1. 31×2+1=<b>63</b> hona chahiye tha, 61 nahi. Galat = 61', tag:'×2+1', diff:'Medium' },
+  { n:'Q3', q:'Is series mein GALAT TERM kaunsi hai? <span class="series-str">125, 127, 130, 135, 142, 153, 165</span>', opts:['130','153','165','142'], ans:2, sol:'Differences = 2,3,5,7,11,13 (primes). 153+13=<b>166</b> hona chahiye tha. Galat = 165', tag:'Prime Diff', diff:'Medium' },
+  { n:'Q4', q:'Is series mein GALAT TERM kaunsi hai? <span class="series-str">8, 27, 64, 125, 216, 344, 512</span>', opts:['27','216','344','512'], ans:2, sol:'Perfect cubes. 7³=<b>343</b> hona chahiye tha. Galat = 344', tag:'Cube Series', diff:'Easy' },
+  { n:'Q5', q:'Is series mein GALAT TERM kaunsi hai? <span class="series-str">1, 1, 2, 3, 5, 8, 14, 21</span>', opts:['3','8','14','21'], ans:2, sol:'Fibonacci: 5+8=<b>13</b> hona chahiye tha. Galat = 14', tag:'Fibonacci', diff:'Easy' },
+  { n:'Q6', q:'Is series mein GALAT TERM kaunsi hai? <span class="series-str">7, 13, 25, 49, 97, 193, 386</span>', opts:['49','193','386','97'], ans:2, sol:'Pattern: ×2−1. 193×2−1=<b>385</b> hona chahiye tha. Galat = 386', tag:'×2−1', diff:'Medium' },
+  { n:'Q7', q:'Is series mein GALAT TERM kaunsi hai? <span class="series-str">1, 4, 9, 16, 25, 35, 49</span>', opts:['25','35','16','49'], ans:1, sol:'Perfect squares. 6²=<b>36</b> hona chahiye tha. Galat = 35', tag:'Square', diff:'Easy' },
+  { n:'Q8', q:'Is series mein GALAT TERM kaunsi hai? <span class="series-str">1, 5, 14, 30, 55, 91, 142</span>', opts:['14','91','142','55'], ans:2, sol:'Differences: 4,9,16,25,36,49 = squares. 91+49=<b>140</b> hona chahiye tha. Galat = 142', tag:'Sq.Diff', diff:'Hard' }
+];
+const AD = [
+  { n:'A1', q:'12 numbers ka avg 48 hai. 13th add kiya to avg 50 ho gaya. 13th number kya tha?', opts:['70','72','74','76'], ans:2, sol:'Naya sum=13×50=650. Purana sum=12×48=576. <b>13th=74</b>', tag:'13th Result', diff:'Easy' },
+  { n:'A2', q:'13 results ka avg=68. Pehle 6 ka avg=70, aakhri 6 ka avg=65. 7th result?', opts:['74','76','78','72'], ans:0, sol:'884−420−390=<b>74</b>', tag:'Classic 13th', diff:'Medium' },
+  { n:'A3', q:'40 students avg=72. Entry 84 ki jagah 48 ho gayi. Sahi average?', opts:['72.6','72.9','73.2','73.5'], ans:1, sol:'Naya sum=2880+36=2916. Avg=2916÷40=<b>72.9</b>', tag:'Error Correction', diff:'Easy' },
+  { n:'A4', q:'5 consecutive odd numbers ka avg=61. Sabse bada number?', opts:['63','65','67','69'], ans:1, sol:'Middle=avg=61. Series: 57,59,61,63,<b>65</b>. Sabse bada=65', tag:'Consecutive', diff:'Easy' },
+  { n:'A5', q:'Cricketer avg=43 in 15 innings. 16th mein 91 banaye. Naya average?', opts:['44','45','46','47'], ans:2, sol:'(15×43+91)÷16=736÷16=<b>46</b>', tag:'Running Avg', diff:'Easy' },
+  { n:'A6', q:'24 students avg weight=35kg. Teacher ke saath avg=35.4kg. Teacher ka weight?', opts:['42 kg','45 kg','48 kg','50 kg'], ans:1, sol:'25×35.4−24×35=885−840=<b>45 kg</b>', tag:'Inclusion', diff:'Medium' },
+  { n:'A7', q:'20 workers avg salary=₹8000. Manager ke saath avg=₹8400. Manager ki salary?', opts:['₹14,400','₹16,000','₹16,400','₹18,000'], ans:2, sol:'21×8400−20×8000=<b>₹16,400</b>', tag:'PYQ Exact', diff:'Medium' },
+  { n:'A8', q:'Student avg=58. Pehla=42, Aakhri=98, baaki avg=56. Total subjects?', opts:['12','14','16','18'], ans:1, sol:'58n=140+56(n−2) → 2n=28 → <b>n=14</b>', tag:'Algebraic', diff:'Hard' },
+  { n:'A9', q:'x, x+2, x+4, x+6, x+8 ka average 30 hai. x ki value?', opts:['24','26','28','30'], ans:1, sol:'Middle term=avg → x+4=30 → <b>x=26</b>', tag:'Algebraic', diff:'Easy' },
+  { n:'A10', q:'10 students ki avg age=15. Teacher ke aane par avg=16. Teacher ki age?', opts:['24 saal','25 saal','26 saal','28 saal'], ans:2, sol:'11×16−10×15=176−150=<b>26 saal</b>', tag:'Age Type', diff:'Easy' }
+];
+const LB = ['A','B','C','D'];
+const DC = { Easy:'de', Medium:'dm', Hard:'dh' };
+
+function mkMC(d, isAm) {
+  const cls = isAm ? 'am' : '';
+  return `<div class="mc">
+    <div class="mc-top">
+      <div class="mc-num ${cls}">${d.n}</div>
+      <div>
+        <div class="mc-q">${d.q}</div>
+        <div class="mc-meta"><span class="diff ${DC[d.diff]}">${d.diff}</span><span style="font-size:.62rem;padding:2px 8px;border-radius:4px;background:var(--card2);color:var(--sub);font-weight:600">${d.tag}</span></div>
+      </div>
+    </div>
+    <div class="opts">
+      ${d.opts.map((o,i)=>`<button class="opt" onclick="pick(this,'${i===d.ans?'ok':'no'}')"><span class="opt-l">${LB[i]}</span> ${o}</button>`).join('')}
+    </div>
+    <button class="show-ans" onclick="tog(this)">▶ Solution Dekho</button>
+    <div class="ans-p ${cls}">
+      <div class="ans-lbl ${cls}">✓ Sahi Jawab</div>
+      <div class="ans-val ${cls}">${LB[d.ans]} → ${d.opts[d.ans]}</div>
+      <div class="sol">${d.sol}</div>
+    </div>
+  </div>`;
+}
+
+window.addEventListener('load', () => {
+  const bks = document.getElementById('bk-s');
+  const bka = document.getElementById('bk-a');
+  SD.forEach(d => bks.insertAdjacentHTML('beforeend', mkMC(d, false)));
+  AD.forEach(d => bka.insertAdjacentHTML('beforeend', mkMC(d, true)));
+});
+
+function dlPage() {
+  document.querySelectorAll('.tp').forEach(p => p.style.display = 'block');
+  document.querySelectorAll('.ans-p').forEach(p => p.style.display = 'block');
+  window.print();
+  setTimeout(() => {
+    document.querySelectorAll('.tp').forEach(p => p.style.display = '');
+    document.querySelectorAll('.tp.on').forEach(p => p.style.display = 'block');
+    document.querySelectorAll('.ans-p:not(.open)').forEach(p => p.style.display = '');
+  }, 1200);
+}
+</script>
+</body>
+</html>

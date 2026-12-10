@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phad Painting + Full Art & Culture Revision | RSSB Computer Anudeshak 2026</title>
+<style>
+:root{
+  --bg:#0d1117;
+  --panel:#151b23;
+  --panel2:#1b2330;
+  --border:#26303d;
+  --cyan:#22d3ee;
+  --cyan-dim:#0e7490;
+  --gold:#fbbf24;
+  --violet:#a78bfa;
+  --green:#34d399;
+  --red:#f87171;
+  --text:#e6edf3;
+  --muted:#8b949e;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Segoe UI',Tahoma,sans-serif;
+  line-height:1.55;
+  padding-bottom:60px;
+}
+.container{max-width:980px;margin:0 auto;padding:18px;}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,#161d29,#0d1117);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px 24px;
+  margin-bottom:18px;
+  position:relative;
+  overflow:hidden;
+}
+.header::before{
+  content:"";
+  position:absolute;top:-40px;right:-40px;width:160px;height:160px;
+  background:radial-gradient(circle,var(--cyan) 0%,transparent 70%);
+  opacity:.15;
+}
+.header h1{
+  margin:0 0 6px;
+  font-size:1.55rem;
+  color:var(--gold);
+  font-weight:700;
+}
+.header .sub{color:var(--cyan);font-size:.95rem;font-weight:600;}
+.header .meta{color:var(--muted);font-size:.82rem;margin-top:8px;}
+.btnrow{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;}
+.btn{
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:8px 16px;
+  border-radius:8px;
+  font-size:.85rem;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn.primary{background:var(--cyan-dim);border-color:var(--cyan);color:#fff;}
+.btn:hover{filter:brightness(1.2);}
+
+/* WEIGHTAGE */
+.weight-box{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px 20px;
+  margin-bottom:18px;
+}
+.weight-box h3{margin:0 0 10px;color:var(--violet);font-size:1.05rem;}
+.weight-bar-row{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.85rem;}
+.weight-label{width:230px;flex-shrink:0;color:var(--text);}
+.weight-track{flex:1;background:#0d1117;border-radius:6px;height:14px;overflow:hidden;border:1px solid var(--border);}
+.weight-fill{height:100%;border-radius:6px;}
+.weight-pct{width:38px;text-align:right;color:var(--muted);font-size:.8rem;}
+.note-box{
+  background:#1a2230;
+  border-left:3px solid var(--gold);
+  padding:10px 14px;
+  border-radius:6px;
+  font-size:.83rem;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+/* LEGEND */
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;margin-bottom:18px;}
+.legend span{display:flex;align-items:center;gap:6px;}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+
+/* SECTION */
+.section{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px 24px;
+  margin-bottom:22px;
+}
+.section-head{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  flex-wrap:wrap;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--border);padding-bottom:12px;
+}
+.section-head h2{margin:0;color:var(--cyan);font-size:1.25rem;}
+.badge{
+  font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:20px;
+  white-space:nowrap;
+}
+.badge.high{background:rgba(248,113,113,.15);color:var(--red);border:1px solid var(--red);}
+.badge.med{background:rgba(251,191,36,.15);color:var(--gold);border:1px solid var(--gold);}
+.badge.std{background:rgba(167,139,250,.15);color:var(--violet);border:1px solid var(--violet);}
+
+.theory{font-size:.93rem;margin-bottom:14px;}
+.theory h4{color:var(--gold);margin:14px 0 6px;font-size:1rem;}
+.theory ul{padding-left:20px;margin:6px 0;}
+.theory li{margin-bottom:5px;}
+.def{
+  background:#1a2230;border:1px solid var(--cyan-dim);border-radius:8px;
+  padding:10px 14px;margin:10px 0;font-size:.88rem;
+}
+.def b{color:var(--cyan);}
+.trap{
+  background:rgba(248,113,113,.08);border:1px dashed var(--red);border-radius:8px;
+  padding:10px 14px;margin:10px 0;font-size:.85rem;color:#f3b3b3;
+}
+.trap b{color:var(--red);}
+
+table.revtable{width:100%;border-collapse:collapse;font-size:.83rem;margin:12px 0;}
+table.revtable th,table.revtable td{border:1px solid var(--border);padding:7px 9px;text-align:left;}
+table.revtable th{background:#1a2230;color:var(--gold);}
+table.revtable tr:nth-child(even){background:#11161e;}
+
+/* SVG WRAP */
+.svgwrap{
+  background:#0d1117;border:1px solid var(--border);border-radius:10px;
+  padding:10px;margin:14px 0;text-align:center;
+}
+.svgwrap svg{max-width:100%;height:auto;}
+.svgcap{font-size:.76rem;color:var(--muted);margin-top:4px;}
+
+/* MCQ */
+.mcq{
+  background:#11161e;border:1px solid var(--border);border-radius:10px;
+  padding:14px 16px;margin:12px 0;
+}
+.mcq-tag{
+  display:inline-block;font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:12px;margin-bottom:8px;
+}
+.mcq-tag.pyq{background:rgba(52,211,153,.15);color:var(--green);border:1px solid var(--green);}
+.mcq-tag.new{background:rgba(167,139,250,.15);color:var(--violet);border:1px solid var(--violet);}
+.mcq-q{font-size:.92rem;margin:0 0 10px;font-weight:600;}
+.options{display:grid;gap:7px;}
+.opt{
+  background:#1b2330;border:1px solid var(--border);border-radius:7px;
+  padding:8px 12px;font-size:.85rem;cursor:pointer;transition:.15s;
+}
+.opt:hover{border-color:var(--cyan);}
+.mcq.answered .opt{cursor:default;}
+.mcq.answered .opt:hover{border-color:var(--border);}
+.opt.correct{background:rgba(52,211,153,.18);border-color:var(--green);color:#bdf5d8;}
+.opt.wrong{background:rgba(248,113,113,.18);border-color:var(--red);color:#fbc8c8;}
+.explain{
+  margin-top:10px;font-size:.82rem;color:var(--muted);
+  border-top:1px dashed var(--border);padding-top:8px;display:none;
+}
+.mcq.answered .explain{display:block;}
+
+/* SCORE TRACKER */
+#scoreTracker{
+  position:fixed;top:14px;right:14px;
+  background:var(--panel2);border:1px solid var(--cyan);
+  color:var(--cyan);font-weight:700;font-size:.82rem;
+  padding:8px 14px;border-radius:20px;z-index:999;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);
+}
+@media print{
+  #scoreTracker,.btnrow{display:none;}
+  body{background:#fff;color:#000;}
+  .section,.header,.weight-box,.mcq{border-color:#ccc;}
+}
+@media (max-width:600px){
+  .weight-label{width:140px;font-size:.78rem;}
+  #scoreTracker{font-size:.72rem;padding:6px 10px;}
+}
+.mindline{font-size:.8rem;color:var(--muted);text-align:center;margin-top:30px;padding:10px;}
+</style>
+</head>
+<body>
+
+<div id="scoreTracker">Score: 0/0</div>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>🎨 Phad Painting + Full Rajasthan Art &amp; Culture Revision</h1>
+    <div class="sub">RSSB Computer Anudeshak 2026 (Advt. 07/2026) — Paper 1, Rajasthan GK</div>
+    <div class="meta">Exam: 22–23 Aug 2026 &nbsp;|&nbsp; Source verified: RSSB Basic Computer Instructor Paper-1, 18 June 2022 &nbsp;|&nbsp; All facts independently web-verified — pen-marked answers on scanned papers NOT used as final key.</div>
+    <div class="btnrow">
+      <button class="btn primary" onclick="downloadPage()">⬇ Download this page (HTML)</button>
+      <button class="btn" onclick="window.print()">🖨 Print</button>
+    </div>
+  </div>
+
+  <!-- WEIGHTAGE -->
+  <div class="weight-box">
+    <h3>📊 Topic Weightage (based on verified PYQ analysis, 18 June 2022 paper)</h3>
+    <div class="weight-bar-row">
+      <div class="weight-label">Rajasthan Art &amp; Culture (overall)</div>
+      <div class="weight-track"><div class="weight-fill" style="width:90%;background:var(--red);"></div></div>
+      <div class="weight-pct">~9%</div>
+    </div>
+    <div class="weight-bar-row">
+      <div class="weight-label">↳ Folk Crafts (Bewan/Kavad/Thewa/Usta)</div>
+      <div class="weight-track"><div class="weight-fill" style="width:70%;background:var(--gold);"></div></div>
+      <div class="weight-pct">High</div>
+    </div>
+    <div class="weight-bar-row">
+      <div class="weight-label">↳ Paintings (Phad/Haveli/Miniature)</div>
+      <div class="weight-track"><div class="weight-fill" style="width:65%;background:var(--gold);"></div></div>
+      <div class="weight-pct">High</div>
+    </div>
+    <div class="weight-bar-row">
+      <div class="weight-label">↳ Performing Arts / Folk Music</div>
+      <div class="weight-track"><div class="weight-fill" style="width:45%;background:var(--violet);"></div></div>
+      <div class="weight-pct">Med</div>
+    </div>
+    <div class="weight-bar-row">
+      <div class="weight-label">↳ Heritage Sites / Architecture</div>
+      <div class="weight-track"><div class="weight-fill" style="width:40%;background:var(--violet);"></div></div>
+      <div class="weight-pct">Med</div>
+    </div>
+    <div class="weight-bar-row">
+      <div class="weight-label">↳ Literature / Awards (current affairs)</div>
+      <div class="weight-track"><div class="weight-fill" style="width:30%;background:var(--cyan);"></div></div>
+      <div class="weight-pct">Low</div>
+    </div>
+    <div class="note-box">
+      ⚠️ <b>Honest note:</b> Sirf ek hi previous paper available hai (18 June 2022, 100 Qs) jisme se <b>9 questions</b> directly Art &amp; Culture se verified milte hain. Wo sab is deck mein <span style="color:var(--green);font-weight:700;">PYQ Verified</span> tag ke saath hain. Baaki questions naye-pattern ke hain jo verified facts par based hain (<span style="color:var(--violet);font-weight:700;">New Pattern</span> tag) — taaki 2026 exam ke liye poori practice ho jaaye, sirf 9 PYQ pe na ruke.
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <span><span class="dot" style="background:var(--green);"></span> PYQ Verified (RSSB 18 June 2022)</span>
+    <span><span class="dot" style="background:var(--violet);"></span> New Pattern Practice</span>
+    <span><span class="dot" style="background:var(--gold);"></span> Trap / Common Confusion</span>
+    <span>👉 Click any option to check answer + explanation</span>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1: PHAD PAINTING -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <div class="section-head">
+      <h2>1️⃣ Phad Painting — Deep Dive</h2>
+      <span class="badge high">High Weightage</span>
+    </div>
+    <div class="theory">
+      <p><b>Phad</b> ek <b>religious scroll painting</b> hai jo Rajasthan ke folk deities (lok devta) ki veergatha (heroic stories) ko ek lambi cloth scroll par chitrit karti hai. "Phad" word ka matlab local dialect mein <b>"fold"</b> hota hai.</p>
+
+      <div class="def"><b>Origin:</b> Shahpura town, Bhilwara district, Mewar region — tradition ~700 saal purani (13th–14th century se trace hoti hai). Practiced exclusively by <b>Joshi family</b>, belonging to <b>Chipa caste</b> (cloth-painters).</div>
+
+      <h4>Folk Deities depicted on Phad</h4>
+      <ul>
+        <li><b>Pabuji</b> — Rebari/Rabari community ke lok devta (length ~13 armlengths / ~15 feet)</li>
+        <li><b>Devnarayanji</b> — Gurjar community ke lok devta, Vishnu ka avatar mana jaata hai (length ~30 feet — sabse lambi Phad)</li>
+        <li><b>Ramdevji</b> — Meghwal/Regar castes se associated (newer Phads mein bhi dikhte hain)</li>
+      </ul>
+
+      <h4>Technique &amp; Material</h4>
+      <ul>
+        <li>Hand-woven cotton cloth ko starch se stiff karke <b>"Mohra"</b> (stone burnishing tool) se smooth kiya jaata hai.</li>
+        <li>Natural/vegetable colors + glue + water use hote hain — fine handmade brushes se painting hoti hai.</li>
+        <li>Style: Rajput + Mughal painting ka blend.</li>
+      </ul>
+
+      <h4>Bhopa-Bhopi Performance Tradition</h4>
+      <div class="def">Phad ko <b>mobile/travelling temple</b> ki tarah use kiya jaata tha. <b>Bhopa</b> (male priest-singer) raat ko Phad unfold karke kahani gaata/narrate karta tha, jabki <b>Bhopi</b> (uski patni) lamp se scenes highlight karti aur <b>"Ravanhatta"</b> (do-taar wala instrument) bajati. Is performance ko <b>"Phad Baanchna"</b> kehte hain — yeh ek religious service treat hoti thi, aur har scroll ko shrine maana jaata tha. Bahut purani/khraab ho chuki Phads ko <b>Pushkar lake</b> mein ritually immerse kiya jaata hai.</div>
+
+      <h4>Revival of Phad Art</h4>
+      <ul>
+        <li><b>Shree Lal Joshi</b> (Padma Shri + Shilp Guru awardee) ne 1960 mein <b>"Joshi Kala Kunj"</b> school Bhilwara mein banaya, jisse Joshi family ke bahar ke log bhi seekh saken. 1990 mein iska naam <b>"Chitrashala"</b> ho gaya — 3000+ artists train ho chuke hain.</li>
+        <li>Unke beta <b>Kalyan Joshi</b> ne chhote (2-6 feet) Phads, ek-episode focused paintings, aur written text introduce kiya.</li>
+        <li><b>Pradip Mukherjee</b> ne Ramcharitmanas, Gita Govinda, Bhagavad Gita jaisi naye themes par 108 Phads banaye.</li>
+      </ul>
+    </div>
+
+    <div class="svgwrap">
+      <svg viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg">
+        <style>.b{fill:#1b2330;stroke:#22d3ee;stroke-width:1.5;rx:8;} .t{fill:#e6edf3;font-size:13px;font-family:Segoe UI,sans-serif;} .lbl{fill:#fbbf24;font-size:11px;font-weight:bold;} .ar{stroke:#a78bfa;stroke-width:2;marker-end:url(#arrow);}</style>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#a78bfa"/></marker>
+        </defs>
+        <rect x="20" y="70" width="170" height="90" class="b" rx="10"/>
+        <text x="105" y="100" class="lbl" text-anchor="middle">JOSHI PAINTER</text>
+        <text x="105" y="118" class="t" text-anchor="middle" font-size="11">Chipa caste</text>
+        <text x="105" y="134" class="t" text-anchor="middle" font-size="11">Shahpura, Bhilwara</text>
+
+        <line x1="190" y1="115" x2="245" y2="115" class="ar"/>
+
+        <rect x="250" y="70" width="170" height="90" class="b" rx="10"/>
+        <text x="335" y="95" class="lbl" text-anchor="middle">PHAD SCROLL</text>
+        <text x="335" y="113" class="t" text-anchor="middle" font-size="11">Pabuji ~15ft</text>
+        <text x="335" y="129" class="t" text-anchor="middle" font-size="11">Devnarayan ~30ft</text>
+        <text x="335" y="145" class="t" text-anchor="middle" font-size="11">Natural colors + Mohra</text>
+
+        <line x1="420" y1="115" x2="475" y2="115" class="ar"/>
+
+        <rect x="480" y="70" width="170" height="90" class="b" rx="10"/>
+        <text x="565" y="100" class="lbl" text-anchor="middle">BHOPA-BHOPI</text>
+        <text x="565" y="118" class="t" text-anchor="middle" font-size="11">Rebari priest-singers</text>
+        <text x="565" y="134" class="t" text-anchor="middle" font-size="11">Plays Ravanhatta</text>
+
+        <line x1="650" y1="115" x2="705" y2="115" class="ar"/>
+
+        <rect x="710" y="70" width="175" height="90" class="b" rx="10"/>
+        <text x="797" y="95" class="lbl" text-anchor="middle" font-size="11">VILLAGE PERFORMANCE</text>
+        <text x="797" y="113" class="t" text-anchor="middle" font-size="11">Night-time, "Phad Baanchna"</text>
+        <text x="797" y="129" class="t" text-anchor="middle" font-size="11">Worn-out scroll → Pushkar lake</text>
+
+        <text x="450" y="195" class="t" text-anchor="middle" font-size="12" fill="#8b949e">Revival: Shree Lal Joshi (1960, Joshi Kala Kunj → Chitrashala, Bhilwara) → Kalyan Joshi, Pradip Mukherjee</text>
+      </svg>
+      <div class="svgcap">Phad Painting ka complete ecosystem — Painter se Performance tak</div>
+    </div>
+
+    <!-- MCQs Section 1 -->
+    <div class="mcq" data-correct="A">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q1. Phad painting tradition kis town se originate hui, jo Bhilwara district mein hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Shahpura</div>
+        <div class="opt" data-opt="B">B) Molela</div>
+        <div class="opt" data-opt="C">C) Bassi</div>
+        <div class="opt" data-opt="D">D) Sanganer</div>
+      </div>
+      <div class="explain">✅ Shahpura, Bhilwara district (Mewar region) — Phad ka historic center, 700+ saal purani tradition.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q2. Phad painting traditionally kis caste/community dwara banayi jaati hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Kumhar</div>
+        <div class="opt" data-opt="B">B) Joshi (Chipa caste)</div>
+        <div class="opt" data-opt="C">C) Usta</div>
+        <div class="opt" data-opt="D">D) Meena</div>
+      </div>
+      <div class="explain">✅ Joshi family, belonging to Chipa (cloth-painter) caste — exclusive custodians for ~700 years.</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q3. Devnarayan ki Phad approximately kitni lambi hoti hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) 5 feet</div>
+        <div class="opt" data-opt="B">B) 15 feet</div>
+        <div class="opt" data-opt="C">C) 30 feet</div>
+        <div class="opt" data-opt="D">D) 50 feet</div>
+      </div>
+      <div class="explain">✅ Devnarayan ki Phad ~30 feet long hoti hai (Pabuji ki Phad ~15ft / 13 armlengths se chhoti).</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q4. Phad performance (singing/narration) mein Bhopi dwara kaunsa instrument bajaya jaata hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Ektara</div>
+        <div class="opt" data-opt="B">B) Ravanhatta</div>
+        <div class="opt" data-opt="C">C) Sarangi</div>
+        <div class="opt" data-opt="D">D) Tandura</div>
+      </div>
+      <div class="explain">✅ Ravanhatta — a two-string instrument played by Bhopi during "Phad Baanchna".</div>
+    </div>
+
+    <div class="mcq" data-correct="A">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q5. 1960 mein "Joshi Kala Kunj" (aaj ki "Chitrashala") school kisne Bhilwara mein sthapit ki, taaki Phad art Joshi family ke bahar bhi sikhaya ja sake?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Shree Lal Joshi</div>
+        <div class="opt" data-opt="B">B) Kalyan Joshi</div>
+        <div class="opt" data-opt="C">C) Pradip Mukherjee</div>
+        <div class="opt" data-opt="D">D) Nand Kishor Joshi</div>
+      </div>
+      <div class="explain">✅ Shree Lal Joshi (Padma Shri, Shilp Guru) ne 1960 mein school banayi. Kalyan Joshi unke son hain jinhone chhoti Phads/written text introduce ki; Pradip Mukherjee ne naye themes (Ramcharitmanas) par 108 Phads banayi.</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q6. Bahut purani ya damaged ho chuki Phad scrolls ko ritually kahan immerse kiya jaata hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Sambhar Lake</div>
+        <div class="opt" data-opt="B">B) Fateh Sagar</div>
+        <div class="opt" data-opt="C">C) Pushkar Lake</div>
+        <div class="opt" data-opt="D">D) Jaisamand Lake</div>
+      </div>
+      <div class="explain">✅ Pushkar Lake — Phad ko sacred shrine maana jaata hai, isliye worn-out scrolls ka ritual immersion yahan hota hai.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2: COMPARISON -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <div class="section-head">
+      <h2>2️⃣ Phad vs Pichwai vs Kavad vs Bewan vs Sanjhi</h2>
+      <span class="badge high">Common Exam Trap</span>
+    </div>
+    <div class="theory">
+      <p>RSSB papers mein yeh 5 art forms ek-dusre ke distractor option ki tarah baar-baar use hote hain. Inhe clearly differentiate karna zaroori hai:</p>
+
+      <table class="revtable">
+        <tr><th>Art Form</th><th>Kya hai</th><th>Region / Associated With</th></tr>
+        <tr><td><b>Phad</b></td><td>Cloth scroll painting — Pabuji/Devnarayan ki kahani</td><td>Shahpura/Bhilwara, Joshi family, Bhopa-Bhopi</td></tr>
+        <tr><td><b>Pichwai</b></td><td>Painted cloth backdrop, Shrinathji idol ke peeche lagaya jaata hai</td><td>Nathdwara (Rajsamand), Krishna-leela themes</td></tr>
+        <tr><td><b>Kavad</b></td><td>Portable wooden box-shrine, panels khulte jaate hain story dikhane ke liye, last panel mein Ram-Sita-Lakshman</td><td>Bassi (Chittorgarh), narrator = Kavadiya Bhatt</td></tr>
+        <tr><td><b>Bewan</b></td><td>Lakdi ka banaya hua <b>singhasan/throne</b>, jis par Thakurji ki idol baithai jaati hai</td><td>Bassi (Chittorgarh) — woodcraft center</td></tr>
+        <tr><td><b>Sanjhi</b></td><td>Paper-cutting/stencil art, Krishna-related festivals mein floor/wall decoration ke liye</td><td>Nathdwara/Pushkar belt</td></tr>
+      </table>
+
+      <div class="trap"><b>Trap Alert:</b> RSSB ke 2022 paper mein "Bewan kya hai?" ke options mein deliberately Phad ki definition ("khadi cloth par lok devta ka jeevan paintings ke through dikhana") bhi diya gaya tha — taaki candidates confuse ho jaayen. <b>Bewan ≠ Phad.</b> Bewan ek <b>wooden throne (singhasan)</b> hai, Phad ek <b>cloth scroll painting</b> hai.</div>
+    </div>
+
+    <div class="svgwrap">
+      <svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg">
+        <style>.ic{fill:none;stroke:#fbbf24;stroke-width:2.5;} .lb{fill:#e6edf3;font-size:12px;font-family:Segoe UI,sans-serif;font-weight:bold;} .sub{fill:#8b949e;font-size:10px;font-family:Segoe UI,sans-serif;}</style>
+        <!-- Phad: scroll -->
+        <g transform="translate(40,30)">
+          <rect x="0" y="20" width="120" height="50" rx="6" class="ic" stroke="#22d3ee"/>
+          <line x1="15" y1="20" x2="15" y2="70" class="ic" stroke="#22d3ee"/>
+          <line x1="105" y1="20" x2="105" y2="70" class="ic" stroke="#22d3ee"/>
+          <text x="60" y="48" class="sub" text-anchor="middle" fill="#22d3ee">scroll</text>
+          <text x="60" y="100" class="lb" text-anchor="middle">PHAD</text>
+          <text x="60" y="118" class="sub" text-anchor="middle">Cloth scroll painting</text>
+        </g>
+        <!-- Pichwai: cloth backdrop with deity dot -->
+        <g transform="translate(210,30)">
+          <rect x="0" y="10" width="120" height="65" rx="4" class="ic" stroke="#a78bfa"/>
+          <circle cx="60" cy="42" r="14" class="ic" stroke="#a78bfa"/>
+          <text x="60" y="100" class="lb" text-anchor="middle">PICHWAI</text>
+          <text x="60" y="118" class="sub" text-anchor="middle">Backdrop behind Shrinathji</text>
+        </g>
+        <!-- Kavad: box with open doors -->
+        <g transform="translate(380,30)">
+          <rect x="20" y="10" width="80" height="65" rx="4" class="ic" stroke="#34d399"/>
+          <path d="M20,10 L0,25 L0,75 L20,75" class="ic" stroke="#34d399"/>
+          <path d="M100,10 L120,25 L120,75 L100,75" class="ic" stroke="#34d399"/>
+          <text x="60" y="100" class="lb" text-anchor="middle">KAVAD</text>
+          <text x="60" y="118" class="sub" text-anchor="middle">Wooden box-shrine, opens panel-wise</text>
+        </g>
+        <!-- Bewan: throne -->
+        <g transform="translate(550,30)">
+          <path d="M20,75 L20,30 L100,30 L100,75" class="ic" stroke="#fbbf24"/>
+          <rect x="35" y="45" width="50" height="30" class="ic" stroke="#fbbf24"/>
+          <text x="60" y="100" class="lb" text-anchor="middle">BEWAN</text>
+          <text x="60" y="118" class="sub" text-anchor="middle">Wooden throne for Thakurji</text>
+        </g>
+        <!-- Sanjhi: paper cutout -->
+        <g transform="translate(720,30)">
+          <rect x="10" y="10" width="100" height="65" rx="4" class="ic" stroke="#f87171"/>
+          <circle cx="60" cy="42" r="8" fill="#0d1117" stroke="#f87171" stroke-width="2"/>
+          <circle cx="35" cy="25" r="4" fill="#0d1117" stroke="#f87171" stroke-width="1.5"/>
+          <circle cx="85" cy="60" r="4" fill="#0d1117" stroke="#f87171" stroke-width="1.5"/>
+          <text x="60" y="100" class="lb" text-anchor="middle">SANJHI</text>
+          <text x="60" y="118" class="sub" text-anchor="middle">Paper-cut stencil art</text>
+        </g>
+      </svg>
+      <div class="svgcap">5 confusable Rajasthani folk-art forms — shape se differentiate karo</div>
+    </div>
+
+    <div class="mcq" data-correct="D">
+      <span class="mcq-tag pyq">PYQ Verified · RSSB 18 June 2022 Paper-1 Q6</span>
+      <p class="mcq-q">Q7. Rajasthan's famous folk art "Bewan" is —</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) A temple shaped figure made of wood with doors</div>
+        <div class="opt" data-opt="B">B) A sword shaped figure made of wood which is used in Ramleela drama</div>
+        <div class="opt" data-opt="C">C) Presenting the life of a folk deity through paintings on a khadi cloth</div>
+        <div class="opt" data-opt="D">D) A throne made of wood on which the idol of Thakurji is adorned and seated</div>
+      </div>
+      <div class="explain">✅ Option D — official RSSB answer key. Option C deliberately describes Phad painting (trap option).</div>
+    </div>
+
+    <div class="mcq" data-correct="A">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q8. Kavad ka traditional narrator/wandering priest kya kehlaata hai, jo Kavad lekar gharon mein jaata hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Kavadiya Bhatt</div>
+        <div class="opt" data-opt="B">B) Bhopa</div>
+        <div class="opt" data-opt="C">C) Manganiyar</div>
+        <div class="opt" data-opt="D">D) Charan</div>
+      </div>
+      <div class="explain">✅ Kavadiya Bhatt — Kavad ka panel-by-panel khol kar story sunaata hai; Bhopa toh Phad se associated hota hai.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q9. Pichwai paintings traditionally kis deity ke peeche backdrop ki tarah lagaye jaate hain, aur kis town mein famous hain?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Pabuji, Shahpura</div>
+        <div class="opt" data-opt="B">B) Shrinathji, Nathdwara</div>
+        <div class="opt" data-opt="C">C) Ramdevji, Ramdevra</div>
+        <div class="opt" data-opt="D">D) Thakurji, Bassi</div>
+      </div>
+      <div class="explain">✅ Shrinathji ji ki idol ke peeche, Nathdwara (Rajsamand) mein — Krishna-leela themes painted hote hain.</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q10. Sanjhi art form mein kaunsi technique use hoti hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Wood carving</div>
+        <div class="opt" data-opt="B">B) Cloth weaving</div>
+        <div class="opt" data-opt="C">C) Paper-cutting / stencil</div>
+        <div class="opt" data-opt="D">D) Clay molding</div>
+      </div>
+      <div class="explain">✅ Paper-cutting/stencil art — Krishna-related festivals ke decoration mein use hota hai.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3: MINIATURE PAINTING SCHOOLS + HAVELI -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <div class="section-head">
+      <h2>3️⃣ Miniature/Court Painting Schools + Haveli Chitrakala Recap</h2>
+      <span class="badge high">High Weightage</span>
+    </div>
+    <div class="theory">
+      <p>Rajasthani miniature painting ki shuruaat ~1500 AD ke around Medpat (Mewar) mein hui, jismein Ajanta school ka influence tha. Shuru mein Jain/Gujarat/Apabhramsa styles ka influence tha, baad mein Mughal style ka.</p>
+
+      <table class="revtable">
+        <tr><th>School</th><th>Region</th><th>Key Facts</th></tr>
+        <tr><td><b>Mewar School</b></td><td>Udaipur/Chawand</td><td>Sabse oldest school. Earliest illustrated text: "Audh Niryukti Vritti" (1060 AD, pre-Mewar-school era reference). Ragamala (Chawand, 1605, painted by Nasiruddin) famous example.</td></tr>
+        <tr><td><b>Bundi-Kota (Hadoti) School</b></td><td>Bundi, Kota</td><td>Shikar (hunting) scenes, lush green landscapes, court life — distinctive nature-rich palette.</td></tr>
+        <tr><td><b>Marwar (Jodhpur) School</b></td><td>Jodhpur, Marwar</td><td>Bold colors, Dhola-Maru love legend ek popular theme.</td></tr>
+        <tr><td><b>Dhundhar (Jaipur) School</b></td><td>Jaipur</td><td>Golden age under <b>Sawai Pratap Singh</b>. Prominent artists: Sahibram, Lalchand, Ramsewak, Gopal, Hukama. Themes: Radha-Krishna Lila, Ragmala, Baramasa. "Manikuttam style" — pearls/lac/wooden beads paste karke design banaye jaate the, rang nahi.</td></tr>
+        <tr><td><b>Bikaner School</b></td><td>Bikaner</td><td>Strong Persian-Mughal influence (Bikaner ke close Mughal ties ki wajah se).</td></tr>
+        <tr><td><b>Kishangarh School</b></td><td>Kishangarh</td><td>Famous for <b>"Bani Thani"</b> painting — artist <b>Nihal Chand</b>, patron Raja Sawant Singh (poet-name "Nagaridas").</td></tr>
+      </table>
+
+      <h4>Haveli Chitrakala (Shekhawati Fresco Paintings) — Recap</h4>
+      <div class="def">Shekhawati region (Sikar, Jhunjhunu, Churu) ko "world's largest open-air art gallery" kaha jaata hai. Haveli painting ki blossoming mostly <b>18th–19th century</b> mein hui — Marwari merchants (Marwar se migrate karke Calcutta/Bombay mein wealthy bane) apne native gaon mein lavish painted havelis banwate the. "Jaipur fresco" technique use hoti thi. Themes: gods, animals, romantic legends (Dhola-Maru), aur baad mein trains/cars/British figures bhi.</div>
+    </div>
+
+    <div class="svgwrap">
+      <svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+        <style>.rj{fill:#161d29;stroke:#26303d;stroke-width:1.5;} .pt{fill:#fbbf24;} .lb2{fill:#e6edf3;font-size:11px;font-family:Segoe UI,sans-serif;font-weight:bold;}</style>
+        <path d="M120,40 L420,30 L520,90 L560,180 L460,270 L300,290 L150,250 L90,150 Z" class="rj"/>
+        <circle cx="180" cy="220" r="6" class="pt" fill="#22d3ee"/>
+        <text x="195" y="225" class="lb2">Mewar (Udaipur)</text>
+        <circle cx="250" cy="240" r="6" class="pt" fill="#a78bfa"/>
+        <text x="265" y="245" class="lb2">Hadoti (Bundi-Kota)</text>
+        <circle cx="160" cy="120" r="6" class="pt" fill="#34d399"/>
+        <text x="175" y="125" class="lb2">Marwar (Jodhpur)</text>
+        <circle cx="400" cy="150" r="6" class="pt" fill="#fbbf24"/>
+        <text x="415" y="155" class="lb2">Dhundhar (Jaipur)</text>
+        <circle cx="270" cy="70" r="6" class="pt" fill="#f87171"/>
+        <text x="285" y="75" class="lb2">Bikaner</text>
+        <circle cx="350" cy="100" r="6" class="pt" fill="#22d3ee"/>
+        <text x="365" y="105" class="lb2">Kishangarh</text>
+        <text x="350" y="310" text-anchor="middle" fill="#8b949e" font-size="11">Approx. regional spread of Rajasthani Miniature Painting Schools (indicative, not to scale)</text>
+      </svg>
+      <div class="svgcap">Rajasthan ke 6 major painting schools — region-wise yaad rakho</div>
+    </div>
+
+    <div class="mcq" data-correct="A">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q11. Rajasthani miniature painting ka sabse oldest school kaunsa maana jaata hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Mewar School</div>
+        <div class="opt" data-opt="B">B) Kishangarh School</div>
+        <div class="opt" data-opt="C">C) Bikaner School</div>
+        <div class="opt" data-opt="D">D) Jaipur School</div>
+      </div>
+      <div class="explain">✅ Mewar School — sabse oldest, ~1500 AD se trace hota hai, Ajanta school ka influence.</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q12. "Bani Thani" famous painting kis school se sambandhit hai, aur kisne banayi?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Bikaner School — Ustad Ali Raza</div>
+        <div class="opt" data-opt="B">B) Jaipur School — Sahibram</div>
+        <div class="opt" data-opt="C">C) Kishangarh School — Nihal Chand</div>
+        <div class="opt" data-opt="D">D) Marwar School — Ramsewak</div>
+      </div>
+      <div class="explain">✅ Kishangarh School, artist Nihal Chand, under patron Raja Sawant Singh ("Nagaridas").</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q13. Jaipur (Dhundhar) school of painting ka golden age kis ruler ke samay mana jaata hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Sawai Jai Singh</div>
+        <div class="opt" data-opt="B">B) Sawai Pratap Singh</div>
+        <div class="opt" data-opt="C">C) Sawai Ram Singh</div>
+        <div class="opt" data-opt="D">D) Sawai Madho Singh</div>
+      </div>
+      <div class="explain">✅ Sawai Pratap Singh — 50+ artists employed in Surat Khana (Sahibram, Ramsewak, etc. prominent).</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q14. Bundi-Kota (Hadoti) painting school particularly kis theme ke liye famous hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Ragmala</div>
+        <div class="opt" data-opt="B">B) Baramasa</div>
+        <div class="opt" data-opt="C">C) Shikar (hunting) scenes, lush greenery</div>
+        <div class="opt" data-opt="D">D) Persian court scenes</div>
+      </div>
+      <div class="explain">✅ Shikar (hunting) scenes aur lush green landscapes — distinctive Hadoti style feature.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <span class="mcq-tag pyq">PYQ Verified · RSSB 18 June 2022 Paper-1 Q34</span>
+      <p class="mcq-q">Q15. Haveli painting belongs to which century?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) 19th century</div>
+        <div class="opt" data-opt="B">B) 18th century</div>
+        <div class="opt" data-opt="C">C) 20th century</div>
+        <div class="opt" data-opt="D">D) 17th century</div>
+      </div>
+      <div class="explain">✅ Option B (18th century) — official RSSB answer key. (Building boom continued into 19th-20th century too, lekin "Haveli painting" classically 18th century se associate ki jaati hai exam mein.)</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4: CRAFTS & PERFORMING ARTS FULL REVISION -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <div class="section-head">
+      <h2>4️⃣ Crafts &amp; Performing Arts — Full Revision</h2>
+      <span class="badge high">High Weightage</span>
+    </div>
+    <div class="theory">
+      <h4>Crafts Quick Recap</h4>
+      <table class="revtable">
+        <tr><th>Craft</th><th>Center</th><th>Key Feature</th></tr>
+        <tr><td><b>Thewa Art</b></td><td>Pratapgarh</td><td>Glass + 23-carat gold filigree work</td></tr>
+        <tr><td><b>Usta Kala</b></td><td>Bikaner</td><td>Camel hide / "Manoti" gold-leaf work; <b>Hisamuddin</b> ek accomplished Usta craft artist the</td></tr>
+        <tr><td><b>Meenakari</b></td><td>Jaipur</td><td>Enamel work on gold/silver — Raja Man Singh I ne Lahore se artisans laaye the</td></tr>
+        <tr><td><b>Molela Terracotta</b></td><td>Molela village, Rajsamand</td><td>Black clay se folk deity idols, 800°C par fired, Geru color se painted (Khemraj, Mohanlal Kumhar famous)</td></tr>
+        <tr><td><b>Blue Pottery</b></td><td>Jaipur</td><td>Cobalt oxide se blue dye — clay nahi balki quartz/Multani mitti use hoti hai</td></tr>
+        <tr><td><b>Bandhej / Lehariya</b></td><td>Jaipur/Sikar/Jodhpur</td><td>Tie &amp; Dye technique — Teej-tyohaar mein popular</td></tr>
+      </table>
+
+      <h4>Performing Arts Quick Recap</h4>
+      <ul>
+        <li><b>Mand Singing</b> — Marwar region ki classical folk gayan tradition. <b>Batool Begum</b> Mand singing se associated famous singer hain (other names: Allah Jilai Bai).</li>
+        <li><b>Kathputli (String Puppetry)</b> — wooden string puppets, Rajasthan ki signature folk-theatre art.</li>
+        <li><b>Gavri</b> — Bhil tribe ka dance-drama, Mewar region mein performed.</li>
+        <li><b>Damana</b> — ek traditional ornament jo <b>feet (paer)</b> par pehna jaata hai.</li>
+      </ul>
+
+      <div class="def"><b>Bharatiya Lok Kala Mandal</b> (Lok Kala Mandir): location — <b>Udaipur</b>. Founded by Padma Shri <b>Devi Lal Samar</b> in <b>1952</b> — Rajasthan, Gujarat, MP ki folk art/songs/festivals par research aur Kathputli (puppet) museum/theatre ke liye famous. Molela terracotta exhibits bhi yahan rakhe hain.</div>
+    </div>
+
+    <div class="svgwrap">
+      <svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg">
+        <style>.node{fill:#1b2330;stroke:#fbbf24;stroke-width:1.5;} .ctr{fill:#161d29;stroke:#22d3ee;stroke-width:2;} .txt{fill:#e6edf3;font-size:11px;font-family:Segoe UI,sans-serif;} .branch{stroke:#a78bfa;stroke-width:1.5;}</style>
+        <ellipse cx="400" cy="180" rx="110" ry="38" class="ctr"/>
+        <text x="400" y="176" class="txt" text-anchor="middle" font-weight="bold" fill="#22d3ee">RAJASTHAN ART</text>
+        <text x="400" y="192" class="txt" text-anchor="middle" font-weight="bold" fill="#22d3ee">& CULTURE</text>
+
+        <!-- Paintings -->
+        <line x1="320" y1="155" x2="160" y2="60" class="branch"/>
+        <rect x="20" y="30" width="160" height="65" rx="8" class="node"/>
+        <text x="100" y="50" class="txt" text-anchor="middle" font-weight="bold" fill="#fbbf24">PAINTINGS</text>
+        <text x="100" y="66" class="txt" text-anchor="middle" font-size="9.5">Phad, Pichwai, Haveli,</text>
+        <text x="100" y="80" class="txt" text-anchor="middle" font-size="9.5">Miniature schools</text>
+
+        <!-- Crafts -->
+        <line x1="320" y1="205" x2="160" y2="300" class="branch"/>
+        <rect x="20" y="270" width="160" height="65" rx="8" class="node"/>
+        <text x="100" y="290" class="txt" text-anchor="middle" font-weight="bold" fill="#fbbf24">CRAFTS</text>
+        <text x="100" y="306" class="txt" text-anchor="middle" font-size="9.5">Bewan, Kavad, Thewa,</text>
+        <text x="100" y="320" class="txt" text-anchor="middle" font-size="9.5">Usta, Meenakari, Molela</text>
+
+        <!-- Performing arts -->
+        <line x1="480" y1="155" x2="640" y2="60" class="branch"/>
+        <rect x="620" y="30" width="160" height="65" rx="8" class="node"/>
+        <text x="700" y="50" class="txt" text-anchor="middle" font-weight="bold" fill="#fbbf24">PERFORMING ARTS</text>
+        <text x="700" y="66" class="txt" text-anchor="middle" font-size="9.5">Mand singing, Kathputli,</text>
+        <text x="700" y="80" class="txt" text-anchor="middle" font-size="9.5">Gavri, Sanjhi</text>
+
+        <!-- Heritage -->
+        <line x1="480" y1="205" x2="640" y2="300" class="branch"/>
+        <rect x="620" y="270" width="160" height="65" rx="8" class="node"/>
+        <text x="700" y="290" class="txt" text-anchor="middle" font-weight="bold" fill="#fbbf24">HERITAGE</text>
+        <text x="700" y="306" class="txt" text-anchor="middle" font-size="9.5">Abhaneri, Lok Kala Mandal,</text>
+        <text x="700" y="320" class="txt" text-anchor="middle" font-size="9.5">Literature &amp; Awards</text>
+      </svg>
+      <div class="svgcap">Full Art &amp; Culture Mind-Map — exam ke time ek glance mein revision</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <span class="mcq-tag pyq">PYQ Verified · RSSB 18 June 2022 Paper-1 Q38</span>
+      <p class="mcq-q">Q16. Late Hisamuddin was an accomplished artist of which Handicraft?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Jatt Patti craft</div>
+        <div class="opt" data-opt="B">B) Meenakari</div>
+        <div class="opt" data-opt="C">C) Usta craft</div>
+        <div class="opt" data-opt="D">D) Thewa craft</div>
+      </div>
+      <div class="explain">✅ Option C (Usta craft) — official RSSB answer key. Usta art Bikaner se associated hai (camel-hide/gold-leaf work).</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <span class="mcq-tag pyq">PYQ Verified · RSSB 18 June 2022 Paper-1 Q9</span>
+      <p class="mcq-q">Q17. Batool Begum is related to which singing tradition of Rajasthan?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Qawwali singing</div>
+        <div class="opt" data-opt="B">B) Gandharva Gaan</div>
+        <div class="opt" data-opt="C">C) Mand singing</div>
+        <div class="opt" data-opt="D">D) Phad singing</div>
+      </div>
+      <div class="explain">✅ Mand singing — official RSSB answer key. Marwar region ki classical folk gayan tradition.</div>
+    </div>
+
+    <div class="mcq" data-correct="D">
+      <span class="mcq-tag pyq">PYQ Verified · RSSB 18 June 2022 Paper-1 Q8</span>
+      <p class="mcq-q">Q18. "Damana" ornament strion ke shareer ke kis bhag par pehna jaata hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Ears</div>
+        <div class="opt" data-opt="B">B) Nose</div>
+        <div class="opt" data-opt="C">C) Finger</div>
+        <div class="opt" data-opt="D">D) Feet</div>
+      </div>
+      <div class="explain">✅ Feet (paer) — official RSSB answer key.</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <span class="mcq-tag pyq">PYQ Verified · RSSB 18 June 2022 Paper-1 Q20</span>
+      <p class="mcq-q">Q19. Where is "Lok Kala Mandir" (Bharatiya Lok Kala Mandal) located?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Bikaner</div>
+        <div class="opt" data-opt="B">B) Jodhpur</div>
+        <div class="opt" data-opt="C">C) Udaipur</div>
+        <div class="opt" data-opt="D">D) Jaipur</div>
+      </div>
+      <div class="explain">✅ Udaipur — founded by Devi Lal Samar (1952), folk art/puppetry museum.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q20. Molela terracotta idols banane mein kaunsi clay use hoti hai, aur kis temperature par fire ki jaati hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Red clay, 500°C</div>
+        <div class="opt" data-opt="B">B) Black clay, 800°C</div>
+        <div class="opt" data-opt="C">C) White clay, 1000°C</div>
+        <div class="opt" data-opt="D">D) Yellow clay, 600°C</div>
+      </div>
+      <div class="explain">✅ Black clay, fired at 800°C — Molela village, Rajsamand district.</div>
+    </div>
+
+    <div class="mcq" data-correct="A">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q21. Thewa art — jisme glass aur 23-carat gold filigree work hota hai — kis town ki specialty hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Pratapgarh</div>
+        <div class="opt" data-opt="B">B) Bikaner</div>
+        <div class="opt" data-opt="C">C) Jaisalmer</div>
+        <div class="opt" data-opt="D">D) Sikar</div>
+      </div>
+      <div class="explain">✅ Pratapgarh — Thewa art ka home town.</div>
+    </div>
+
+    <div class="mcq" data-correct="D">
+      <span class="mcq-tag new">New Pattern</span>
+      <p class="mcq-q">Q22. Blue Pottery ka characteristic blue colour kis mineral se aata hai?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Iron oxide</div>
+        <div class="opt" data-opt="B">B) Zinc oxide</div>
+        <div class="opt" data-opt="C">C) Manganese</div>
+        <div class="opt" data-opt="D">D) Cobalt oxide</div>
+      </div>
+      <div class="explain">✅ Cobalt oxide — Jaipur Blue Pottery ki main specialty.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 5: HERITAGE, LITERATURE & AWARDS -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <div class="section-head">
+      <h2>5️⃣ Heritage, Literature &amp; Awards</h2>
+      <span class="badge med">Medium Weightage</span>
+    </div>
+    <div class="theory">
+      <div class="def"><b>Abhaneri (Dausa district):</b> Famous for <b>Chand Baori</b> stepwell (8th–9th century, Gurjar-Pratihara king Chanda) — duniya ke largest/deepest stepwells mein se ek (3500+ steps, 13 storeys). Adjacent <b>Harshat Mata Temple</b> bhi Gurjar-Pratihara period ka hai, jo Chahamanas (Pratiharas ke feudatories) ne banaya — Mahmud Ghazni dwara damaged.</div>
+
+      <h4>Rajasthani Literature (Book — Author pairs)</h4>
+      <table class="revtable">
+        <tr><th>Book</th><th>Author</th></tr>
+        <tr><td>Suraj Prakash</td><td>Karnidan</td></tr>
+        <tr><td>Desh Darpan</td><td>Shankardan Samaur</td></tr>
+        <tr><td>Raghunath Rupak</td><td>Mancharam Sevag</td></tr>
+        <tr><td>Hammirayan</td><td>Mandru Vyas</td></tr>
+        <tr><td>Virmayan</td><td>Badar</td></tr>
+      </table>
+
+      <div class="def"><b>Sahitya Akademi Award 2021 (Rajasthani language):</b> <b>Meethesh Nirmohi</b> ko unke poetry book "Mugtee" ke liye diya gaya (30 Dec 2021 announce).</div>
+    </div>
+
+    <div class="mcq" data-correct="C">
+      <span class="mcq-tag pyq">PYQ Verified · RSSB 18 June 2022 Paper-1 Q1</span>
+      <p class="mcq-q">Q23. Which of the following statements is/are true in relation to Abhaneri? (1) Harshat Mata temple built by Feudal Chauhans of Pratiharas (2) Chand Baori of Abhaneri is world famous (3) Famous temple of goddess Pippalada is here</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Only (3)</div>
+        <div class="opt" data-opt="B">B) Only (2)</div>
+        <div class="opt" data-opt="C">C) (1) and (2)</div>
+        <div class="opt" data-opt="D">D) (1), (2) and (3)</div>
+      </div>
+      <div class="explain">✅ Option C — official RSSB answer key. Statements 1 & 2 verified correct; statement 3 (Pippalada Mata) not supported by historical sources.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <span class="mcq-tag pyq">PYQ Verified · RSSB 18 June 2022 Paper-1 Q21</span>
+      <p class="mcq-q">Q24. Which of the following pairs (Book–Author) is NOT correctly matched?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Suraj Prakash – Karnidan</div>
+        <div class="opt" data-opt="B">B) Kirtar Bavni – Kavi Isardas</div>
+        <div class="opt" data-opt="C">C) Desh Darpan – Shankardan Samaur</div>
+        <div class="opt" data-opt="D">D) Ragunath Rupak – Mancharam Sevag</div>
+      </div>
+      <div class="explain">✅ Option B — official RSSB answer key. "Kirtar Bavni" Kavi Isardas se correctly match nahi karta (asli pairing alag hai); baaki teen pairs sahi hain.</div>
+    </div>
+
+    <div class="mcq" data-correct="B">
+      <span class="mcq-tag pyq">PYQ Verified · RSSB 18 June 2022 Paper-1 Q30</span>
+      <p class="mcq-q">Q25. Who has been awarded the Sahitya Akademi Award 2021 for Rajasthani language?</p>
+      <div class="options">
+        <div class="opt" data-opt="A">A) Namita Gokhale</div>
+        <div class="opt" data-opt="B">B) Meethesh Nirmohi</div>
+        <div class="opt" data-opt="C">C) Raj Rahi</div>
+        <div class="opt" data-opt="D">D) Anuradha Sharma</div>
+      </div>
+      <div class="explain">✅ Meethesh Nirmohi — book "Mugtee" (poetry) ke liye. Namita Gokhale ko English category mein award mila tha.</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- QUICK REVISION TABLE -->
+  <!-- ============================================================ -->
+  <div class="section">
+    <div class="section-head">
+      <h2>📋 Final Quick Revision Table (Last-minute scan)</h2>
+      <span class="badge std">Revision</span>
+    </div>
+    <table class="revtable">
+      <tr><th>Topic</th><th>One-line Key Fact</th></tr>
+      <tr><td>Phad Painting</td><td>Shahpura/Bhilwara, Joshi-Chipa caste, Pabuji(15ft)/Devnarayan(30ft), Bhopa-Bhopi, Ravanhatta</td></tr>
+      <tr><td>Pichwai</td><td>Nathdwara, Shrinathji backdrop cloth painting</td></tr>
+      <tr><td>Kavad</td><td>Bassi-Chittorgarh, portable wooden shrine, Kavadiya Bhatt</td></tr>
+      <tr><td>Bewan</td><td>Wooden throne for Thakurji idol (NOT a painting!)</td></tr>
+      <tr><td>Sanjhi</td><td>Paper-cut stencil art, Krishna festivals</td></tr>
+      <tr><td>Haveli Chitrakala</td><td>Shekhawati, 18th century, open-air gallery</td></tr>
+      <tr><td>Mewar School</td><td>Oldest miniature painting school</td></tr>
+      <tr><td>Kishangarh School</td><td>Bani Thani — Nihal Chand, Raja Sawant Singh</td></tr>
+      <tr><td>Jaipur School</td><td>Golden age — Sawai Pratap Singh, Sahibram</td></tr>
+      <tr><td>Usta Kala</td><td>Bikaner, camel hide gold work — Hisamuddin</td></tr>
+      <tr><td>Thewa</td><td>Pratapgarh, glass + gold filigree</td></tr>
+      <tr><td>Meenakari</td><td>Jaipur, enamel on metal</td></tr>
+      <tr><td>Molela Terracotta</td><td>Rajsamand, black clay, 800°C firing</td></tr>
+      <tr><td>Blue Pottery</td><td>Jaipur, cobalt oxide blue</td></tr>
+      <tr><td>Mand Singing</td><td>Marwar — Batool Begum, Allah Jilai Bai</td></tr>
+      <tr><td>Damana</td><td>Feet ornament</td></tr>
+      <tr><td>Lok Kala Mandal</td><td>Udaipur, founded by Devi Lal Samar (1952)</td></tr>
+      <tr><td>Abhaneri</td><td>Chand Baori + Harshat Mata, Gurjar-Pratihara, Dausa</td></tr>
+      <tr><td>Sahitya Akademi 2021 (Rajasthani)</td><td>Meethesh Nirmohi — "Mugtee"</td></tr>
+    </table>
+  </div>
+
+  <div class="mindline">
+    Phad + Full Art & Culture Revision deck — RSSB Computer Anudeshak 2026 ke liye banaya gaya.<br>
+    Sab facts verified hain (Wikipedia, MAP Academy, RajRAS, official RSSB answer key references) — pen-marked scan answers blindly trust nahi kiye gaye.
+  </div>
+
+</div>
+
+<script>
+let totalMCQ = document.querySelectorAll('.mcq').length;
+let attempted = 0, correctCount = 0;
+function updateTracker(){
+  document.getElementById('scoreTracker').innerText = `Score: ${correctCount}/${attempted} (of ${totalMCQ})`;
+}
+document.addEventListener('click', function(e){
+  if(e.target.classList.contains('opt')){
+    const mcq = e.target.closest('.mcq');
+    if(mcq.classList.contains('answered')) return;
+    mcq.classList.add('answered');
+    const correct = mcq.getAttribute('data-correct');
+    const chosen = e.target.getAttribute('data-opt');
+    attempted++;
+    if(chosen === correct){
+      e.target.classList.add('correct');
+      correctCount++;
+    } else {
+      e.target.classList.add('wrong');
+      const correctEl = mcq.querySelector('.opt[data-opt="'+correct+'"]');
+      if(correctEl) correctEl.classList.add('correct');
+    }
+    updateTracker();
+  }
+});
+function downloadPage(){
+  const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Phad_Painting_Full_ArtCulture_Revision.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+updateTracker();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Anudeshak 2026 - Pedagogy + IT Trends Notes</title>
+<style>
+:root{
+  --bg:#0f172a; --card:#ffffff; --accent:#2563eb; --accent2:#0891b2;
+  --text:#1e293b; --muted:#64748b; --high:#dc2626; --med:#d97706; --low:#16a34a;
+  --soft:#eef2ff;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; font-family:'Segoe UI',Arial,sans-serif; background:linear-gradient(180deg,#0f172a,#1e293b 200px,#f1f5f9 200px);
+  color:var(--text); line-height:1.6;
+}
+.header{
+  text-align:center; padding:40px 20px 30px; color:#fff;
+}
+.header h1{margin:0 0 8px; font-size:28px;}
+.header p{margin:0; color:#cbd5e1; font-size:14px;}
+.download-bar{
+  position:sticky; top:0; z-index:50; background:#fff; border-bottom:2px solid #e2e8f0;
+  padding:10px 20px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;
+}
+.btn{
+  background:var(--accent); color:#fff; border:none; padding:10px 20px; border-radius:8px;
+  font-weight:600; cursor:pointer; font-size:14px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+}
+.btn:hover{background:#1d4ed8;}
+.btn.alt{background:var(--accent2);}
+.btn.alt:hover{background:#0e7490;}
+.container{max-width:980px; margin:0 auto; padding:20px;}
+.toc{
+  background:#fff; border-radius:12px; padding:20px 24px; box-shadow:0 2px 10px rgba(0,0,0,0.06); margin-bottom:24px;
+}
+.toc h2{margin-top:0; font-size:18px;}
+.toc ol{columns:2; gap:20px; padding-left:20px;}
+.toc a{color:var(--accent); text-decoration:none; font-size:14px;}
+.toc a:hover{text-decoration:underline;}
+
+.weightage-table{width:100%; border-collapse:collapse; margin:16px 0; font-size:14px;}
+.weightage-table th, .weightage-table td{border:1px solid #e2e8f0; padding:10px 12px; text-align:left;}
+.weightage-table th{background:var(--bg); color:#fff;}
+.tag{padding:3px 10px; border-radius:20px; color:#fff; font-size:12px; font-weight:600;}
+.tag.high{background:var(--high);}
+.tag.med{background:var(--med);}
+.tag.low{background:var(--low);}
+
+section.topic{
+  background:#fff; border-radius:14px; padding:26px 28px; margin-bottom:26px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.07); scroll-margin-top:70px;
+}
+section.topic h2{
+  margin-top:0; color:var(--bg); border-bottom:3px solid var(--accent); padding-bottom:8px;
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:21px;
+}
+section.topic h3{color:var(--accent); font-size:17px; margin-top:24px;}
+.def-box{
+  background:var(--soft); border-left:4px solid var(--accent); padding:12px 16px; border-radius:6px; margin:12px 0; font-size:14.5px;
+}
+.def-box b{color:var(--accent);}
+.note{background:#fff7ed; border-left:4px solid var(--med); padding:10px 14px; border-radius:6px; margin:10px 0; font-size:14px;}
+.diagram{
+  background:#f8fafc; border:1px dashed #cbd5e1; border-radius:10px; padding:14px; margin:16px 0; text-align:center;
+}
+table.simple{width:100%; border-collapse:collapse; font-size:14px; margin:10px 0;}
+table.simple th, table.simple td{border:1px solid #e2e8f0; padding:8px 10px;}
+table.simple th{background:#eef2ff;}
+
+.mcq-block{
+  margin-top:26px; padding-top:14px; border-top:2px dashed #cbd5e1;
+}
+.mcq{
+  background:#f8fafc; border-radius:10px; padding:14px 18px; margin:12px 0; border:1px solid #e2e8f0;
+}
+.mcq .qhead{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+.mcq .qtext{font-weight:600; font-size:14.5px;}
+.src{font-size:11px; background:#e0e7ff; color:#3730a3; padding:2px 8px; border-radius:10px; white-space:nowrap; height:fit-content;}
+.options{list-style:none; padding:0; margin:8px 0 6px;}
+.options li{padding:6px 10px; margin:4px 0; border-radius:6px; background:#fff; border:1px solid #e2e8f0; font-size:14px;}
+.toggle{
+  background:none; border:1px solid var(--accent); color:var(--accent); padding:5px 12px; border-radius:6px;
+  font-size:12.5px; cursor:pointer; margin-top:6px;
+}
+.answer{display:none; margin-top:8px; background:#ecfdf5; border-left:4px solid var(--low); padding:8px 12px; border-radius:6px; font-size:13.5px;}
+.answer.show{display:block;}
+
+.badge{display:inline-block; background:var(--bg); color:#fff; font-size:11px; padding:3px 9px; border-radius:12px; margin-left:6px;}
+footer{text-align:center; padding:30px; color:#94a3b8; font-size:13px;}
+@media print{ .download-bar{display:none;} body{background:#fff;} }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📘 Computer Anudeshak (Basic) 2026 — Complete Notes</h1>
+  <p>Pedagogy Basics + Major IT Developments | Weightage-wise | Definitions + Diagrams + PYQ & New-Pattern MCQs</p>
+</div>
+
+<div class="download-bar">
+  <button class="btn" onclick="window.print()">⬇️ Download / Save as PDF</button>
+  <a class="btn alt" href="#weightage">📊 Weightage Table</a>
+  <a class="btn alt" href="#mcq-all">📝 Jump to Practice MCQs</a>
+</div>
+
+<div class="container">
+
+  <div class="toc">
+    <h2>📑 Contents</h2>
+    <ol>
+      <li><a href="#syllabus">2026 Exam Pattern (Updated)</a></li>
+      <li><a href="#weightage">Topic-wise Weightage</a></li>
+      <li><a href="#research">1. Research in Teaching</a></li>
+      <li><a href="#teaching-methods">2. Teaching Methods</a></li>
+      <li><a href="#classroom">3. Classroom Management</a></li>
+      <li><a href="#evaluation">4. Evaluation Techniques</a></li>
+      <li><a href="#learning-theories">5. Learning Theories</a></li>
+      <li><a href="#genai">6. Generative AI</a></li>
+      <li><a href="#cloud">7. Cloud Computing</a></li>
+      <li><a href="#5g">8. 5G Technology</a></li>
+      <li><a href="#buzzwords">9. Recent Tech Buzzwords</a></li>
+    </ol>
+  </div>
+
+  <section class="topic" id="syllabus">
+    <h2>🎯 RSSB Computer Anudeshak 2026 — Exam Pattern</h2>
+    <div class="def-box">
+      <b>2026 Update:</b> RSSB ne Basic & Senior Computer Instructor recruitment notification 22 May 2026 ko nikala hai (3951+ posts). Exam <b>offline mode</b>, <b>2 papers x 100 marks = 200 marks</b>, <b>2 hours/paper</b>, <b>negative marking -1/3</b> per wrong answer, <b>qualifying 40%</b>.
+    </div>
+    <table class="simple">
+      <tr><th>Paper</th><th>Focus</th><th>Key Topics</th></tr>
+      <tr><td><b>Paper 1</b></td><td>Common (GK + Reasoning + Pedagogy)</td><td>Rajasthan GK, History, Geography, Current Affairs, Reasoning, Numeracy, <b>Teaching Methodology/Pedagogy</b></td></tr>
+      <tr><td><b>Paper 2</b></td><td>Technical Computer Science</td><td>Programming (C/Java/Python), DBMS, Networking, OS, MS-Office, Data Structures, Software Engg., Cyber Security + <b>current IT trends (new pattern)</b></td></tr>
+    </table>
+    <div class="note">⚡ Note: 2022 paper mein Pedagogy questions Paper-2 ke start mein (Q1-7) the. 2026 pattern mein bhi pedagogy + current tech trends dono papers ka hissa ban sakte hain — isliye dono cover kar rahe hain.</div>
+  </section>
+
+  <section class="topic" id="weightage">
+    <h2>📊 Topic-wise Weightage (PYQ Trend Analysis)</h2>
+    <table class="weightage-table">
+      <tr><th>Topic</th><th>Approx. Questions (per paper)</th><th>Importance</th></tr>
+      <tr><td>Teaching Methods & Pedagogy</td><td>4-7</td><td><span class="tag high">High</span></td></tr>
+      <tr><td>Classroom Management</td><td>2-3</td><td><span class="tag med">Medium</span></td></tr>
+      <tr><td>Evaluation & Research in Education</td><td>2-3</td><td><span class="tag med">Medium</span></td></tr>
+      <tr><td>Learning Theories</td><td>1-2</td><td><span class="tag low">Low-Med</span></td></tr>
+      <tr><td>Networking / Internet Tech (incl. 5G, Cloud)</td><td>5-8</td><td><span class="tag high">High</span></td></tr>
+      <tr><td>DBMS & SQL</td><td>8-10</td><td><span class="tag high">High</span></td></tr>
+      <tr><td>Programming (C/Java/Python)</td><td>10-12</td><td><span class="tag high">High</span></td></tr>
+      <tr><td>MS Office (Word/Excel/PowerPoint)</td><td>6-8</td><td><span class="tag high">High</span></td></tr>
+      <tr><td>Cyber Security & Hacking</td><td>4-6</td><td><span class="tag med">Medium</span></td></tr>
+      <tr><td>New Tech Buzzwords (AI, GenAI, IoT, Blockchain)</td><td>2-4 (rising)</td><td><span class="tag med">Medium-Rising</span></td></tr>
+    </table>
+    <div class="note">📌 Is file mein hum sirf <b>Pedagogy</b> aur <b>Major IT Developments (GenAI, Cloud, 5G, Buzzwords)</b> cover kar rahe hain — jo aapne specifically maanga hai. Baaki technical topics (DBMS, Programming, Networking basics) already aapke pichle papers se clear honge.</div>
+  </section>
+
+  <!-- ============ PEDAGOGY SECTION ============ -->
+
+  <section class="topic" id="research">
+    <h2>1️⃣ Research in Teaching <span class="badge">High Weightage</span></h2>
+    <div class="def-box"><b>Action Research:</b> Classroom mein turant problem solve karne ke liye teacher dwara kiya gaya practical, chhota research — taaki teaching-learning improve ho. <i>(2022 paper ka Q1 answer yahi tha)</i></div>
+    <table class="simple">
+      <tr><th>Research Type</th><th>Definition</th></tr>
+      <tr><td>Fundamental/Basic Research</td><td>Naya general knowledge/theory generate karta hai, immediate application zaroori nahi</td></tr>
+      <tr><td>Applied Research</td><td>Existing theory ko real problem solve karne ke liye use karta hai</td></tr>
+      <tr><td>Action Research</td><td>Specific classroom problem ko jaldi solve karne ke liye, teacher khud karta hai</td></tr>
+      <tr><td>Case Study</td><td>Ek individual/group ka depth mein study</td></tr>
+    </table>
+
+    <h3>Critical Thinking</h3>
+    <div class="def-box"><b>Critical Thinking Skill</b> badhane ke liye best method: <b>Inductive-Deductive Method</b> ya <b>Project-based learning</b> (analysis, evaluation, reasoning involved hota hai).</div>
+
+    <div class="mcq-block">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q1. Which type of research can be done to understand the solution of a problem related to difficult concepts in class?</span><span class="src">PYQ 2022</span></div>
+        <ul class="options"><li>(A) Case study</li><li>(B) Action research</li><li>(C) Interaction analysis</li><li>(D) Fundamental research</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Action Research — classroom-specific problem ko quickly solve karne ke liye yahi research type best hai.</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q2. To increase "Critical thinking" ability among students, which teaching method is most effective?</span><span class="src">PYQ 2022</span></div>
+        <ul class="options"><li>(A) Project based teaching learning</li><li>(B) Lecture method</li><li>(C) Lecture cum demonstration method</li><li>(D) Inductive-deductive method</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (D) Inductive-Deductive Method — students concepts khud derive/apply karte hain, jo critical thinking badhata hai.</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q3 (New Pattern). Which research method involves a teacher solving an immediate classroom problem through practical reflective practice?</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Fundamental Research</li><li>(B) Action Research</li><li>(C) Historical Research</li><li>(D) Survey Research</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Action Research</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="teaching-methods">
+    <h2>2️⃣ Teaching Methods <span class="badge">High Weightage</span></h2>
+    <table class="simple">
+      <tr><th>Method</th><th>Definition / Use</th></tr>
+      <tr><td><b>Lecture Method</b></td><td>Teacher-centred, verbal explanation, large groups ke liye fast but passive learning</td></tr>
+      <tr><td><b>Lecture-cum-Demonstration</b></td><td>Lecture + practical/visual demo, concept clarity ke liye best</td></tr>
+      <tr><td><b>Project-based Learning</b></td><td>Students real-life project par kaam karte hain — critical thinking, problem-solving badhata hai</td></tr>
+      <tr><td><b>Inductive-Deductive Method</b></td><td>Inductive: specific examples se general rule nikalna; Deductive: general rule se specific case solve karna</td></tr>
+      <tr><td><b>Discussion Method</b></td><td>Group mein vichar-vimarsh, communication skills develop karta hai</td></tr>
+      <tr><td><b>Demonstration Method</b></td><td>Practical dikha kar sikhana — Computer Science jaise subjects mein useful</td></tr>
+    </table>
+
+    <h3>Essay vs Objective Questions</h3>
+    <div class="def-box">
+      <b>Essay Questions</b> ke applications: (1) Person's ability to compare cheko karna, (2) New situations mein principles apply karna, (3) Ideas ka communication test karna — yani "All of the above" sahi hota hai.
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 600 160" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+        <rect x="10" y="60" width="120" height="45" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="70" y="86" text-anchor="middle" font-size="13" fill="#1e293b">Teacher-Centred</text>
+        <rect x="240" y="60" width="120" height="45" rx="8" fill="#fef3c7" stroke="#d97706"/>
+        <text x="300" y="86" text-anchor="middle" font-size="13" fill="#1e293b">Mixed Methods</text>
+        <rect x="470" y="60" width="120" height="45" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="530" y="86" text-anchor="middle" font-size="13" fill="#1e293b">Student-Centred</text>
+        <text x="70" y="120" text-anchor="middle" font-size="11" fill="#64748b">Lecture Method</text>
+        <text x="300" y="120" text-anchor="middle" font-size="11" fill="#64748b">Lecture+Demo</text>
+        <text x="530" y="120" text-anchor="middle" font-size="11" fill="#64748b">Project-based</text>
+        <line x1="130" y1="82" x2="240" y2="82" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="360" y1="82" x2="470" y2="82" stroke="#94a3b8" stroke-width="2"/>
+        <text x="300" y="30" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="bold">Spectrum of Teaching Methods</text>
+      </svg>
+    </div>
+
+    <div class="mcq-block">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q1. What are the applications of "Essay Questions"?</span><span class="src">PYQ 2022</span></div>
+        <ul class="options"><li>(A) Check person's ability to make comparison</li><li>(B) Apply principles of new situations</li><li>(C) Communication of ideas</li><li>(D) All of the above</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (D) All of the above</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q2 (New Pattern). Which method is best suited for teaching practical computer skills in a basic computer instructor's classroom?</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Lecture Method</li><li>(B) Lecture-cum-Demonstration Method</li><li>(C) Discussion Method</li><li>(D) Storytelling Method</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Lecture-cum-Demonstration — practical computer subjects mein dekhna + samajhna dono zaroori.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="classroom">
+    <h2>3️⃣ Classroom Management <span class="badge">Medium Weightage</span></h2>
+    <div class="def-box"><b>Classroom Management</b> means: discipline, attention, behaviour aur learning environment ko effectively control karna — punishment ki jagah positive engagement strategies use karna best practice hai.</div>
+    <table class="simple">
+      <tr><th>Situation</th><th>Best Practice</th></tr>
+      <tr><td>Disruptive students</td><td>Unhe chhote projects assign karke continuously observe karna (punishment nahi)</td></tr>
+      <tr><td>Lack of attention</td><td>Active learning strategies, interactive activities</td></tr>
+      <tr><td>Diverse learners</td><td>Differentiated instruction</td></tr>
+    </table>
+
+    <div class="mcq-block">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q1. You realised two students always create a problem in classroom management. What efforts would be made by you?</span><span class="src">PYQ 2022</span></div>
+        <ul class="options"><li>(A) Ask them to stand at back and punish</li><li>(B) Observe continuously by assigning small projects</li><li>(C) Give no attention</li><li>(D) Ask them to go out of class</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Observe them continuously by assigning small projects — positive engagement, punishment se behavior nahi sudharta.</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q2 (New Pattern). The most effective classroom management strategy in a computer lab with mixed-skill students is:</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Same task for all students</li><li>(B) Differentiated/peer-assisted tasks</li><li>(C) Ignoring slow learners</li><li>(D) Strict punishment for mistakes</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Differentiated/peer-assisted tasks</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="evaluation">
+    <h2>4️⃣ Evaluation Techniques <span class="badge">Medium Weightage</span></h2>
+    <table class="simple">
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td>Formative Evaluation</td><td>Teaching process ke beech mein hone wala continuous assessment (improve karne ke liye)</td></tr>
+      <tr><td>Summative Evaluation</td><td>Course/unit khatam hone ke baad final assessment</td></tr>
+      <tr><td>Diagnostic Evaluation</td><td>Learning difficulties identify karne ke liye</td></tr>
+      <tr><td>Ranking Scale Question</td><td>Respondents ko items ko importance ke order mein rank karne ko kaha jaata hai</td></tr>
+    </table>
+    <div class="def-box"><b>Information Gathering — Ranking Scale Questions:</b> respondents ko diye gaye items ki list ko importance ke according order mein rank karne ko kehte hain.</div>
+
+    <div class="mcq-block">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q1. In context of information gathering, ranking scale questions ask the respondents to:</span><span class="src">PYQ 2022</span></div>
+        <ul class="options"><li>(A) Choose one among given answer choices</li><li>(B) Rank list of items in order of importance</li><li>(C) Mark a level of satisfaction on a given scale</li><li>(D) Say yes or no</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Rank list of items in order of importance</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q2 (New Pattern). A test conducted mid-unit to check student understanding and adjust teaching is called:</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Summative Evaluation</li><li>(B) Formative Evaluation</li><li>(C) Norm-referenced Test</li><li>(D) Placement Test</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Formative Evaluation</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="learning-theories">
+    <h2>5️⃣ Learning Theories <span class="badge">Low-Med Weightage</span></h2>
+    <table class="simple">
+      <tr><th>Theory</th><th>Key Idea</th></tr>
+      <tr><td>Behaviourism (Skinner, Pavlov)</td><td>Learning = stimulus-response, reinforcement se behaviour change</td></tr>
+      <tr><td>Constructivism (Piaget, Vygotsky)</td><td>Learner apne experience se knowledge construct karta hai</td></tr>
+      <tr><td>Cognitivism</td><td>Learning ek mental/internal information-processing process hai</td></tr>
+      <tr><td>Social Learning Theory (Bandura)</td><td>Observation aur imitation se learning hoti hai</td></tr>
+    </table>
+    <div class="note">📌 Yeh topic kam aata hai but basic definitions yaad rakhna helpful hai — 1-2 questions aa sakte hain.</div>
+
+    <div class="mcq-block">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q1 (New Pattern). Which learning theory states that knowledge is actively constructed by the learner through experience?</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Behaviourism</li><li>(B) Constructivism</li><li>(C) Cognitivism</li><li>(D) Connectionism</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Constructivism</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q2 (New Pattern). Bandura's theory of learning through observing and imitating others is called:</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Social Learning Theory</li><li>(B) Classical Conditioning</li><li>(C) Operant Conditioning</li><li>(D) Gestalt Theory</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (A) Social Learning Theory</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ IT TRENDS SECTION ============ -->
+
+  <section class="topic" id="genai">
+    <h2>6️⃣ Generative AI <span class="badge">Medium-Rising</span></h2>
+    <div class="def-box"><b>Generative AI (GenAI):</b> Artificial Intelligence ka wo type jo training data ke patterns seekh kar <b>naya content generate</b> karta hai — text, images, audio, video, ya code. Examples: ChatGPT, Claude, Gemini, DALL-E, Midjourney.</div>
+    <table class="simple">
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td>LLM (Large Language Model)</td><td>Bahut bade text data par trained model jo human-like text generate karta hai (jaise GPT, Claude)</td></tr>
+      <tr><td>Prompt</td><td>User dwara AI ko diya gaya input/instruction</td></tr>
+      <tr><td>Transformer Architecture</td><td>Modern GenAI models ka base architecture (attention mechanism use karta hai)</td></tr>
+      <tr><td>Hallucination (AI)</td><td>Jab AI confidently galat/fake information generate karta hai</td></tr>
+      <tr><td>Fine-tuning</td><td>Pre-trained model ko specific task ke liye further train karna</td></tr>
+      <tr><td>Multimodal AI</td><td>Text, image, audio sab input/output handle karne wala AI model</td></tr>
+    </table>
+
+    <div class="diagram">
+      <svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+        <rect x="20" y="50" width="140" height="50" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+        <text x="90" y="80" text-anchor="middle" font-size="13">User Prompt</text>
+        <path d="M160 75 L230 75" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="230" y="40" width="160" height="70" rx="8" fill="#fef3c7" stroke="#d97706"/>
+        <text x="310" y="70" text-anchor="middle" font-size="13">GenAI Model</text>
+        <text x="310" y="90" text-anchor="middle" font-size="11" fill="#64748b">(LLM / Transformer)</text>
+        <path d="M390 75 L460 75" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+        <rect x="460" y="50" width="120" height="50" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="520" y="80" text-anchor="middle" font-size="13">Generated Output</text>
+        <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/></marker></defs>
+        <text x="300" y="20" text-anchor="middle" font-size="14" font-weight="bold">GenAI Working Flow</text>
+      </svg>
+    </div>
+
+    <div class="mcq-block">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q1. Generative AI primarily refers to AI systems that:</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Only classify data</li><li>(B) Generate new content like text, images, audio</li><li>(C) Only store data</li><li>(D) Only translate languages</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Generate new content like text, images, audio</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q2. ChatGPT and similar AI tools are based on which underlying technology?</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Relational Database</li><li>(B) Large Language Model (LLM)</li><li>(C) Spreadsheet engine</li><li>(D) Operating System Kernel</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Large Language Model (LLM)</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q3. When an AI model confidently produces false or fabricated information, this is called:</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Overfitting</li><li>(B) Hallucination</li><li>(C) Fine-tuning</li><li>(D) Tokenization</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Hallucination</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="cloud">
+    <h2>7️⃣ Cloud Computing <span class="badge">High</span></h2>
+    <div class="def-box"><b>Cloud Computing:</b> Internet ke through computing services (storage, servers, databases, software) on-demand provide karne ki technology — bina apna local hardware infrastructure rakhe.</div>
+    <table class="simple">
+      <tr><th>Service Model</th><th>Definition</th><th>Example</th></tr>
+      <tr><td>IaaS (Infrastructure as a Service)</td><td>Virtualized hardware resources (servers, storage, network)</td><td>AWS EC2, Azure VM</td></tr>
+      <tr><td>PaaS (Platform as a Service)</td><td>Development platform (OS, runtime, tools)</td><td>Google App Engine, Heroku</td></tr>
+      <tr><td>SaaS (Software as a Service)</td><td>Ready-to-use software internet par</td><td>Gmail, MS Office 365</td></tr>
+    </table>
+    <table class="simple">
+      <tr><th>Deployment Model</th><th>Definition</th></tr>
+      <tr><td>Public Cloud</td><td>Sabke liye open, third-party provider manage karta hai</td></tr>
+      <tr><td>Private Cloud</td><td>Single organization ke liye dedicated</td></tr>
+      <tr><td>Hybrid Cloud</td><td>Public + Private dono ka combination</td></tr>
+      <tr><td>Multi-cloud</td><td>Multiple cloud providers ka use ek saath</td></tr>
+    </table>
+    <div class="note">⚡ <b>2026 Trend:</b> Edge Computing + Cloud combination (Edge-Cloud hybrid), serverless computing, AI-as-a-Service cloud platforms.</div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+        <ellipse cx="300" cy="40" rx="160" ry="30" fill="#bfdbfe" stroke="#2563eb"/>
+        <text x="300" y="46" text-anchor="middle" font-size="14" font-weight="bold">☁ CLOUD</text>
+        <line x1="180" y1="65" x2="100" y2="130" stroke="#64748b" stroke-width="2"/>
+        <line x1="300" y1="70" x2="300" y2="130" stroke="#64748b" stroke-width="2"/>
+        <line x1="420" y1="65" x2="500" y2="130" stroke="#64748b" stroke-width="2"/>
+        <rect x="60" y="130" width="80" height="35" rx="6" fill="#fef3c7" stroke="#d97706"/>
+        <text x="100" y="152" text-anchor="middle" font-size="12">IaaS</text>
+        <rect x="260" y="130" width="80" height="35" rx="6" fill="#fef3c7" stroke="#d97706"/>
+        <text x="300" y="152" text-anchor="middle" font-size="12">PaaS</text>
+        <rect x="460" y="130" width="80" height="35" rx="6" fill="#fef3c7" stroke="#d97706"/>
+        <text x="500" y="152" text-anchor="middle" font-size="12">SaaS</text>
+      </svg>
+    </div>
+
+    <div class="mcq-block">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q1. Gmail and MS Office 365 are examples of which cloud service model?</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) IaaS</li><li>(B) PaaS</li><li>(C) SaaS</li><li>(D) DaaS</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (C) SaaS</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q2. A cloud model dedicated to a single organization only is called:</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Public Cloud</li><li>(B) Private Cloud</li><li>(C) Community Cloud</li><li>(D) Multi-cloud</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Private Cloud</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q3. Which cloud service model provides virtualized computing infrastructure like servers and storage?</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) SaaS</li><li>(B) PaaS</li><li>(C) IaaS</li><li>(D) FaaS</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (C) IaaS</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="5g">
+    <h2>8️⃣ 5G Technology <span class="badge">High</span></h2>
+    <div class="def-box"><b>5G:</b> Fifth-generation mobile network technology jo high speed (up to 10 Gbps), low latency (~1ms), aur massive device connectivity (IoT) provide karti hai.</div>
+    <table class="simple">
+      <tr><th>Feature</th><th>4G</th><th>5G</th></tr>
+      <tr><td>Max Speed</td><td>~100 Mbps</td><td>Up to 10 Gbps</td></tr>
+      <tr><td>Latency</td><td>~50ms</td><td>~1ms</td></tr>
+      <tr><td>Technology</td><td>OFDM</td><td>mmWave + Sub-6GHz, Massive MIMO</td></tr>
+      <tr><td>Use Cases</td><td>Mobile internet</td><td>IoT, Smart Cities, AR/VR, Autonomous vehicles</td></tr>
+    </table>
+    <div class="def-box"><b>Key 5G Terms:</b> <b>mmWave</b> (millimeter wave spectrum, high frequency short range), <b>Massive MIMO</b> (Multiple Input Multiple Output antennas), <b>Network Slicing</b> (ek physical network ko multiple virtual networks mein divide karna).</div>
+
+    <div class="mcq-block">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q1. What is the approximate latency offered by 5G networks?</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) ~50 ms</li><li>(B) ~1 ms</li><li>(C) ~100 ms</li><li>(D) ~500 ms</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) ~1 ms</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q2. The technology that divides one physical 5G network into multiple virtual networks for different services is called:</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Network Slicing</li><li>(B) Subnetting</li><li>(C) VPN Tunneling</li><li>(D) Load Balancing</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (A) Network Slicing</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q3. Massive MIMO in 5G refers to:</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) A single antenna system</li><li>(B) Multiple antennas to send/receive multiple data streams</li><li>(C) A type of fiber optic cable</li><li>(D) A cloud storage protocol</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (B) Multiple antennas to send/receive multiple data streams simultaneously</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="buzzwords">
+    <h2>9️⃣ Recent Tech Buzzwords <span class="badge">Medium-Rising</span></h2>
+    <table class="simple">
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td>IoT (Internet of Things)</td><td>Physical devices jo internet se connected hote hain aur data share karte hain (smart devices)</td></tr>
+      <tr><td>Blockchain</td><td>Decentralized, distributed ledger technology — data blocks cryptographically linked hote hain</td></tr>
+      <tr><td>Edge Computing</td><td>Data processing ko data source ke najdeek karna (cloud ki jagah local device/server par), latency kam karta hai</td></tr>
+      <tr><td>Digital Twin</td><td>Real-world object/system ka virtual replica, simulation ke liye</td></tr>
+      <tr><td>Metaverse</td><td>Virtual/augmented reality based shared digital 3D space</td></tr>
+      <tr><td>Quantum Computing</td><td>Qubits use karke parallel computation, classical computers se exponentially faster kuch problems mein</td></tr>
+      <tr><td>Cybersecurity Mesh</td><td>Distributed security architecture jo flexible aur scalable security perimeter banata hai</td></tr>
+      <tr><td>AR/VR/XR</td><td>Augmented/Virtual/Extended Reality — immersive digital experience technologies</td></tr>
+      <tr><td>Web 3.0</td><td>Decentralized internet, blockchain-based, user-owned data</td></tr>
+      <tr><td>Big Data</td><td>Bahut bada, complex data set jo traditional tools se process nahi ho sakta — 5 V's: Volume, Velocity, Variety, Veracity, Value</td></tr>
+    </table>
+
+    <div class="mcq-block">
+      <h3>📝 Practice Questions</h3>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q1. Which technology refers to a decentralized, distributed digital ledger used to record transactions across multiple computers?</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Blockchain</li><li>(B) Cloud Storage</li><li>(C) RAID</li><li>(D) VPN</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (A) Blockchain</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q2. Processing data closer to the source of generation (instead of a centralized cloud) to reduce latency is known as:</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Edge Computing</li><li>(B) Grid Computing</li><li>(C) Cloud Bursting</li><li>(D) Fog Storage</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (A) Edge Computing</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q3. Which of the following is NOT one of the "5 V's" of Big Data?</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Volume</li><li>(B) Velocity</li><li>(C) Vector</li><li>(D) Veracity</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (C) Vector — Big Data ke 5 V's: Volume, Velocity, Variety, Veracity, Value</div>
+      </div>
+      <div class="mcq">
+        <div class="qhead"><span class="qtext">Q4. A virtual digital replica of a real-world physical object or system used for simulation is called a:</span><span class="src">New Pattern</span></div>
+        <ul class="options"><li>(A) Digital Twin</li><li>(B) Metaverse</li><li>(C) Avatar</li><li>(D) Mirror Server</li></ul>
+        <button class="toggle" onclick="this.nextElementSibling.classList.toggle('show')">Show Answer</button>
+        <div class="answer">✅ (A) Digital Twin</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="topic" id="mcq-all">
+    <h2>✅ Quick Revision — All Key Definitions Recap</h2>
+    <div class="def-box"><b>Action Research</b> – classroom problem, quick practical research</div>
+    <div class="def-box"><b>Critical Thinking</b> – best developed via Inductive-Deductive/Project method</div>
+    <div class="def-box"><b>Formative vs Summative</b> – during vs after the course</div>
+    <div class="def-box"><b>GenAI</b> – AI that creates new content (text/image/audio) using LLMs</div>
+    <div class="def-box"><b>Cloud (IaaS/PaaS/SaaS)</b> – Infrastructure/Platform/Software as a service</div>
+    <div class="def-box"><b>5G</b> – ~1ms latency, up to 10Gbps, Massive MIMO, Network Slicing</div>
+    <div class="def-box"><b>Buzzwords</b> – IoT, Blockchain, Edge Computing, Digital Twin, Metaverse, Big Data (5V's)</div>
+    <div class="note">💡 Tip: RSSB papers mein hamesha "All of the above" / "None of these" options bhi hote hain — unhe seriously consider karo, kabhi-kabhi sahi hote hain.</div>
+  </section>
+
+</div>
+
+<footer>
+  Made for Rajasthan Computer Anudeshak 2026 preparation | Based on PYQ (18 June 2022) + 2026 updated pattern research<br>
+  Best of luck for your exam! 🎯
+</footer>
+
+</body>
+</html>

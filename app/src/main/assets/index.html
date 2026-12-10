@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('caTheme')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Informatic Assistant/Computer Anudeshak Notes — by Himanshu Suman</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0f1a;
+  --surface: #131929;
+  --card: #1a2236;
+  --border: #232e45;
+  --accent: #4f8ef7;
+  --accent2: #7c5cfc;
+  --gold: #f5c842;
+  --green: #22c55e;
+  --red: #f87171;
+  --orange: #fb923c;
+  --text: #e8edf5;
+  --muted: #8a97b0;
+  --radius: 16px;
+  --topbar-bg: rgba(11,15,26,0.96);
+  --hero-grad: linear-gradient(160deg, #0e1628 0%, #101828 40%, #0b0f1a 100%);
+}
+
+:root[data-theme="light"] {
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: #e2e6f0;
+  --accent: #2f6fe0;
+  --accent2: #7c5cfc;
+  --gold: #b8860b;
+  --green: #15803d;
+  --red: #dc2626;
+  --orange: #ea580c;
+  --text: #171d2c;
+  --muted: #667085;
+  --topbar-bg: rgba(255,255,255,0.96);
+  --hero-grad: linear-gradient(160deg, #eef2fb 0%, #f5f8fd 45%, #ffffff 100%);
+}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; min-height: 100vh; overflow-x: hidden; transition: background-color 0.35s ease, color 0.35s ease; }
+
+/* ─── SCREENS ─── */
+.screen { display:none; min-height: 100vh; }
+.screen.active { display:block; }
+
+/* ─── TOPBAR ─── */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 60px 14px 20px;
+  display: flex; align-items: center; gap: 12px;
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+.back-btn {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--card); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 18px; flex-shrink: 0;
+  transition: all 0.2s;
+}
+.back-btn:hover { background: var(--border); }
+.back-btn:active { transform: scale(0.88); }
+.topbar-title { font-size: 16px; font-weight: 700; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar-sub { font-size: 12px; color: var(--muted); }
+
+/* ─── HOME SCREEN ─── */
+.home-hero {
+  background: var(--hero-grad);
+  padding: 40px 20px 32px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s ease, border-color 0.35s ease;
+}
+
+/* ─── THEME TOGGLE ─── */
+.theme-toggle {
+  position: fixed; top: 12px; right: 16px; z-index: 300;
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 18px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  transition: transform 0.2s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+.theme-toggle:active { transform: scale(0.88); }
+.theme-toggle.spin { animation: toggleSpin 0.45s cubic-bezier(.34,1.56,.64,1); }
+@keyframes toggleSpin { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(160deg) scale(1.18); } to { transform: rotate(360deg) scale(1); } }
+.home-hero::before {
+  content: '';
+  position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,142,247,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.logo-wrap { margin-bottom: 16px; position: relative; }
+.logo-icon {
+  width: 72px; height: 72px; border-radius: 20px;
+  background: linear-gradient(135deg, #4f8ef7, #7c5cfc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; margin: 0 auto;
+  box-shadow: 0 8px 32px rgba(79,142,247,0.35);
+  animation: logoPulse 2.8s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%, 100% { box-shadow: 0 8px 32px rgba(79,142,247,0.35); transform: scale(1); }
+  50% { box-shadow: 0 10px 40px rgba(79,142,247,0.55); transform: scale(1.03); }
+}
+.app-name { font-size: 24px; font-weight: 900; color: var(--text); margin-bottom: 4px; letter-spacing: -0.5px; }
+.app-sub { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.author-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(245,200,66,0.1); border: 1px solid rgba(245,200,66,0.25);
+  color: var(--gold); padding: 5px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; margin-top: 8px;
+}
+
+/* ─── STATS ROW ─── */
+.stats-row {
+  display: flex; gap: 10px; padding: 16px 20px 0;
+  overflow-x: auto; scrollbar-width: none;
+}
+.stats-row::-webkit-scrollbar { display: none; }
+.stat-pill {
+  flex-shrink: 0;
+  background: transparent; border: none; border-right: 1px solid var(--border);
+  border-radius: 0; padding: 4px 18px; text-align: center; min-width: 78px;
+  cursor: default; pointer-events: none;
+  transition: border-color 0.35s ease;
+  animation: itemPop 0.4s cubic-bezier(.22,.9,.32,1) backwards;
+}
+.stat-pill:last-child { border-right: none; }
+.stats-row .stat-pill:nth-child(1) { animation-delay: 0.02s; }
+.stats-row .stat-pill:nth-child(2) { animation-delay: 0.07s; }
+.stats-row .stat-pill:nth-child(3) { animation-delay: 0.12s; }
+.stats-row .stat-pill:nth-child(4) { animation-delay: 0.17s; }
+.stats-row .stat-pill:nth-child(5) { animation-delay: 0.22s; }
+.stat-pill .num { font-size: 22px; font-weight: 800; color: var(--accent); }
+.stat-pill .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ─── SEARCH ─── */
+.search-wrap { padding: 16px 20px 0; }
+.search-box {
+  width: 100%; background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 14px; padding: 13px 16px 13px 44px;
+  color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px;
+  outline: none; transition: border-color 0.2s, background-color 0.35s ease, color 0.35s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238a97b0' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 14px center;
+}
+.search-box:focus { border-color: var(--accent); }
+.search-box::placeholder { color: var(--muted); }
+:root[data-theme="light"] .search-box {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+}
+
+/* ─── SECTION LABEL ─── */
+.section-label {
+  padding: 24px 20px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.section-label h2 { font-size: 17px; font-weight: 800; }
+.section-label span { font-size: 12px; color: var(--muted); }
+
+/* ─── SUBJECT CARDS (Home) ─── */
+.subjects-grid { padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.subject-card {
+  border-radius: var(--radius); padding: 20px 16px;
+  cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden;
+  border: 1px solid transparent;
+  animation: itemPop 0.4s cubic-bezier(.22,.9,.32,1) backwards;
+}
+.subject-card:active { transform: scale(0.97); }
+.subjects-grid .subject-card:nth-child(1) { animation-delay: 0.04s; }
+.subjects-grid .subject-card:nth-child(2) { animation-delay: 0.1s; }
+.subject-card.cs {
+  background: linear-gradient(135deg, rgba(79,142,247,0.15), rgba(124,92,252,0.1));
+  border-color: rgba(79,142,247,0.3);
+}
+.subject-card.gk {
+  background: linear-gradient(135deg, rgba(34,197,94,0.12), rgba(79,142,247,0.08));
+  border-color: rgba(34,197,94,0.3);
+}
+.subject-card .s-icon { font-size: 32px; margin-bottom: 10px; }
+.subject-card .s-name { font-size: 14px; font-weight: 800; color: var(--text); }
+.subject-card .s-count { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.subject-card .s-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(255,255,255,0.08); border-radius: 8px;
+  padding: 3px 8px; font-size: 10px; font-weight: 700; color: var(--muted);
+}
+.subject-card.cs .s-badge { color: var(--accent); background: rgba(79,142,247,0.15); }
+.subject-card.gk .s-badge { color: var(--green); background: rgba(34,197,94,0.15); }
+.subject-card .arrow {
+  position: absolute; bottom: 14px; right: 14px;
+  font-size: 16px; color: var(--muted); opacity: 0.6;
+  transition: transform 0.2s ease;
+}
+.subject-card:active .arrow { transform: translateX(4px); }
+
+/* ─── QUICK ACCESS (horizontal scroll) ─── */
+.quick-scroll { padding: 0 20px; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; }
+.quick-scroll::-webkit-scrollbar { display: none; }
+.quick-pill {
+  flex-shrink: 0; background: var(--card); border: 1px solid rgba(79,142,247,0.35);
+  border-radius: 12px; padding: 10px 26px 10px 16px; cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  position: relative;
+  animation: itemPop 0.4s cubic-bezier(.22,.9,.32,1) backwards;
+}
+.quick-pill::after {
+  content: '›'; position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  font-size: 14px; font-weight: 700; color: var(--accent); opacity: 0.7;
+}
+.quick-pill:hover, .quick-pill:active { border-color: var(--accent); background: rgba(79,142,247,0.08); }
+.quick-pill:active { transform: scale(0.95); }
+.quick-pill .qp-icon { font-size: 16px; }
+.quick-pill .qp-text { font-size: 12px; font-weight: 600; }
+.quick-pill .qp-sub { font-size: 10px; color: var(--muted); }
+
+/* ─── CATEGORY SCREEN ─── */
+.cat-list { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+.cat-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 18px;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; gap: 14px;
+  animation: itemPop 0.4s cubic-bezier(.22,.9,.32,1) backwards;
+}
+.cat-item:hover { border-color: var(--accent); transform: translateX(4px); }
+.cat-item:active { border-color: var(--accent); transform: translateX(2px) scale(0.98); }
+.cat-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+  flex-shrink: 0;
+}
+.cat-info { flex: 1; }
+.cat-name { font-size: 14px; font-weight: 700; }
+.cat-count { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.cat-arrow { color: var(--muted); font-size: 16px; }
+
+/* ─── TOPIC SCREEN ─── */
+.topic-list { padding: 12px 20px; display: flex; flex-direction: column; gap: 8px; }
+.topic-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px 16px;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; gap: 12px;
+  animation: itemPop 0.4s cubic-bezier(.22,.9,.32,1) backwards;
+}
+.topic-item:hover { border-color: var(--accent); background: rgba(79,142,247,0.06); }
+.topic-item:active { border-color: var(--accent); background: rgba(79,142,247,0.06); transform: scale(0.98); }
+.topic-num {
+  width: 32px; height: 32px; border-radius: 9px;
+  background: rgba(79,142,247,0.12); border: 1px solid rgba(79,142,247,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--accent); flex-shrink: 0;
+}
+.topic-info { flex: 1; }
+.topic-name { font-size: 13px; font-weight: 600; }
+.topic-type { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.topic-arrow { color: var(--muted); font-size: 14px; flex-shrink: 0; }
+
+/* tags */
+.tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; margin-top: 4px; }
+.tag-notes { background: rgba(79,142,247,0.15); color: var(--accent); }
+.tag-mcq { background: rgba(245,200,66,0.15); color: var(--gold); }
+.tag-both { background: rgba(124,92,252,0.15); color: var(--accent2); }
+
+/* ─── NOTE VIEWER ─── */
+#noteFrame {
+  width: 100%; border: none;
+  height: calc(100vh - 65px);
+  background: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+#noteFrame.loaded { opacity: 1; }
+
+/* ─── SEARCH RESULTS ─── */
+.search-results { padding: 0 20px 40px; display: flex; flex-direction: column; gap: 8px; }
+.sr-item {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 16px; cursor: pointer; transition: all 0.2s;
+  animation: itemPop 0.35s cubic-bezier(.22,.9,.32,1) backwards;
+}
+.sr-item:hover { border-color: var(--accent); }
+.sr-item:active { transform: scale(0.97); }
+.sr-name { font-size: 13px; font-weight: 700; }
+.sr-cat { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.sr-subject { font-size: 10px; font-weight: 600; margin-top: 4px; }
+.sr-subject.cs { color: var(--accent); }
+.sr-subject.gk { color: var(--green); }
+.no-results { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 14px; }
+
+/* ─── PROGRESS BAR (topic item) ─── */
+.done-tick {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(34,197,94,0.15); border: 1.5px solid var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--green); flex-shrink: 0;
+}
+
+/* ─── FOOTER (home) ─── */
+.home-footer { text-align: center; padding: 28px 20px; color: var(--muted); font-size: 11px; border-top: 1px solid var(--border); margin-top: 16px; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 380px) {
+  .subjects-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 600px) {
+  .subjects-grid { grid-template-columns: repeat(3, 1fr); }
+  .cat-list { max-width: 600px; margin: 0 auto; }
+  .topic-list { max-width: 600px; margin: 0 auto; }
+}
+
+/* ─── ANIMATE ─── */
+@keyframes itemPop { from { opacity:0; transform: translateY(14px) scale(0.97); } to { opacity:1; transform: translateY(0) scale(1); } }
+@keyframes popTap {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.92); }
+  70% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+.pop-tap { animation: popTap 0.32s cubic-bezier(.34,1.56,.64,1); z-index: 5; position: relative; }
+</style>
+</head>
+<body>
+
+<button id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">🌙</button>
+
+<!-- ══════════════════ SCREEN 1: HOME ══════════════════ -->
+<div id="screen-home" class="screen active">
+
+  <div class="home-hero">
+    <div class="logo-wrap">
+      <div class="logo-icon">💻</div>
+    </div>
+    <div class="app-name">Informatic Assistant/Computer Anudeshak Notes</div>
+    <div class="app-sub">RSSB 2026 — Complete Study App</div>
+    <div class="author-badge">✦ by Himanshu Suman</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-pill"><div class="num">2</div><div class="lbl">Papers</div></div>
+    <div class="stat-pill"><div class="num">40+</div><div class="lbl">CS Topics</div></div>
+    <div class="stat-pill"><div class="num">25+</div><div class="lbl">GK Topics</div></div>
+    <div class="stat-pill"><div class="num">500+</div><div class="lbl">MCQs</div></div>
+    <div class="stat-pill"><div class="num">2026</div><div class="lbl">Batch</div></div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <input class="search-box" id="homeSearch" type="text" placeholder="Topic dhundho... (e.g. DBMS, OS, Rajasthan)">
+  </div>
+  <div id="searchResults" style="display:none;"></div>
+
+  <!-- Subjects -->
+  <div id="mainContent">
+    <div class="section-label"><h2>📚 Subjects</h2><span>2 Papers</span></div>
+    <div class="subjects-grid">
+      <div class="subject-card cs" onclick="showSubject('cs')">
+        <div class="s-badge">Paper 2</div>
+        <div class="s-icon">💻</div>
+        <div class="s-name">Computer Science</div>
+        <div class="s-count">8 Categories • 40+ Topics</div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="subject-card gk" onclick="showSubject('gk')">
+        <div class="s-badge">Paper 1</div>
+        <div class="s-icon">📖</div>
+        <div class="s-name">GK, Reasoning & Science</div>
+        <div class="s-count">6 Categories • 25+ Topics</div>
+        <div class="arrow">›</div>
+      </div>
+    </div>
+
+    <!-- Quick Access -->
+    <div class="section-label"><h2>⚡ Quick Access</h2><span>Popular</span></div>
+    <div class="quick-scroll" id="quickAccess"></div>
+
+    <div class="home-footer">
+      Informatic Assistant/Computer Anudeshak Notes · Notes by Himanshu Suman<br>
+      RSSB Basic + Senior Computer Anudeshak — All Rights Reserved
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ SCREEN 2: SUBJECT (Categories) ══════════════════ -->
+<div id="screen-subject" class="screen">
+  <div class="topbar">
+    <div class="back-btn" onclick="goHome()">‹</div>
+    <div>
+      <div class="topbar-title" id="subjectTitle">Computer Science</div>
+      <div class="topbar-sub" id="subjectSub">Select a category</div>
+    </div>
+  </div>
+  <div class="cat-list" id="catList"></div>
+</div>
+
+<!-- ══════════════════ SCREEN 3: CATEGORY (Topics) ══════════════════ -->
+<div id="screen-category" class="screen">
+  <div class="topbar">
+    <div class="back-btn" id="catBackBtn" onclick="">‹</div>
+    <div>
+      <div class="topbar-title" id="categoryTitle">DSA</div>
+      <div class="topbar-sub" id="categorySub">Select a topic</div>
+    </div>
+  </div>
+  <div class="topic-list" id="topicList"></div>
+</div>
+
+<!-- ══════════════════ SCREEN 4: NOTE VIEWER ══════════════════ -->
+<div id="screen-note" class="screen">
+  <div class="topbar">
+    <div class="back-btn" id="noteBackBtn" onclick="">‹</div>
+    <div>
+      <div class="topbar-title" id="noteTitle">Topic</div>
+      <div class="topbar-sub" id="noteSub">Notes</div>
+    </div>
+  </div>
+  <iframe id="noteFrame" src="" allowfullscreen></iframe>
+</div>
+
+<!-- ═══════════════════════════ DATA ═══════════════════════════ -->
+<script>
+const DATA = {
+  cs: {
+    name: "Computer Science",
+    paper: "Paper 2",
+    icon: "💻",
+    color: "rgba(79,142,247,0.15)",
+    iconColor: "#4f8ef7",
+    categories: [
+      {
+        name: "Data Structures & Algorithms",
+        icon: "🌲", color: "#4f8ef7",
+        items: [
+          { t: "Arrays & Linked List", f: "Computer/8 june DSA_Arrays_LinkedList_Notes.html", type: "both" },
+          { t: "Stack & Queue", f: "Computer/10 june DSA_Stack_Queue_Notes.html", type: "both" },
+          { t: "Trees & Traversals", f: "Computer/12 june trees_traversals_notes.html", type: "both" },
+          { t: "BST & Traversal (CA2026)", f: "Computer/14 june BST_2Traversal_Notes_CA2026.html", type: "both" },
+          { t: "Graphs", f: "Computer/16 june DSA_Graphs_Anudeshak_2026.html", type: "both" },
+          { t: "Sorting & Expression Notation", f: "Computer/18 june DSA_Sorting_Expressions_CA2026.html", type: "both" },
+          { t: "DSA Full Revision", f: "Computer/20 june DSA_Full_Revision.html", type: "notes" },
+        ]
+      },
+      {
+        name: "Operating System & Computer Org.",
+        icon: "⚙️", color: "#7c5cfc",
+        items: [
+          { t: "OS & Computer Organization Deck", f: "Computer/14  july RSSB_2026_OS_ComputerOrganization_Deck.html", type: "both" },
+          { t: "Von Neumann, Scheduling & Deadlock", f: "Computer/14 july OS_ComputerOrg_VonNeumann_Scheduling_Deadlock.html", type: "both" },
+          { t: "Von Neumann + Senior (Advanced)", f: "Computer/14 july OS_ComputerOrg_VonNeumann_Scheduling_Deadlock including senior computer anudesshak.html", type: "both" },
+          { t: "Memory & File Systems — Part 1", f: "Computer/16 july os-memory-filesystems part 1.html", type: "both" },
+          { t: "OS Part 2 — Advanced", f: "Computer/16 july OS_Part2_Advanced_ComputerAnudeshak2026.html", type: "both" },
+          { t: "OS Advanced + Digital Logic + IoT/Web", f: "Computer/OS Advanced  Digital Logic  Communication  IoTWeb.html", type: "both" },
+          { t: "Number Systems", f: "Computer/18 JULY Number_Systems_Computer_Anudeshak_2026_Notes.html", type: "both" },
+          { t: "Digital Electronics — Part 1: Logic Gates", f: "Computer/10 july Digital_Electronics_Part1_LogicGates.html", type: "both" },
+          { t: "Digital Electronics — Part 2", f: "Computer/12 july digital-electronics-part2.html", type: "both" },
+        ]
+      },
+      {
+        name: "Networking",
+        icon: "🌐", color: "#22c55e",
+        items: [
+          { t: "Networking Protocols", f: "Computer/22 june Networking_Protocols_Anudeshak2026.html", type: "both" },
+          { t: "WiFi, WiMax & OSI Model", f: "Computer/24 june networking_wifi_wimax_osi.html", type: "both" },
+          { t: "TCP/IP & Networking Devices", f: "Computer/26 june Networking_TCPIP_Devices_RSSB_Anudeshak_2026.html", type: "both" },
+          { t: "IP, XML, Firewall, DNS & DHCP", f: "Computer/28 june CA2026_Networking_IP_XML_Firewall_DNS_DHCP.html", type: "both" },
+          { t: "Backup, Restore & Mobile Communication", f: "Computer/29 June Backup_Restore_Mobile_Comm.html", type: "both" },
+        ]
+      },
+      {
+        name: "DBMS & Hardware",
+        icon: "🗄️", color: "#fb923c",
+        items: [
+          { t: "DBMS — MCQ Practice", f: "Computer/6 june DBMS_MCQ_Practice.html", type: "mcq" },
+          { t: "Hardware + DBMS", f: "Computer/20 july hardware_dbms_1.html", type: "both" },
+          { t: "Excel Functions & SQL Aggregate", f: "Computer/3 july Excel_Functions_SQL_Aggregate_Deck.html", type: "both" },
+        ]
+      },
+      {
+        name: "Programming Languages",
+        icon: "💡", color: "#f5c842",
+        items: [
+          { t: ".NET, AI/ML & Blockchain", f: "Computer/23 july DotNet_AIML_Blockchain_Deck.html", type: "both" },
+          { t: "Java OOP", f: "Computer/24 july java-oop-deck.html", type: "both" },
+          { t: "C / C++ Fundamentals", f: "Computer/26 july c c ++Computer_Anudeshak_2026_Notes.html", type: "both" },
+          { t: "Python + Cybersecurity", f: "Computer/28 july python-cybersecurity.html", type: "both" },
+          { t: "OOP + Computer Org + Web Tech", f: "Computer/29 july oop_comporg_webtech.html", type: "both" },
+        ]
+      },
+      {
+        name: "MS Office",
+        icon: "📄", color: "#4f8ef7",
+        items: [
+          { t: "MS Office — Part 1", f: "Computer/1 july MS_Office_RSSB_Anudeshak_2026.html", type: "both" },
+          { t: "MS Office — Part 2", f: "Computer/1_july 2nd _MS_Office_RSSB_Anudeshak_2026.html", type: "both" },
+          { t: "MS PowerPoint", f: "Computer/5 july MS_PowerPoint_Computer_Anudeshak_2026_Notes.html", type: "both" },
+          { t: "MS PowerPoint (Hinglish)", f: "Computer/58 july MS_PowerPoint_Computer_Anudeshak_2026_Notes_Hinglish.html", type: "both" },
+          { t: "MS Access", f: "Computer/7 july ms access ms office.html", type: "both" },
+          { t: "MS Access — Part 2", f: "Computer/7 july ms access ms office (2).html", type: "both" },
+          { t: "MS Access — Revision Deck", f: "Computer/7 july MS_Access_MS_Office_Revision_Deck.html", type: "both" },
+        ]
+      },
+      {
+        name: "System Analysis & Design",
+        icon: "📊", color: "#7c5cfc",
+        items: [
+          { t: "System Analysis & Design (SAD)", f: "Computer/21 july SAD_Notes_ComputerAnudeshak2026 (2).html", type: "both" },
+          { t: "Data Interpretation & Data Sufficiency", f: "Computer/22 july DI_Data_Sufficiency_Notes_Updated.html", type: "both" },
+        ]
+      },
+      {
+        name: "Pedagogy & IT Developments",
+        icon: "🎓", color: "#22c55e",
+        items: [
+          { t: "Pedagogy Basics + Major IT Developments", f: "Computer/Pedagogy Basics  Major IT Developments  Weightage-wise  Definitions  Diagrams PYQ  New-Pattern MCQs.html", type: "both" },
+        ]
+      },
+    ]
+  },
+  gk: {
+    name: "GK, Reasoning & Science",
+    paper: "Paper 1",
+    icon: "📖",
+    color: "rgba(34,197,94,0.15)",
+    iconColor: "#22c55e",
+    categories: [
+      {
+        name: "Paper 1 — Master Revision",
+        icon: "⭐", color: "#f5c842",
+        items: [
+          { t: "Computer Anudeshak Paper 1 — Complete Notes", f: "GK/25_july_Computer_Anudeshak_2026_Paper1_Notes.html", type: "notes" },
+          { t: "Computer Anudeshak Paper 1 — Full Revision", f: "GK/27 july Computer_Anudeshak_2026_Paper1_Revision.html", type: "notes" },
+        ]
+      },
+      {
+        name: "Rajasthan History & Culture",
+        icon: "🏰", color: "#fb923c",
+        items: [
+          { t: "Vivah Riti-Rivaj, Lok Gayan & Aabhushan", f: "GK/2 july RJ_VivahRitiRivaj_LokGayan_Aabhushan.html", type: "both" },
+          { t: "Rajasthan Battles", f: "GK/23 june Rajasthan_Battles_notes.html", type: "both" },
+          { t: "Rulers — Ajit Singh & Mewar", f: "GK/25 june Raj_History_Rulers_AjitSingh_Mewar.html", type: "both" },
+          { t: "Forts & Maharana Pratap (Hinglish)", f: "GK/27 june Rajasthan_History_Forts_Pratap_Deck_Hinglish.html", type: "both" },
+          { t: "Haveli, Bewan & Hastkala", f: "GK/30 JUne haveli_bewan_hastkala.html", type: "both" },
+          { t: "Phad Painting — Art & Culture Revision", f: "GK/4 july Phad_Painting_Full_ArtCulture_Revision.html", type: "both" },
+          { t: "Current Affairs & Sant Parampara", f: "GK/19 july rajasthan-current-affairs-sant-parampara hinglish.html", type: "both" },
+        ]
+      },
+      {
+        name: "Rajasthan Geography & Economy",
+        icon: "🗺️", color: "#22c55e",
+        items: [
+          { t: "Geography: Regions, Rivers & Abhaneri", f: "GK/6 JULY Raj_Geography_Regions_Rivers_Abhaneri.html", type: "both" },
+          { t: "Geography Notes (Dark Theme)", f: "GK/9 july Raj-geography-notes-dark.html", type: "notes" },
+          { t: "Geography Notes (Light Theme)", f: "GK/9 july raj-geography-notes.html", type: "notes" },
+          { t: "Rajasthan Geography — Full Notes", f: "GK/9 JULY Rajasthan_Geography_Notes.html", type: "both" },
+          { t: "Rajasthan Economy", f: "GK/15 july rajasthan-economy.html", type: "both" },
+        ]
+      },
+      {
+        name: "General Science",
+        icon: "🔬", color: "#4f8ef7",
+        items: [
+          { t: "Biology Notes", f: "GK/11 july biology_notes.html", type: "both" },
+          { t: "Biology (Basic + Senior)", f: "GK/11 july Biology_Notes_Computer_Anudeshak_+ senior computer anudeshak 2026.html", type: "both" },
+          { t: "Physics — General Science", f: "GK/13 july physics-general-science.html", type: "both" },
+          { t: "Chemistry Notes", f: "GK/17 july Chemistry_Notes_Computer_Anudeshak_2026.html", type: "both" },
+        ]
+      },
+      {
+        name: "Reasoning",
+        icon: "🧩", color: "#7c5cfc",
+        items: [
+          { t: "Syllogism, Analogy & DI", f: "GK/11 june reasoning_syllogism_analogy_DI.html", type: "both" },
+          { t: "Syllogism & Analogy — Practice Bank", f: "GK/11 june syllogism analogy practice_question_bank.html", type: "mcq" },
+          { t: "Coding-Decoding", f: "GK/13 june Reasoning Coding Decoding.html", type: "both" },
+          { t: "Blood Relation & Direction Quiz", f: "GK/9 june blood_direction_quiz.html", type: "mcq" },
+        ]
+      },
+      {
+        name: "Numeracy & Maths",
+        icon: "🔢", color: "#fb923c",
+        items: [
+          { t: "Series & Averages (Hinglish)", f: "GK/15 june CA2026_Series_Averages_Hinglish.html", type: "both" },
+          { t: "Age & Speed Problems", f: "GK/17 june Numeracy_Age_Speed_Notes.html", type: "both" },
+          { t: "Percentage, Profit-Loss & Divisibility", f: "GK/19 june CA2026_Percentage_ProfitLoss_Divisibility.html", type: "both" },
+          { t: "Numeracy — Full Revision", f: "GK/21 june Numeracy_Full_Revision.html", type: "notes" },
+        ]
+      },
+      {
+        name: "Pedagogy",
+        icon: "🎓", color: "#22c55e",
+        items: [
+          { t: "Pedagogy & IT Deck", f: "GK/8 JULY pedagogy_it_deck.html", type: "both" },
+        ]
+      },
+    ]
+  }
+};
+
+// ──────────────────────────────────────────────────────────
+// Quick Access (top topics)
+const quickTopics = [
+  { icon: "🗄️", text: "DBMS MCQ", sub: "50 Questions", f: "Computer/6 june DBMS_MCQ_Practice.html", cat: "DBMS" },
+  { icon: "🌲", text: "Arrays & LL", sub: "Notes + MCQ", f: "Computer/8 june DSA_Arrays_LinkedList_Notes.html", cat: "DSA" },
+  { icon: "⚙️", text: "OS + Von Neumann", sub: "Important", f: "Computer/14 july OS_ComputerOrg_VonNeumann_Scheduling_Deadlock.html", cat: "OS" },
+  { icon: "📄", text: "MS Office", sub: "Part 1", f: "Computer/1 july MS_Office_RSSB_Anudeshak_2026.html", cat: "MS Office" },
+  { icon: "🏰", text: "Rajasthan History", sub: "Forts & Rulers", f: "GK/27 june Rajasthan_History_Forts_Pratap_Deck_Hinglish.html", cat: "History" },
+  { icon: "🔬", text: "Biology", sub: "Notes", f: "GK/11 july biology_notes.html", cat: "Science" },
+];
+
+function buildQuickAccess() {
+  const el = document.getElementById('quickAccess');
+  quickTopics.forEach((q, i) => {
+    const d = document.createElement('div');
+    d.className = 'quick-pill';
+    d.style.animationDelay = (i * 0.05) + 's';
+    d.innerHTML = `<span class="qp-icon">${q.icon}</span><div><div class="qp-text">${q.text}</div><div class="qp-sub">${q.sub}</div></div>`;
+    d.onclick = () => openNoteWithPop(d, q.f, q.text, q.cat);
+    el.appendChild(d);
+  });
+}
+buildQuickAccess();
+
+// ──────────────────────────────────────────────────────────
+// Theme (dark / light) toggle
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const btn = document.getElementById('themeToggle');
+  if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+  try { localStorage.setItem('caTheme', theme); } catch(e) {}
+}
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  applyTheme(current === 'light' ? 'dark' : 'light');
+  const btn = document.getElementById('themeToggle');
+  if (btn) {
+    btn.classList.remove('spin');
+    void btn.offsetWidth;
+    btn.classList.add('spin');
+  }
+}
+applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+
+// ──────────────────────────────────────────────────────────
+// Navigation helpers
+let currentSubject = null;
+let prevScreen = null;
+
+function showScreen(id, dir) {
+  const newEl = document.getElementById(id);
+  const oldEl = document.querySelector('.screen.active');
+
+  if (!oldEl || oldEl === newEl) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    newEl.classList.add('active');
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  const forward = dir !== 'back';
+  const vh = window.innerHeight;
+
+  // Dono screens ko temporarily overlap karke push-transition dikhao
+  [oldEl, newEl].forEach(el => {
+    el.style.position = 'fixed';
+    el.style.top = '0'; el.style.left = '0'; el.style.width = '100%';
+    el.style.height = vh + 'px'; el.style.overflowY = 'auto';
+    el.style.transition = 'none';
+  });
+  oldEl.style.zIndex = '1';
+  oldEl.style.transform = 'translateX(0)';
+  oldEl.style.opacity = '1';
+  newEl.style.zIndex = '2';
+  newEl.style.display = 'block';
+  newEl.style.transform = forward ? 'translateX(100%)' : 'translateX(-100%)';
+  newEl.style.opacity = '1';
+
+  void newEl.offsetWidth; // reflow
+
+  requestAnimationFrame(() => {
+    oldEl.style.transition = 'transform 0.34s cubic-bezier(.22,.9,.32,1), opacity 0.34s ease';
+    newEl.style.transition = 'transform 0.34s cubic-bezier(.22,.9,.32,1)';
+    oldEl.style.transform = forward ? 'translateX(-28%)' : 'translateX(28%)';
+    oldEl.style.opacity = '0.5';
+    newEl.style.transform = 'translateX(0)';
+  });
+
+  const cleanup = () => {
+    newEl.removeEventListener('transitionend', cleanup);
+    oldEl.classList.remove('active');
+    oldEl.style.cssText = '';
+    newEl.style.cssText = '';
+    newEl.classList.add('active');
+    window.scrollTo(0, 0);
+  };
+  newEl.addEventListener('transitionend', cleanup);
+  setTimeout(cleanup, 420); // safety fallback agar transitionend na fire ho
+}
+
+function goHome() {
+  showScreen('screen-home', 'back');
+  document.getElementById('homeSearch').value = '';
+  document.getElementById('searchResults').style.display = 'none';
+  document.getElementById('mainContent').style.display = '';
+}
+
+// ──────────────────────────────────────────────────────────
+// Show subject categories
+function showSubject(subKey, dir) {
+  currentSubject = subKey;
+  const sub = DATA[subKey];
+  document.getElementById('subjectTitle').textContent = sub.name;
+  document.getElementById('subjectSub').textContent = sub.paper + ' · ' + sub.categories.length + ' categories';
+
+  const list = document.getElementById('catList');
+  list.innerHTML = '';
+
+  sub.categories.forEach((cat, idx) => {
+    const d = document.createElement('div');
+    d.className = 'cat-item';
+    d.style.animationDelay = (idx * 0.05) + 's';
+    d.innerHTML = `
+      <div class="cat-icon" style="background:${cat.color}22; border:1px solid ${cat.color}44;">${cat.icon}</div>
+      <div class="cat-info">
+        <div class="cat-name">${cat.name}</div>
+        <div class="cat-count">${cat.items.length} topics</div>
+      </div>
+      <div class="cat-arrow">›</div>`;
+    d.onclick = () => showCategory(subKey, idx);
+    list.appendChild(d);
+  });
+
+  showScreen('screen-subject', dir);
+}
+
+// ──────────────────────────────────────────────────────────
+// Show topics inside category
+function showCategory(subKey, catIdx, dir) {
+  const sub = DATA[subKey];
+  const cat = sub.categories[catIdx];
+  document.getElementById('categoryTitle').textContent = cat.name;
+  document.getElementById('categorySub').textContent = cat.items.length + ' topics · ' + sub.paper;
+  document.getElementById('catBackBtn').onclick = () => showSubject(subKey, 'back');
+
+  const list = document.getElementById('topicList');
+  list.innerHTML = '';
+
+  cat.items.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'topic-item';
+    d.style.animationDelay = (i * 0.04) + 's';
+    const typeLabel = item.type === 'mcq' ? 'MCQ Practice' : item.type === 'notes' ? 'Notes' : 'Notes + MCQ';
+    const typeTag = `<span class="tag tag-${item.type}">${item.type === 'mcq' ? '🎯 MCQ' : item.type === 'notes' ? '📝 Notes' : '📝 Notes + 🎯 MCQ'}</span>`;
+    d.innerHTML = `
+      <div class="topic-num">${String(i+1).padStart(2,'0')}</div>
+      <div class="topic-info">
+        <div class="topic-name">${item.t}</div>
+        ${typeTag}
+      </div>
+      <div class="topic-arrow">›</div>`;
+    d.onclick = () => openNoteWithPop(d, item.f, item.t, cat.name, subKey, catIdx);
+    list.appendChild(d);
+  });
+
+  showScreen('screen-category', dir);
+}
+
+// ──────────────────────────────────────────────────────────
+// Open note file in iframe
+function openNote(filePath, title, catName, subKey, catIdx, dir) {
+  document.getElementById('noteTitle').textContent = title;
+  document.getElementById('noteSub').textContent = catName || '';
+  const frame = document.getElementById('noteFrame');
+  frame.classList.remove('loaded');
+  frame.onload = () => frame.classList.add('loaded');
+  frame.src = filePath;
+
+  if (subKey !== undefined && catIdx !== undefined) {
+    document.getElementById('noteBackBtn').onclick = () => showCategory(subKey, catIdx, 'back');
+  } else {
+    document.getElementById('noteBackBtn').onclick = () => showScreen('screen-home', 'back');
+  }
+
+  showScreen('screen-note', dir);
+}
+
+// Tap par pehle pop animation dikhao, fir note khulo (card se hi agla page nikalne jaisa feel)
+function openNoteWithPop(el, filePath, title, catName, subKey, catIdx) {
+  if (el) el.classList.add('pop-tap');
+  setTimeout(() => {
+    openNote(filePath, title, catName, subKey, catIdx);
+  }, 150);
+}
+
+// ──────────────────────────────────────────────────────────
+// Search
+document.getElementById('homeSearch').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  const resultsDiv = document.getElementById('searchResults');
+  const mainContent = document.getElementById('mainContent');
+
+  if (!q) {
+    resultsDiv.style.display = 'none';
+    mainContent.style.display = '';
+    return;
+  }
+
+  mainContent.style.display = 'none';
+  resultsDiv.style.display = '';
+
+  let results = [];
+  ['cs','gk'].forEach(subKey => {
+    const sub = DATA[subKey];
+    sub.categories.forEach((cat, catIdx) => {
+      cat.items.forEach(item => {
+        if (item.t.toLowerCase().includes(q) || cat.name.toLowerCase().includes(q)) {
+          results.push({ ...item, catName: cat.name, subKey, catIdx, subLabel: subKey });
+        }
+      });
+    });
+  });
+
+  if (results.length === 0) {
+    resultsDiv.innerHTML = `<div class="no-results">🔍 "${this.value}" ke liye koi topic nahi mila</div>`;
+    return;
+  }
+
+  let html = `<div class="search-results">`;
+  results.forEach((r, idx) => {
+    const typeLabel = r.type === 'mcq' ? '🎯 MCQ' : r.type === 'notes' ? '📝 Notes' : '📝 Notes + 🎯 MCQ';
+    html += `<div class="sr-item" style="animation-delay:${(idx*0.04).toFixed(2)}s" onclick="openNoteWithPop(this,'${r.f.replace(/'/g,"\\'")}','${r.t.replace(/'/g,"\\'")}','${r.catName.replace(/'/g,"\\'")}',${JSON.stringify(r.subKey)},${r.catIdx})">
+      <div class="sr-name">${r.t}</div>
+      <div class="sr-cat">${r.catName}</div>
+      <div class="sr-subject ${r.subLabel}">${r.subLabel === 'cs' ? '💻 Computer Science' : '📖 GK & Science'} · ${typeLabel}</div>
+    </div>`;
+  });
+  html += `</div>`;
+  resultsDiv.innerHTML = html;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Hardware + DBMS — RSSB Computer Anudeshak 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+:root{
+  --bg:#0b0f14; --panel:#111823; --panel2:#0e1520;
+  --cyan:#33e6ff; --gold:#ffcc33; --violet:#b98cff;
+  --text:#dbe6f0; --muted:#7f92a3; --good:#33e6a0; --bad:#ff5566;
+  --border:#1e2b3a;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;margin:0;padding:0 0 80px;}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#0b0f14 85%,transparent);
+  padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:10px}
+.topbar h1{font-size:15px;color:var(--gold);margin:0;letter-spacing:.5px}
+.btns{display:flex;gap:10px;align-items:center}
+#scoreBox{background:var(--panel);border:1px solid var(--cyan);color:var(--cyan);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700}
+#downloadBtn{background:var(--violet);color:#0b0f14;border:none;padding:8px 16px;border-radius:8px;font-weight:800;cursor:pointer;font-family:inherit;font-size:12px}
+#downloadBtn:hover{background:var(--gold)}
+.wrap{max-width:960px;margin:0 auto;padding:20px 18px}
+.toc{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px 18px;margin-bottom:26px}
+.toc h2{color:var(--cyan);font-size:14px;margin:0 0 10px}
+.toc a{color:var(--text);text-decoration:none;display:block;padding:4px 0;font-size:12.5px;border-bottom:1px dashed var(--border)}
+.toc a:hover{color:var(--gold)}
+.weight{float:right;color:var(--gold);font-size:11px}
+section.topic{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px 22px 10px;margin-bottom:28px}
+.topic h2{color:var(--cyan);font-size:19px;margin:0 0 4px;border-bottom:2px solid var(--cyan);padding-bottom:8px}
+.wtag{display:inline-block;background:#241c08;color:var(--gold);border:1px solid var(--gold);font-size:11px;padding:2px 9px;border-radius:20px;margin:8px 0 14px}
+.sub h3{color:var(--violet);font-size:15px;margin:22px 0 8px}
+p,li{font-size:13.3px;line-height:1.7;color:var(--text)}
+.def{background:var(--panel2);border-left:3px solid var(--cyan);padding:10px 14px;margin:10px 0;font-size:13px;border-radius:0 8px 8px 0}
+.def b{color:var(--gold)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px}
+th,td{border:1px solid var(--border);padding:7px 9px;text-align:left}
+th{background:var(--panel2);color:var(--cyan)}
+.svgwrap{background:#0d1420;border:1px solid var(--border);border-radius:10px;padding:10px;margin:14px 0;text-align:center}
+.mcq{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:14px 0}
+.mcq .qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mcq .qtext{font-size:13px;color:var(--text);font-weight:500;flex:1}
+.tag{font-size:10px;padding:2px 8px;border-radius:20px;white-space:nowrap;font-weight:700}
+.tag.pyq{background:#0a2b22;color:var(--good);border:1px solid var(--good)}
+.tag.new{background:#241030;color:var(--violet);border:1px solid var(--violet)}
+.opts{margin-top:10px;display:grid;gap:6px}
+.opt{background:#0b131e;border:1px solid var(--border);padding:7px 10px;border-radius:7px;cursor:pointer;font-size:12.5px;transition:.15s}
+.opt:hover{border-color:var(--cyan)}
+.opt.correct{background:#0e2a1e;border-color:var(--good);color:var(--good)}
+.opt.wrong{background:#2a0e14;border-color:var(--bad);color:var(--bad)}
+.expl{display:none;margin-top:8px;font-size:12px;color:var(--muted);background:#0a1018;padding:8px 10px;border-radius:6px}
+hr.sep{border:none;border-top:1px dashed var(--border);margin:26px 0}
+.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>⚙ HARDWARE + DBMS — Computer Anudeshak 2026</h1>
+  <div class="btns">
+    <div id="scoreBox">Score: 0 / 0</div>
+    <button id="downloadBtn" onclick="downloadDeck()">⬇ Download HTML</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+<div class="toc">
+<h2>📋 Topic Index &amp; Weightage</h2>
+<a href="#io">1. I/O Devices <span class="weight">★★☆ Medium</span></a>
+<a href="#storage">2. Storage Hierarchy (Primary/Secondary/Tertiary) <span class="weight">★★★ High</span></a>
+<a href="#cpu">3. CPU Architecture — ALU / CU / Registers / Cache <span class="weight">★★★ High</span></a>
+<a href="#bus">4. Bus Architecture <span class="weight">★★☆ Medium</span></a>
+<a href="#dbms">5. DBMS — Full Coverage + PYQ MCQs <span class="weight">★★★★ Very High</span></a>
+</div>
+
+<!-- ============ 1. I/O DEVICES ============ -->
+<section class="topic" id="io">
+<h2>1. I/O Devices</h2>
+<span class="wtag">Weightage: Medium — ~1-2 questions per paper, hardware section me confuse karne wale options aate hain</span>
+
+<div class="def"><b>Input Device</b> — data/instructions ko computer ke andar bhejta hai (keyboard, mouse, scanner, joystick, barcode reader, digitizer, MICR, OMR, OCR).</div>
+<div class="def"><b>Output Device</b> — processed data ko human-readable form me deta hai (monitor, printer, plotter, speaker).</div>
+<div class="def"><b>I/O Device</b> — dono kaam karta hai (touch screen, modem, network card).</div>
+
+<div class="sub"><h3>Important Devices — Banking / Special Purpose</h3>
+<table>
+<tr><th>Device</th><th>Use</th></tr>
+<tr><td>MICR (Magnetic Ink Character Recognition)</td><td>Bank cheques process karne ke liye — bade volume me</td></tr>
+<tr><td>OMR (Optical Mark Recognition)</td><td>Objective answer sheets check karna</td></tr>
+<tr><td>OCR (Optical Character Recognition)</td><td>Printed text ko editable text me convert karna</td></tr>
+<tr><td>Digitizer / Graphics Tablet</td><td>Hand-drawn images ko digital form me convert karna</td></tr>
+<tr><td>Barcode Reader</td><td>Barcode scan karke product info nikalna</td></tr>
+</table>
+</div>
+
+<div class="sub"><h3>Printer Types</h3>
+<table>
+<tr><th>Type</th><th>Examples</th></tr>
+<tr><td>Impact Printer (line-by-line ya char-by-char, strike karta hai)</td><td>Dot-Matrix, Daisy Wheel, Line Printer, Drum Printer, Chain Printer, Band Printer</td></tr>
+<tr><td>Non-Impact Printer (silent, no physical strike)</td><td>Laser Printer, Inkjet Printer, Thermal Printer</td></tr>
+</table>
+<p><b>Character printer:</b> Dot-Matrix. <b>Line printer:</b> Drum, Chain, Band. <b>Page printer:</b> Laser.</p>
+</div>
+
+<div class="svgwrap">
+<svg viewBox="0 0 620 160" xmlns="http://www.w3.org/2000/svg">
+<style>.b{fill:#111823;stroke:#33e6ff;stroke-width:1.5;rx:8}.t{fill:#dbe6f0;font-size:11px;font-family:'JetBrains Mono';text-anchor:middle}.h{fill:#ffcc33;font-size:11px;font-weight:700;text-anchor:middle}</style>
+<rect x="20" y="55" width="140" height="50" class="b" rx="8"/><text x="90" y="75" class="h">INPUT</text><text x="90" y="92" class="t">Keyboard, Mouse,</text><text x="90" y="105" class="t" font-size="10">Scanner</text>
+<rect x="240" y="55" width="140" height="50" class="b" rx="8" stroke="#ffcc33"/><text x="310" y="75" class="h">CPU</text><text x="310" y="93" class="t">Processing Unit</text>
+<rect x="460" y="55" width="140" height="50" class="b" rx="8" stroke="#b98cff"/><text x="530" y="75" class="h" fill="#b98cff">OUTPUT</text><text x="530" y="92" class="t">Monitor, Printer</text>
+<line x1="160" y1="80" x2="240" y2="80" stroke="#33e6ff" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="380" y1="80" x2="460" y2="80" stroke="#b98cff" stroke-width="2" marker-end="url(#ar)"/>
+<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#33e6ff"/></marker></defs>
+</svg>
+</div>
+
+<div class="mcq" data-ans="1"><div class="qhead"><div class="qtext">Q. Which of the following is used to handle large volume of cheques by banking industry?</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Digitizer</div>
+<div class="opt" onclick="check(this,1)">(B) MICR</div>
+<div class="opt" onclick="check(this,2)">(C) Barcode reader</div>
+<div class="opt" onclick="check(this,3)">(D) Captcha</div>
+</div><div class="expl">Answer: MICR — cheques ke bottom pe magnetic ink me printed numbers padhta hai, high-speed bulk processing ke liye banks use karte hain.</div></div>
+
+<div class="mcq" data-ans="0"><div class="qhead"><div class="qtext">Q. Which device converts hand-drawn/graphic images into digital form?</div><span class="tag new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Digitizer</div>
+<div class="opt" onclick="check(this,1)">(B) MICR</div>
+<div class="opt" onclick="check(this,2)">(C) Plotter</div>
+<div class="opt" onclick="check(this,3)">(D) OCR</div>
+</div><div class="expl">Answer: Digitizer/Graphics tablet — hand drawings ko computer-readable digital signal me convert karta hai.</div></div>
+</section>
+
+<!-- ============ 2. STORAGE ============ -->
+<section class="topic" id="storage">
+<h2>2. Storage Hierarchy — Primary / Secondary / Tertiary</h2>
+<span class="wtag">Weightage: High — units conversion, largest unit, memory types niyamit aate hain</span>
+
+<div class="def"><b>Primary Memory</b> — CPU ke direct access me, volatile (RAM) ya non-volatile (ROM), fast but limited size. Registers &gt; Cache &gt; RAM &gt; ROM ke access speed order me.</div>
+<div class="def"><b>Secondary Memory</b> — non-volatile, bulk storage, CPU se directly access nahi hoti (HDD, SSD, CD/DVD, Pen drive).</div>
+<div class="def"><b>Tertiary/Off-line Memory</b> — backup/archival ke liye, robotic tape libraries jaisa (rarely accessed).</div>
+
+<div class="sub"><h3>Storage Units (increasing order)</h3>
+<table>
+<tr><th>Unit</th><th>Value</th></tr>
+<tr><td>Bit</td><td>Smallest unit (0 or 1)</td></tr>
+<tr><td>Byte</td><td>8 bits</td></tr>
+<tr><td>Kilobyte (KB)</td><td>1024 Bytes</td></tr>
+<tr><td>Megabyte (MB)</td><td>1024 KB</td></tr>
+<tr><td>Gigabyte (GB)</td><td>1024 MB</td></tr>
+<tr><td>Terabyte (TB)</td><td>1024 GB — <b>largest unit among common options</b></td></tr>
+<tr><td>Petabyte (PB)</td><td>1024 TB</td></tr>
+</table>
+</div>
+
+<div class="sub"><h3>Memory Types Recap</h3>
+<table>
+<tr><th>Memory</th><th>Property</th></tr>
+<tr><td>Cache Memory</td><td>CPU aur RAM ke beech speed mismatch minimize karti hai — sabse fast among options given (SRAM based)</td></tr>
+<tr><td>UVEPROM</td><td>Erasable via ultraviolet light, ROM type</td></tr>
+<tr><td>Flash Memory</td><td>Electrically erasable, non-volatile, USB/SD cards me</td></tr>
+<tr><td>Virtual Memory</td><td>Secondary storage ko RAM jaisa treat karna (paging)</td></tr>
+</table>
+<p><b>SD/MMC (Secure Digital / MultiMediaCard)</b> — memory card standards, storage capacity ke sandarbh me use hote hain.</p>
+</div>
+
+<div class="mcq" data-ans="1"><div class="qhead"><div class="qtext">Q. Which of the following memory is used to minimize memory-processor speed mismatch?</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) UVEPROM</div>
+<div class="opt" onclick="check(this,1)">(B) Cache memory</div>
+<div class="opt" onclick="check(this,2)">(C) Flash memory</div>
+<div class="opt" onclick="check(this,3)">(D) DVD</div>
+</div><div class="expl">Answer: Cache memory — CPU aur main memory ke speed gap ko bridge karti hai.</div></div>
+
+<div class="mcq" data-ans="0"><div class="qhead"><div class="qtext">Q. Which is the largest unit of storage among the following?</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Terabyte</div>
+<div class="opt" onclick="check(this,1)">(B) Kilobyte</div>
+<div class="opt" onclick="check(this,2)">(C) Megabyte</div>
+<div class="opt" onclick="check(this,3)">(D) Gigabyte</div>
+</div><div class="expl">Answer: Terabyte — 1 TB = 1024 GB, order me sabse bada.</div></div>
+</section>
+
+<!-- ============ 3. CPU ============ -->
+<section class="topic" id="cpu">
+<h2>3. CPU Architecture — ALU / CU / Registers / Cache</h2>
+<span class="wtag">Weightage: High — CPU ka basic architecture har saal directly ya numerical ke through poocha jata hai</span>
+
+<div class="def"><b>CPU (Central Processing Unit)</b> = <b>ALU</b> (Arithmetic Logic Unit) + <b>CU</b> (Control Unit) + <b>Registers</b>. "Brain of the computer" bhi kehte hain.</div>
+
+<div class="svgwrap">
+<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="10" width="620" height="200" fill="none" stroke="#ffcc33" stroke-width="2" rx="12"/>
+<text x="320" y="30" fill="#ffcc33" font-size="13" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">CPU</text>
+<rect x="30" y="50" width="170" height="60" fill="#111823" stroke="#33e6ff" stroke-width="1.5" rx="8"/>
+<text x="115" y="75" fill="#33e6ff" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">ALU</text>
+<text x="115" y="93" fill="#dbe6f0" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Arithmetic +</text>
+<text x="115" y="104" fill="#dbe6f0" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Logic ops</text>
+<rect x="235" y="50" width="170" height="60" fill="#111823" stroke="#b98cff" stroke-width="1.5" rx="8"/>
+<text x="320" y="75" fill="#b98cff" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">CU</text>
+<text x="320" y="93" fill="#dbe6f0" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Instruction fetch,</text>
+<text x="320" y="104" fill="#dbe6f0" font-size="10" text-anchor="middle" font-family="JetBrains Mono">decode, control signal</text>
+<rect x="440" y="50" width="170" height="60" fill="#111823" stroke="#33e6a0" stroke-width="1.5" rx="8"/>
+<text x="525" y="75" fill="#33e6a0" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">Registers</text>
+<text x="525" y="93" fill="#dbe6f0" font-size="10" text-anchor="middle" font-family="JetBrains Mono">PC, MAR, MDR,</text>
+<text x="525" y="104" fill="#dbe6f0" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Accumulator, IR</text>
+<rect x="235" y="140" width="170" height="55" fill="#111823" stroke="#ff5566" stroke-width="1.5" rx="8"/>
+<text x="320" y="163" fill="#ff5566" font-size="12" font-weight="700" text-anchor="middle" font-family="JetBrains Mono">Cache Memory</text>
+<text x="320" y="181" fill="#dbe6f0" font-size="10" text-anchor="middle" font-family="JetBrains Mono">L1/L2/L3 — fast buffer</text>
+</svg>
+</div>
+
+<div class="sub"><h3>Key Registers</h3>
+<table>
+<tr><th>Register</th><th>Function</th></tr>
+<tr><td>PC (Program Counter)</td><td>Next instruction ka address hold karta hai</td></tr>
+<tr><td>MAR (Memory Address Register)</td><td>Memory location ka address hold karta hai jise access karna hai</td></tr>
+<tr><td>MDR/MBR (Memory Data/Buffer Register)</td><td>Memory se read/write hone wala data hold karta hai</td></tr>
+<tr><td>IR (Instruction Register)</td><td>Current executing instruction hold karta hai</td></tr>
+<tr><td>Accumulator</td><td>ALU ke intermediate results store karta hai</td></tr>
+</table>
+</div>
+
+<div class="sub"><h3>Cache Levels</h3>
+<p><b>L1 Cache</b> — CPU chip ke andar, sabse fast, sabse chhoti size. <b>L2 Cache</b> — thodi slower, bigger. <b>L3 Cache</b> — shared across cores, sabse bigger among caches but slowest cache level.</p>
+</div>
+
+<div class="mcq" data-ans="0"><div class="qhead"><div class="qtext">Q. Which unit of CPU performs arithmetic and logical operations?</div><span class="tag new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) ALU</div>
+<div class="opt" onclick="check(this,1)">(B) CU</div>
+<div class="opt" onclick="check(this,2)">(C) Cache</div>
+<div class="opt" onclick="check(this,3)">(D) Register</div>
+</div><div class="expl">Answer: ALU — Arithmetic Logic Unit computation aur comparison operations karta hai.</div></div>
+
+<div class="mcq" data-ans="1"><div class="qhead"><div class="qtext">Q. Which register holds the address of the next instruction to be executed?</div><span class="tag new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) MAR</div>
+<div class="opt" onclick="check(this,1)">(B) Program Counter (PC)</div>
+<div class="opt" onclick="check(this,2)">(C) IR</div>
+<div class="opt" onclick="check(this,3)">(D) Accumulator</div>
+</div><div class="expl">Answer: PC — CU isse next instruction ka address fetch karta hai.</div></div>
+
+<div class="mcq" data-ans="0"><div class="qhead"><div class="qtext">Q. Register is a group of -</div><span class="tag pyq">PYQ Senior 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Flip-Flop</div>
+<div class="opt" onclick="check(this,1)">(B) OR gate</div>
+<div class="opt" onclick="check(this,2)">(C) AND gate</div>
+<div class="opt" onclick="check(this,3)">(D) None of these</div>
+</div><div class="expl">Answer: Flip-Flop — ek register multiple flip-flops se banta hai, har flip-flop ek bit store karta hai.</div></div>
+
+<div class="mcq" data-ans="0"><div class="qhead"><div class="qtext">Q. CPU scheduling is the basis of -</div><span class="tag pyq">PYQ Senior 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Multiprograming operating system</div>
+<div class="opt" onclick="check(this,1)">(B) Large memory sized systems</div>
+<div class="opt" onclick="check(this,2)">(C) Multiprocessor systems</div>
+<div class="opt" onclick="check(this,3)">(D) None of the mentioned</div>
+</div><div class="expl">Answer: Multiprograming OS — CPU scheduling multiprogramming ka mool aadhar hai, taaki CPU idle na rahe.</div></div>
+
+<div class="sub"><h3>Number System Conversions (Hardware ke andar registers/data represent karne ke liye zaroori)</h3>
+<div class="def"><b>Hexadecimal numbers</b> — decimal digits (0-9) aur letters (A-F) ka mixture hain (base 16, A=10...F=15).</div>
+<div class="def"><b>Conversion trick:</b> Binary → Hex: 4-4 bits ke groups banao. Binary → Octal: 3-3 bits ke groups banao.</div>
+</div>
+
+<div class="mcq" data-ans="2"><div class="qhead"><div class="qtext">Q. Hexa decimal numbers are a mixture of -</div><span class="tag pyq">PYQ Senior 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Octal and decimal numbers</div>
+<div class="opt" onclick="check(this,1)">(B) Binary and octal numbers</div>
+<div class="opt" onclick="check(this,2)">(C) Letters and decimal digits</div>
+<div class="opt" onclick="check(this,3)">(D) Binary and decimal numbers</div>
+</div><div class="expl">Answer: Letters and decimal digits — Hex me 0-9 digits aur A-F letters dono hote hain.</div></div>
+
+<div class="mcq" data-ans="3"><div class="qhead"><div class="qtext">Q. Binary 101110.11 is equal to -</div><span class="tag pyq">PYQ Senior 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) (56.6)₈ Only</div>
+<div class="opt" onclick="check(this,1)">(B) (46.75)₁₀ Only</div>
+<div class="opt" onclick="check(this,2)">(C) (2E.C)₁₆ Only</div>
+<div class="opt" onclick="check(this,3)">(D) All options are correct</div>
+</div><div class="expl">Answer: All correct — 101110.11₂ = 56.6₈ = 46.75₁₀ = 2E.C₁₆ (teeno base me sahi conversion match karta hai).</div></div>
+
+<div class="mcq" data-ans="2"><div class="qhead"><div class="qtext">Q. If (146)ₓ + (313)ₓ₋₂ = (246)₈, then the value of base x is -</div><span class="tag pyq">PYQ Senior 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) 5</div>
+<div class="opt" onclick="check(this,1)">(B) 6</div>
+<div class="opt" onclick="check(this,2)">(C) 7</div>
+<div class="opt" onclick="check(this,3)">(D) 9</div>
+</div><div class="expl">Answer: 7 — base equations solve karke x=7 aata hai.</div></div>
+
+<div class="mcq" data-ans="0"><div class="qhead"><div class="qtext">Q. Which of the following values is the correct value of this hexadecimal code 1F.01B?</div><span class="tag pyq">PYQ Senior 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) 31.0065918</div>
+<div class="opt" onclick="check(this,1)">(B) 32.0065918</div>
+<div class="opt" onclick="check(this,2)">(C) 30.0065918</div>
+<div class="opt" onclick="check(this,3)">(D) 35.0065918</div>
+</div><div class="expl">Answer: 31.0065918 — 1F.01B₁₆ ko decimal me convert karne par yahi milta hai (1F=31, fraction part .01B).</div></div>
+
+<div class="mcq" data-ans="1"><div class="qhead"><div class="qtext">Q. The decimal equivalent of binary number 0.0111 is -</div><span class="tag pyq">PYQ Senior 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) 4.375</div>
+<div class="opt" onclick="check(this,1)">(B) 0.4375</div>
+<div class="opt" onclick="check(this,2)">(C) 0.5375</div>
+<div class="opt" onclick="check(this,3)">(D) -0.4375</div>
+</div><div class="expl">Answer: 0.4375 — 0.0111₂ = (1/4 + 1/8 + 1/16) = 0.4375₁₀.</div></div>
+</section>
+
+<!-- ============ 4. BUS ============ -->
+<section class="topic" id="bus">
+<h2>4. Bus Architecture</h2>
+<span class="wtag">Weightage: Medium — types of bus aur unka function conceptual level pe poocha jata hai</span>
+
+<div class="def"><b>Bus</b> — set of parallel wires jo CPU, memory aur I/O devices ke beech data transfer karti hai.</div>
+
+<table>
+<tr><th>Bus Type</th><th>Function</th></tr>
+<tr><td>Data Bus</td><td>Actual data transfer karta hai — bidirectional</td></tr>
+<tr><td>Address Bus</td><td>Memory location ka address bhejta hai — unidirectional (CPU → Memory)</td></tr>
+<tr><td>Control Bus</td><td>Control signals bhejta hai (read/write, clock, interrupt) — bidirectional</td></tr>
+</table>
+
+<div class="svgwrap">
+<svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg">
+<rect x="20" y="55" width="120" height="45" fill="#111823" stroke="#ffcc33" stroke-width="1.5" rx="6"/><text x="80" y="82" fill="#ffcc33" font-size="12" text-anchor="middle" font-family="JetBrains Mono">CPU</text>
+<rect x="460" y="55" width="120" height="45" fill="#111823" stroke="#33e6a0" stroke-width="1.5" rx="6"/><text x="520" y="82" fill="#33e6a0" font-size="12" text-anchor="middle" font-family="JetBrains Mono">Memory / I-O</text>
+<line x1="140" y1="65" x2="460" y2="65" stroke="#33e6ff" stroke-width="2"/><text x="300" y="60" fill="#33e6ff" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Data Bus</text>
+<line x1="140" y1="80" x2="460" y2="80" stroke="#b98cff" stroke-width="2"/><text x="300" y="93" fill="#b98cff" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Address Bus</text>
+<line x1="140" y1="95" x2="460" y2="95" stroke="#ff5566" stroke-width="2"/><text x="300" y="112" fill="#ff5566" font-size="10" text-anchor="middle" font-family="JetBrains Mono">Control Bus</text>
+</svg>
+</div>
+
+<div class="mcq" data-ans="1"><div class="qhead"><div class="qtext">Q. Which bus is unidirectional, carrying signals only from CPU to memory?</div><span class="tag new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Data Bus</div>
+<div class="opt" onclick="check(this,1)">(B) Address Bus</div>
+<div class="opt" onclick="check(this,2)">(C) Control Bus</div>
+<div class="opt" onclick="check(this,3)">(D) System Bus</div>
+</div><div class="expl">Answer: Address Bus — memory ka address specify karti hai, sirf CPU se memory ki taraf jaati hai.</div></div>
+</section>
+
+<!-- ============ 5. DBMS ============ -->
+<section class="topic" id="dbms">
+<h2>5. DBMS — Full Theory + PYQ MCQs (No fresh theory below — only PYQ practice)</h2>
+<span class="wtag">Weightage: Very High — Paper me sabse zyada questions is topic se aate hain, RDBMS/SQL/Keys/Normalization core hai</span>
+
+<div class="sub"><h3>Keys in DBMS</h3>
+<div class="def"><b>Super Key</b> — ek ya usse zyada attributes ka combination jo table me har row ko uniquely identify kare (extra attributes ho sakte hain).</div>
+<div class="def"><b>Candidate Key</b> — minimal super key (koi extra/redundant attribute nahi).</div>
+<div class="def"><b>Primary Key</b> — table ka chuna hua ek candidate key, NULL allow nahi karta.</div>
+<div class="def"><b>Foreign Key</b> — dusri table ke primary key ko reference karta hai, relationship banata hai.</div>
+<p><b>Rule:</b> Har candidate key super key hoti hai, lekin har super key candidate key nahi hoti.</p>
+</div>
+
+<div class="sub"><h3>Normalization</h3>
+<table>
+<tr><th>Normal Form</th><th>Condition</th></tr>
+<tr><td>1NF</td><td>Atomic values only, no repeating groups</td></tr>
+<tr><td>2NF</td><td>1NF + no partial dependency (composite key situation)</td></tr>
+<tr><td>3NF</td><td>2NF + no transitive dependency</td></tr>
+<tr><td>BCNF</td><td>Every determinant is a candidate key (stricter than 3NF)</td></tr>
+</table>
+<div class="def"><b>3NF definition trap:</b> "Relation jisme har non-key attribute fully functionally dependent ho primary key pe, aur jisme koi transitive dependency na ho" — yeh <b>3NF</b> hai.</div>
+</div>
+
+<div class="sub"><h3>SQL DDL / DML / TCL Commands</h3>
+<table>
+<tr><th>Type</th><th>Commands</th><th>Purpose</th></tr>
+<tr><td>DDL</td><td>CREATE, ALTER, DROP</td><td>Structure define karna — schema change</td></tr>
+<tr><td>DML</td><td>SELECT, INSERT, UPDATE, DELETE</td><td>Data manipulate karna</td></tr>
+<tr><td>TCL</td><td>COMMIT, ROLLBACK, SAVEPOINT</td><td>Transaction control</td></tr>
+</table>
+<div class="def"><b>Valid schema change pair in SQL:</b> DROP, ALTER (dono schema ko modify/remove karte hain, DELETE/UPDATE data-level hote hain).</div>
+</div>
+
+<div class="sub"><h3>Relational Algebra vs Relational Calculus</h3>
+<div class="def"><b>Unary operators</b> — Select, Project (ek hi relation pe operate karte hain).<br><b>Binary operators</b> — Union, Set Difference, Cartesian Product (do relations pe).</div>
+<div class="def"><b>Tuple Relational Calculus (TRC):</b> ¬P₁ ∨ P₂ ka logical equivalent hota hai <b>P₁ → P₂</b> (implication).</div>
+</div>
+
+<div class="sub"><h3>ER Model Basics</h3>
+<div class="def"><b>Entity</b> — real-world object jise database me represent karte hain (jaise Student, Employee) — yeh <b>set of Attributes</b> se represent hota hai.</div>
+<div class="def"><b>Relationship</b> — do ya zyada entities ke beech association.</div>
+</div>
+
+<div class="mcq" data-ans="0"><div class="qhead"><div class="qtext">Q. An entity is represented by set of -</div><span class="tag pyq">PYQ Senior 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Attributes</div>
+<div class="opt" onclick="check(this,1)">(B) Relationship</div>
+<div class="opt" onclick="check(this,2)">(C) Model</div>
+<div class="opt" onclick="check(this,3)">(D) None</div>
+</div><div class="expl">Answer: Attributes — ER model me har entity apne attributes (properties) ke set se define hoti hai.</div></div>
+
+<div class="sub"><h3>XML / NoSQL / Views</h3>
+<div class="def"><b>Materialized View</b> — physically store hoti hai RDBMS me, refresh hone tak same rehti hai; regular view sirf query hoti hai, physically store nahi hoti — RDBMS me materialized view maintain karne ke liye <b>Trigger</b> ka use hota hai.</div>
+<div class="def"><b>NoSQL types:</b> MongoDB, CouchDB, HBase valid NoSQL databases hain. QBase koi standard NoSQL database nahi hai.</div>
+<div class="def"><b>XPath</b> — XML documents ke andar specific nodes/elements locate karne ke liye path language hai (server IP address store karne ke liye NAHI hota).</div>
+</div>
+
+<hr class="sep">
+<h3 style="color:var(--gold)">DBMS — PYQ Practice Set (verified RSSB 2022)</h3>
+
+<div class="mcq" data-ans="3"><div class="qhead"><div class="qtext">Q18. Consider the following statements regarding the key — (I) A super key is an attribute or combination of attributes that uniquely identifies records (II) A candidate key is a subset of a super key (III) All super keys are candidate keys and vice versa is not true.</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Only (I) is true</div>
+<div class="opt" onclick="check(this,1)">(B) Only (II) is true</div>
+<div class="opt" onclick="check(this,2)">(C) (I) and (III) are true</div>
+<div class="opt" onclick="check(this,3)">(D) (I) and (II) are true</div>
+</div><div class="expl">Answer: (D) — (I) sahi hai. (II) sahi hai — candidate key hamesha ek super key ka (minimal) subset hoti hai. (III) galat hai — statement khud claim karta hai ki "sab super keys candidate keys hoti hain" jo sach nahi hai (sirf minimal super key hi candidate key hoti hai).</div></div>
+
+<div class="mcq" data-ans="3"><div class="qhead"><div class="qtext">Q19. Which is not a type of NoSQL?</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) CouchDB</div>
+<div class="opt" onclick="check(this,1)">(B) MongoDB</div>
+<div class="opt" onclick="check(this,2)">(C) HBase</div>
+<div class="opt" onclick="check(this,3)">(D) QBase</div>
+</div><div class="expl">Answer: QBase — yeh koi standard NoSQL database nahi hai, baaki teeno valid NoSQL DBs hain.</div></div>
+
+<div class="mcq" data-ans="2"><div class="qhead"><div class="qtext">Q20. Identify the most accurate statement about the application of XML.</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) XML must be used to produce XML and HTML output</div>
+<div class="opt" onclick="check(this,1)">(B) XML cannot specify or contain presentation information</div>
+<div class="opt" onclick="check(this,2)">(C) XML is used to describe hierarchically organized information</div>
+<div class="opt" onclick="check(this,3)">(D) XML performs the conversion of information between different e-business applications</div>
+</div><div class="expl">Answer: (C) — XML mainly hierarchically organized information describe karne ke liye use hota hai.</div></div>
+
+<div class="mcq" data-ans="0"><div class="qhead"><div class="qtext">Q21. To maintain materialized view in RDBMS, we use -</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Trigger</div>
+<div class="opt" onclick="check(this,1)">(B) Pointer</div>
+<div class="opt" onclick="check(this,2)">(C) Clone object</div>
+<div class="opt" onclick="check(this,3)">(D) None</div>
+</div><div class="expl">Answer: Trigger — materialized view ko automatically refresh/maintain karne ke liye trigger mechanism use hota hai.</div></div>
+
+<div class="mcq" data-ans="3"><div class="qhead"><div class="qtext">Q23. Which of the following statement contains an error?</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Select * from emp where empid = 10003;</div>
+<div class="opt" onclick="check(this,1)">(B) Select empid from emp where empid = 1006;</div>
+<div class="opt" onclick="check(this,2)">(C) Select empid from emp;</div>
+<div class="opt" onclick="check(this,3)">(D) Select empid where empid = 10009 and last name = 'GELLER';</div>
+</div><div class="expl">Answer: (D) — "Select empid where..." me FROM table name missing hai, isliye yeh syntax error hai.</div></div>
+
+<div class="mcq" data-ans="1"><div class="qhead"><div class="qtext">Q33. Which of the following are correct statements with respect to XML? (i) Used to display data only (ii) Can be used as database (iii) XPATH used to store IP address of server (iv) XLL defined along with XML to specify links</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Only (i) and (ii)</div>
+<div class="opt" onclick="check(this,1)">(B) Only (ii) and (iv)</div>
+<div class="opt" onclick="check(this,2)">(C) Only (ii), (iii) and (iv)</div>
+<div class="opt" onclick="check(this,3)">(D) All (i)-(iv)</div>
+</div><div class="expl">Answer: (ii) and (iv) — XML database ki tarah bhi use hota hai, XLL links specify karne ke liye; (i) galat hai kyunki data structure store karta hai sirf display nahi, (iii) galat hai IP address XPATH se related nahi.</div></div>
+
+<div class="mcq" data-ans="0"><div class="qhead"><div class="qtext">Q48. A relation in which every non-key attribute is fully functionally dependent on the primary key and which has no transitive dependencies is in -</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) 3NF</div>
+<div class="opt" onclick="check(this,1)">(B) 4NF</div>
+<div class="opt" onclick="check(this,2)">(C) BCNF</div>
+<div class="opt" onclick="check(this,3)">(D) 5NF</div>
+</div><div class="expl">Answer: 3NF — exact textbook definition of Third Normal Form.</div></div>
+
+<div class="mcq" data-ans="2"><div class="qhead"><div class="qtext">Q49. In relational database, minimal super key is known as -</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Primary key</div>
+<div class="opt" onclick="check(this,1)">(B) Foreign key</div>
+<div class="opt" onclick="check(this,2)">(C) Candidate key</div>
+<div class="opt" onclick="check(this,3)">(D) Reference key</div>
+</div><div class="expl">Answer: Candidate key — super key ka minimal (no redundant attribute) version.</div></div>
+
+<div class="mcq" data-ans="0"><div class="qhead"><div class="qtext">Q52. A relation in which every non-key attribute is fully functionally dependent on primary key and which has no transitive dependencies is in -</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) 3NF</div>
+<div class="opt" onclick="check(this,1)">(B) 4NF</div>
+<div class="opt" onclick="check(this,2)">(C) BCNF</div>
+<div class="opt" onclick="check(this,3)">(D) 5NF</div>
+</div><div class="expl">Answer: 3NF (yeh Q48 jaisa hi hai — RSSB papers me repeat questions common hain, dono attempt karo).</div></div>
+
+<div class="mcq" data-ans="1"><div class="qhead"><div class="qtext">Q60. If SQL command DELETE FROM EMPLOYEE; is executed on relation EMPLOYEE having 'n' tuples in it, ............... will be deleted from relation EMPLOYEE.</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Zero tuples</div>
+<div class="opt" onclick="check(this,1)">(B) All 'n' tuples</div>
+<div class="opt" onclick="check(this,2)">(C) Only first tuple</div>
+<div class="opt" onclick="check(this,3)">(D) Only last tuple</div>
+</div><div class="expl">Answer: All 'n' tuples — WHERE clause absent hai, so saari rows delete ho jaayengi (structure remains, TRUNCATE jaisa effect data pe).</div></div>
+
+<div class="mcq" data-ans="1"><div class="qhead"><div class="qtext">Q61. Which of the following is a valid pair of schema change statements in SQL?</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) DELETE, ALTER</div>
+<div class="opt" onclick="check(this,1)">(B) DROP, ALTER</div>
+<div class="opt" onclick="check(this,2)">(C) DROP, UPDATE</div>
+<div class="opt" onclick="check(this,3)">(D) DELETE, UPDATE</div>
+</div><div class="expl">Answer: DROP, ALTER — dono DDL commands hain, schema (structure) change karte hain.</div></div>
+
+<div class="mcq" data-ans="0"><div class="qhead"><div class="qtext">Q64. In context with Relational Algebra, which of the following are Unary operators? 1. Select 2. Project 3. Union 4. Product</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) 1 and 2 only</div>
+<div class="opt" onclick="check(this,1)">(B) 2 and 4 only</div>
+<div class="opt" onclick="check(this,2)">(C) 1 and 3 only</div>
+<div class="opt" onclick="check(this,3)">(D) All are binary</div>
+</div><div class="expl">Answer: Select and Project — dono single relation pe operate karte hain (unary), Union/Product do relations lete hain (binary).</div></div>
+
+<div class="mcq" data-ans="1"><div class="qhead"><div class="qtext">Q65. Which of the following database object does not physically exist?</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Base table</div>
+<div class="opt" onclick="check(this,1)">(B) View</div>
+<div class="opt" onclick="check(this,2)">(C) Index</div>
+<div class="opt" onclick="check(this,3)">(D) None of the above</div>
+</div><div class="expl">Answer: View — yeh sirf ek virtual/stored query hai, physically data store nahi karti (materialized view alag concept hai).</div></div>
+
+<div class="mcq" data-ans="1"><div class="qhead"><div class="qtext">Q66. Which of the following is not a super key in relational schema with attributes V, W, X, Y, Z and primary key VY?</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) VXYZ</div>
+<div class="opt" onclick="check(this,1)">(B) VWXZ</div>
+<div class="opt" onclick="check(this,2)">(C) VWXY</div>
+<div class="opt" onclick="check(this,3)">(D) VWXYZ</div>
+</div><div class="expl">Answer: VWXZ — is combination me primary key ka Y attribute missing hai, isliye yeh super key nahi ban sakta.</div></div>
+
+<div class="mcq" data-ans="1"><div class="qhead"><div class="qtext">Q67. Match the following — List-I: (a) DDL (b) DML (c) TCL (d) Binary operation | List-II: (i) LOCK TABLE (ii) COMMIT (iii) Natural Difference (iv) REVOKE</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) a-(ii), b-(i), c-(iii), d-(iv)</div>
+<div class="opt" onclick="check(this,1)">(B) a-(i), b-(ii), c-(iv), d-(iii)</div>
+<div class="opt" onclick="check(this,2)">(C) a-(iv), b-(i), c-(ii), d-(iii)</div>
+<div class="opt" onclick="check(this,3)">(D) a-(iv), b-(ii), c-(i), d-(iii)</div>
+</div><div class="expl">Answer: (B) a-(i) DDL→LOCK TABLE, b-(ii) DML→COMMIT, c-(iv) TCL→REVOKE, d-(iii) Binary operation→Natural Difference (relational algebra).</div></div>
+
+<div class="mcq" data-ans="0"><div class="qhead"><div class="qtext">Q68. In tuple relational calculus P₁ → P₂ is equivalent to -</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) ¬P₁ ∨ P₂</div>
+<div class="opt" onclick="check(this,1)">(B) P ∨ P₂</div>
+<div class="opt" onclick="check(this,2)">(C) P₁ ∧ P₂</div>
+<div class="opt" onclick="check(this,3)">(D) P₁ ∧ ¬P₂</div>
+</div><div class="expl">Answer: (A) ¬P₁ ∨ P₂ — logical implication (P₁ → P₂) ka standard Boolean equivalent yahi hota hai.</div></div>
+
+<div class="mcq" data-ans="2"><div class="qhead"><div class="qtext">Q69. Which of the operations constitute a basic set of operations for manipulating relational data?</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) Predicate calculus</div>
+<div class="opt" onclick="check(this,1)">(B) Relational calculus</div>
+<div class="opt" onclick="check(this,2)">(C) Relational algebra</div>
+<div class="opt" onclick="check(this,3)">(D) None of these</div>
+</div><div class="expl">Answer: Relational Algebra — Select, Project, Union, Product jaise basic operations ka set hai.</div></div>
+
+<div class="mcq" data-ans="1"><div class="qhead"><div class="qtext">Q90. In SQL ............. is an aggregate function.</div><span class="tag pyq">PYQ 2022</span></div>
+<div class="opts">
+<div class="opt" onclick="check(this,0)">(A) SELECT</div>
+<div class="opt" onclick="check(this,1)">(B) AVG</div>
+<div class="opt" onclick="check(this,2)">(C) CREATE</div>
+<div class="opt" onclick="check(this,3)">(D) MODIFY</div>
+</div><div class="expl">Answer: AVG — SQL aggregate functions: COUNT, SUM, AVG, MIN, MAX.</div></div>
+
+</section>
+
+</div>
+
+<div class="foot">RSSB Computer Anudeshak 2026 — Hardware + DBMS Deck | Built for exam-level practice | Total Qs: <span id="totalQ"></span></div>
+
+<script>
+function check(el, idx){
+  const mcq = el.closest('.mcq');
+  if(mcq.dataset.done) return;
+  mcq.dataset.done = "1";
+  const ans = parseInt(mcq.dataset.ans);
+  const opts = mcq.querySelectorAll('.opt');
+  opts.forEach((o,i)=>{
+    if(i===ans) o.classList.add('correct');
+    if(i===idx && idx!==ans) o.classList.add('wrong');
+  });
+  mcq.querySelector('.expl').style.display='block';
+  window.total = (window.total||0)+1;
+  window.correct = (window.correct||0) + (idx===ans?1:0);
+  document.getElementById('scoreBox').innerText = 'Score: '+window.correct+' / '+window.total;
+}
+document.getElementById('totalQ').innerText = document.querySelectorAll('.mcq').length;
+
+function downloadDeck(){
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Hardware_DBMS_Anudeshak2026.html';
+  a.click();
+}
+</script>
+</body>
+</html>

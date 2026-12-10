@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS & Computer Organization — Von Neumann | CPU Scheduling | Deadlock</title>
+<style>
+:root{
+  --bg:#0a0e14; --panel:#111826; --panel2:#161f2e;
+  --cyan:#22d3ee; --gold:#facc15; --violet:#a78bfa; --pink:#f472b6;
+  --text:#e2e8f0; --muted:#8b98ab; --green:#4ade80; --red:#f87171;
+  --border:#1f2a3d;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--text); font-family:'JetBrains Mono',monospace;
+  margin:0; padding:0 0 80px 0; line-height:1.65;
+}
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+
+header.top{
+  padding:34px 6vw 22px; border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,#0d1220,#0a0e14);
+  position:sticky; top:0; z-index:50;
+}
+header.top h1{margin:0 0 6px; font-size:1.5rem; color:var(--gold); letter-spacing:.5px}
+header.top p{margin:0; color:var(--muted); font-size:.85rem}
+.tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.tag{border:1px solid var(--border); padding:4px 10px; border-radius:20px; font-size:.72rem; color:var(--cyan)}
+
+.wrap{max-width:900px; margin:0 auto; padding:0 6vw}
+
+.weightbox{
+  background:var(--panel); border:1px solid var(--border); border-radius:10px;
+  padding:18px 20px; margin:26px 0;
+}
+.weightbox h3{margin:0 0 12px; color:var(--violet); font-size:1rem}
+.wrow{display:flex; align-items:center; gap:10px; margin:8px 0; font-size:.85rem}
+.wname{width:230px; flex-shrink:0; color:var(--text)}
+.wbar{flex:1; height:10px; background:#0c111c; border-radius:6px; overflow:hidden; border:1px solid var(--border)}
+.wfill{height:100%; background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.wpct{width:42px; text-align:right; color:var(--gold); font-weight:700}
+
+section.topic{margin-top:56px}
+.topic h2{
+  font-size:1.3rem; color:var(--cyan); border-left:4px solid var(--cyan);
+  padding-left:12px; margin-bottom:4px;
+}
+.meta-row{display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 18px}
+.badge{font-size:.7rem; padding:3px 9px; border-radius:6px; font-weight:700}
+.badge.high{background:#3b1418; color:var(--red); border:1px solid #5c2226}
+.badge.med{background:#3b330f; color:var(--gold); border:1px solid #5c4e1a}
+
+.card{
+  background:var(--panel); border:1px solid var(--border); border-radius:10px;
+  padding:18px 20px; margin:16px 0;
+}
+.card h3{margin:0 0 10px; color:var(--gold); font-size:1rem}
+.card h4{margin:14px 0 6px; color:var(--violet); font-size:.92rem}
+.def{
+  background:#0c1420; border-left:3px solid var(--violet); padding:10px 14px;
+  margin:10px 0; font-size:.88rem; border-radius:0 6px 6px 0;
+}
+.def b{color:var(--violet)}
+ul,ol{padding-left:20px; font-size:.9rem}
+li{margin:5px 0}
+table{width:100%; border-collapse:collapse; margin:12px 0; font-size:.85rem}
+th,td{border:1px solid var(--border); padding:7px 10px; text-align:left}
+th{background:var(--panel2); color:var(--cyan)}
+code{background:#0c1420; padding:1px 6px; border-radius:4px; color:var(--green); font-size:.85em}
+.svgwrap{background:#0c1420; border:1px solid var(--border); border-radius:8px; padding:14px; margin:14px 0; text-align:center}
+.svgwrap svg{max-width:100%; height:auto}
+
+.mcq{
+  background:var(--panel2); border:1px solid var(--border); border-radius:10px;
+  padding:16px 18px; margin:14px 0;
+}
+.mcq-head{display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px}
+.mcq-q{font-size:.9rem; color:var(--text); font-weight:500}
+.qtag{font-size:.65rem; padding:2px 8px; border-radius:5px; white-space:nowrap; font-weight:700}
+.qtag.pyq{background:#0f2b3b; color:var(--cyan); border:1px solid #17495f}
+.qtag.new{background:#241a3b; color:var(--violet); border:1px solid #3a2a5c}
+.opts{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{
+  background:#0c1420; border:1px solid var(--border); border-radius:6px;
+  padding:8px 12px; font-size:.83rem; cursor:pointer; transition:.15s;
+}
+.opt:hover{border-color:var(--cyan)}
+.opt.correct{background:#0f2b18; border-color:var(--green); color:var(--green)}
+.opt.wrong{background:#2b1414; border-color:var(--red); color:var(--red)}
+.opt.disabled{pointer-events:none}
+.explain{
+  display:none; margin-top:10px; padding:10px 12px; background:#0c1420;
+  border-radius:6px; font-size:.82rem; color:var(--muted); border-left:3px solid var(--gold);
+}
+
+#tracker{
+  position:fixed; bottom:16px; right:16px; background:var(--panel);
+  border:1px solid var(--border); border-radius:10px; padding:10px 16px;
+  font-size:.8rem; color:var(--gold); z-index:60; box-shadow:0 4px 20px rgba(0,0,0,.4);
+}
+#dlbtn{
+  position:fixed; bottom:16px; left:16px; background:linear-gradient(90deg,var(--cyan),var(--violet));
+  color:#0a0e14; border:none; padding:11px 18px; border-radius:8px; font-weight:800;
+  font-size:.82rem; cursor:pointer; z-index:60; font-family:inherit;
+}
+#dlbtn:hover{opacity:.9}
+.divider{height:1px; background:var(--border); margin:40px 0}
+footer{text-align:center; color:var(--muted); font-size:.75rem; padding:40px 6vw 0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>⚙️ OS &amp; Computer Organization</h1>
+  <p>Von Neumann Architecture · CPU Scheduling · Deadlock — RSSB Computer Anudeshak 2026 (Paper-II)</p>
+  <div class="tags">
+    <span class="tag">Hinglish Theory</span>
+    <span class="tag">PYQ + New Pattern MCQs</span>
+    <span class="tag">SVG Diagrams</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="weightbox">
+  <h3>📊 Topic Weightage (Paper-II, Computer Science section)</h3>
+  <div class="wrow"><div class="wname">Von Neumann Architecture</div><div class="wbar"><div class="wfill" style="width:65%"></div></div><div class="wpct">~7%</div></div>
+  <div class="wrow"><div class="wname">CPU Scheduling</div><div class="wbar"><div class="wfill" style="width:80%"></div></div><div class="wpct">~9%</div></div>
+  <div class="wrow"><div class="wname">Deadlock</div><div class="wbar"><div class="wfill" style="width:75%"></div></div><div class="wpct">~8%</div></div>
+  <p style="color:var(--muted); font-size:.78rem; margin-top:10px">Note: % PYQ analysis (2022 paper) + official 2026 syllabus emphasis pe based hai. OS section overall Paper-II ka sabse bada chunk hai (15-20 questions ka pool: Process Mgmt + Memory + Scheduling + Deadlock + File System).</p>
+</div>
+
+<!-- ================= TOPIC 1: VON NEUMANN ================= -->
+<section class="topic" id="vn">
+  <h2>1. Von Neumann Architecture</h2>
+  <div class="meta-row">
+    <span class="badge high">High Priority</span>
+    <span class="badge med">2026 syllabus mein explicitly naam liya gaya hai</span>
+  </div>
+
+  <div class="card">
+    <h3>Kya hai Von Neumann Architecture?</h3>
+    <div class="def"><b>Definition:</b> Von Neumann Architecture ek computer design model hai jisme <b>ek hi memory</b> program instructions aur data dono ko store karti hai, aur CPU ek time pe sirf ek hi instruction fetch kar sakta hai (chahe wo data ho ya instruction) — isi wajah se ise <b>"Von Neumann Bottleneck"</b> kehte hain.</div>
+    <p>Proposed by John von Neumann (1945). Almost saare modern general-purpose computers isi architecture pe based hain.</p>
+
+    <h4>Core Components (4 main parts)</h4>
+    <table>
+      <tr><th>Component</th><th>Kaam</th></tr>
+      <tr><td><b>CU (Control Unit)</b></td><td>Instructions ko decode karta hai aur baaki components ko control signals bhejta hai</td></tr>
+      <tr><td><b>ALU (Arithmetic Logic Unit)</b></td><td>Arithmetic (+,-,*,/) aur Logical (AND, OR, NOT) operations perform karta hai</td></tr>
+      <tr><td><b>Memory</b></td><td>Program instructions + data dono store karta hai (shared memory concept)</td></tr>
+      <tr><td><b>I/O (Input/Output)</b></td><td>External world se data lena aur result dena</td></tr>
+    </table>
+
+    <div class="svgwrap">
+      <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="640" height="340" fill="#0c1420"/>
+        <!-- Memory -->
+        <rect x="250" y="20" width="140" height="70" rx="8" fill="#161f2e" stroke="#facc15" stroke-width="2"/>
+        <text x="320" y="50" fill="#facc15" font-size="15" text-anchor="middle" font-weight="700">MEMORY</text>
+        <text x="320" y="70" fill="#8b98ab" font-size="11" text-anchor="middle">(Instructions + Data)</text>
+        <!-- CPU box -->
+        <rect x="150" y="140" width="340" height="150" rx="10" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="320" y="130" fill="#22d3ee" font-size="13" text-anchor="middle">CPU</text>
+        <!-- CU -->
+        <rect x="170" y="165" width="120" height="55" rx="6" fill="#161f2e" stroke="#a78bfa" stroke-width="2"/>
+        <text x="230" y="197" fill="#a78bfa" font-size="13" text-anchor="middle" font-weight="700">CU</text>
+        <!-- ALU -->
+        <rect x="350" y="165" width="120" height="55" rx="6" fill="#161f2e" stroke="#a78bfa" stroke-width="2"/>
+        <text x="410" y="197" fill="#a78bfa" font-size="13" text-anchor="middle" font-weight="700">ALU</text>
+        <!-- Registers -->
+        <rect x="255" y="235" width="130" height="40" rx="6" fill="#161f2e" stroke="#f472b6" stroke-width="2"/>
+        <text x="320" y="260" fill="#f472b6" font-size="12" text-anchor="middle">Registers</text>
+        <!-- I/O -->
+        <rect x="30" y="165" width="90" height="55" rx="6" fill="#161f2e" stroke="#4ade80" stroke-width="2"/>
+        <text x="75" y="197" fill="#4ade80" font-size="12" text-anchor="middle" font-weight="700">I/O</text>
+        <rect x="520" y="165" width="90" height="55" rx="6" fill="#161f2e" stroke="#4ade80" stroke-width="2"/>
+        <text x="565" y="197" fill="#4ade80" font-size="12" text-anchor="middle" font-weight="700">I/O</text>
+        <!-- Bus lines -->
+        <line x1="320" y1="90" x2="320" y2="140" stroke="#facc15" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="230" y1="220" x2="230" y2="235" stroke="#e2e8f0" stroke-width="1.5"/>
+        <line x1="410" y1="220" x2="410" y2="235" stroke="#e2e8f0" stroke-width="1.5"/>
+        <line x1="120" y1="192" x2="170" y2="192" stroke="#4ade80" stroke-width="2"/>
+        <line x1="470" y1="192" x2="520" y2="192" stroke="#4ade80" stroke-width="2"/>
+        <text x="330" y="115" fill="#facc15" font-size="10">Single Bus</text>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#facc15"/></marker></defs>
+      </svg>
+    </div>
+
+    <h4>Key Points (exam ke liye important)</h4>
+    <ul>
+      <li>Single, shared memory for instructions aur data → <b>Von Neumann Bottleneck</b> (CPU aur memory ke beech data transfer rate CPU speed se slow hoti hai)</li>
+      <li>Stored Program Concept: Instructions bhi data ki tarah memory mein binary form mein stored rehte hain</li>
+      <li>Sequential execution: Fetch → Decode → Execute cycle</li>
+      <li>Contrast: <b>Harvard Architecture</b> mein instruction aur data ke liye <u>separate</u> memory hoti hai (parallel access → faster, no bottleneck)</li>
+    </ul>
+
+    <h4>Registers &amp; Micro-operations (2026 syllabus addition)</h4>
+    <table>
+      <tr><th>Register</th><th>Full Form / Kaam</th></tr>
+      <tr><td>PC</td><td>Program Counter — next instruction ka address rakhta hai</td></tr>
+      <tr><td>MAR</td><td>Memory Address Register — jis memory location ko access karna hai uska address</td></tr>
+      <tr><td>MDR/MBR</td><td>Memory Data/Buffer Register — memory se read/write hone wala data</td></tr>
+      <tr><td>IR</td><td>Instruction Register — currently execute ho rahi instruction</td></tr>
+      <tr><td>Accumulator</td><td>ALU ke intermediate results store karta hai</td></tr>
+    </table>
+    <p><b>Micro-operation:</b> Ek single register-transfer-level step (jaise <code>MAR ← PC</code>) jo ek clock cycle mein complete hoti hai — instruction execution kai micro-operations ka sequence hota hai.</p>
+
+    <h4>Bus Organization &amp; DMA (syllabus mention)</h4>
+    <ul>
+      <li><b>Bus:</b> Shared communication pathway — Address Bus, Data Bus, Control Bus</li>
+      <li><b>DMA (Direct Memory Access):</b> I/O devices ko CPU ki continuous involvement ke bina directly memory se data transfer karne deta hai → CPU overhead kam hota hai</li>
+    </ul>
+  </div>
+
+  <div class="mcq" data-q="1">
+    <div class="mcq-head"><div class="mcq-q">Q1. Von Neumann architecture mein CPU aur memory ke beech data transfer ki limited speed ko kya kehte hain?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) Harvard Bottleneck</div>
+      <div class="opt" data-correct="true">B) Von Neumann Bottleneck</div>
+      <div class="opt">C) Register Overflow</div>
+      <div class="opt">D) Bus Contention</div>
+    </div>
+    <div class="explain">Shared single bus/memory ke wajah se CPU ek time pe ya toh instruction fetch kar sakta hai ya data — yehi limitation "Von Neumann Bottleneck" kehlati hai.</div>
+  </div>
+
+  <div class="mcq" data-q="2">
+    <div class="mcq-head"><div class="mcq-q">Q2. Which register holds the address of the next instruction to be executed?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) MDR</div>
+      <div class="opt">B) IR</div>
+      <div class="opt" data-correct="true">C) PC (Program Counter)</div>
+      <div class="opt">D) Accumulator</div>
+    </div>
+    <div class="explain">Program Counter (PC) hamesha next instruction ka memory address hold karta hai, execution ke baad ye automatically increment hota hai.</div>
+  </div>
+
+  <div class="mcq" data-q="3">
+    <div class="mcq-head"><div class="mcq-q">Q3. Harvard Architecture, Von Neumann Architecture se kaise different hai?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) Harvard mein ALU nahi hota</div>
+      <div class="opt" data-correct="true">B) Harvard mein instruction aur data ke liye separate memory hoti hai</div>
+      <div class="opt">C) Von Neumann faster hota hai</div>
+      <div class="opt">D) Dono same hain</div>
+    </div>
+    <div class="explain">Harvard architecture mein separate instruction memory aur data memory hoti hai, jisse parallel access possible hota hai aur bottleneck avoid hota hai.</div>
+  </div>
+
+  <div class="mcq" data-q="4">
+    <div class="mcq-head"><div class="mcq-q">Q4. DMA (Direct Memory Access) ka main purpose kya hai?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) CPU ki speed badhana</div>
+      <div class="opt" data-correct="true">B) I/O devices ko CPU involvement ke bina directly memory access dena</div>
+      <div class="opt">C) Cache memory manage karna</div>
+      <div class="opt">D) Deadlock avoid karna</div>
+    </div>
+    <div class="explain">DMA controller I/O device aur memory ke beech direct data transfer allow karta hai, CPU ko har byte transfer ke liye involve hone ki zaroorat nahi padti — isse CPU overhead kam hota hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>Memory Organization &amp; Cache Coherence (2026 syllabus addition)</h3>
+    <h4>Memory Hierarchy</h4>
+    <div class="def">Memory Hierarchy ek pyramid structure hai jisme upar ki taraf memory <b>fast but expensive &amp; small</b> hoti hai, aur neeche ki taraf <b>slow but cheap &amp; large</b> hoti hai.</div>
+    <div class="svgwrap">
+      <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="500" height="280" fill="#0c1420"/>
+        <polygon points="230,20 270,20 340,240 160,240" fill="none" stroke="#8b98ab" stroke-width="1.5"/>
+        <rect x="200" y="25" width="100" height="35" fill="#161f2e" stroke="#f472b6" stroke-width="2"/>
+        <text x="250" y="47" fill="#f472b6" font-size="12" text-anchor="middle">Registers</text>
+        <rect x="185" y="70" width="130" height="35" fill="#161f2e" stroke="#22d3ee" stroke-width="2"/>
+        <text x="250" y="92" fill="#22d3ee" font-size="12" text-anchor="middle">L1 / L2 / L3 Cache</text>
+        <rect x="165" y="115" width="170" height="35" fill="#161f2e" stroke="#facc15" stroke-width="2"/>
+        <text x="250" y="137" fill="#facc15" font-size="12" text-anchor="middle">Main Memory (RAM)</text>
+        <rect x="140" y="160" width="220" height="35" fill="#161f2e" stroke="#a78bfa" stroke-width="2"/>
+        <text x="250" y="182" fill="#a78bfa" font-size="12" text-anchor="middle">Secondary Storage (SSD/HDD)</text>
+        <rect x="110" y="205" width="280" height="35" fill="#161f2e" stroke="#4ade80" stroke-width="2"/>
+        <text x="250" y="227" fill="#4ade80" font-size="12" text-anchor="middle">Tertiary / Backup (Tape, Cloud)</text>
+        <text x="410" y="45" fill="#8b98ab" font-size="10">Fast, Costly,</text>
+        <text x="410" y="58" fill="#8b98ab" font-size="10">Small size</text>
+        <text x="410" y="215" fill="#8b98ab" font-size="10">Slow, Cheap,</text>
+        <text x="410" y="228" fill="#8b98ab" font-size="10">Large size</text>
+      </svg>
+    </div>
+
+    <h4>Cache Memory</h4>
+    <div class="def">Cache CPU aur Main Memory ke beech ek chhota, super-fast memory hota hai jo <b>frequently used data/instructions</b> temporarily store karta hai taaki CPU ko baar-baar slow RAM tak jaana na pade.</div>
+    <ul>
+      <li><b>Locality of Reference</b> ka principle use hota hai — Temporal (recently used data phir use hoga) aur Spatial (paas ka data bhi use hoga)</li>
+      <li><b>Cache Hit:</b> Data cache mein mil jaaye | <b>Cache Miss:</b> Data cache mein nahi mila, RAM se laana pada</li>
+      <li>Levels: <b>L1</b> (fastest, smallest, CPU core ke andar) → <b>L2</b> → <b>L3</b> (sabse bada, shared)</li>
+    </ul>
+
+    <h4>Cache Coherence</h4>
+    <div class="def"><b>Cache Coherence</b> ek problem/solution hai jo <b>multi-processor systems</b> mein aati hai — jab multiple CPU cores ke apne-apne caches hote hain, toh ye ensure karna padta hai ki sab caches mein ek hi shared variable ki value <u>consistent (same)</u> rahe.</div>
+    <ul>
+      <li>Agar ek core apne cache mein data update kare, toh dusre cores ke stale copy wale cache ko bhi update/invalidate karna padta hai</li>
+      <li>Common Protocol: <b>MESI</b> (Modified, Exclusive, Shared, Invalid) — har cache line ki state track karta hai</li>
+    </ul>
+  </div>
+
+  <div class="mcq" data-q="4b">
+    <div class="mcq-head"><div class="mcq-q">Q4b. Memory hierarchy mein sabse fast aur sabse chhoti memory kaunsi hoti hai?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-correct="true">A) Registers</div>
+      <div class="opt">B) Cache</div>
+      <div class="opt">C) RAM</div>
+      <div class="opt">D) Secondary Storage</div>
+    </div>
+    <div class="explain">Registers CPU ke andar hote hain, sabse fast access time deते hain, lekin size mein sabse chhote hote hain — memory hierarchy ke top pe.</div>
+  </div>
+
+  <div class="mcq" data-q="4c">
+    <div class="mcq-head"><div class="mcq-q">Q4c. Multi-processor system mein sabhi cores ke cache mein data consistent rakhne ki problem/solution ko kya kehte hain?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) Cache Hit</div>
+      <div class="opt">B) Memory Interleaving</div>
+      <div class="opt" data-correct="true">C) Cache Coherence</div>
+      <div class="opt">D) Thrashing</div>
+    </div>
+    <div class="explain">Cache Coherence ensure karta hai ki multiple caches mein same shared data ki value hamesha consistent rahe — MESI jaise protocols isko implement karte hain.</div>
+  </div>
+
+  <div class="mcq" data-q="4d">
+    <div class="mcq-head"><div class="mcq-q">Q4d. "Recently used data dobara use hoga" — ye kaunsa principle hai jispe cache design based hota hai?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) Spatial Locality</div>
+      <div class="opt" data-correct="true">B) Temporal Locality</div>
+      <div class="opt">C) Cache Coherence</div>
+      <div class="opt">D) Round Robin</div>
+    </div>
+    <div class="explain">Temporal Locality: jo data abhi use hua hai, uske near future mein dobara use hone ka chance zyada hota hai — isliye cache mein rakha jaata hai.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= TOPIC 2: CPU SCHEDULING ================= -->
+<section class="topic" id="sched">
+  <h2>2. CPU Scheduling</h2>
+  <div class="meta-row">
+    <span class="badge high">High Priority — har saal questions aate hain</span>
+  </div>
+
+  <div class="card">
+    <h3>Basics</h3>
+    <div class="def"><b>Definition:</b> CPU Scheduling wo mechanism hai jisme OS decide karta hai ki ready queue mein present multiple processes mein se kaunsa process next CPU ko allocate hoga, taaki CPU utilization maximize ho aur waiting/turnaround time minimize ho.</div>
+
+    <h4>Important Terms</h4>
+    <table>
+      <tr><th>Term</th><th>Formula / Meaning</th></tr>
+      <tr><td>Arrival Time (AT)</td><td>Process jab ready queue mein aaya</td></tr>
+      <tr><td>Burst Time (BT)</td><td>Process ko CPU pe execute hone mein lagne wala time</td></tr>
+      <tr><td>Completion Time (CT)</td><td>Process jab finish hua</td></tr>
+      <tr><td>Turnaround Time (TAT)</td><td><code>CT − AT</code></td></tr>
+      <tr><td>Waiting Time (WT)</td><td><code>TAT − BT</code></td></tr>
+      <tr><td>Response Time</td><td>Pehli baar CPU allocate hone tak ka time</td></tr>
+    </table>
+  </div>
+
+  <div class="mcq" data-q="5">
+    <div class="mcq-head"><div class="mcq-q">Q5. Turnaround Time ka formula kya hai?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) CT − BT</div>
+      <div class="opt" data-correct="true">B) CT − AT</div>
+      <div class="opt">C) BT − AT</div>
+      <div class="opt">D) WT + AT</div>
+    </div>
+    <div class="explain">Turnaround Time = Completion Time − Arrival Time. Waiting Time = Turnaround Time − Burst Time.</div>
+  </div>
+
+  <div class="card">
+    <h3>FCFS (First Come First Serve)</h3>
+    <div class="def">Jo process pehle ready queue mein aata hai, use pehle CPU milta hai — <b>non-preemptive</b>, FIFO queue ki tarah kaam karta hai.</div>
+    <ul>
+      <li>Simple, easy to implement</li>
+      <li><b>Convoy Effect:</b> Agar ek badi burst time wali process pehle aa jaye, toh chhoti processes ko lambi wait karni padti hai</li>
+      <li>Average waiting time kaafi zyada ho sakta hai</li>
+    </ul>
+
+    <h3>SJF (Shortest Job First)</h3>
+    <div class="def">Sabse chhoti burst time wale process ko pehle execute kiya jata hai. Do types: <b>Non-preemptive SJF</b> aur <b>Preemptive SJF (SRTF - Shortest Remaining Time First)</b>.</div>
+    <ul>
+      <li>Average waiting time ke liye <b>optimal</b> algorithm hai</li>
+      <li>Problem: <b>Starvation</b> — badi burst time wale process ko hamesha CPU nahi milta agar chhote processes continuously aate rahein</li>
+    </ul>
+
+    <h3>Round Robin (RR)</h3>
+    <div class="def">Har process ko ek fixed <b>Time Quantum</b> (TQ) milta hai. TQ khatam hote hi process ko queue ke end mein bhej diya jata hai — <b>preemptive</b> aur time-sharing systems ke liye best.</div>
+    <ul>
+      <li>Time Quantum choose karna critical hai: bahut chhota → context switching overhead badh jaata hai; bahut bada → FCFS jaisa behave karta hai</li>
+      <li>Fairness deta hai, response time achha hota hai</li>
+    </ul>
+
+    <h4>Other Algorithms (2026 syllabus scope)</h4>
+    <table>
+      <tr><th>Algorithm</th><th>Type</th><th>Key Point</th></tr>
+      <tr><td>Priority Scheduling</td><td>Preemptive/Non-preemptive</td><td>Higher priority process pehle; problem = <b>Starvation</b> (solution: Aging)</td></tr>
+      <tr><td>Multilevel Queue</td><td>-</td><td>Processes ko different queues mein categorize karte hain (foreground/background)</td></tr>
+      <tr><td>Multilevel Feedback Queue</td><td>-</td><td>Process queues ke beech move ho sakta hai based on behavior</td></tr>
+    </table>
+
+    <div class="svgwrap">
+      <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="640" height="220" fill="#0c1420"/>
+        <text x="320" y="24" fill="#facc15" font-size="13" text-anchor="middle" font-weight="700">Round Robin — Time Quantum = 4</text>
+        <!-- Gantt chart -->
+        <g font-family="JetBrains Mono">
+          <rect x="40" y="60" width="80" height="45" fill="#161f2e" stroke="#22d3ee" stroke-width="2"/>
+          <text x="80" y="87" fill="#22d3ee" text-anchor="middle" font-size="13">P1</text>
+          <rect x="120" y="60" width="80" height="45" fill="#161f2e" stroke="#a78bfa" stroke-width="2"/>
+          <text x="160" y="87" fill="#a78bfa" text-anchor="middle" font-size="13">P2</text>
+          <rect x="200" y="60" width="80" height="45" fill="#161f2e" stroke="#f472b6" stroke-width="2"/>
+          <text x="240" y="87" fill="#f472b6" text-anchor="middle" font-size="13">P3</text>
+          <rect x="280" y="60" width="80" height="45" fill="#161f2e" stroke="#22d3ee" stroke-width="2"/>
+          <text x="320" y="87" fill="#22d3ee" text-anchor="middle" font-size="13">P1</text>
+          <rect x="360" y="60" width="80" height="45" fill="#161f2e" stroke="#4ade80" stroke-width="2"/>
+          <text x="400" y="87" fill="#4ade80" text-anchor="middle" font-size="13">P4</text>
+          <rect x="440" y="60" width="80" height="45" fill="#161f2e" stroke="#a78bfa" stroke-width="2"/>
+          <text x="480" y="87" fill="#a78bfa" text-anchor="middle" font-size="13">P2</text>
+          <text x="40" y="125" fill="#8b98ab" font-size="11">0</text>
+          <text x="120" y="125" fill="#8b98ab" font-size="11">4</text>
+          <text x="200" y="125" fill="#8b98ab" font-size="11">8</text>
+          <text x="280" y="125" fill="#8b98ab" font-size="11">12</text>
+          <text x="360" y="125" fill="#8b98ab" font-size="11">16</text>
+          <text x="440" y="125" fill="#8b98ab" font-size="11">20</text>
+          <text x="520" y="125" fill="#8b98ab" font-size="11">24</text>
+        </g>
+        <text x="320" y="160" fill="#8b98ab" font-size="11" text-anchor="middle">Har process ko baari-baari se fixed quantum milta hai, phir queue ke end mein chala jaata hai</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="mcq" data-q="6">
+    <div class="mcq-head"><div class="mcq-q">Q6. Kaunsi scheduling problem FCFS mein hoti hai jab ek lambi process pehle aa jaati hai?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) Starvation</div>
+      <div class="opt" data-correct="true">B) Convoy Effect</div>
+      <div class="opt">C) Deadlock</div>
+      <div class="opt">D) Thrashing</div>
+    </div>
+    <div class="explain">Convoy Effect: Ek badi burst time wali process ke peeche chhoti processes lambi queue mein wait karti hain — average waiting time badh jaata hai.</div>
+  </div>
+
+  <div class="mcq" data-q="7">
+    <div class="mcq-head"><div class="mcq-q">Q7. Which scheduling algorithm gives minimum average waiting time (theoretically optimal)?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) FCFS</div>
+      <div class="opt" data-correct="true">B) SJF (Shortest Job First)</div>
+      <div class="opt">C) Round Robin</div>
+      <div class="opt">D) Priority Scheduling</div>
+    </div>
+    <div class="explain">SJF sabse chhoti burst time wale processes ko pehle run karta hai, jisse average waiting time minimum hota hai — lekin starvation ka risk rehta hai.</div>
+  </div>
+
+  <div class="mcq" data-q="8">
+    <div class="mcq-head"><div class="mcq-q">Q8. Priority scheduling mein starvation ka solution kya hai?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) Time Quantum badhana</div>
+      <div class="opt" data-correct="true">B) Aging (waqt ke saath priority badhana)</div>
+      <div class="opt">C) FCFS use karna</div>
+      <div class="opt">D) Burst time kam karna</div>
+    </div>
+    <div class="explain">Aging technique mein waiting process ki priority gradually increase ki jaati hai taaki wo hamesha wait na kare — starvation avoid hoti hai.</div>
+  </div>
+
+  <div class="mcq" data-q="9">
+    <div class="mcq-head"><div class="mcq-q">Q9. Round Robin scheduling ka Time Quantum agar bahut chhota rakha jaaye toh kya hoga?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) CPU utilization improve hogi</div>
+      <div class="opt" data-correct="true">B) Context switching overhead badh jaayega</div>
+      <div class="opt">C) FCFS jaisa behave karega</div>
+      <div class="opt">D) Starvation hogi</div>
+    </div>
+    <div class="explain">Bahut chhota time quantum matlab bahut frequent context switches, jisse overhead badh jaata hai aur actual useful work ka time kam ho jaata hai.</div>
+  </div>
+
+  <div class="card">
+    <h3>🧮 Numerical Practice — Gantt Chart + WT/TAT (exam mein bahut common)</h3>
+
+    <h4>Solved Example 1: FCFS</h4>
+    <table>
+      <tr><th>Process</th><th>AT</th><th>BT</th></tr>
+      <tr><td>P1</td><td>0</td><td>5</td></tr>
+      <tr><td>P2</td><td>1</td><td>3</td></tr>
+      <tr><td>P3</td><td>2</td><td>8</td></tr>
+    </table>
+    <div class="svgwrap">
+      <svg viewBox="0 0 400 90" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="90" fill="#0c1420"/>
+        <rect x="30" y="20" width="100" height="35" fill="#161f2e" stroke="#22d3ee" stroke-width="2"/><text x="80" y="43" fill="#22d3ee" text-anchor="middle" font-size="12">P1</text>
+        <rect x="130" y="20" width="60" height="35" fill="#161f2e" stroke="#a78bfa" stroke-width="2"/><text x="160" y="43" fill="#a78bfa" text-anchor="middle" font-size="12">P2</text>
+        <rect x="190" y="20" width="160" height="35" fill="#161f2e" stroke="#f472b6" stroke-width="2"/><text x="270" y="43" fill="#f472b6" text-anchor="middle" font-size="12">P3</text>
+        <text x="30" y="70" fill="#8b98ab" font-size="11">0</text>
+        <text x="130" y="70" fill="#8b98ab" font-size="11">5</text>
+        <text x="190" y="70" fill="#8b98ab" font-size="11">8</text>
+        <text x="350" y="70" fill="#8b98ab" font-size="11">16</text>
+      </svg>
+    </div>
+    <p>FCFS mein order AT ke hisaab se hai: P1(0-5), P2(5-8), P3(8-16).</p>
+    <table>
+      <tr><th>Process</th><th>CT</th><th>TAT (CT-AT)</th><th>WT (TAT-BT)</th></tr>
+      <tr><td>P1</td><td>5</td><td>5</td><td>0</td></tr>
+      <tr><td>P2</td><td>8</td><td>7</td><td>4</td></tr>
+      <tr><td>P3</td><td>16</td><td>14</td><td>6</td></tr>
+    </table>
+    <p><b>Average Waiting Time = (0+4+6)/3 = 3.33</b></p>
+
+    <h4>Solved Example 2: SJF (Non-preemptive)</h4>
+    <table>
+      <tr><th>Process</th><th>AT</th><th>BT</th></tr>
+      <tr><td>P1</td><td>0</td><td>7</td></tr>
+      <tr><td>P2</td><td>2</td><td>4</td></tr>
+      <tr><td>P3</td><td>4</td><td>1</td></tr>
+      <tr><td>P4</td><td>5</td><td>4</td></tr>
+    </table>
+    <p>Order: P1(0-7) is chal raha hoga jab tak koi aur choice nahi (t=0 pe sirf P1 hai) → P1(0-7), phir at t=7 ready: P2,P3,P4 mein se shortest → P3(7-8), P2(8-12), P4(12-16)</p>
+    <table>
+      <tr><th>Process</th><th>CT</th><th>TAT</th><th>WT</th></tr>
+      <tr><td>P1</td><td>7</td><td>7</td><td>0</td></tr>
+      <tr><td>P3</td><td>8</td><td>4</td><td>3</td></tr>
+      <tr><td>P2</td><td>12</td><td>10</td><td>6</td></tr>
+      <tr><td>P4</td><td>16</td><td>11</td><td>7</td></tr>
+    </table>
+    <p><b>Average Waiting Time = (0+3+6+7)/4 = 4</b></p>
+  </div>
+
+  <div class="mcq" data-q="9b">
+    <div class="mcq-head"><div class="mcq-q">Q9b. Ek process ka Arrival Time = 2, Completion Time = 10, Burst Time = 5 hai. Uska Waiting Time kya hoga?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) 8</div>
+      <div class="opt">B) 5</div>
+      <div class="opt" data-correct="true">C) 3</div>
+      <div class="opt">D) 2</div>
+    </div>
+    <div class="explain">TAT = CT − AT = 10 − 2 = 8. WT = TAT − BT = 8 − 5 = 3.</div>
+  </div>
+
+  <div class="mcq" data-q="9c">
+    <div class="mcq-head"><div class="mcq-q">Q9c. Do processes: P1 (AT=0, BT=4), P2 (AT=1, BT=3). FCFS mein P2 ka Waiting Time kya hoga?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) 0</div>
+      <div class="opt" data-correct="true">B) 3</div>
+      <div class="opt">C) 4</div>
+      <div class="opt">D) 7</div>
+    </div>
+    <div class="explain">P1 chalta hai 0-4. P2 arrival 1 pe hua but CPU sirf 4 pe milega. CT(P2)=4+3=7. TAT=7-1=6. WT=TAT-BT=6-3=3.</div>
+  </div>
+
+  <div class="mcq" data-q="9d">
+    <div class="mcq-head"><div class="mcq-q">Q9d. Round Robin mein 3 processes hain, sab ki Burst Time = 6, Time Quantum = 2. Total ek "round" complete karne mein kitna time lagega?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) 2</div>
+      <div class="opt" data-correct="true">B) 6</div>
+      <div class="opt">C) 18</div>
+      <div class="opt">D) 3</div>
+    </div>
+    <div class="explain">Har process ko ek round mein TQ=2 milta hai, 3 processes × 2 = 6 units — ek complete round mein 6 time units lagte hain.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ================= TOPIC 3: DEADLOCK ================= -->
+<section class="topic" id="deadlock">
+  <h2>3. Deadlock</h2>
+  <div class="meta-row">
+    <span class="badge high">High Priority — 2022 paper mein direct nahi aaya but syllabus mein explicit hai</span>
+  </div>
+
+  <div class="card">
+    <h3>Kya hai Deadlock?</h3>
+    <div class="def"><b>Definition:</b> Deadlock ek aisi situation hai jisme do ya zyada processes ek-dusre ke resources ka wait kar rahe hote hain, aur koi bhi process aage nahi badh paata — sab ek circular wait mein fas jaate hain, permanently blocked.</div>
+
+    <h4>4 Necessary Conditions for Deadlock (Coffman Conditions)</h4>
+    <table>
+      <tr><th>Condition</th><th>Matlab</th></tr>
+      <tr><td><b>1. Mutual Exclusion</b></td><td>Resource ek time pe sirf ek hi process use kar sakta hai</td></tr>
+      <tr><td><b>2. Hold and Wait</b></td><td>Process apne paas ek resource hold karke, dusre resource ka wait kar raha hai</td></tr>
+      <tr><td><b>3. No Preemption</b></td><td>Resource ko forcefully process se le nahi sakte, wo khud release karega</td></tr>
+      <tr><td><b>4. Circular Wait</b></td><td>Processes ka ek circular chain ban jaata hai jisme har process agle ke resource ka wait kar raha hai</td></tr>
+    </table>
+    <p><b style="color:var(--gold)">Yaad rakhne ka trick:</b> <code>MHNC</code> — Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait. Deadlock hone ke liye <u>chaaron</u> conditions ek saath true honi chahiye.</p>
+
+    <div class="svgwrap">
+      <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+        <rect width="500" height="300" fill="#0c1420"/>
+        <text x="250" y="26" fill="#facc15" font-size="13" text-anchor="middle" font-weight="700">Circular Wait — Deadlock Example</text>
+        <circle cx="150" cy="100" r="35" fill="#161f2e" stroke="#22d3ee" stroke-width="2"/>
+        <text x="150" y="106" fill="#22d3ee" text-anchor="middle" font-size="14">P1</text>
+        <circle cx="350" cy="100" r="35" fill="#161f2e" stroke="#f472b6" stroke-width="2"/>
+        <text x="350" y="106" fill="#f472b6" text-anchor="middle" font-size="14">P2</text>
+        <rect x="220" y="200" width="60" height="40" rx="6" fill="#161f2e" stroke="#facc15" stroke-width="2"/>
+        <text x="250" y="225" fill="#facc15" text-anchor="middle" font-size="12">R1</text>
+        <rect x="60" y="200" width="60" height="40" rx="6" fill="#161f2e" stroke="#4ade80" stroke-width="2"/>
+        <text x="90" y="225" fill="#4ade80" text-anchor="middle" font-size="12">R2</text>
+        <!-- P1 holds R2, wants R1 -->
+        <line x1="90" y1="200" x2="130" y2="130" stroke="#4ade80" stroke-width="2" marker-end="url(#a2)"/>
+        <line x1="180" y1="115" x2="230" y2="200" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a2)"/>
+        <!-- P2 holds R1, wants R2 -->
+        <line x1="250" y1="200" x2="330" y2="130" stroke="#facc15" stroke-width="2" marker-end="url(#a2)"/>
+        <line x1="320" y1="115" x2="120" y2="210" stroke="#f472b6" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a2)"/>
+        <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#e2e8f0"/></marker></defs>
+        <text x="250" y="270" fill="#8b98ab" font-size="11" text-anchor="middle">Solid = "allocated to", Dashed = "waiting for" → circular chain = Deadlock</text>
+      </svg>
+    </div>
+
+    <h4>Deadlock Handling Methods</h4>
+    <ol>
+      <li><b>Prevention:</b> Ek ya zyada Coffman conditions ko violate karo taaki deadlock ho hi na sake</li>
+      <li><b>Avoidance:</b> System ko "safe state" mein rakho — resource allocate karne se pehle check karo ki kya wo safe hai (<b>Banker's Algorithm</b> isi ka example hai)</li>
+      <li><b>Detection &amp; Recovery:</b> Deadlock hone do, phir detect karke recover karo (process kill karo ya resource preempt karo)</li>
+      <li><b>Ignorance (Ostrich Algorithm):</b> Deadlock ko ignore karo — most OS (jaise Windows/Linux) practically ye approach use karte hain kyunki deadlock rare hota hai</li>
+    </ol>
+
+    <h4>Banker's Algorithm</h4>
+    <div class="def">Banker's Algorithm ek <b>deadlock-avoidance</b> algorithm hai jo resource request ko sirf tab grant karta hai jab system ek <b>safe state</b> mein rahe — yaani sabhi processes ko unka maximum resource milne ka ek guaranteed sequence ho.</div>
+    <p><b>Key Data Structures:</b></p>
+    <table>
+      <tr><th>Matrix</th><th>Kya represent karta hai</th></tr>
+      <tr><td><code>Allocation</code></td><td>Har process ko currently kitna resource allocated hai</td></tr>
+      <tr><td><code>Max</code></td><td>Har process ko maximum kitna resource chahiye ho sakta hai</td></tr>
+      <tr><td><code>Need</code></td><td><code>Need = Max − Allocation</code></td></tr>
+      <tr><td><code>Available</code></td><td>System mein currently free resources</td></tr>
+    </table>
+    <p><b>Safety Algorithm (short):</b> Ek process dhoondo jiska <code>Need ≤ Available</code>, use finish maano, uske resources <code>Available</code> mein wapas add karo, repeat — agar saari processes is tarah finish ho jaayein toh system <b>safe</b> hai, warna <b>unsafe</b> (deadlock possible).</p>
+  </div>
+
+  <div class="mcq" data-q="10">
+    <div class="mcq-head"><div class="mcq-q">Q10. Deadlock hone ke liye kitni necessary conditions ek saath true honi chahiye?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) 2</div>
+      <div class="opt">B) 3</div>
+      <div class="opt" data-correct="true">C) 4</div>
+      <div class="opt">D) 5</div>
+    </div>
+    <div class="explain">4 Coffman conditions: Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait — chaaron ka ek saath satisfy hona zaroori hai.</div>
+  </div>
+
+  <div class="mcq" data-q="11">
+    <div class="mcq-head"><div class="mcq-q">Q11. Banker's Algorithm kis type ka deadlock handling method hai?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) Deadlock Prevention</div>
+      <div class="opt" data-correct="true">B) Deadlock Avoidance</div>
+      <div class="opt">C) Deadlock Detection</div>
+      <div class="opt">D) Deadlock Recovery</div>
+    </div>
+    <div class="explain">Banker's Algorithm resource request ko grant karne se pehle check karta hai ki system safe state mein rahega ya nahi — ye avoidance strategy hai, prevention nahi.</div>
+  </div>
+
+  <div class="mcq" data-q="12">
+    <div class="mcq-head"><div class="mcq-q">Q12. Ek process apne paas resource hold karke dusre resource ka wait karta hai — ye kaunsi condition hai?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) Mutual Exclusion</div>
+      <div class="opt" data-correct="true">B) Hold and Wait</div>
+      <div class="opt">C) No Preemption</div>
+      <div class="opt">D) Circular Wait</div>
+    </div>
+    <div class="explain">Hold and Wait condition mein process apne allocated resources ko release kiye bina naye resources ke liye request karta rehta hai.</div>
+  </div>
+
+  <div class="mcq" data-q="13">
+    <div class="mcq-head"><div class="mcq-q">Q13. Windows/Linux jaise most OS deadlock ke liye generally kaunsa approach use karte hain?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) Banker's Algorithm</div>
+      <div class="opt">B) Prevention</div>
+      <div class="opt" data-correct="true">C) Ostrich Algorithm (Ignorance)</div>
+      <div class="opt">D) Circular wait removal</div>
+    </div>
+    <div class="explain">Kyunki deadlock practically rare hota hai, aur prevention/avoidance ka overhead zyada hota hai, isliye most general-purpose OS ise simply ignore karte hain (Ostrich Algorithm).</div>
+  </div>
+
+  <div class="card">
+    <h3>Resource Allocation Graph (RAG)</h3>
+    <div class="def">RAG ek graph hai jisme <b>Process nodes (circle)</b> aur <b>Resource nodes (rectangle)</b> hote hain. Arrow <code>Resource → Process</code> matlab "allocated", aur <code>Process → Resource</code> matlab "requesting/waiting".</div>
+    <ul>
+      <li>Agar RAG mein <b>cycle nahi</b> hai → Deadlock nahi hai</li>
+      <li>Agar cycle hai aur har resource ka <b>sirf ek hi instance</b> hai → Deadlock <b>confirm</b> hai</li>
+      <li>Agar cycle hai lekin resource ke <b>multiple instances</b> hain → Deadlock <b>ho sakta hai, but confirm nahi</b> (cycle is necessary but not sufficient condition in multi-instance case)</li>
+    </ul>
+    <div class="svgwrap">
+      <svg viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="220" fill="#0c1420"/>
+        <text x="240" y="22" fill="#facc15" font-size="12" text-anchor="middle" font-weight="700">RAG with cycle → Deadlock (single instance resources)</text>
+        <circle cx="100" cy="90" r="28" fill="#161f2e" stroke="#22d3ee" stroke-width="2"/><text x="100" y="96" fill="#22d3ee" text-anchor="middle" font-size="13">P1</text>
+        <circle cx="380" cy="90" r="28" fill="#161f2e" stroke="#f472b6" stroke-width="2"/><text x="380" y="96" fill="#f472b6" text-anchor="middle" font-size="13">P2</text>
+        <rect x="215" y="35" width="50" height="35" fill="#161f2e" stroke="#facc15" stroke-width="2"/><text x="240" y="58" fill="#facc15" text-anchor="middle" font-size="12">R1</text>
+        <rect x="215" y="150" width="50" height="35" fill="#161f2e" stroke="#4ade80" stroke-width="2"/><text x="240" y="173" fill="#4ade80" text-anchor="middle" font-size="12">R2</text>
+        <line x1="215" y1="55" x2="128" y2="80" stroke="#facc15" stroke-width="2" marker-end="url(#a3)"/>
+        <line x1="128" y1="100" x2="215" y2="160" stroke="#22d3ee" stroke-width="2" marker-end="url(#a3)"/>
+        <line x1="265" y1="160" x2="352" y2="100" stroke="#4ade80" stroke-width="2" marker-end="url(#a3)"/>
+        <line x1="352" y1="80" x2="265" y2="55" stroke="#f472b6" stroke-width="2" marker-end="url(#a3)"/>
+        <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#e2e8f0"/></marker></defs>
+        <text x="240" y="205" fill="#8b98ab" font-size="10" text-anchor="middle">R1→P1→R2→P2→R1: cycle exists → deadlock (single instance)</text>
+      </svg>
+    </div>
+
+    <h3>🧮 Solved Numerical: Banker's Algorithm (Safety Check)</h3>
+    <p>3 Processes (P0,P1,P2), 3 Resource types (A,B,C). Total Resources = (10, 5, 7)</p>
+    <table>
+      <tr><th>Process</th><th>Allocation (A B C)</th><th>Max (A B C)</th><th>Need (Max−Alloc)</th></tr>
+      <tr><td>P0</td><td>0 1 0</td><td>7 5 3</td><td>7 4 3</td></tr>
+      <tr><td>P1</td><td>2 0 0</td><td>3 2 2</td><td>1 2 2</td></tr>
+      <tr><td>P2</td><td>3 0 2</td><td>9 0 2</td><td>6 0 0</td></tr>
+    </table>
+    <p>Total Allocated = (5, 1, 2) → <b>Available = Total − Allocated = (10-5, 5-1, 7-2) = (5, 4, 5)</b></p>
+    <p><b>Safety Check:</b></p>
+    <ol>
+      <li>Available (5,4,5) — Need(P1)=(1,2,2) ≤ Available? ✔ → P1 finish, release its allocation → Available = (5+2, 4+0, 5+0) = <b>(7,4,5)</b></li>
+      <li>Need(P0)=(7,4,3) ≤ (7,4,5)? ✔ → P0 finish → Available = (7+0,4+1,5+0) = <b>(7,5,5)</b></li>
+      <li>Need(P2)=(6,0,0) ≤ (7,5,5)? ✔ → P2 finish</li>
+    </ol>
+    <p><b style="color:var(--green)">Safe Sequence found: P1 → P0 → P2 → System is in SAFE STATE (no deadlock)</b></p>
+  </div>
+
+  <div class="mcq" data-q="13b">
+    <div class="mcq-head"><div class="mcq-q">Q13b. RAG (Resource Allocation Graph) mein agar cycle exist karta hai aur har resource ka sirf ek instance hai, toh?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) Deadlock nahi ho sakta</div>
+      <div class="opt" data-correct="true">B) Deadlock confirm hai</div>
+      <div class="opt">C) Sirf starvation hoga</div>
+      <div class="opt">D) Data insufficient hai</div>
+    </div>
+    <div class="explain">Single-instance resources ke case mein, RAG mein cycle hone ka matlab hi deadlock hona hai — cycle necessary AND sufficient condition hai.</div>
+  </div>
+
+  <div class="mcq" data-q="13c">
+    <div class="mcq-head"><div class="mcq-q">Q13c. Multi-instance resources ke case mein RAG mein cycle hone ka kya matlab hai?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) Deadlock nahi hoga kabhi</div>
+      <div class="opt" data-correct="true">B) Deadlock ho sakta hai, but confirm nahi</div>
+      <div class="opt">C) Deadlock hamesha hoga</div>
+      <div class="opt">D) System crash ho jaayega</div>
+    </div>
+    <div class="explain">Multiple instances wale resources mein cycle deadlock ka necessary condition hai, but sufficient nahi — deadlock ho bhi sakta hai aur nahi bhi.</div>
+  </div>
+
+  <div class="mcq" data-q="13d">
+    <div class="mcq-head"><div class="mcq-q">Q13d. Total resources = (9,3,6), Allocated total = (4,2,2). Available kitna hoga?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt" data-correct="true">A) (5,1,4)</div>
+      <div class="opt">B) (4,2,2)</div>
+      <div class="opt">C) (9,3,6)</div>
+      <div class="opt">D) (13,5,8)</div>
+    </div>
+    <div class="explain">Available = Total − Allocated = (9-4, 3-2, 6-2) = (5,1,4).</div>
+  </div>
+
+  <div class="mcq" data-q="13e">
+    <div class="mcq-head"><div class="mcq-q">Q13e. Banker's algorithm mein agar koi bhi process ka Need ≤ Available na ho, toh system kis state mein hai?</div><span class="qtag new">New Pattern</span></div>
+    <div class="opts">
+      <div class="opt">A) Safe State</div>
+      <div class="opt" data-correct="true">B) Unsafe State</div>
+      <div class="opt">C) Terminated State</div>
+      <div class="opt">D) Ready State</div>
+    </div>
+    <div class="explain">Agar koi bhi safe sequence nahi mil pata (kisi process ka need available se satisfy nahi ho pata), toh system Unsafe State mein hai — deadlock hone ka risk hai.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+<footer>RSSB Computer Anudeshak 2026 · OS &amp; Computer Organization Deck · Von Neumann + CPU Scheduling + Deadlock</footer>
+</div>
+
+<div id="tracker">Score: <span id="score">0</span> / <span id="total">0</span></div>
+<button id="dlbtn" onclick="downloadPage()">⬇ Download</button>
+
+<script>
+let score=0, total=0;
+document.querySelectorAll('.mcq').forEach(mcq=>{
+  const opts = mcq.querySelectorAll('.opt');
+  const explain = mcq.querySelector('.explain');
+  opts.forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      if(mcq.dataset.answered) return;
+      mcq.dataset.answered = "1";
+      total++;
+      const isCorrect = opt.dataset.correct === "true";
+      if(isCorrect) score++;
+      opts.forEach(o=>{
+        o.classList.add('disabled');
+        if(o.dataset.correct==="true") o.classList.add('correct');
+        else if(o===opt) o.classList.add('wrong');
+      });
+      explain.style.display='block';
+      document.getElementById('score').textContent = score;
+      document.getElementById('total').textContent = total;
+    });
+  });
+});
+function downloadPage(){
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'OS_ComputerOrg_VonNeumann_Scheduling_Deadlock.html';
+  a.click();
+}
+</script>
+</body>
+</html>

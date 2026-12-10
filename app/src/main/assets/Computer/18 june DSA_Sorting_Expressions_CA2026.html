@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA — Sorting + Expressions | Computer Anudeshak 2026</title>
+<style>
+:root{
+  --paper:#FBF9F4; --paper2:#F2EEE4; --ink:#1A1C22; --muted:#5E6473;
+  --line:#E2DCCF; --primary:#2D3A5A; --primary2:#3C4E78;
+  --accent:#E8643C; --high:#D64541; --med:#D9920B; --low:#3FA34D;
+  --codebg:#161922; --codetx:#EAEAEA; --codekey:#7FD1B9; --codeop:#E8A06B;
+  --good:#1f9d55; --bad:#cf3b3b; --goodbg:#e6f6ec; --badbg:#fbe9e9;
+  --mono:ui-monospace,"Cascadia Code","SF Mono",Consolas,"Roboto Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:920px;margin:0 auto;padding:0 18px 90px}
+
+/* ---------- HERO ---------- */
+header.hero{background:linear-gradient(160deg,#222a40 0%,#2D3A5A 55%,#3C4E78 100%);color:#fff;padding:34px 0 30px;border-bottom:4px solid var(--accent)}
+.hero .wrap{padding-bottom:0}
+.eyebrow{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:#ffd9c9;margin:0 0 6px}
+.hero h1{margin:0;font-size:2.05rem;font-weight:800;letter-spacing:-.02em;line-height:1.12}
+.hero p.sub{margin:10px 0 0;color:#d7dcea;font-size:.97rem;max-width:640px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{font-family:var(--mono);font-size:.72rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:5px 10px;border-radius:30px}
+.badge b{color:#ffd9c9}
+.dlbtn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--accent);color:#fff;border:none;font-family:var(--mono);font-size:.82rem;font-weight:700;letter-spacing:.04em;padding:11px 18px;border-radius:8px;cursor:pointer;box-shadow:0 4px 14px rgba(232,100,60,.35);transition:transform .12s,box-shadow .12s}
+.dlbtn:hover{transform:translateY(-2px);box-shadow:0 7px 20px rgba(232,100,60,.45)}
+.dlbtn:active{transform:translateY(0)}
+
+/* ---------- WEIGHTAGE ---------- */
+.weight{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:20px 20px 8px;margin-top:26px}
+.weight h2{margin:0 0 4px;font-size:1.15rem}
+.weight .note{color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.wrow{display:grid;grid-template-columns:160px 1fr 64px;gap:10px;align-items:center;margin-bottom:13px}
+.wrow .wname{font-size:.86rem;font-weight:600}
+.wbar{height:14px;background:#e7e2d6;border-radius:8px;overflow:hidden}
+.wbar span{display:block;height:100%;border-radius:8px}
+.wtag{font-family:var(--mono);font-size:.7rem;font-weight:700;text-align:right;white-space:nowrap}
+.t-high{color:var(--high)} .t-med{color:var(--med)} .t-low{color:var(--low)}
+.f-high{background:linear-gradient(90deg,#e0584f,#D64541)}
+.f-med{background:linear-gradient(90deg,#e6ab2e,#D9920B)}
+.f-low{background:linear-gradient(90deg,#5cba6a,#3FA34D)}
+@media(max-width:560px){.wrow{grid-template-columns:120px 1fr 50px}.wrow .wname{font-size:.78rem}}
+
+/* ---------- SECTIONS ---------- */
+section.topic{margin-top:34px}
+.sechead{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.sechead .num{font-family:var(--mono);font-size:.8rem;font-weight:700;background:var(--primary);color:#fff;padding:4px 9px;border-radius:6px}
+.sechead h2{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.lead{color:var(--muted);font-size:.95rem;margin:6px 0 0}
+
+.block{margin-top:26px}
+.block h3{font-size:1.18rem;margin:0 0 6px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:20px}
+.chip.high{background:#fbe3e1;color:var(--high)} .chip.med{background:#faf0d6;color:#a9720a} .chip.low{background:#e3f3e6;color:#2e7d3a}
+.block h4{font-size:1rem;margin:18px 0 4px;color:var(--primary)}
+p{margin:8px 0}
+
+.def{border-left:4px solid var(--accent);background:#fff5f0;padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+.def b{color:var(--accent)}
+.tip{border-left:4px solid var(--med);background:#fef7e6;padding:11px 15px;border-radius:0 10px 10px 0;margin:12px 0;font-size:.93rem}
+.tip b{color:#a9720a}
+.trap{border-left:4px solid var(--high);background:#fcebea;padding:11px 15px;border-radius:0 10px 10px 0;margin:12px 0;font-size:.93rem}
+.trap b{color:var(--high)}
+
+ul.clean{margin:8px 0;padding-left:20px}
+ul.clean li{margin:5px 0}
+.kbd{font-family:var(--mono);background:#ece5d7;border:1px solid #d8d0bf;border-radius:5px;padding:1px 6px;font-size:.85em}
+
+/* exam lens callout */
+.examlens{background:#eef1f7;border:1px solid #c9d2e6;border-left:4px solid var(--primary);border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+.el-head{font-weight:700;color:var(--primary);font-size:.93rem;margin-bottom:10px}
+.el-table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:0}
+.el-table td{border:none;border-bottom:1px dashed #c9d2e6;padding:7px 4px;text-align:left;vertical-align:top}
+.el-table tr:last-child td{border-bottom:none}
+.el-code{font-family:var(--mono);font-size:.78rem;background:#161922;color:#7FD1B9;padding:3px 8px;border-radius:5px;white-space:nowrap;width:1%}
+.el-foot{font-size:.9rem;margin:10px 0 0;color:var(--ink)}
+.el-foot b{color:var(--primary)}
+@media(max-width:560px){.el-code{white-space:normal;font-size:.72rem}}
+
+/* code */
+pre{background:var(--codebg);color:var(--codetx);font-family:var(--mono);font-size:.82rem;line-height:1.55;padding:14px 16px;border-radius:10px;overflow-x:auto;margin:12px 0}
+pre .kw{color:var(--codekey)} pre .op{color:var(--codeop)} pre .cm{color:#7d8597;font-style:italic}
+code.inl{font-family:var(--mono);background:#ece5d7;padding:1px 6px;border-radius:5px;font-size:.85em}
+
+/* table */
+.tablewrap{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:520px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+th{background:var(--primary);color:#fff;font-weight:600}
+tbody tr:nth-child(even){background:#f6f2e9}
+td.l,th.l{text-align:left}
+.cgreen{color:var(--low);font-weight:700}.cred{color:var(--high);font-weight:700}.camber{color:#b07d09;font-weight:700}
+
+/* svg figure */
+figure{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:8px;text-align:center;font-family:var(--mono)}
+svg{display:block;margin:0 auto;max-width:100%;height:auto}
+
+/* ---------- MCQ ---------- */
+.mcqwrap{margin:20px 0 6px;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.mcqhead{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary);margin-bottom:4px}
+.mcqhead .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.q{border-top:1px dashed var(--line);padding:14px 0 4px}
+.q:first-of-type{border-top:none}
+.qtag{font-family:var(--mono);font-size:.66rem;color:#fff;background:var(--primary2);padding:2px 7px;border-radius:20px;margin-right:7px}
+.qtag.pyq{background:var(--high)} .qtag.new{background:var(--low)}
+.qtext{font-weight:600;margin:4px 0 10px}
+.opts{display:grid;gap:7px}
+.opt{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer;font-size:.92rem;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--primary2)}
+.opt .let{font-family:var(--mono);font-weight:700;color:var(--primary2)}
+.opt.correct{background:var(--goodbg);border-color:var(--good)}
+.opt.correct .let{color:var(--good)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt.wrong .let{color:var(--bad)}
+.opt.lock{cursor:default}
+.expl{display:none;margin-top:10px;font-size:.88rem;background:#fff;border-left:4px solid var(--low);border-radius:0 8px 8px 0;padding:10px 13px}
+.expl.show{display:block}
+.expl b{color:var(--low)}
+
+/* ---------- SCORE BAR ---------- */
+.scorebar{position:fixed;bottom:0;left:0;right:0;background:var(--ink);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:18px;font-family:var(--mono);font-size:.82rem;z-index:50;box-shadow:0 -3px 14px rgba(0,0,0,.2)}
+.scorebar b{color:#ffd9c9}
+.scorebar .acc{color:var(--accent)}
+.resetbtn{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;font-family:var(--mono);font-size:.72rem;padding:5px 10px;border-radius:6px;cursor:pointer}
+.resetbtn:hover{background:rgba(255,255,255,.1)}
+
+footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:560px){.hero h1{font-size:1.6rem}.sechead h2{font-size:1.25rem}.scorebar{gap:12px;font-size:.74rem;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Paper 2 · Technical · Today's Target</p>
+    <h1>DSA — Sorting + Expressions</h1>
+    <p class="sub">Bubble Sort pass-by-pass · saare important sorts ki complexity · Infix / Prefix / Postfix · Stack se expression evaluation. Computer Anudeshak 2026 level pe — pura cover, har topic ke neeche uske MCQs.</p>
+    <div class="badges">
+      <span class="badge"><b>TARGET</b> &nbsp;25+ MCQs</span>
+      <span class="badge"><b>PYQ TREND</b> &nbsp;~6 marks</span>
+      <span class="badge"><b>PRIORITY</b> &nbsp;MUST DO</span>
+    </div>
+    <button class="dlbtn" onclick="downloadPage()">⬇ &nbsp;Download Notes (HTML)</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- WEIGHTAGE -->
+  <div class="weight">
+    <h2>📊 Topic Weightage — kaunsa kitna important hai</h2>
+    <p class="note">PYQ trend + new pattern ke hisaab se. Bar jitni lambi → utna zyada exam me aata hai. Red = pehle ratto, Green = revision-level.</p>
+
+    <div class="wrow"><div class="wname">Bubble Sort (working + passes)</div><div class="wbar"><span class="f-high" style="width:95%"></span></div><div class="wtag t-high">MUST</div></div>
+    <div class="wrow"><div class="wname">Postfix Evaluation (Stack)</div><div class="wbar"><span class="f-high" style="width:92%"></span></div><div class="wtag t-high">MUST</div></div>
+    <div class="wrow"><div class="wname">Complexity Comparison</div><div class="wbar"><span class="f-high" style="width:88%"></span></div><div class="wtag t-high">MUST</div></div>
+    <div class="wrow"><div class="wname">Infix → Postfix convert</div><div class="wbar"><span class="f-med" style="width:70%"></span></div><div class="wtag t-med">HIGH</div></div>
+    <div class="wrow"><div class="wname">Prefix Evaluation (Stack)</div><div class="wbar"><span class="f-med" style="width:62%"></span></div><div class="wtag t-med">HIGH</div></div>
+    <div class="wrow"><div class="wname">Selection / Insertion Sort</div><div class="wbar"><span class="f-med" style="width:58%"></span></div><div class="wtag t-med">HIGH</div></div>
+    <div class="wrow"><div class="wname">Merge / Quick Sort (concept)</div><div class="wbar"><span class="f-low" style="width:42%"></span></div><div class="wtag t-low">REVISE</div></div>
+    <div class="wrow"><div class="wname">Infix → Prefix convert</div><div class="wbar"><span class="f-low" style="width:38%"></span></div><div class="wtag t-low">REVISE</div></div>
+  </div>
+
+  <!-- =================== SECTION A : SORTING =================== -->
+  <section class="topic">
+    <div class="sechead"><span class="num">A</span><h2>Sorting Algorithms</h2></div>
+    <p class="lead">Data ko ek order (ascending/descending) me arrange karna. Exam me mostly Bubble Sort ke passes, comparison/swap count, aur time-complexity wale questions aate hain.</p>
+
+    <!-- A0 definition -->
+    <div class="block">
+      <h4>Sorting kya hai?</h4>
+      <div class="def"><b>Definition:</b> Sorting ka matlab hai elements ko ek defined order me arrange karna — generally <b>ascending</b> (chhota → bada) ya <b>descending</b> (bada → chhota). Sorting search ko fast banata hai (jaise Binary Search ke liye array sorted hona zaroori hai).</div>
+      <p>Do important properties jo har MCQ me poochi jaati hain:</p>
+      <ul class="clean">
+        <li><b>Stable:</b> Same value wale elements ka relative order sorting ke baad bhi same rahe → stable. (Bubble, Insertion, Merge = stable)</li>
+        <li><b>In-place:</b> Extra memory O(1) lage, alag array na banana pade → in-place. (Bubble, Selection, Insertion, Quick = in-place; Merge = NOT in-place)</li>
+      </ul>
+    </div>
+
+    <!-- A1 BUBBLE SORT -->
+    <div class="block">
+      <h3>A1. Bubble Sort <span class="chip high">Must Do</span></h3>
+      <div class="def"><b>Definition:</b> Bubble Sort me <b>adjacent (paas-paas wale) do elements</b> compare hote hain, aur agar galat order me hain to <b>swap</b> ho jaate hain. Har pass me sabse bada element "bubble" hokar end me pahunch jaata hai — isliye naam Bubble Sort.</div>
+
+      <h4>Working ka rule</h4>
+      <ul class="clean">
+        <li>Har pass me left se right tak adjacent pairs compare karo.</li>
+        <li>Agar <code class="inl">arr[j] &gt; arr[j+1]</code> → swap (ascending sort ke liye).</li>
+        <li><b>Pass 1</b> ke baad largest element last position pe fix.</li>
+        <li>Total <b>n−1 passes</b> max lagte hain (n = number of elements).</li>
+      </ul>
+
+      <div class="tip"><b>Optimization:</b> Agar kisi pass me ek bhi swap na ho → array already sorted hai → loop yahin rok do. Isi wajah se best case <code class="inl">O(n)</code> ho jaata hai.</div>
+
+      <h4>Pass-by-pass example — array [5, 1, 4, 2, 8]</h4>
+
+      <figure>
+        <svg viewBox="0 0 640 430" role="img" aria-label="Bubble sort pass by pass">
+          <style>
+            .cell{fill:#fff;stroke:#2D3A5A;stroke-width:1.5}
+            .cellv{font-family:var(--mono);font-size:15px;font-weight:700;fill:#1A1C22;text-anchor:middle}
+            .lbl{font-family:var(--mono);font-size:12px;fill:#5E6473}
+            .pass{font-family:var(--mono);font-size:13px;font-weight:700;fill:#2D3A5A}
+            .fixed{fill:#e3f3e6;stroke:#3FA34D}
+            .cmp{fill:#fff5f0;stroke:#E8643C;stroke-width:2}
+          </style>
+          <!-- row helper drawn manually -->
+          <!-- Initial -->
+          <text x="14" y="26" class="pass">Initial</text>
+          <g transform="translate(150,12)">
+            <rect class="cell" x="0" y="0" width="40" height="30"/><text class="cellv" x="20" y="21">5</text>
+            <rect class="cell" x="44" y="0" width="40" height="30"/><text class="cellv" x="64" y="21">1</text>
+            <rect class="cell" x="88" y="0" width="40" height="30"/><text class="cellv" x="108" y="21">4</text>
+            <rect class="cell" x="132" y="0" width="40" height="30"/><text class="cellv" x="152" y="21">2</text>
+            <rect class="cell" x="176" y="0" width="40" height="30"/><text class="cellv" x="196" y="21">8</text>
+          </g>
+
+          <!-- Pass 1 -->
+          <text x="14" y="92" class="pass">Pass 1</text>
+          <g transform="translate(150,78)">
+            <rect class="cell" x="0" y="0" width="40" height="30"/><text class="cellv" x="20" y="21">1</text>
+            <rect class="cell" x="44" y="0" width="40" height="30"/><text class="cellv" x="64" y="21">4</text>
+            <rect class="cell" x="88" y="0" width="40" height="30"/><text class="cellv" x="108" y="21">2</text>
+            <rect class="cell" x="132" y="0" width="40" height="30"/><text class="cellv" x="152" y="21">5</text>
+            <rect class="cell fixed" x="176" y="0" width="40" height="30"/><text class="cellv" x="196" y="21">8</text>
+          </g>
+          <text x="380" y="98" class="lbl">8 fixed ✓ (4 swaps)</text>
+
+          <!-- Pass 2 -->
+          <text x="14" y="158" class="pass">Pass 2</text>
+          <g transform="translate(150,144)">
+            <rect class="cell" x="0" y="0" width="40" height="30"/><text class="cellv" x="20" y="21">1</text>
+            <rect class="cell" x="44" y="0" width="40" height="30"/><text class="cellv" x="64" y="21">2</text>
+            <rect class="cell" x="88" y="0" width="40" height="30"/><text class="cellv" x="108" y="21">4</text>
+            <rect class="cell fixed" x="132" y="0" width="40" height="30"/><text class="cellv" x="152" y="21">5</text>
+            <rect class="cell fixed" x="176" y="0" width="40" height="30"/><text class="cellv" x="196" y="21">8</text>
+          </g>
+          <text x="380" y="164" class="lbl">5 fixed ✓ (1 swap)</text>
+
+          <!-- Pass 3 -->
+          <text x="14" y="224" class="pass">Pass 3</text>
+          <g transform="translate(150,210)">
+            <rect class="cell fixed" x="0" y="0" width="40" height="30"/><text class="cellv" x="20" y="21">1</text>
+            <rect class="cell fixed" x="44" y="0" width="40" height="30"/><text class="cellv" x="64" y="21">2</text>
+            <rect class="cell fixed" x="88" y="0" width="40" height="30"/><text class="cellv" x="108" y="21">4</text>
+            <rect class="cell fixed" x="132" y="0" width="40" height="30"/><text class="cellv" x="152" y="21">5</text>
+            <rect class="cell fixed" x="176" y="0" width="40" height="30"/><text class="cellv" x="196" y="21">8</text>
+          </g>
+          <text x="380" y="230" class="lbl">No swap → STOP (sorted)</text>
+
+          <!-- mini pass1 detail -->
+          <text x="14" y="300" class="pass" font-size="12">Pass 1 detail (kaise hua):</text>
+          <g transform="translate(14,312)" font-family="var(--mono)" font-size="12" fill="#5E6473">
+            <text x="0" y="14">[<tspan fill="#E8643C" font-weight="700">5 1</tspan> 4 2 8] → 5&gt;1 swap → [1 5 4 2 8]</text>
+            <text x="0" y="32">[1 <tspan fill="#E8643C" font-weight="700">5 4</tspan> 2 8] → 5&gt;4 swap → [1 4 5 2 8]</text>
+            <text x="0" y="50">[1 4 <tspan fill="#E8643C" font-weight="700">5 2</tspan> 8] → 5&gt;2 swap → [1 4 2 5 8]</text>
+            <text x="0" y="68">[1 4 2 <tspan fill="#E8643C" font-weight="700">5 8</tspan>] → 5&lt;8 no swap → [1 4 2 5 <tspan fill="#3FA34D" font-weight="700">8</tspan>]</text>
+          </g>
+        </svg>
+        <figcaption>Bubble Sort — har pass me largest element end me bubble ho jaata hai (green = fixed)</figcaption>
+      </figure>
+
+      <h4>Pseudocode</h4>
+      <pre><span class="kw">for</span> i = 0 <span class="kw">to</span> n-2:          <span class="cm"># n-1 passes</span>
+   swapped = false
+   <span class="kw">for</span> j = 0 <span class="kw">to</span> n-2-i:     <span class="cm"># last i already sorted</span>
+      <span class="kw">if</span> arr[j] <span class="op">&gt;</span> arr[j+1]:
+         swap(arr[j], arr[j+1])
+         swapped = true
+   <span class="kw">if</span> swapped == false: <span class="kw">break</span>   <span class="cm"># already sorted → stop</span></pre>
+
+      <div class="examlens">
+        <div class="el-head">🎯 Exam ke nazar se — pseudocode "likhna" nahi aayega (paper MCQ-based hai), par har line se ek question banta hai:</div>
+        <table class="el-table">
+          <tbody>
+            <tr><td class="el-code">for i = 0 to n-2</td><td>→ kitne passes? <b>n−1</b>. Direct PYQ.</td></tr>
+            <tr><td class="el-code">for j = 0 to n-2-i</td><td>→ har pass me comparisons <b>kam</b> kyun? (last <code class="inl">i</code> already sorted). Comparison-count MCQs yahin se.</td></tr>
+            <tr><td class="el-code">if arr[j] &gt; arr[j+1]: swap</td><td>→ "Pass 1 ke baad array kya hoga" wala <b>trace</b> question.</td></tr>
+            <tr><td class="el-code">if swapped == false: break</td><td>→ isi line ki wajah se <b>best case O(n)</b>. "Bubble sort best case?" iska answer.</td></tr>
+          </tbody>
+        </table>
+        <p class="el-foot">Matlab: pseudocode ko ratto mat — uska <b>logic</b> samajh. Exam tujhse code nahi, <b>output / trace / complexity</b> poochega.</p>
+      </div>
+
+      <h4>Complexity & Properties (yaad rakho)</h4>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Case</th><th>Time</th><th>Kab</th></tr></thead>
+        <tbody>
+          <tr><td class="cgreen">Best</td><td>O(n)</td><td>Already sorted (flag optimization ke saath)</td></tr>
+          <tr><td class="camber">Average</td><td>O(n²)</td><td>Random order</td></tr>
+          <tr><td class="cred">Worst</td><td>O(n²)</td><td>Reverse sorted</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="clean">
+        <li>Total comparisons (worst) = <code class="inl">n(n−1)/2</code></li>
+        <li>Max swaps (worst) = <code class="inl">n(n−1)/2</code></li>
+        <li><b>Stable:</b> ✅ &nbsp; <b>In-place:</b> ✅ &nbsp; <b>Space:</b> O(1)</li>
+      </ul>
+
+      <!-- MCQs Bubble -->
+      <div class="mcqwrap" data-quiz>
+        <div class="mcqhead"><span class="dot"></span> Bubble Sort — Practice MCQs</div>
+
+        <div class="q" data-correct="2">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Bubble Sort me n elements ko sort karne ke liye maximum kitne passes lagte hain?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>n</span></div>
+            <div class="opt"><span class="let">B.</span><span>n+1</span></div>
+            <div class="opt"><span class="let">C.</span><span>n−1</span></div>
+            <div class="opt"><span class="let">D.</span><span>n²</span></div>
+          </div>
+          <div class="expl"><b>Ans: C (n−1).</b> Har pass me ek element fix hota hai; last element apne aap fix ho jaata hai, isliye n−1 passes kaafi hain.</div>
+        </div>
+
+        <div class="q" data-correct="1">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Bubble Sort ka best-case time complexity (flag optimization ke saath) kya hai?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>O(n²)</span></div>
+            <div class="opt"><span class="let">B.</span><span>O(n)</span></div>
+            <div class="opt"><span class="let">C.</span><span>O(log n)</span></div>
+            <div class="opt"><span class="let">D.</span><span>O(n log n)</span></div>
+          </div>
+          <div class="expl"><b>Ans: B (O(n)).</b> Agar array already sorted hai to pehle hi pass me koi swap nahi hota, flag false rehta hai, loop ruk jaata hai → ek hi pass = O(n).</div>
+        </div>
+
+        <div class="q" data-correct="3">
+          <p class="qtext"><span class="qtag new">NEW</span>Array [5, 1, 4, 2, 8] pe Bubble Sort ke <b>Pass 1</b> ke baad array kya hoga?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>[1, 2, 4, 5, 8]</span></div>
+            <div class="opt"><span class="let">B.</span><span>[1, 4, 5, 2, 8]</span></div>
+            <div class="opt"><span class="let">C.</span><span>[1, 5, 4, 2, 8]</span></div>
+            <div class="opt"><span class="let">D.</span><span>[1, 4, 2, 5, 8]</span></div>
+          </div>
+          <div class="expl"><b>Ans: D.</b> Pass 1: 5↔1, 5↔4, 5↔2, fir 5&lt;8 (no swap) → [1, 4, 2, 5, 8]. 8 last me fix.</div>
+        </div>
+
+        <div class="q" data-correct="2">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Bubble Sort me n elements ke liye worst-case me total kitne comparisons hote hain?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>n</span></div>
+            <div class="opt"><span class="let">B.</span><span>n log n</span></div>
+            <div class="opt"><span class="let">C.</span><span>n(n−1)/2</span></div>
+            <div class="opt"><span class="let">D.</span><span>2n</span></div>
+          </div>
+          <div class="expl"><b>Ans: C.</b> (n−1)+(n−2)+…+1 = n(n−1)/2 ≈ O(n²) comparisons.</div>
+        </div>
+
+        <div class="q" data-correct="0">
+          <p class="qtext"><span class="qtag new">NEW</span>Bubble Sort kis category me aata hai?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>Stable aur In-place dono</span></div>
+            <div class="opt"><span class="let">B.</span><span>Unstable aur In-place</span></div>
+            <div class="opt"><span class="let">C.</span><span>Stable but NOT in-place</span></div>
+            <div class="opt"><span class="let">D.</span><span>Na stable na in-place</span></div>
+          </div>
+          <div class="expl"><b>Ans: A.</b> Same values ka order preserve hota hai (stable) aur extra array nahi banta, swap in-place hota hai (O(1) space).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A2 SELECTION -->
+    <div class="block">
+      <h3>A2. Selection Sort <span class="chip med">High</span></h3>
+      <div class="def"><b>Definition:</b> Unsorted part me se <b>sabse chhota (minimum)</b> element dhoondo aur use unsorted part ke <b>pehle position</b> pe swap karo. Har pass me ek element apni final jagah pe set ho jaata hai.</div>
+      <figure>
+        <svg viewBox="0 0 600 150" role="img" aria-label="Selection sort">
+          <style>.sc{fill:#fff;stroke:#2D3A5A;stroke-width:1.5}.scv{font-family:var(--mono);font-size:14px;font-weight:700;text-anchor:middle;fill:#1A1C22}.smin{fill:#fff5f0;stroke:#E8643C;stroke-width:2}.sdone{fill:#e3f3e6;stroke:#3FA34D}.sl{font-family:var(--mono);font-size:11px;fill:#5E6473}</style>
+          <text x="10" y="28" class="sl">[64, 25, 12, 22, 11]  → min=11</text>
+          <g transform="translate(10,38)">
+            <rect class="sc sdone" x="0" width="42" height="28"/><text class="scv" x="21" y="19">11</text>
+            <rect class="sc" x="46" width="42" height="28"/><text class="scv" x="67" y="19">25</text>
+            <rect class="sc" x="92" width="42" height="28"/><text class="scv" x="113" y="19">12</text>
+            <rect class="sc" x="138" width="42" height="28"/><text class="scv" x="159" y="19">22</text>
+            <rect class="sc smin" x="184" width="42" height="28"/><text class="scv" x="205" y="19">64</text>
+          </g>
+          <text x="300" y="58" class="sl">11 ko front pe swap kiya ✓</text>
+          <text x="10" y="100" class="sl">Pass 2 → min(25,12,22,64)=12 swap → [11, 12, 25, 22, 64]</text>
+          <text x="10" y="122" class="sl">…aise hi chalta rahega jab tak sort na ho.</text>
+        </svg>
+        <figcaption>Selection Sort — minimum dhoondo, front pe swap karo</figcaption>
+      </figure>
+      <ul class="clean">
+        <li>Time: <b>O(n²)</b> har case me (best/avg/worst sab same).</li>
+        <li>Swaps: max <b>n−1</b> (Bubble se kam swaps).</li>
+        <li><b>In-place:</b> ✅ &nbsp; <b>Stable:</b> ❌ (standard version unstable).</li>
+      </ul>
+
+      <div class="mcqwrap" data-quiz>
+        <div class="mcqhead"><span class="dot"></span> Selection Sort — MCQs</div>
+        <div class="q" data-correct="2">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Selection Sort ka time complexity best case me kya hoga?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>O(n)</span></div>
+            <div class="opt"><span class="let">B.</span><span>O(n log n)</span></div>
+            <div class="opt"><span class="let">C.</span><span>O(n²)</span></div>
+            <div class="opt"><span class="let">D.</span><span>O(log n)</span></div>
+          </div>
+          <div class="expl"><b>Ans: C.</b> Selection Sort hamesha pura unsorted part scan karta hai minimum ke liye — chahe array sorted ho — isliye best case bhi O(n²).</div>
+        </div>
+        <div class="q" data-correct="1">
+          <p class="qtext"><span class="qtag new">NEW</span>Selection Sort me maximum kitne swaps hote hain (n elements)?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>n(n−1)/2</span></div>
+            <div class="opt"><span class="let">B.</span><span>n−1</span></div>
+            <div class="opt"><span class="let">C.</span><span>n²</span></div>
+            <div class="opt"><span class="let">D.</span><span>2n</span></div>
+          </div>
+          <div class="expl"><b>Ans: B (n−1).</b> Har pass me sirf ek swap (min ko sahi position pe) — isliye max n−1 swaps. Comparisons zyada (O(n²)) par swaps kam.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A3 INSERTION -->
+    <div class="block">
+      <h3>A3. Insertion Sort <span class="chip med">High</span></h3>
+      <div class="def"><b>Definition:</b> Cards ko haath me sort karne jaisa — har element ko uthao aur sorted portion me <b>sahi jagah pe insert</b> kar do, baaki elements ko shift karke. Left side hamesha sorted rehta hai.</div>
+      <ul class="clean">
+        <li>Best: <b>O(n)</b> (already sorted), Avg/Worst: <b>O(n²)</b>.</li>
+        <li><b>Stable:</b> ✅ &nbsp; <b>In-place:</b> ✅</li>
+        <li>Nearly-sorted ya chhote data ke liye sabse achha simple sort.</li>
+      </ul>
+      <div class="mcqwrap" data-quiz>
+        <div class="mcqhead"><span class="dot"></span> Insertion Sort — MCQs</div>
+        <div class="q" data-correct="0">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Kaunsa sort "nearly sorted" data ke liye sabse efficient (best case O(n)) hai?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>Insertion Sort</span></div>
+            <div class="opt"><span class="let">B.</span><span>Selection Sort</span></div>
+            <div class="opt"><span class="let">C.</span><span>Quick Sort</span></div>
+            <div class="opt"><span class="let">D.</span><span>Merge Sort</span></div>
+          </div>
+          <div class="expl"><b>Ans: A.</b> Nearly sorted data me Insertion Sort ko har element bahut kam shift karna padta hai → best case O(n).</div>
+        </div>
+        <div class="q" data-correct="3">
+          <p class="qtext"><span class="qtag new">NEW</span>In me se kaunsa sort <b>stable</b> NAHI hai (standard form me)?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>Bubble Sort</span></div>
+            <div class="opt"><span class="let">B.</span><span>Insertion Sort</span></div>
+            <div class="opt"><span class="let">C.</span><span>Merge Sort</span></div>
+            <div class="opt"><span class="let">D.</span><span>Quick Sort</span></div>
+          </div>
+          <div class="expl"><b>Ans: D.</b> Standard Quick Sort aur Selection Sort unstable hote hain. Bubble, Insertion, Merge stable hain.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A4 merge/quick + comparison -->
+    <div class="block">
+      <h3>A4. Merge & Quick Sort + Comparison Table <span class="chip med">High</span></h3>
+      <p><b>Merge Sort:</b> Divide & Conquer — array ko aadhe-aadhe me divide karo, dono halves sort karo, fir <b>merge</b> karo. Time <b>O(n log n)</b> har case me. Stable ✅, but <b>NOT in-place</b> (O(n) extra space).</p>
+      <p><b>Quick Sort:</b> Ek <b>pivot</b> choose karo, usse chhote left aur bade right me partition karo, fir recursively sort. Avg <b>O(n log n)</b>, but <b>worst O(n²)</b> (jab pivot hamesha sabse chhota/bada aaye, e.g. already sorted array). In-place ✅, unstable ❌.</p>
+
+      <figure>
+        <svg viewBox="0 0 560 170" role="img" aria-label="Merge sort divide conquer">
+          <style>.mb{fill:#eef1f7;stroke:#3C4E78;stroke-width:1.3}.mt{font-family:var(--mono);font-size:12px;text-anchor:middle;fill:#2D3A5A;font-weight:700}.ml{font-family:var(--mono);font-size:10px;fill:#5E6473;text-anchor:middle}.ar{stroke:#E8643C;stroke-width:1.5;fill:none;marker-end:url(#ah)}</style>
+          <defs><marker id="ah" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#E8643C"/></marker></defs>
+          <rect class="mb" x="210" y="8" width="140" height="26"/><text class="mt" x="280" y="26">[8, 3, 5, 1]</text>
+          <line class="ar" x1="250" y1="36" x2="150" y2="58"/><line class="ar" x1="310" y1="36" x2="410" y2="58"/>
+          <rect class="mb" x="100" y="60" width="100" height="24"/><text class="mt" x="150" y="77">[8, 3]</text>
+          <rect class="mb" x="360" y="60" width="100" height="24"/><text class="mt" x="410" y="77">[5, 1]</text>
+          <line class="ar" x1="150" y1="86" x2="150" y2="108"/><line class="ar" x1="410" y1="86" x2="410" y2="108"/>
+          <text class="ml" x="150" y="104">sort+merge ↓</text><text class="ml" x="410" y="104">sort+merge ↓</text>
+          <rect class="mb" x="100" y="110" width="100" height="24"/><text class="mt" x="150" y="127">[3, 8]</text>
+          <rect class="mb" x="360" y="110" width="100" height="24"/><text class="mt" x="410" y="127">[1, 5]</text>
+          <line class="ar" x1="150" y1="136" x2="250" y2="150"/><line class="ar" x1="410" y1="136" x2="310" y2="150"/>
+          <rect class="mb" x="200" y="146" width="160" height="20" style="fill:#e3f3e6;stroke:#3FA34D"/><text class="mt" x="280" y="161" style="fill:#2e7d3a">[1, 3, 5, 8] ✓</text>
+        </svg>
+        <figcaption>Merge Sort — divide karo, sort karo, merge karke wapas jodo</figcaption>
+      </figure>
+
+      <h4>⭐ Master Comparison Table (yeh ratto)</h4>
+      <div class="tablewrap"><table>
+        <thead><tr><th class="l">Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th></tr></thead>
+        <tbody>
+          <tr><td class="l">Bubble</td><td class="cgreen">O(n)</td><td>O(n²)</td><td class="cred">O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+          <tr><td class="l">Selection</td><td>O(n²)</td><td>O(n²)</td><td class="cred">O(n²)</td><td>O(1)</td><td>No</td></tr>
+          <tr><td class="l">Insertion</td><td class="cgreen">O(n)</td><td>O(n²)</td><td class="cred">O(n²)</td><td>O(1)</td><td>Yes</td></tr>
+          <tr><td class="l">Merge</td><td>O(n log n)</td><td>O(n log n)</td><td class="cgreen">O(n log n)</td><td>O(n)</td><td>Yes</td></tr>
+          <tr><td class="l">Quick</td><td>O(n log n)</td><td>O(n log n)</td><td class="cred">O(n²)</td><td>O(log n)*</td><td>No</td></tr>
+        </tbody>
+      </table></div>
+      <p class="el-foot" style="margin-top:6px"><b>*Space note:</b> O(log n) sirf best/average case (balanced partition) ke liye hai. <b>Worst case me space O(n)</b> ho jaata hai — jab partition skewed ho (e.g. already sorted array), recursion tree ek lambi line ban jaati hai (height = n), stack depth bhi n. Yeh dusra common trap hai jo students miss karte hain.</p>
+      <div class="trap"><b>Common Trap:</b> Quick Sort ka <b>average</b> O(n log n) hota hai par <b>worst case O(n²)</b> — yeh exam me confuse karte hain. Merge Sort hi aisa hai jiska worst case bhi O(n log n) rehta hai.</div>
+
+      <div class="mcqwrap" data-quiz>
+        <div class="mcqhead"><span class="dot"></span> Comparison — MCQs</div>
+        <div class="q" data-correct="1">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Kis sorting algorithm ka worst-case time complexity O(n log n) hota hai?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>Quick Sort</span></div>
+            <div class="opt"><span class="let">B.</span><span>Merge Sort</span></div>
+            <div class="opt"><span class="let">C.</span><span>Bubble Sort</span></div>
+            <div class="opt"><span class="let">D.</span><span>Insertion Sort</span></div>
+          </div>
+          <div class="expl"><b>Ans: B.</b> Merge Sort ka best/avg/worst sab O(n log n). Quick Sort ka worst O(n²) hota hai.</div>
+        </div>
+        <div class="q" data-correct="2">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Quick Sort ka worst case kab aata hai?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>Random data pe</span></div>
+            <div class="opt"><span class="let">B.</span><span>Jab elements unique ho</span></div>
+            <div class="opt"><span class="let">C.</span><span>Jab pivot hamesha sabse chhota/bada element bane (e.g. sorted array)</span></div>
+            <div class="opt"><span class="let">D.</span><span>Kabhi nahi aata</span></div>
+          </div>
+          <div class="expl"><b>Ans: C.</b> Bad pivot choice (sorted/reverse-sorted array) → partitions balanced nahi hote → O(n²).</div>
+        </div>
+        <div class="q" data-correct="3">
+          <p class="qtext"><span class="qtag new">NEW</span>Kaunsa sort <b>in-place NAHI</b> hai (extra O(n) memory leta hai)?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>Bubble Sort</span></div>
+            <div class="opt"><span class="let">B.</span><span>Insertion Sort</span></div>
+            <div class="opt"><span class="let">C.</span><span>Quick Sort</span></div>
+            <div class="opt"><span class="let">D.</span><span>Merge Sort</span></div>
+          </div>
+          <div class="expl"><b>Ans: D.</b> Merge Sort ko merge step me extra array chahiye (O(n) space) — isliye NOT in-place.</div>
+        </div>
+        <div class="q" data-correct="0">
+          <p class="qtext"><span class="qtag new">NEW</span>Divide and Conquer technique kaunse sorts use karte hain?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>Merge Sort aur Quick Sort</span></div>
+            <div class="opt"><span class="let">B.</span><span>Bubble aur Selection</span></div>
+            <div class="opt"><span class="let">C.</span><span>Insertion aur Bubble</span></div>
+            <div class="opt"><span class="let">D.</span><span>Selection aur Insertion</span></div>
+          </div>
+          <div class="expl"><b>Ans: A.</b> Merge aur Quick dono Divide & Conquer paradigm follow karte hain.</div>
+        </div>
+        <div class="q" data-correct="2">
+          <p class="qtext"><span class="qtag new">NEW</span>Quick Sort ka <b>worst-case space complexity</b> kya hota hai (skewed partition ki wajah se)?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>O(1)</span></div>
+            <div class="opt"><span class="let">B.</span><span>O(log n)</span></div>
+            <div class="opt"><span class="let">C.</span><span>O(n)</span></div>
+            <div class="opt"><span class="let">D.</span><span>O(n²)</span></div>
+          </div>
+          <div class="expl"><b>Ans: C (O(n)).</b> O(log n) sirf balanced partition (best/avg case) me hota hai. Worst case me partition skewed ho jaata hai (jaise already sorted array pe bad pivot), recursion tree ki height n ho jaati hai → stack space O(n).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== SECTION B : EXPRESSIONS =================== -->
+  <section class="topic">
+    <div class="sechead"><span class="num">B</span><h2>Expression Notations + Stack Evaluation</h2></div>
+    <p class="lead">Infix / Prefix / Postfix kya hote hain, conversion ke rules, aur Stack ka use karke postfix/prefix evaluate karna. Exam me numerical evaluation + conversion dono aate hain.</p>
+
+    <!-- B0 definitions -->
+    <div class="block">
+      <h3>B1. Infix / Prefix / Postfix — Definitions <span class="chip high">Must Do</span></h3>
+      <div class="def"><b>Infix:</b> operator <u>operands ke beech</u> me. Jaise <code class="inl">A + B</code>. (Humans ke liye easy, par computer ko precedence + brackets handle karne padte hain.)</div>
+      <div class="def"><b>Prefix (Polish):</b> operator <u>operands se pehle</u>. Jaise <code class="inl">+ A B</code>.</div>
+      <div class="def"><b>Postfix (Reverse Polish / RPN):</b> operator <u>operands ke baad</u>. Jaise <code class="inl">A B +</code>.</div>
+
+      <div class="tablewrap"><table>
+        <thead><tr><th>Infix</th><th>Prefix</th><th>Postfix</th></tr></thead>
+        <tbody>
+          <tr><td>A + B</td><td>+ A B</td><td>A B +</td></tr>
+          <tr><td>A + B * C</td><td>+ A * B C</td><td>A B C * +</td></tr>
+          <tr><td>(A + B) * C</td><td>* + A B C</td><td>A B + C *</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="tip"><b>Computer postfix/prefix kyun pasand karta hai?</b> In notations me na to <b>brackets</b> chahiye na <b>precedence rules</b> — compiler stack se seedha left-to-right evaluate kar leta hai. Isliye compilers expression ko pehle postfix me convert karte hain.</div>
+
+      <h4>Operator Precedence & Associativity</h4>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Precedence</th><th>Operators</th><th>Associativity</th></tr></thead>
+        <tbody>
+          <tr><td class="cred">Highest</td><td>^ (power)</td><td>Right to Left</td></tr>
+          <tr><td class="camber">Middle</td><td>* &nbsp; /</td><td>Left to Right</td></tr>
+          <tr><td class="cgreen">Lowest</td><td>+ &nbsp; −</td><td>Left to Right</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="mcqwrap" data-quiz>
+        <div class="mcqhead"><span class="dot"></span> Notations — MCQs</div>
+        <div class="q" data-correct="1">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Postfix notation ko aur kis naam se jaante hain?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>Polish notation</span></div>
+            <div class="opt"><span class="let">B.</span><span>Reverse Polish notation</span></div>
+            <div class="opt"><span class="let">C.</span><span>Standard notation</span></div>
+            <div class="opt"><span class="let">D.</span><span>Inorder notation</span></div>
+          </div>
+          <div class="expl"><b>Ans: B.</b> Postfix = Reverse Polish Notation (RPN). Prefix = Polish Notation.</div>
+        </div>
+        <div class="q" data-correct="2">
+          <p class="qtext"><span class="qtag new">NEW</span>Infix expression <code>A + B</code> ka prefix form kya hoga?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>A B +</span></div>
+            <div class="opt"><span class="let">B.</span><span>A + B</span></div>
+            <div class="opt"><span class="let">C.</span><span>+ A B</span></div>
+            <div class="opt"><span class="let">D.</span><span>+ B A</span></div>
+          </div>
+          <div class="expl"><b>Ans: C.</b> Prefix me operator pehle aata hai → <code class="inl">+ A B</code>.</div>
+        </div>
+        <div class="q" data-correct="0">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Operators me se sabse high precedence kiska hai?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>^ (exponent)</span></div>
+            <div class="opt"><span class="let">B.</span><span>*</span></div>
+            <div class="opt"><span class="let">C.</span><span>+</span></div>
+            <div class="opt"><span class="let">D.</span><span>−</span></div>
+          </div>
+          <div class="expl"><b>Ans: A.</b> Precedence order: ^ &gt; (* , /) &gt; (+ , −). ^ right-associative hota hai.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B2 infix to postfix -->
+    <div class="block">
+      <h3>B2. Infix → Postfix Conversion <span class="chip med">High</span></h3>
+      <div class="def"><b>Rule (Stack method):</b> Left-to-right scan karo. Operand → directly output. Operator → stack pe tab tak pop karo jab tak stack-top ka precedence current operator se ≥ na ho, fir push. <code class="inl">(</code> push, <code class="inl">)</code> aane par <code class="inl">(</code> tak pop karo.</div>
+
+      <h4>Example: A + B * C</h4>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Symbol</th><th>Stack</th><th>Output (Postfix)</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>(empty)</td><td>A</td></tr>
+          <tr><td>+</td><td>+</td><td>A</td></tr>
+          <tr><td>B</td><td>+</td><td>A B</td></tr>
+          <tr><td>*</td><td>+ *</td><td>A B</td></tr>
+          <tr><td>C</td><td>+ *</td><td>A B C</td></tr>
+          <tr><td>end</td><td>(pop all)</td><td class="cgreen">A B C * +</td></tr>
+        </tbody>
+      </table></div>
+      <p>Note: <code class="inl">*</code> ki precedence <code class="inl">+</code> se zyada hai, isliye <code class="inl">*</code> pehle output hua. Answer = <code class="inl">A B C * +</code>.</p>
+
+      <div class="mcqwrap" data-quiz>
+        <div class="mcqhead"><span class="dot"></span> Infix → Postfix — MCQs</div>
+        <div class="q" data-correct="1">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Infix <code>(A + B) * C</code> ka postfix form kya hoga?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>A B C + *</span></div>
+            <div class="opt"><span class="let">B.</span><span>A B + C *</span></div>
+            <div class="opt"><span class="let">C.</span><span>A + B C *</span></div>
+            <div class="opt"><span class="let">D.</span><span>* + A B C</span></div>
+          </div>
+          <div class="expl"><b>Ans: B.</b> Brackets ki wajah se pehle A B + hota hai, fir us pure result ko C se multiply → <code class="inl">A B + C *</code>.</div>
+        </div>
+        <div class="q" data-correct="2">
+          <p class="qtext"><span class="qtag new">NEW</span>Infix <code>A + B * C</code> ka sahi postfix kaunsa hai?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>A B + C *</span></div>
+            <div class="opt"><span class="let">B.</span><span>A B C + *</span></div>
+            <div class="opt"><span class="let">C.</span><span>A B C * +</span></div>
+            <div class="opt"><span class="let">D.</span><span>A + B C *</span></div>
+          </div>
+          <div class="expl"><b>Ans: C.</b> <code class="inl">*</code> precedence zyada → B C * pehle, fir A ke saath + → <code class="inl">A B C * +</code>.</div>
+        </div>
+        <div class="q" data-correct="0">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Infix → Postfix conversion me kaunsa data structure use hota hai?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>Stack</span></div>
+            <div class="opt"><span class="let">B.</span><span>Queue</span></div>
+            <div class="opt"><span class="let">C.</span><span>Linked List</span></div>
+            <div class="opt"><span class="let">D.</span><span>Tree</span></div>
+          </div>
+          <div class="expl"><b>Ans: A.</b> Operators ko temporarily hold karne ke liye Stack use hota hai (LIFO).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B3 infix to prefix -->
+    <div class="block">
+      <h3>B3. Infix → Prefix Conversion <span class="chip low">Revise</span></h3>
+      <div class="def"><b>Easy trick:</b> (1) Expression ko <u>reverse</u> karo (brackets bhi swap: ( ↔ )). (2) Use postfix me convert karo. (3) Result ko wapas <u>reverse</u> kar do = Prefix.</div>
+      <p>Example: <code class="inl">(A + B) * C</code> → Prefix = <code class="inl">* + A B C</code></p>
+      <div class="mcqwrap" data-quiz>
+        <div class="mcqhead"><span class="dot"></span> Infix → Prefix — MCQs</div>
+        <div class="q" data-correct="0">
+          <p class="qtext"><span class="qtag new">NEW</span>Infix <code>A + B * C</code> ka prefix form?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>+ A * B C</span></div>
+            <div class="opt"><span class="let">B.</span><span>* + A B C</span></div>
+            <div class="opt"><span class="let">C.</span><span>A B C * +</span></div>
+            <div class="opt"><span class="let">D.</span><span>+ * A B C</span></div>
+          </div>
+          <div class="expl"><b>Ans: A.</b> B*C pehle (* B C), fir A ke saath + → <code class="inl">+ A * B C</code>.</div>
+        </div>
+        <div class="q" data-correct="2">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Infix → Prefix banane ka shortcut me pehla step kya hai?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>Seedha postfix banao</span></div>
+            <div class="opt"><span class="let">B.</span><span>Operators delete karo</span></div>
+            <div class="opt"><span class="let">C.</span><span>Expression reverse karo (brackets swap karke)</span></div>
+            <div class="opt"><span class="let">D.</span><span>Stack empty karo</span></div>
+          </div>
+          <div class="expl"><b>Ans: C.</b> Reverse → postfix → reverse = prefix. ( aur ) ko bhi swap karna na bhoolo.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B4 POSTFIX EVALUATION -->
+    <div class="block">
+      <h3>B4. Postfix Evaluation using Stack <span class="chip high">Must Do</span></h3>
+      <div class="def"><b>Algorithm:</b> Left-to-right scan. <b>Operand</b> aaye → stack me <b>push</b>. <b>Operator</b> aaye → top ke do elements <b>pop</b> karo, operation karo, result wapas <b>push</b>. End me stack ka top = answer.</div>
+      <div class="trap"><b>⚠ Order bahut important:</b> Pehla pop = <b>right operand</b> (op2), doosra pop = <b>left operand</b> (op1). Result = <code class="inl">op1 OP op2</code>. <code class="inl">−</code> aur <code class="inl">/</code> me order galat kiya to answer galat aa jaayega.</div>
+
+      <h4>Example: evaluate &nbsp;<code class="inl">8 2 / 3 −</code></h4>
+      <figure>
+        <svg viewBox="0 0 640 300" role="img" aria-label="Postfix evaluation stack steps">
+          <style>
+            .stk{fill:#fff;stroke:#2D3A5A;stroke-width:1.4}.stv{font-family:var(--mono);font-size:14px;font-weight:700;text-anchor:middle;fill:#1A1C22}
+            .step{font-family:var(--mono);font-size:11px;fill:#5E6473;text-anchor:middle}.sym{font-family:var(--mono);font-size:16px;font-weight:700;text-anchor:middle;fill:#E8643C}
+            .res{fill:#e3f3e6;stroke:#3FA34D}
+          </style>
+          <!-- step1 push 8 -->
+          <text class="sym" x="55" y="24">8</text><text class="step" x="55" y="40">push</text>
+          <rect class="stk" x="32" y="120" width="46" height="30"/><text class="stv" x="55" y="141">8</text>
+          <line x1="32" y1="150" x2="32" y2="270" stroke="#2D3A5A"/><line x1="78" y1="150" x2="78" y2="270" stroke="#2D3A5A"/><line x1="32" y1="270" x2="78" y2="270" stroke="#2D3A5A"/>
+          <!-- step2 push 2 -->
+          <text class="sym" x="155" y="24">2</text><text class="step" x="155" y="40">push</text>
+          <rect class="stk" x="132" y="90" width="46" height="30"/><text class="stv" x="155" y="111">2</text>
+          <rect class="stk" x="132" y="120" width="46" height="30"/><text class="stv" x="155" y="141">8</text>
+          <line x1="132" y1="120" x2="132" y2="270" stroke="#2D3A5A"/><line x1="178" y1="120" x2="178" y2="270" stroke="#2D3A5A"/><line x1="132" y1="270" x2="178" y2="270" stroke="#2D3A5A"/>
+          <!-- step3 / -->
+          <text class="sym" x="265" y="24">/</text><text class="step" x="265" y="40">8 / 2 = 4</text>
+          <text class="step" x="265" y="54">pop 2, pop 8</text>
+          <rect class="stk res" x="242" y="120" width="46" height="30"/><text class="stv" x="265" y="141">4</text>
+          <line x1="242" y1="150" x2="242" y2="270" stroke="#2D3A5A"/><line x1="288" y1="150" x2="288" y2="270" stroke="#2D3A5A"/><line x1="242" y1="270" x2="288" y2="270" stroke="#2D3A5A"/>
+          <!-- step4 push 3 -->
+          <text class="sym" x="375" y="24">3</text><text class="step" x="375" y="40">push</text>
+          <rect class="stk" x="352" y="90" width="46" height="30"/><text class="stv" x="375" y="111">3</text>
+          <rect class="stk" x="352" y="120" width="46" height="30"/><text class="stv" x="375" y="141">4</text>
+          <line x1="352" y1="120" x2="352" y2="270" stroke="#2D3A5A"/><line x1="398" y1="120" x2="398" y2="270" stroke="#2D3A5A"/><line x1="352" y1="270" x2="398" y2="270" stroke="#2D3A5A"/>
+          <!-- step5 - -->
+          <text class="sym" x="485" y="24">−</text><text class="step" x="485" y="40">4 − 3 = 1</text>
+          <text class="step" x="485" y="54">pop 3, pop 4</text>
+          <rect class="stk res" x="462" y="120" width="46" height="30"/><text class="stv" x="485" y="141">1</text>
+          <line x1="462" y1="150" x2="462" y2="270" stroke="#2D3A5A"/><line x1="508" y1="150" x2="508" y2="270" stroke="#2D3A5A"/><line x1="462" y1="270" x2="508" y2="270" stroke="#2D3A5A"/>
+          <!-- answer -->
+          <text class="sym" x="585" y="24" fill="#3FA34D">= 1</text><text class="step" x="585" y="40">ANSWER</text>
+          <rect class="stk res" x="562" y="120" width="46" height="30"/><text class="stv" x="585" y="141" fill="#2e7d3a">1</text>
+        </svg>
+        <figcaption>Postfix 8 2 / 3 − → ((8/2)−3) = 1 &nbsp;|&nbsp; pehla pop = right operand, dhyaan rakho</figcaption>
+      </figure>
+
+      <div class="mcqwrap" data-quiz>
+        <div class="mcqhead"><span class="dot"></span> Postfix Evaluation — MCQs</div>
+        <div class="q" data-correct="2">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Postfix expression evaluate karne ke liye kaunsa data structure use hota hai?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>Queue</span></div>
+            <div class="opt"><span class="let">B.</span><span>Tree</span></div>
+            <div class="opt"><span class="let">C.</span><span>Stack</span></div>
+            <div class="opt"><span class="let">D.</span><span>Array list (sorted)</span></div>
+          </div>
+          <div class="expl"><b>Ans: C.</b> Operands ko hold karne aur LIFO order me pop karne ke liye Stack use hota hai.</div>
+        </div>
+        <div class="q" data-correct="1">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Postfix <code>2 3 + 4 *</code> ka result kya hoga?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>14</span></div>
+            <div class="opt"><span class="let">B.</span><span>20</span></div>
+            <div class="opt"><span class="let">C.</span><span>24</span></div>
+            <div class="opt"><span class="let">D.</span><span>9</span></div>
+          </div>
+          <div class="expl"><b>Ans: B (20).</b> push 2,3 → '+' → 2+3=5 → push 4 → '*' → 5*4=20. (= (2+3)*4)</div>
+        </div>
+        <div class="q" data-correct="3">
+          <p class="qtext"><span class="qtag new">NEW</span>Postfix <code>8 2 / 3 −</code> evaluate karo:</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>−1</span></div>
+            <div class="opt"><span class="let">B.</span><span>7</span></div>
+            <div class="opt"><span class="let">C.</span><span>0.5</span></div>
+            <div class="opt"><span class="let">D.</span><span>1</span></div>
+          </div>
+          <div class="expl"><b>Ans: D (1).</b> 8/2 = 4, fir 4 − 3 = 1. Order: pehla pop right operand hota hai.</div>
+        </div>
+        <div class="q" data-correct="0">
+          <p class="qtext"><span class="qtag new">NEW</span>Postfix <code>5 6 2 + *</code> ka result?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>40</span></div>
+            <div class="opt"><span class="let">B.</span><span>30</span></div>
+            <div class="opt"><span class="let">C.</span><span>32</span></div>
+            <div class="opt"><span class="let">D.</span><span>13</span></div>
+          </div>
+          <div class="expl"><b>Ans: A (40).</b> 6+2 = 8 pehle, fir 5*8 = 40. (= 5*(6+2))</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B5 prefix eval -->
+    <div class="block">
+      <h3>B5. Prefix Evaluation using Stack <span class="chip med">High</span></h3>
+      <div class="def"><b>Algorithm:</b> Prefix me scan <u>RIGHT-to-LEFT</u> karo. Operand → push. Operator → do pop karo, par yahan <b>pehla pop = left operand (op1)</b>, doosra pop = right operand (op2). Result = <code class="inl">op1 OP op2</code>, push.</div>
+      <div class="trap"><b>Postfix vs Prefix order yaad rakho:</b><br>• <b>Postfix</b> → left-to-right scan → result = (2nd pop) OP (1st pop)<br>• <b>Prefix</b> → right-to-left scan → result = (1st pop) OP (2nd pop)</div>
+      <p>Example: Prefix <code class="inl">− 8 3</code> → right se: push 3, push 8, '−' → pop 8 (op1), pop 3 (op2) → 8 − 3 = <b>5</b>.</p>
+
+      <div class="mcqwrap" data-quiz>
+        <div class="mcqhead"><span class="dot"></span> Prefix Evaluation — MCQs</div>
+        <div class="q" data-correct="1">
+          <p class="qtext"><span class="qtag new">NEW</span>Prefix expression evaluate karte time scan kis direction me hota hai?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>Left to Right</span></div>
+            <div class="opt"><span class="let">B.</span><span>Right to Left</span></div>
+            <div class="opt"><span class="let">C.</span><span>Beech se</span></div>
+            <div class="opt"><span class="let">D.</span><span>Random</span></div>
+          </div>
+          <div class="expl"><b>Ans: B.</b> Prefix ko Right-to-Left scan karte hain (postfix Left-to-Right). Ye exam ka classic distinction hai.</div>
+        </div>
+        <div class="q" data-correct="2">
+          <p class="qtext"><span class="qtag pyq">PYQ</span>Prefix <code>+ * 2 3 4</code> ka result kya hoga?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>14</span></div>
+            <div class="opt"><span class="let">B.</span><span>20</span></div>
+            <div class="opt"><span class="let">C.</span><span>10</span></div>
+            <div class="opt"><span class="let">D.</span><span>24</span></div>
+          </div>
+          <div class="expl"><b>Ans: C (10).</b> Right→left: push 4,3,2 → '*' → 2*3=6 push → '+' → 6+4=10. (= (2*3)+4)</div>
+        </div>
+        <div class="q" data-correct="0">
+          <p class="qtext"><span class="qtag new">NEW</span>Prefix <code>− 9 4</code> ka result?</p>
+          <div class="opts">
+            <div class="opt"><span class="let">A.</span><span>5</span></div>
+            <div class="opt"><span class="let">B.</span><span>−5</span></div>
+            <div class="opt"><span class="let">C.</span><span>13</span></div>
+            <div class="opt"><span class="let">D.</span><span>36</span></div>
+          </div>
+          <div class="expl"><b>Ans: A (5).</b> Right→left: push 4, push 9, '−' → pop 9 (op1), pop 4 (op2) → 9 − 4 = 5.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    📘 Computer Anudeshak 2026 · Paper 2 · DSA — Sorting + Expressions<br>
+    Sab MCQ wahi cover karte hain jo theory upar di gayi hai. Best of luck, Himanshu! 🎯
+  </footer>
+</div>
+
+<div class="scorebar">
+  <span>Score: <b id="sc-correct">0</b> / <b id="sc-total">0</b></span>
+  <span>Attempted: <b id="sc-att">0</b> / <span id="sc-all">0</span></span>
+  <span class="acc">Accuracy: <b id="sc-acc">0%</b></span>
+  <button class="resetbtn" onclick="resetQuiz()">Reset</button>
+</div>
+
+<script>
+(function(){
+  const allQ = Array.from(document.querySelectorAll('.q'));
+  document.getElementById('sc-total').textContent = allQ.length;
+  document.getElementById('sc-all').textContent = allQ.length;
+  let correct=0, attempted=0;
+
+  allQ.forEach(q=>{
+    const ans = parseInt(q.getAttribute('data-correct'),10);
+    const opts = Array.from(q.querySelectorAll('.opt'));
+    const expl = q.querySelector('.expl');
+    opts.forEach((opt,idx)=>{
+      opt.addEventListener('click',()=>{
+        if(q.dataset.done) return;
+        q.dataset.done='1';
+        attempted++;
+        opts.forEach(o=>o.classList.add('lock'));
+        opts[ans].classList.add('correct');
+        if(idx===ans){ correct++; }
+        else { opt.classList.add('wrong'); }
+        if(expl) expl.classList.add('show');
+        update();
+      });
+    });
+  });
+
+  function update(){
+    document.getElementById('sc-correct').textContent=correct;
+    document.getElementById('sc-att').textContent=attempted;
+    const acc = attempted? Math.round(correct/attempted*100):0;
+    document.getElementById('sc-acc').textContent=acc+'%';
+  }
+  window.resetQuiz=function(){
+    correct=0;attempted=0;
+    allQ.forEach(q=>{
+      delete q.dataset.done;
+      q.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong','lock'));
+      const e=q.querySelector('.expl'); if(e)e.classList.remove('show');
+    });
+    update();
+  };
+})();
+
+function downloadPage(){
+  const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='DSA_Sorting_Expressions_CA2026.html';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+</script>
+</body>
+</html>

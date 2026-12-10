@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajasthan Geography – Soil, Climate, Census & Geology | Computer Anudeshak 2026</title>
+<style>
+  :root{
+    --bg:#0f1419; --card:#161d26; --accent:#e8a23d; --accent2:#4cb5ae;
+    --text:#e7ecef; --muted:#9aa7b0; --high:#d9534f; --med:#e8a23d; --low:#4cb5ae;
+    --ans:#1f3b2c;
+  }
+  *{box-sizing:border-box;}
+  body{
+    font-family:"Segoe UI",Arial,sans-serif; background:linear-gradient(180deg,#0f1419,#10161d);
+    color:var(--text); margin:0; padding:0; line-height:1.55;
+  }
+  header{
+    background:linear-gradient(120deg,#1a2530,#0f1419); padding:30px 6vw 22px; border-bottom:3px solid var(--accent);
+    position:relative;
+  }
+  header h1{margin:0 0 6px; font-size:1.7rem; color:var(--accent);}
+  header p{margin:0; color:var(--muted); font-size:0.95rem;}
+  #downloadBtn{
+    position:absolute; top:24px; right:6vw; background:var(--accent); color:#15201f; border:none;
+    padding:11px 20px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.95rem;
+    box-shadow:0 4px 14px rgba(232,162,61,.35);
+  }
+  #downloadBtn:hover{background:#f3b659;}
+  nav{
+    display:flex; flex-wrap:wrap; gap:8px; padding:14px 6vw; background:#121922; border-bottom:1px solid #243140;
+    position:sticky; top:0; z-index:50;
+  }
+  nav a{
+    color:var(--text); text-decoration:none; background:#1c2733; padding:7px 13px; border-radius:20px;
+    font-size:0.82rem; border:1px solid #2c3a48;
+  }
+  nav a:hover{background:var(--accent2); color:#0f1419;}
+  main{padding:0 6vw 60px; max-width:1100px; margin:0 auto;}
+  section{margin-top:46px;}
+  .topic-card{
+    background:var(--card); border-radius:14px; padding:26px 28px; border:1px solid #233040;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  h2{color:var(--accent2); font-size:1.4rem; margin-top:0; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  h3{color:var(--accent); font-size:1.12rem; margin-bottom:6px;}
+  .weight{
+    font-size:0.72rem; font-weight:700; padding:4px 11px; border-radius:20px; letter-spacing:.3px;
+  }
+  .w-high{background:rgba(217,83,79,.18); color:var(--high); border:1px solid var(--high);}
+  .w-med{background:rgba(232,162,61,.18); color:var(--med); border:1px solid var(--med);}
+  .w-low{background:rgba(76,181,174,.18); color:var(--low); border:1px solid var(--low);}
+  .def-box{
+    background:#101720; border-left:4px solid var(--accent2); padding:12px 16px; margin:14px 0; border-radius:6px;
+    font-size:0.94rem;
+  }
+  .def-box b{color:var(--accent2);}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:0.88rem;}
+  th,td{border:1px solid #2c3a48; padding:8px 10px; text-align:left;}
+  th{background:#1c2733; color:var(--accent);}
+  tr:nth-child(even){background:#131b24;}
+  .note{
+    background:#1c1f14; border:1px solid #4a4422; color:#e8d99c; padding:10px 14px; border-radius:8px;
+    font-size:0.86rem; margin:14px 0;
+  }
+  svg{display:block; margin:18px auto; max-width:100%;}
+  .mcq-block{
+    margin-top:24px; background:#101720; border-radius:10px; padding:18px 20px; border:1px dashed #2c3a48;
+  }
+  .mcq-block h4{color:var(--accent); margin-top:0; font-size:1rem; border-bottom:1px solid #233040; padding-bottom:8px;}
+  .q{margin-bottom:16px;}
+  .q p{margin:0 0 6px; font-weight:600;}
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:5px; font-size:0.88rem; color:var(--muted);}
+  .src{font-size:0.72rem; color:var(--muted); font-style:italic;}
+  .ans{
+    margin-top:5px; font-size:0.85rem; background:var(--ans); color:#9be3ad; display:inline-block;
+    padding:3px 10px; border-radius:6px; cursor:pointer;
+  }
+  .ans summary{cursor:pointer; outline:none;}
+  footer{text-align:center; color:var(--muted); padding:30px; font-size:0.8rem; border-top:1px solid #233040; margin-top:40px;}
+  .pyq{color:#7fd1ff;}
+  @media print{
+    nav,#downloadBtn{display:none;}
+    body{background:#fff; color:#000;}
+    .topic-card{background:#fff; border:1px solid #999;}
+    .def-box{background:#f4f4f4;}
+    h2{color:#003049;} h3{color:#7a4a00;}
+  }
+  @media (max-width:600px){
+    .opts{grid-template-columns:1fr;}
+    header h1{font-size:1.3rem;}
+    #downloadBtn{position:static; margin-top:14px; display:inline-block;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>राजस्थान भूगोल — Computer Anudeshak 2026 Special Notes</h1>
+  <p>Topic Focus: मृदा (Soil) • जलवायु (Climate) • जनगणना 2011 (Census) • पूर्व-कैंब्रियन शैल (Pre-Cambrian Geology)</p>
+  <button id="downloadBtn" onclick="window.print()">⬇ Download as PDF</button>
+</header>
+
+<nav>
+  <a href="#soil">1. मृदा / Soil</a>
+  <a href="#climate">2. जलवायु / Climate</a>
+  <a href="#census">3. जनगणना 2011</a>
+  <a href="#geology">4. भूगर्भिक शैल</a>
+  <a href="#strategy">Exam Strategy 2026</a>
+</nav>
+
+<main>
+
+<!-- ============ INTRO ============ -->
+<section>
+  <div class="topic-card">
+    <h2>📌 इन Topics का Computer Anudeshak Exam में महत्व क्यों?</h2>
+    <p>RSMSSB का "Basic Computer Instructor / Anudeshak" Paper-1 (General Knowledge + Reasoning) में करीब <b>25 प्रश्न Rajasthan GK</b> से आते हैं। 2022 पेपर (Q.1-49 देखें — attached PYQ) में Soil से 1, Climate-related geography से 2-3, Census/Demography से 1-2, और Geology (rocks) से 1 प्रश्न था। 2026 के नए pattern में भी यही weightage range रहने की संभावना है क्योंकि RSMSSB हर वर्ष Static GK syllabus नहीं बदलता — सिर्फ current affairs भाग अपडेट होता है।</p>
+    <table>
+      <tr><th>Topic</th><th>2022 Paper में प्रश्न</th><th>अनुमानित 2026 Weightage</th></tr>
+      <tr><td>Soil (मृदा)</td><td>Q.32 (1 प्रश्न)</td><td><span class="weight w-med">Medium — 1 प्रश्न</span></td></tr>
+      <tr><td>Climate Regions (Köppen/Thornthwaite)</td><td>Indirect (Q.35 जलवायु प्रदेश कोड)</td><td><span class="weight w-high">High — 1-2 प्रश्न</span></td></tr>
+      <tr><td>Census 2011 (Sex Ratio)</td><td>Q.5 (1 प्रश्न)</td><td><span class="weight w-med">Medium — 1 प्रश्न</span></td></tr>
+      <tr><td>Pre-Cambrian Rocks / Geology</td><td>Q.13 (1 प्रश्न)</td><td><span class="weight w-low">Low-Medium — 0-1 प्रश्न</span></td></tr>
+    </table>
+    <div class="note">⚠️ ध्यान दें: ये चारों topics मिलकर "Rajasthan Geography" section का करीब 15-20% बनाते हैं। Geography section कुल मिलाकर 100 में से 8-10 प्रश्न तक ला सकता है, इसलिए इन्हें बहुत मजबूती से तैयार करें।</div>
+  </div>
+</section>
+
+<!-- ============ 1. SOIL ============ -->
+<section id="soil">
+  <div class="topic-card">
+    <h2>1️⃣ राजस्थान की मृदा (Soils of Rajasthan) <span class="weight w-med">Medium Priority</span></h2>
+
+    <div class="def-box"><b>Definition:</b> मृदा (Soil) पृथ्वी की ऊपरी परत है जो चट्टानों के अपक्षय (weathering) तथा जैविक पदार्थों के विघटन से बनती है। राजस्थान में मुख्यतः 6 प्रकार की मृदाएँ पाई जाती हैं।</div>
+
+    <h3>मृदा के प्रकार, विस्तार व विशेषताएँ</h3>
+    <table>
+      <tr><th>मृदा प्रकार</th><th>प्रमुख जिले (विस्तार)</th><th>विशेषता</th><th>उपयुक्त फसलें</th></tr>
+      <tr><td><b>1. जलोढ़ मृदा (Alluvial)</b></td><td>अलवर, भरतपुर, धौलपुर, जयपुर, सवाई माधोपुर, गंगानगर (उत्तर-पूर्व)</td><td>सर्वाधिक उपजाऊ, चूना, फास्फोरिक एसिड व ह्यूमस की कमी, कंकर युक्त</td><td>गेहूं, चावल, कपास, तंबाकू</td></tr>
+      <tr><td><b>2. लाल-पीली मृदा (Red & Yellow)</b></td><td>सिरोही, भीलवाड़ा, सवाई माधोपुर, अजमेर (Western Sawai Madhopur-Sirohi-Bhilwara-Ajmer)</td><td>फेरिक ऑक्साइड के अधिक hydration से पीला रंग; pH 5.5–8.5; silty loam बनावट; ग्रेनाइट-शिस्ट-नीस के विघटन से निर्मित; कैल्शियम व नाइट्रोजन की कमी</td><td>मूंगफली, कपास</td></tr>
+      <tr><td><b>3. लाल दोमट मृदा (Red Loamy)</b></td><td>बांसवाड़ा, डूंगरपुर, प्रतापगढ़, दक्षिण उदयपुर</td><td>आयरन ऑक्साइड से लाल रंग; metamorphic rocks के क्षरण से निर्मित</td><td>मक्का, चावल, गन्ना</td></tr>
+      <tr><td><b>4. काली मृदा (Black/Regur/Cotton Soil)</b></td><td>कोटा, बूंदी, बारां, झालावाड़ (हाड़ौती)</td><td>बेसाल्ट लावा से निर्मित; जल धारण क्षमता सर्वाधिक; "स्वतः जुताई मृदा"; चूना, नाइट्रोजन, फास्फोरस की कमी, पोटाश पर्याप्त</td><td>कपास, सोयाबीन, मसाले</td></tr>
+      <tr><td><b>5. भूरी-रेतीली / मरुस्थलीय मृदा (Sierozem/Desert)</b></td><td>जैसलमेर, बीकानेर, बाड़मेर, जोधपुर, शेखावाटी</td><td>बलुआ पत्थर से निर्मित; कैल्शियम अधिक, बार-बार सिंचाई आवश्यक</td><td>बाजरा, चना, मूंगफली</td></tr>
+      <tr><td><b>6. लवणीय/क्षारीय मृदा (Saline/Alkaline)</b></td><td>श्रीगंगानगर, हनुमानगढ़, बीकानेर, जालौर (सांचौर), बाड़मेर</td><td>अधिक सिंचाई से सफेद परत (Reh/Kallar); pH&gt;8 क्षारीय</td><td>उपचार: जिप्सम, leaching, ग्वार-धैंचा हरी खाद</td></tr>
+    </table>
+
+    <div class="note">🎯 <b>2022 Paper Q.32 का Official उत्तर:</b> "Ajmer-Sirohi-Dungarpur-Banswara" (विकल्प D) — यह प्रश्न थोड़ा विवादित रहा क्योंकि अलग-अलग स्रोत अलग जिले बताते हैं। Standard answer key के अनुसार लाल-पीली मृदा मुख्यतः <b>Sirohi-Bhilwara-Sawai Madhopur-Ajmer</b> क्षेत्र में है, पर कुछ किताबों में Dungarpur-Banswara को भी red-yellow belt में शामिल किया गया है क्योंकि वहां red loamy soil पाई जाती है — परीक्षा में दोनों version देख कर जाएँ।</div>
+
+    <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg">
+      <rect width="760" height="230" fill="#0d131a" rx="10"/>
+      <text x="380" y="26" text-anchor="middle" fill="#e8a23d" font-size="15" font-weight="bold">राजस्थान मृदा वितरण (दिशा अनुसार)</text>
+      <g font-size="12" fill="#e7ecef">
+        <rect x="30" y="50" width="160" height="55" fill="#caa15a" rx="6"/>
+        <text x="110" y="75" text-anchor="middle">पश्चिम (West)</text>
+        <text x="110" y="92" text-anchor="middle" font-size="10">मरुस्थलीय / लवणीय</text>
+
+        <rect x="210" y="50" width="160" height="55" fill="#b5651d" rx="6"/>
+        <text x="290" y="75" text-anchor="middle">मध्य-दक्षिण (Sirohi belt)</text>
+        <text x="290" y="92" text-anchor="middle" font-size="10">लाल-पीली मृदा</text>
+
+        <rect x="390" y="50" width="160" height="55" fill="#7a2e1d" rx="6"/>
+        <text x="470" y="75" text-anchor="middle">दक्षिण (Banswara-Dungarpur)</text>
+        <text x="470" y="92" text-anchor="middle" font-size="10">लाल दोमट</text>
+
+        <rect x="570" y="50" width="160" height="55" fill="#2c2c2c" rx="6"/>
+        <text x="650" y="75" text-anchor="middle">हाड़ौती (Kota-Bundi)</text>
+        <text x="650" y="92" text-anchor="middle" font-size="10">काली मृदा</text>
+
+        <rect x="210" y="130" width="340" height="55" fill="#8c6239" rx="6"/>
+        <text x="380" y="155" text-anchor="middle">उत्तर-पूर्व (Alwar-Bharatpur-SwM)</text>
+        <text x="380" y="172" text-anchor="middle" font-size="10">जलोढ़ मृदा (सर्वाधिक उपजाऊ)</text>
+      </g>
+    </svg>
+
+    <div class="mcq-block">
+      <h4>📝 Practice MCQs — मृदा (PYQ + New Pattern)</h4>
+
+      <div class="q">
+        <p>1. (Paper-1, Q.32 — PYQ) राजस्थान के किन जिलों में लाल व पीली मृदा पाई जाती है?</p>
+        <div class="opts"><span>(A) सवाई माधोपुर-कोटा-बूंदी-भीलवाड़ा</span><span>(B) सिरोही-अजमेर-टोंक-जयपुर</span><span>(C) सवाई माधोपुर-सिरोही-भीलवाड़ा-अजमेर</span><span>(D) अजमेर-सिरोही-डूंगरपुर-बांसवाड़ा</span></div>
+        <span class="src pyq">[18 June 2022, Paper-1]</span>
+        <details class="ans"><summary>उत्तर देखें</summary>(D) अजमेर-सिरोही-डूंगरपुर-बांसवाड़ा — Official Answer Key के अनुसार</details>
+      </div>
+
+      <div class="q">
+        <p>2. (New Pattern) काली मृदा का दूसरा नाम क्या है?</p>
+        <div class="opts"><span>(A) रेगुर मृदा</span><span>(B) सिरोजम मृदा</span><span>(C) कांप मृदा</span><span>(D) रेह मृदा</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(A) रेगुर मृदा (Cotton/Self-ploughing soil)</details>
+      </div>
+
+      <div class="q">
+        <p>3. (New Pattern) राजस्थान में सर्वाधिक क्षेत्रफल पर कौनसी मृदा पाई जाती है?</p>
+        <div class="opts"><span>(A) काली मृदा</span><span>(B) बलुई/रेतीली मृदा</span><span>(C) लाल दोमट</span><span>(D) जलोढ़ मृदा</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(B) बलुई/रेतीली मृदा — राज्य का सबसे बड़ा हिस्सा थार मरुस्थल है</details>
+      </div>
+
+      <div class="q">
+        <p>4. (New Pattern) हाड़ौती क्षेत्र (कोटा-बूंदी-बारां-झालावाड़) में पाई जाने वाली मृदा का निर्माण किस चट्टान से हुआ है?</p>
+        <div class="opts"><span>(A) ग्रेनाइट</span><span>(B) बेसाल्ट लावा</span><span>(C) बलुआ पत्थर</span><span>(D) नीस (Gneiss)</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(B) बेसाल्ट लावा — मालवा पठार से निकटता के कारण</details>
+      </div>
+
+      <div class="q">
+        <p>5. (New Pattern) राजस्थान में मृदा कटाव की "Sheet Erosion (वायु द्वारा)" सर्वाधिक किस क्षेत्र में होता है?</p>
+        <div class="opts"><span>(A) चंबल बेसिन</span><span>(B) पश्चिमी राजस्थान/जैसलमेर</span><span>(C) सिरोही-राजसमंद</span><span>(D) हाड़ौती</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(B) पश्चिमी राजस्थान/जैसलमेर</details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. CLIMATE ============ -->
+<section id="climate">
+  <div class="topic-card">
+    <h2>2️⃣ जलवायु प्रदेश — कोपेन व थॉर्नथ्वेट वर्गीकरण <span class="weight w-high">High Priority</span></h2>
+
+    <div class="def-box"><b>Definition:</b> जलवायु (Climate) किसी क्षेत्र की लंबी अवधि (30 वर्ष औसत) की मौसमी दशाओं को कहते हैं। राजस्थान में वर्षा व तापमान की भिन्नता के आधार पर इसे कोपेन (Köppen) और थॉर्नथ्वेट (Thornthwaite) पद्धतियों से वर्गीकृत किया गया है। कर्क रेखा (23°30'N) डूंगरपुर व बांसवाड़ा से गुजरती है — इसलिए दक्षिणी राजस्थान उष्णकटिबंधीय (Tropical) तथा शेष भाग उपोष्ण (Subtropical) क्षेत्र में आता है।</div>
+
+    <h3>(A) कोपेन वर्गीकरण (Köppen Classification) — 4 भाग</h3>
+    <table>
+      <tr><th>कोड</th><th>नाम</th><th>विस्तार (जिले)</th><th>वर्षा</th><th>वनस्पति</th></tr>
+      <tr><td><b>BWhw</b></td><td>शुष्क मरुस्थल (Hot Desert)</td><td>जैसलमेर, बीकानेर, श्रीगंगानगर, हनुमानगढ़, चूरू, पश्चिमी बाड़मेर</td><td>0–20 cm</td><td>कंटीली झाड़ियाँ (Xerophytes)</td></tr>
+      <tr><td><b>BShw</b></td><td>अर्ध-शुष्क मरुस्थल (Semi-Arid Steppe)</td><td>लूणी बेसिन, घग्घर बेसिन, नागौर, शेखावाटी</td><td>20–40 cm</td><td>Steppe प्रकार घास</td></tr>
+      <tr><td><b>Cwg</b></td><td>उप-आर्द्र (Semi-Humid)</td><td>अलवर, भरतपुर, करौली, टोंक, धौलपुर, राजसमंद, सिरोही, सवाई माधोपुर, उदयपुर, जयपुर — <i>सबसे बड़ा climatic region</i></td><td>40–80 cm</td><td>Dry deciduous (शुष्क पर्णपाती)</td></tr>
+      <tr><td><b>Aw</b></td><td>उष्णकटिबंधीय आर्द्र (Tropical Humid)</td><td>वागड़ क्षेत्र (डूंगरपुर-बांसवाड़ा), माउंट आबू, हाड़ौती (कोटा-बारां-झालावाड़)</td><td>80–120 cm</td><td>सवाना (घनी घास)</td></tr>
+    </table>
+    <div class="note">💡 Memory Trick: <b>B-B-C-A</b> क्रम याद रखें — BWhw (सबसे शुष्क) → BShw → Cwg (सबसे बड़ा क्षेत्र, अधिकतम जनसंख्या घनत्व व कृषि उत्पादकता) → Aw (सबसे अधिक वर्षा/घनी वनस्पति)। D व E श्रेणी राजस्थान में नहीं पाई जाती।</div>
+
+    <h3>(B) थॉर्नथ्वेट वर्गीकरण (Thornthwaite) — 4 भाग</h3>
+    <table>
+      <tr><th>कोड</th><th>नाम</th><th>विस्तार</th></tr>
+      <tr><td><b>EA'd</b></td><td>उष्ण मरुस्थलीय (मरुस्थली)</td><td>बाड़मेर, जैसलमेर, पश्चिमी जोधपुर, दक्षिण-पश्चिमी बीकानेर — हर ऋतु में वर्षा की कमी</td></tr>
+      <tr><td><b>DB'w</b></td><td>उत्तरी राजस्थान</td><td>गंगानगर, हनुमानगढ़, चूरू, बीकानेर — शुष्क छोटी सर्दी, लंबी गर्मी</td></tr>
+      <tr><td><b>CA'w</b></td><td>दक्षिण-पूर्वी राजस्थान</td><td>भरतपुर, जयपुर, दौसा, अलवर, सीकर, झुंझुनू — मध्यम वर्षा, अर्ध-शुष्क वनस्पति</td></tr>
+      <tr><td><b>EA'd</b> (पूर्वी प्रकार/अन्य कोड भी देखें)</td><td>पूर्वी राजस्थान</td><td>गीली ग्रीष्म, शुष्क शीत — सवाना/मानसूनी वनस्पति</td></tr>
+    </table>
+    <div class="note">⚠️ Paper-1 (2022) Q.35 में थॉर्नथ्वेट के codes पर प्रश्न आया था — "DB'w जलवायु प्रदेश – उत्तरी राजस्थान" सही जोड़ा था, जबकि "EA'd जलवायु प्रदेश – पूर्वी राजस्थान" गलत था (सही उत्तर के अनुसार उसे "नहीं सुमेलित" माना गया)। Codes को ध्यान से cross-check करें — परीक्षा में Trick होती है।</div>
+
+    <h3>अन्य महत्वपूर्ण तथ्य (Important Facts)</h3>
+    <table>
+      <tr><th>तथ्य</th><th>विवरण</th></tr>
+      <tr><td>मावठ (Mavath)</td><td>दिसंबर-मार्च में भूमध्यसागरीय पश्चिमी विक्षोभ से होने वाली शीतकालीन वर्षा — रबी फसलों के लिए वरदान — कुल वर्षा का ~10%</td></tr>
+      <tr><td>सर्वाधिक वर्षा</td><td>माउंट आबू (सिरोही) / झालावाड़</td></tr>
+      <tr><td>न्यूनतम वर्षा</td><td>जैसलमेर (फलोदी क्षेत्र)</td></tr>
+      <tr><td>शुष्कतम स्थान</td><td>जैसलमेर — फलोदी (अधिकतम तापमान दर्ज: 51°C, 2016)</td></tr>
+      <tr><td>दो शाखाएँ मानसून की</td><td>अरब सागर शाखा (दक्षिण-दक्षिणपूर्व में वर्षा) व बंगाल की खाड़ी शाखा (पूर्वी राजस्थान में मुख्य वर्षा)</td></tr>
+    </table>
+
+    <svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg">
+      <rect width="760" height="260" fill="#0d131a" rx="10"/>
+      <text x="380" y="26" text-anchor="middle" fill="#4cb5ae" font-size="15" font-weight="bold">कोपेन जलवायु प्रदेश — पूर्व से पश्चिम वर्षा घटान क्रम</text>
+      <g font-size="12" fill="#0d131a" font-weight="bold">
+        <rect x="40" y="60" width="150" height="150" fill="#5ec9c2" rx="8"/>
+        <text x="115" y="140" text-anchor="middle">Aw</text>
+        <rect x="210" y="80" width="150" height="130" fill="#8fd6cf" rx="8"/>
+        <text x="285" y="150" text-anchor="middle">Cwg</text>
+        <rect x="380" y="100" width="150" height="110" fill="#e0c587" rx="8"/>
+        <text x="455" y="160" text-anchor="middle">BShw</text>
+        <rect x="550" y="120" width="150" height="90" fill="#caa15a" rx="8"/>
+        <text x="625" y="170" text-anchor="middle">BWhw</text>
+      </g>
+      <g font-size="11" fill="#e7ecef">
+        <text x="115" y="230">वागड़/हाड़ौती</text>
+        <text x="285" y="230">पूर्वी मैदान</text>
+        <text x="455" y="230">शेखावाटी/लूणी</text>
+        <text x="625" y="230">मरु प्रदेश</text>
+      </g>
+      <text x="380" y="245" text-anchor="middle" fill="#9aa7b0" font-size="11">120cm वर्षा ← → 10-20cm वर्षा (पूर्व से पश्चिम)</text>
+    </svg>
+
+    <div class="mcq-block">
+      <h4>📝 Practice MCQs — जलवायु (PYQ + New Pattern)</h4>
+
+      <div class="q">
+        <p>1. (Paper-1, Q.35 — PYQ adapted) निम्न में से कौनसा युग्म (जलवायु प्रदेश – सुमेलित क्षेत्र) सही सुमेलित नहीं है?</p>
+        <div class="opts"><span>(A) DB'w – उत्तरी राजस्थान</span><span>(B) CA'w – दक्षिण-पूर्वी राजस्थान</span><span>(C) EA'd – पूर्वी राजस्थान</span><span>(D) DA'w – मध्य राजस्थान</span></div>
+        <span class="src pyq">[18 June 2022, Paper-1]</span>
+        <details class="ans"><summary>उत्तर देखें</summary>(C) EA'd – पूर्वी राजस्थान (गलत सुमेलन; EA'd वास्तव में मरुस्थली/पश्चिमी क्षेत्र है)</details>
+      </div>
+
+      <div class="q">
+        <p>2. (New Pattern) कोपेन वर्गीकरण के अनुसार राजस्थान का सबसे बड़ा जलवायु प्रदेश (क्षेत्रफल में) कौनसा है?</p>
+        <div class="opts"><span>(A) BWhw</span><span>(B) BShw</span><span>(C) Cwg</span><span>(D) Aw</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(C) Cwg — पूर्वी/दक्षिण-पूर्वी राजस्थान में फैला सबसे बड़ा क्षेत्र</details>
+      </div>
+
+      <div class="q">
+        <p>3. (New Pattern) "मावठ" वर्षा का कारण क्या है?</p>
+        <div class="opts"><span>(A) दक्षिण-पश्चिम मानसून</span><span>(B) भूमध्यसागरीय पश्चिमी विक्षोभ</span><span>(C) बंगाल की खाड़ी शाखा</span><span>(D) लू (Loo)</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(B) भूमध्यसागरीय पश्चिमी विक्षोभ (Western Disturbances)</details>
+      </div>
+
+      <div class="q">
+        <p>4. (New Pattern) कर्क रेखा (Tropic of Cancer) राजस्थान के किन दो जिलों से होकर गुजरती है?</p>
+        <div class="opts"><span>(A) उदयपुर-चित्तौड़गढ़</span><span>(B) डूंगरपुर-बांसवाड़ा</span><span>(C) सिरोही-पाली</span><span>(D) कोटा-बूंदी</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(B) डूंगरपुर-बांसवाड़ा (23°3' उत्तरी अक्षांश)</details>
+      </div>
+
+      <div class="q">
+        <p>5. (New Pattern) Aw जलवायु प्रदेश की वनस्पति किस प्रकार की है?</p>
+        <div class="opts"><span>(A) मरुस्थलीय कंटीली</span><span>(B) सवाना</span><span>(C) टुंड्रा</span><span>(D) शंकुधारी</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(B) सवाना (ऊँची व सघन घास)</details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CENSUS ============ -->
+<section id="census">
+  <div class="topic-card">
+    <h2>3️⃣ जनगणना 2011 — लिंगानुपात व जनसांख्यिकी <span class="weight w-med">Medium Priority</span></h2>
+
+    <div class="def-box"><b>Definition:</b> लिंगानुपात (Sex Ratio) — प्रति 1000 पुरुषों पर महिलाओं की संख्या। बाल लिंगानुपात (Child Sex Ratio) — 0-6 आयु वर्ग में प्रति 1000 बालकों पर बालिकाओं की संख्या।</div>
+
+    <h3>मुख्य आंकड़े (Census 2011 — Rajasthan)</h3>
+    <table>
+      <tr><th>संकेतक</th><th>आंकड़ा</th></tr>
+      <tr><td>कुल जनसंख्या</td><td>6.85 करोड़ (पुरुष 51.86%, महिला 48.14%)</td></tr>
+      <tr><td>दशकीय वृद्धि दर (2001-11)</td><td>21.31% (भारत के 17.70% से अधिक)</td></tr>
+      <tr><td>जनसंख्या घनत्व</td><td>200 व्यक्ति/वर्ग किमी</td></tr>
+      <tr><td>कुल लिंगानुपात</td><td><b>928</b> (राष्ट्रीय औसत 943 से कम)</td></tr>
+      <tr><td>बाल लिंगानुपात (0-6)</td><td><b>888</b> (2001 में 909 था — गिरावट)</td></tr>
+      <tr><td>साक्षरता दर</td><td>66.11% (पुरुष 79.19%, महिला 52.12%)</td></tr>
+      <tr><td>सर्वाधिक जनसंख्या जिला</td><td>जयपुर (66.26 लाख)</td></tr>
+      <tr><td>न्यूनतम जनसंख्या जिला</td><td>जैसलमेर (6.69 लाख)</td></tr>
+    </table>
+
+    <h3>लिंगानुपात — चरम जिले</h3>
+    <table>
+      <tr><th>श्रेणी</th><th>जिला</th><th>आंकड़ा</th></tr>
+      <tr><td>सर्वाधिक कुल लिंगानुपात</td><td>डूंगरपुर</td><td>994</td></tr>
+      <tr><td><b>न्यूनतम कुल लिंगानुपात</b></td><td><b>धौलपुर</b></td><td><b>846</b></td></tr>
+      <tr><td>न्यूनतम बाल लिंगानुपात (0-6) — PYQ का उत्तर</td><td><b>धौलपुर</b></td><td>~845-857 (सबसे कम)</td></tr>
+      <tr><td>सर्वाधिक बाल लिंगानुपात बढ़ने वाले जिले</td><td>श्रीगंगानगर, हनुमानगढ़, जैसलमेर</td><td>2001→2011 में वृद्धि</td></tr>
+      <tr><td>0-6 आयु वर्ग में सर्वाधिक जनसंख्या %</td><td>जैसलमेर (19.47%)</td><td>—</td></tr>
+      <tr><td>0-6 आयु वर्ग में न्यूनतम जनसंख्या %</td><td>श्रीगंगानगर (12.97%)</td><td>—</td></tr>
+    </table>
+    <div class="note">🎯 <b>Paper-1 (2022) Q.5 का Official उत्तर "धौलपुर"</b> था। यह बार-बार पूछा जाने वाला तथ्य है — धौलपुर राजस्थान में 0-6 आयु वर्ग में न्यूनतम लिंगानुपात तथा सबसे कम कुल लिंगानुपात दोनों के लिए जाना जाता है। डूंगरपुर इसके बिल्कुल विपरीत — सर्वाधिक लिंगानुपात वाला जिला।</div>
+
+    <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="760" height="200" fill="#0d131a" rx="10"/>
+      <text x="380" y="24" text-anchor="middle" fill="#e8a23d" font-size="14" font-weight="bold">लिंगानुपात तुलना — Census 2011</text>
+      <g>
+        <rect x="100" y="40" width="80" height="120" fill="#d9534f" rx="4"/>
+        <text x="140" y="35" text-anchor="middle" fill="#e7ecef" font-size="11">धौलपुर (न्यूनतम)</text>
+        <text x="140" y="155" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">846</text>
+
+        <rect x="280" y="20" width="80" height="140" fill="#9aa7b0" rx="4"/>
+        <text x="320" y="15" text-anchor="middle" fill="#e7ecef" font-size="11">राज्य औसत</text>
+        <text x="320" y="155" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">928</text>
+
+        <rect x="460" y="18" width="80" height="142" fill="#4cb5ae" rx="4"/>
+        <text x="500" y="13" text-anchor="middle" fill="#e7ecef" font-size="11">राष्ट्रीय औसत</text>
+        <text x="500" y="155" text-anchor="middle" fill="#0d131a" font-size="13" font-weight="bold">943</text>
+
+        <rect x="640" y="10" width="80" height="150" fill="#5ec9c2" rx="4"/>
+        <text x="680" y="6" text-anchor="middle" fill="#e7ecef" font-size="11">डूंगरपुर (अधिकतम)</text>
+        <text x="680" y="155" text-anchor="middle" fill="#0d131a" font-size="13" font-weight="bold">994</text>
+      </g>
+      <line x1="60" y1="160" x2="740" y2="160" stroke="#2c3a48" stroke-width="2"/>
+    </svg>
+
+    <div class="mcq-block">
+      <h4>📝 Practice MCQs — जनगणना 2011 (PYQ + New Pattern)</h4>
+
+      <div class="q">
+        <p>1. (Paper-1, Q.5 — PYQ) जनगणना 2011 के अनुसार, राजस्थान में 0 से 6 आयु वर्ग में न्यूनतम लिंगानुपात किस जिले में था?</p>
+        <div class="opts"><span>(A) धौलपुर</span><span>(B) झुंझुनूं</span><span>(C) दौसा</span><span>(D) गंगानगर</span></div>
+        <span class="src pyq">[18 June 2022, Paper-1]</span>
+        <details class="ans"><summary>उत्तर देखें</summary>(A) धौलपुर</details>
+      </div>
+
+      <div class="q">
+        <p>2. (New Pattern) राजस्थान में जनगणना 2011 के अनुसार सर्वाधिक लिंगानुपात वाला जिला कौनसा है?</p>
+        <div class="opts"><span>(A) बांसवाड़ा</span><span>(B) डूंगरपुर</span><span>(C) उदयपुर</span><span>(D) प्रतापगढ़</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(B) डूंगरपुर (994)</details>
+      </div>
+
+      <div class="q">
+        <p>3. (New Pattern) राजस्थान का कुल लिंगानुपात (2011) कितना था?</p>
+        <div class="opts"><span>(A) 921</span><span>(B) 928</span><span>(C) 943</span><span>(D) 888</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(B) 928</details>
+      </div>
+
+      <div class="q">
+        <p>4. (New Pattern) राजस्थान का बाल लिंगानुपात (0-6 वर्ष, 2011) कितना था?</p>
+        <div class="opts"><span>(A) 909</span><span>(B) 888</span><span>(C) 898</span><span>(D) 876</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(B) 888</details>
+      </div>
+
+      <div class="q">
+        <p>5. (New Pattern) 2001 से 2011 के बीच राजस्थान में किस जिले की दशकीय जनसंख्या वृद्धि दर सबसे अधिक थी?</p>
+        <div class="opts"><span>(A) बूंदी</span><span>(B) बाड़मेर</span><span>(C) गंगानगर</span><span>(D) जयपुर</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(B) बाड़मेर</details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. GEOLOGY ============ -->
+<section id="geology">
+  <div class="topic-card">
+    <h2>4️⃣ पूर्व-कैंब्रियन शैल (Pre-Cambrian Rocks) <span class="weight w-low">Low-Medium Priority</span></h2>
+
+    <div class="def-box"><b>Definition:</b> पूर्व-कैंब्रियन काल (Pre-Cambrian Era) पृथ्वी के इतिहास का सबसे प्राचीन भूगर्भिक काल है (~4.6 अरब से 54.1 करोड़ वर्ष पूर्व)। राजस्थान की अरावली पर्वत श्रृंखला विश्व की सबसे प्राचीन वलित पर्वतमालाओं में से एक है, जो इसी काल की शैलों से निर्मित है।</div>
+
+    <h3>शैल अनुक्रम (Stratigraphic Sequence) — पुराने से नए क्रम में</h3>
+    <table>
+      <tr><th>क्रम</th><th>समूह (Group/Supergroup)</th><th>विवरण</th></tr>
+      <tr><td>1 (सबसे पुराना)</td><td><b>बेसमेंट शैल</b> — Sandmata Complex, Mangalwar Complex, Bundelkhand Gneiss (Banded Gneissic Complex - BGC)</td><td>Archean युग; ग्रेनुलाइट-नीस, एम्फीबोलाइट — सबसे प्राचीन शैल</td></tr>
+      <tr><td>2</td><td><b>भीलवाड़ा सुपरग्रुप (Bhilwara Supergroup)</b> — Hindoli Group, Jahazpur, Rajpura-Dariba, Pur-Banera, Sawar Groups</td><td>Lower Proterozoic; सीसा-जस्ता-तांबे के भंडार यहीं स्थित (जावर, रामपुरा-आगुचा, रजपुरा-दरीबा)</td></tr>
+      <tr><td>3</td><td><b>अरावली सुपरग्रुप (Aravalli Supergroup)</b></td><td>Paleoproterozoic; दक्षिणी व दक्षिण-पूर्वी राजस्थान में विस्तृत — सबसे प्राचीन कवर शैल अनुक्रम (Heron, 1953 द्वारा पहचानी गई)</td></tr>
+      <tr><td>4</td><td><b>दिल्ली सुपरग्रुप (Delhi Supergroup)</b></td><td>Meso-Neoproterozoic; उत्तर-पूर्वी राजस्थान (Alwar Group सहित)</td></tr>
+      <tr><td>5 (सबसे नया)</td><td><b>विंध्यन सुपरग्रुप (Vindhyan Supergroup)</b></td><td>Lower Vindhyan, Bhilwara Supergroup पर असंगत रूप से (unconformably) स्थित; Great Boundary Fault द्वारा पूर्व में सीमांकित</td></tr>
+    </table>
+
+    <h3>पूर्व-कैंब्रियन शैलों के अध्ययन में योगदान देने वाले विद्वान (Paper-1 Q.13)</h3>
+    <table>
+      <tr><th>विद्वान</th><th>योगदान</th></tr>
+      <tr><td><b>A.M. Heron (हेरॉन)</b></td><td><b>राजस्थान में पूर्व-कैंब्रियन शैलों का आधारभूत वर्णन किया (1953)</b> — Aravalli sequence को pre-Aravalli शैलों के ऊपर सबसे पुरानी cover sequence के रूप में पहचाना। यह विषय 2022 Paper-1 (Q.13) में सीधे पूछा गया।</td></tr>
+      <tr><td>La Touche (ला टोचे)</td><td>प्रारंभिक भूगर्भिक सर्वेक्षण कार्य</td></tr>
+      <tr><td>M.S. Khurana</td><td>क्षेत्रीय भूविज्ञान अध्ययन</td></tr>
+      <tr><td>C.A. Hacket</td><td>प्रारंभिक geological survey रिपोर्ट</td></tr>
+    </table>
+    <div class="note">🎯 <b>Paper-1 (2022) Q.13 का Official उत्तर: "A.M. Heron (ए.एम. हेरॉन)"</b> — यह नाम बार-बार पूछा जाता है, याद रखें: <b>"Heron = Pre-Cambrian / Aravalli sequence describer"</b>।</div>
+
+    <h3>महत्वपूर्ण भूगर्भिक संरचनाएँ</h3>
+    <table>
+      <tr><th>शब्द</th><th>अर्थ</th></tr>
+      <tr><td>Great Boundary Fault (GBF)</td><td>अरावली/भीलवाड़ा शैल समूह को पूर्व में विंध्यन शैलों से अलग करने वाला प्रमुख भ्रंश (fault)</td></tr>
+      <tr><td>Phulad Shear Zone</td><td>अरावली क्रेटन को पश्चिम में Marwar Block से अलग करता है</td></tr>
+      <tr><td>राजपुरा-दरीबा समूह</td><td>भीलवाड़ा सुपरग्रुप का भाग — सीसा-जस्ता खनिज पट्टी</td></tr>
+    </table>
+
+    <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg">
+      <rect width="600" height="280" fill="#0d131a" rx="10"/>
+      <text x="300" y="24" text-anchor="middle" fill="#e8a23d" font-size="14" font-weight="bold">शैल अनुक्रम — पुराना (नीचे) से नया (ऊपर)</text>
+      <g font-size="12" fill="#0d131a" font-weight="bold">
+        <rect x="150" y="220" width="300" height="35" fill="#5a3a25" rx="4"/>
+        <text x="300" y="242" text-anchor="middle">Basement (BGC/Bundelkhand) — Archean</text>
+
+        <rect x="150" y="180" width="300" height="35" fill="#8a5a35" rx="4"/>
+        <text x="300" y="202" text-anchor="middle">भीलवाड़ा सुपरग्रुप</text>
+
+        <rect x="150" y="140" width="300" height="35" fill="#b07c45" rx="4"/>
+        <text x="300" y="162" text-anchor="middle">अरावली सुपरग्रुप</text>
+
+        <rect x="150" y="100" width="300" height="35" fill="#d9a35a" rx="4"/>
+        <text x="300" y="122" text-anchor="middle">दिल्ली सुपरग्रुप</text>
+
+        <rect x="150" y="60" width="300" height="35" fill="#f0c98a" rx="4"/>
+        <text x="300" y="82" text-anchor="middle">विंध्यन सुपरग्रुप (नवीनतम)</text>
+      </g>
+      <text x="300" y="270" text-anchor="middle" fill="#9aa7b0" font-size="11">↑ समय के साथ नया होता क्रम (Younging upward)</text>
+    </svg>
+
+    <div class="mcq-block">
+      <h4>📝 Practice MCQs — पूर्व-कैंब्रियन शैल / भूगर्भ (PYQ + New Pattern)</h4>
+
+      <div class="q">
+        <p>1. (Paper-1, Q.13 — PYQ) राजस्थान में पूर्व-कैंब्रियन चट्टानों का आधारभूत वर्णन किसके द्वारा किया गया है?</p>
+        <div class="opts"><span>(A) ए.एम. हेरॉन</span><span>(B) ला टोचे</span><span>(C) एम.एस. खुराना</span><span>(D) सी.ए. हैकेट</span></div>
+        <span class="src pyq">[18 June 2022, Paper-1]</span>
+        <details class="ans"><summary>उत्तर देखें</summary>(A) ए.एम. हेरॉन (A.M. Heron, 1953)</details>
+      </div>
+
+      <div class="q">
+        <p>2. (New Pattern) अरावली पर्वत श्रृंखला को पूर्व में किस भ्रंश (Fault) द्वारा विंध्यन शैलों से अलग किया जाता है?</p>
+        <div class="opts"><span>(A) Phulad Shear Zone</span><span>(B) Great Boundary Fault</span><span>(C) Narmada Fault</span><span>(D) Son-Narmada Lineament</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(B) Great Boundary Fault (GBF)</details>
+      </div>
+
+      <div class="q">
+        <p>3. (New Pattern) निम्न में से कौनसा शैल समूह राजस्थान में सबसे प्राचीन (oldest) है?</p>
+        <div class="opts"><span>(A) विंध्यन सुपरग्रुप</span><span>(B) दिल्ली सुपरग्रुप</span><span>(C) अरावली सुपरग्रुप</span><span>(D) Banded Gneissic Complex (बेसमेंट)</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(D) Banded Gneissic Complex (बेसमेंट शैल) — Archean युग की सबसे पुरानी शैल</details>
+      </div>
+
+      <div class="q">
+        <p>4. (New Pattern) भीलवाड़ा सुपरग्रुप में स्थित प्रमुख खनिज पट्टी (lead-zinc-copper) कौनसी है?</p>
+        <div class="opts"><span>(A) राजपुरा-दरीबा समूह</span><span>(B) विंध्यन समूह</span><span>(C) दिल्ली समूह</span><span>(D) अलवर समूह</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(A) राजपुरा-दरीबा समूह (Rajpura-Dariba Group)</details>
+      </div>
+
+      <div class="q">
+        <p>5. (New Pattern) अरावली क्रेटन को पश्चिम में मारवाड़ ब्लॉक से कौनसी भूगर्भिक संरचना अलग करती है?</p>
+        <div class="opts"><span>(A) Great Boundary Fault</span><span>(B) Phulad Shear Zone</span><span>(C) Hindoli Fault</span><span>(D) Sandmata Lineament</span></div>
+        <details class="ans"><summary>उत्तर देखें</summary>(B) Phulad Shear Zone</details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRATEGY ============ -->
+<section id="strategy">
+  <div class="topic-card">
+    <h2>🎯 Exam Strategy — Computer Anudeshak 2026</h2>
+    <ul>
+      <li><b>Paper-1 (General Knowledge + Reasoning):</b> Rajasthan GK section में Geography (इन topics सहित), History, Culture, Current Affairs cover होता है — पुराने paper (attached) से pattern पूरी तरह स्पष्ट है, questions अधिकतर bilingual (Hindi+English) होते हैं।</li>
+      <li><b>Paper-2 (Computer Subject):</b> Data Structures, DBMS, Networking, MS-Office, Programming concepts, Software Engineering — टेक्निकल भाग, इसकी अलग से तैयारी ज़रूरी है (attached PYQ Paper-2 से अभ्यास करें)।</li>
+      <li>इन चारों Geography topics के लिए दोनों versions (कोपेन व थॉर्नथ्वेट codes, district names) रट लें — Negative marking (1/3) है, इसलिए confusion वाले प्रश्न skip करना बेहतर रणनीति है।</li>
+      <li>हर topic के numbers (928, 888, 846, 994, BWhw districts आदि) को बार-बार revise करें — ये exact numeric facts ही exam में पूछे जाते हैं।</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Prepared for Computer Anudeshak / Basic Computer Teacher Exam 2026 — Based on official 18 June 2022 RSMSSB Answer Key + verified geography sources.<br>
+  सभी आंकड़े Census 2011 तथा प्रचलित Rajasthan Geography संदर्भ ग्रंथों पर आधारित हैं।
+</footer>
+
+</body>
+</html>

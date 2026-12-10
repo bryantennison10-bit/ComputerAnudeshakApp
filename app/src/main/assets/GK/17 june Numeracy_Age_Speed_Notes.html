@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numeracy — Age + Speed | Computer Anudeshak 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F3;
+    --card:#FFFFFF;
+    --ink:#18223B;
+    --ink-soft:#4A5468;
+    --muted:#7A8294;
+    --rule:#E5DFD2;
+    --blue:#1F5FA8;
+    --blue-soft:#EAF1F9;
+    --amber:#D9920C;
+    --amber-soft:#FBF1D8;
+    --red:#D6453E;
+    --red-soft:#FBE7E6;
+    --green:#1E9E68;
+    --green-soft:#E2F3EC;
+    --shadow:0 1px 2px rgba(24,34,59,.05), 0 8px 24px -12px rgba(24,34,59,.18);
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px 80px}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 88% -10%, rgba(31,95,168,.14), transparent 60%),
+      linear-gradient(180deg,#161F36 0%,#1B2742 100%);
+    color:#EEF1F7;border-radius:0 0 28px 28px;
+    padding:34px 20px 30px;margin-bottom:30px;
+  }
+  .hero-inner{max-width:920px;margin:0 auto}
+  .eyebrow{font:600 12px/1 'Inter';letter-spacing:.16em;text-transform:uppercase;color:#9DB6D6;margin-bottom:14px}
+  h1.title{
+    font-family:'Bricolage Grotesque';font-weight:800;
+    font-size:clamp(30px,6vw,50px);line-height:1.02;letter-spacing:-.02em;margin:0 0 8px;
+  }
+  h1.title .hl{color:#F2C14E}
+  .subtitle{color:#B7C2D6;font-size:15px;max-width:560px;margin:0 0 22px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;
+    padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);color:#DCE3EF;
+  }
+  .chip b{font-weight:800}
+  .chip.target b{color:#F2C14E}
+  .chip.must{color:#FFB4B0}
+  .chip.must::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(214,69,62,.25)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    cursor:pointer;border:none;font-family:'Inter';font-weight:700;font-size:14px;
+    padding:11px 18px;border-radius:11px;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:#F2C14E;color:#1B2742}
+  .btn-primary:hover{box-shadow:0 8px 22px -8px rgba(242,193,78,.6)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#EEF1F7;border:1px solid rgba(255,255,255,.18)}
+  .btn-ghost:hover{background:rgba(255,255,255,.15)}
+  .btn svg{width:17px;height:17px}
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{margin-top:46px;scroll-margin-top:18px}
+  .sec-head{display:flex;align-items:flex-end;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:24px}
+  .sec-num{font-family:'Bricolage Grotesque';font-weight:800;font-size:34px;line-height:.8;color:var(--blue)}
+  .sec-head h2{font-family:'Bricolage Grotesque';font-weight:700;font-size:clamp(22px,4vw,30px);letter-spacing:-.01em;margin:0;flex:1}
+  .sec-mark{font:700 12px/1 'Inter';color:var(--amber);background:var(--amber-soft);padding:6px 10px;border-radius:8px;white-space:nowrap}
+
+  h3{font-family:'Bricolage Grotesque';font-weight:700;font-size:20px;letter-spacing:-.01em;margin:34px 0 12px;color:var(--ink)}
+  h4{font-size:15px;font-weight:700;margin:22px 0 8px;color:var(--ink)}
+  p{margin:0 0 12px;color:var(--ink-soft)}
+  strong{color:var(--ink)}
+  .hindi{font-style:normal}
+
+  /* ---------- CARDS / CALLOUTS ---------- */
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin:14px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+
+  .def{border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 12px 12px 0;padding:14px 16px;margin:14px 0}
+  .def .lbl{font:700 11px/1 'Inter';letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+  .def p{color:#22405f;margin:0}
+
+  .rule-box{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 12px 12px 0;padding:14px 16px;margin:16px 0}
+  .rule-box .lbl{font:800 11px/1 'Inter';letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .rule-box p{color:#6e4d09;margin:0}
+
+  /* ---------- FORMULA (signature) ---------- */
+  .formula{
+    position:relative;background:#161F36;color:#E9EEF7;border-radius:12px;
+    padding:16px 18px 16px 22px;margin:14px 0;font-family:var(--mono);font-size:15px;
+    border-left:none;
+  }
+  .formula::before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;background:#F2C14E;border-radius:2px}
+  .formula .fl{display:block;margin:3px 0;letter-spacing:.3px}
+  .formula .cmt{color:#8FA6C9;font-size:12.5px}
+  .formula b{color:#F2C14E;font-weight:700}
+  .formula .op{color:#7FB6E8}
+
+  /* ---------- SOLVED EXAMPLES ---------- */
+  .ex{background:#fff;border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin:16px 0;box-shadow:var(--shadow)}
+  .ex-q{padding:13px 16px;background:#F4F1EA;font-weight:600;font-size:14.5px;color:var(--ink);border-bottom:1px solid var(--rule)}
+  .ex-q b{color:var(--blue)}
+  .ex-s{padding:14px 16px}
+  .ex-s .step{margin:0 0 7px;font-size:14px;color:var(--ink-soft)}
+  .ex-s .ans{display:inline-block;margin-top:6px;background:var(--green-soft);color:#0f6f47;font-weight:700;font-size:14px;padding:5px 12px;border-radius:8px}
+  .mono{font-family:var(--mono);background:#F1EEE6;padding:1px 6px;border-radius:5px;font-size:13px;color:#2a3550}
+
+  /* ---------- WEIGHTAGE ---------- */
+  .weight{display:flex;flex-direction:column;gap:13px}
+  .wrow{display:grid;grid-template-columns:170px 1fr auto;align-items:center;gap:14px}
+  @media(max-width:560px){.wrow{grid-template-columns:1fr;gap:5px}}
+  .wname{font-weight:600;font-size:14px}
+  .wbar{height:13px;border-radius:7px;background:#EDE8DC;overflow:hidden;position:relative}
+  .wfill{height:100%;border-radius:7px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+  .wmark{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--ink);white-space:nowrap}
+  .lg-blue{background:linear-gradient(90deg,#2C72BE,#1F5FA8)}
+  .lg-amber{background:linear-gradient(90deg,#E8A92A,#D9920C)}
+
+  /* ---------- MCQ ---------- */
+  .mcq-band{display:flex;align-items:center;gap:10px;margin:30px 0 10px}
+  .mcq-band .ln{flex:1;height:1px;background:var(--rule)}
+  .mcq-band .tag{font:800 11px/1 'Inter';letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:var(--red-soft);padding:6px 11px;border-radius:999px}
+
+  .mcq{background:#fff;border:1px solid var(--rule);border-radius:13px;padding:16px 17px;margin:13px 0;box-shadow:var(--shadow)}
+  .mcq .qno{font-family:var(--mono);font-weight:700;font-size:12px;color:var(--blue);background:var(--blue-soft);padding:3px 9px;border-radius:7px;margin-right:8px}
+  .mcq .badge{font:700 10.5px/1 'Inter';letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:6px;color:#fff}
+  .b-pyq{background:#7A5AC2}
+  .b-new{background:#2C8C7A}
+  .mcq .qtext{font-weight:600;font-size:15px;margin:11px 0 13px;color:var(--ink)}
+  .opts{display:grid;gap:8px}
+  .opt{
+    text-align:left;cursor:pointer;font-family:'Inter';font-size:14px;font-weight:500;color:var(--ink);
+    background:#FBFAF6;border:1.5px solid var(--rule);border-radius:10px;padding:11px 13px;
+    display:flex;align-items:center;gap:11px;transition:all .15s ease;
+  }
+  .opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+  .opt .key{font-family:var(--mono);font-weight:700;font-size:12px;width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:6px;background:#ECE7DB;color:var(--ink-soft);transition:all .15s ease}
+  .opt:disabled{cursor:default}
+  .opt.correct{border-color:var(--green);background:var(--green-soft);color:#0f6f47;font-weight:700}
+  .opt.correct .key{background:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft);color:#a82f29}
+  .opt.wrong .key{background:var(--red);color:#fff}
+  .mcq-explain{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+  .mcq-explain.show{max-height:600px}
+  .mcq-explain .inner{margin-top:13px;padding:12px 14px;background:#F4F1EA;border-radius:10px;border-left:3px solid var(--blue);font-size:13.5px;color:var(--ink-soft)}
+  .mcq-explain .inner b{color:var(--ink)}
+  .mcq-explain .inner .ansline{display:inline-block;margin-bottom:6px;font-weight:700;color:var(--green)}
+
+  /* ---------- SVG holder ---------- */
+  .figure{background:#fff;border:1px solid var(--rule);border-radius:13px;padding:18px;margin:16px 0;text-align:center;box-shadow:var(--shadow)}
+  .figure svg{max-width:100%;height:auto}
+  .figure .cap{font-size:12.5px;color:var(--muted);margin-top:10px;font-weight:500}
+
+  /* ---------- TOC ---------- */
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+  .toc a{font-size:13px;font-weight:600;color:var(--blue);text-decoration:none;background:var(--blue-soft);padding:7px 13px;border-radius:8px;transition:.15s}
+  .toc a:hover{background:var(--blue);color:#fff}
+
+  footer{margin-top:60px;border-top:1px solid var(--rule);padding-top:20px;color:var(--muted);font-size:13px;text-align:center}
+
+  .floatbtn{
+    position:fixed;right:20px;bottom:20px;z-index:50;
+    background:#F2C14E;color:#1B2742;border:none;cursor:pointer;
+    font-weight:700;font-size:13px;padding:12px 16px;border-radius:12px;
+    box-shadow:0 10px 28px -8px rgba(0,0,0,.35);display:inline-flex;align-items:center;gap:8px;
+  }
+  .floatbtn svg{width:16px;height:16px}
+  .floatbtn:active{transform:translateY(1px)}
+
+  *:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+
+  @media print{
+    .actions,.floatbtn,.toc{display:none!important}
+    header.hero{background:#161F36!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .mcq-explain{max-height:none!important}.mcq-explain .inner{display:block!important}
+    body{background:#fff}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Computer Anudeshak (Level-2) · RSSB 2026 · Numeracy</div>
+    <h1 class="title">Age <span class="hl">+</span> Speed–Distance–Time</h1>
+    <p class="subtitle">Saare classic Age types + har Speed-Distance-Time formula variation — definitions, diagrams aur har topic ke neeche uske MCQs ke saath. Ek baithak me revise karo.</p>
+    <div class="chips">
+      <span class="chip target">Target: <b>15 MCQs</b></span>
+      <span class="chip must">Priority: MUST DO</span>
+      <span class="chip">Exam Marks (PYQ Trend): <b>~6 marks</b></span>
+      <span class="chip">Age ~3 &nbsp;·&nbsp; Speed ~3</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="downloadPage()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
+        Download Notes (HTML)
+      </button>
+      <button class="btn btn-ghost" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-6h16v6h-2M8 14h8v7H8z"/></svg>
+        Save as PDF
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- WEIGHTAGE -->
+  <section id="weightage">
+    <div class="sec-head">
+      <span class="sec-num">0</span>
+      <h2>Weightage — kaun kitna zaroori</h2>
+      <span class="sec-mark">~6 marks total</span>
+    </div>
+    <p>Pehle priority samajh lo. Bar jitna lamba, exam me utne zyada questions us sub-topic se aate hain (PYQ + expected pattern ke hisaab se). Speed–Distance–Time thoda heavy hai, par dono hi MUST DO hain.</p>
+    <div class="card">
+      <div class="weight">
+        <div class="wrow"><div class="wname">Speed-Distance-Time (base + units)</div><div class="wbar"><div class="wfill lg-blue" data-w="95"></div></div><div class="wmark">Very High</div></div>
+        <div class="wrow"><div class="wname">Trains (pole/platform/2-train)</div><div class="wbar"><div class="wfill lg-blue" data-w="80"></div></div><div class="wmark">High</div></div>
+        <div class="wrow"><div class="wname">Age — ratio based</div><div class="wbar"><div class="wfill lg-amber" data-w="85"></div></div><div class="wmark">High</div></div>
+        <div class="wrow"><div class="wname">Average Speed (2ab/(a+b))</div><div class="wbar"><div class="wfill lg-blue" data-w="70"></div></div><div class="wmark">High</div></div>
+        <div class="wrow"><div class="wname">Age — father/son & sum</div><div class="wbar"><div class="wfill lg-amber" data-w="70"></div></div><div class="wmark">High</div></div>
+        <div class="wrow"><div class="wname">Boats & Streams</div><div class="wbar"><div class="wfill lg-blue" data-w="55"></div></div><div class="wmark">Medium</div></div>
+        <div class="wrow"><div class="wname">Age — average</div><div class="wbar"><div class="wfill lg-amber" data-w="50"></div></div><div class="wmark">Medium</div></div>
+        <div class="wrow"><div class="wname">Late/Early (time diff)</div><div class="wbar"><div class="wfill lg-blue" data-w="45"></div></div><div class="wmark">Medium</div></div>
+      </div>
+    </div>
+    <div class="toc">
+      <a href="#age">→ Age Problems</a>
+      <a href="#age-mcq">→ Age MCQs</a>
+      <a href="#speed">→ Speed-Dist-Time</a>
+      <a href="#speed-mcq">→ Speed MCQs</a>
+    </div>
+  </section>
+
+  <!-- ===================== AGE ===================== -->
+  <section id="age">
+    <div class="sec-head">
+      <span class="sec-num">1</span>
+      <h2>Age Problems — saare classic types</h2>
+      <span class="sec-mark">~3 marks</span>
+    </div>
+
+    <div class="def">
+      <div class="lbl">Definition / Base concept</div>
+      <p>Age problems me kisi vyakti ki <strong>vartamaan (present)</strong>, <strong>beeti hui (past)</strong> ya <strong>aane wali (future)</strong> aayu nikaalni hoti hai. Agar present age = <span class="mono">x</span> hai, toh <strong>n saal pehle</strong> aayu = <span class="mono">x − n</span> aur <strong>n saal baad</strong> aayu = <span class="mono">x + n</span> hoti hai. Ek hi <span class="mono">x</span> (variable) maan kar equation banao — bas itni si baat hai.</p>
+    </div>
+
+    <div class="rule-box">
+      <div class="lbl">⚡ Golden Rule (yaad rakhna)</div>
+      <p>Do logon ki aayu ka <strong>antar (difference) hamesha constant</strong> rehta hai. Aaj agar A, B se 10 saal bada hai, toh 5 saal pehle bhi 10 bada tha aur 20 saal baad bhi 10 hi bada hoga. <strong>Lekin ratio badalta rehta hai</strong> — kyunki dono me same number add/subtract hota hai.</p>
+    </div>
+
+    <div class="figure">
+      <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Age timeline showing difference stays constant">
+        <defs>
+          <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7A8294"/></marker>
+        </defs>
+        <line x1="40" y1="60" x2="600" y2="60" stroke="#1F5FA8" stroke-width="2.5" marker-end="url(#arr)"/>
+        <line x1="40" y1="150" x2="600" y2="150" stroke="#D9920C" stroke-width="2.5" marker-end="url(#arr)"/>
+        <text x="40" y="40" font-family="Inter" font-size="13" font-weight="700" fill="#1F5FA8">Person A</text>
+        <text x="40" y="186" font-family="Inter" font-size="13" font-weight="700" fill="#D9920C">Person B</text>
+        <!-- ticks -->
+        <g font-family="JetBrains Mono" font-size="12" font-weight="700">
+          <circle cx="140" cy="60" r="5" fill="#1F5FA8"/><text x="140" y="48" text-anchor="middle" fill="#18223B">30</text>
+          <circle cx="330" cy="60" r="5" fill="#1F5FA8"/><text x="330" y="48" text-anchor="middle" fill="#18223B">35</text>
+          <circle cx="520" cy="60" r="5" fill="#1F5FA8"/><text x="520" y="48" text-anchor="middle" fill="#18223B">40</text>
+          <circle cx="140" cy="150" r="5" fill="#D9920C"/><text x="140" y="172" text-anchor="middle" fill="#18223B">20</text>
+          <circle cx="330" cy="150" r="5" fill="#D9920C"/><text x="330" y="172" text-anchor="middle" fill="#18223B">25</text>
+          <circle cx="520" cy="150" r="5" fill="#D9920C"/><text x="520" y="172" text-anchor="middle" fill="#18223B">30</text>
+        </g>
+        <g font-family="Inter" font-size="11" font-weight="600" fill="#7A8294" text-anchor="middle">
+          <text x="140" y="205">5 saal pehle</text>
+          <text x="330" y="205">aaj</text>
+          <text x="520" y="205">5 saal baad</text>
+        </g>
+        <!-- diff brackets -->
+        <line x1="140" y1="70" x2="140" y2="140" stroke="#1E9E68" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="330" y1="70" x2="330" y2="140" stroke="#1E9E68" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="520" y1="70" x2="520" y2="140" stroke="#1E9E68" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <g font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#1E9E68" text-anchor="middle">
+          <text x="172" y="108">+10</text><text x="362" y="108">+10</text><text x="552" y="108">+10</text>
+        </g>
+      </svg>
+      <div class="cap">Difference (10) constant rehta hai · har taraf same number add hota hai, isliye ratio shift hota hai</div>
+    </div>
+
+    <h3>Type 1 — Ratio based (present ages)</h3>
+    <p>Do/teen logon ki aayu ratio me di hoti hai + ek aur condition (sum / difference). Ratio ke har part me same <span class="mono">x</span> multiply karo.</p>
+    <div class="ex">
+      <div class="ex-q"><b>Q.</b> A aur B ki aayu ka ratio 3:4 hai, dono ki aayu ka yog (sum) 35 hai. A ki aayu?</div>
+      <div class="ex-s">
+        <p class="step">Maan lo aayu = <span class="mono">3x</span> aur <span class="mono">4x</span></p>
+        <p class="step"><span class="mono">3x + 4x = 35 → 7x = 35 → x = 5</span></p>
+        <p class="step">A = 3×5 = <strong>15</strong>, B = 4×5 = 20</p>
+        <span class="ans">✓ A ki aayu = 15 saal</span>
+      </div>
+    </div>
+
+    <h3>Type 2 — Ratio change over time</h3>
+    <p>Present ratio diya hai, aur kuch saal baad/pehle naya ratio. Dono me same n add/subtract karke nayi ratio = equation banao.</p>
+    <div class="formula">
+      <span class="fl"><b>(a·x + n)</b> <span class="op">/</span> <b>(b·x + n)</b> <span class="op">=</span> naya ratio</span>
+      <span class="fl cmt">// n saal pehle ho toh +n ki jagah −n</span>
+    </div>
+    <div class="ex">
+      <div class="ex-q"><b>Q.</b> Present ratio 5:7 hai. 6 saal baad ratio 3:4 ho jaata hai. Present ages?</div>
+      <div class="ex-s">
+        <p class="step">Ages = <span class="mono">5x</span> aur <span class="mono">7x</span></p>
+        <p class="step"><span class="mono">(5x+6)/(7x+6) = 3/4</span></p>
+        <p class="step">Cross multiply: <span class="mono">4(5x+6) = 3(7x+6)</span></p>
+        <p class="step"><span class="mono">20x+24 = 21x+18 → x = 6</span></p>
+        <span class="ans">✓ Ages = 30 aur 42 saal</span>
+      </div>
+    </div>
+
+    <h3>Type 3 — Father / Son (age difference fix)</h3>
+    <p>Yahan Golden Rule kaam aata hai: father–son ka antar fix hota hai. Difference diya ho toh seedha use karo.</p>
+    <div class="ex">
+      <div class="ex-q"><b>Q.</b> Pita apne putra se 30 saal bada hai. 5 saal baad pita putra ki 3 guna aayu ka ho jaayega. Present ages?</div>
+      <div class="ex-s">
+        <p class="step">Putra = <span class="mono">x</span>, Pita = <span class="mono">x + 30</span></p>
+        <p class="step">5 saal baad: <span class="mono">(x+30+5) = 3(x+5)</span></p>
+        <p class="step"><span class="mono">x+35 = 3x+15 → 20 = 2x → x = 10</span></p>
+        <span class="ans">✓ Putra = 10, Pita = 40 saal</span>
+      </div>
+    </div>
+
+    <h3>Type 4 — Average age</h3>
+    <p>Average = <span class="mono">Total aayu ÷ logon ki sankhya</span>. Jab koi member add/replace hota hai toh <strong>Total</strong> pe kaam karo, average pe nahi.</p>
+    <div class="formula">
+      <span class="fl"><b>Average</b> <span class="op">=</span> Total Age <span class="op">/</span> Number of persons</span>
+      <span class="fl cmt">// Total Age = Average × Number</span>
+    </div>
+    <div class="ex">
+      <div class="ex-q"><b>Q.</b> 30 students ki average age 9 saal hai. Teacher add karne par average 10 ho jaati hai. Teacher ki age?</div>
+      <div class="ex-s">
+        <p class="step">Students ka total = <span class="mono">30 × 9 = 270</span></p>
+        <p class="step">Teacher milake (31 log) total = <span class="mono">31 × 10 = 310</span></p>
+        <p class="step">Teacher = <span class="mono">310 − 270 = 40</span></p>
+        <span class="ans">✓ Teacher ki age = 40 saal</span>
+      </div>
+    </div>
+
+    <h3>Type 5 — Past & Present mix</h3>
+    <p>"n saal pehle A, B ka half/double tha" type. Past me jaane ke liye dono se n ghatao, fir condition lagao.</p>
+    <div class="ex">
+      <div class="ex-q"><b>Q.</b> Present ages ka ratio 3:4 hai. 10 saal pehle A, B ki aadhi (half) aayu ka tha. Total present age?</div>
+      <div class="ex-s">
+        <p class="step">A = <span class="mono">3x</span>, B = <span class="mono">4x</span></p>
+        <p class="step">10 saal pehle: <span class="mono">3x−10 = ½(4x−10)</span></p>
+        <p class="step"><span class="mono">3x−10 = 2x−5 → x = 5</span></p>
+        <p class="step">A = 15, B = 20</p>
+        <span class="ans">✓ Total = 35 saal</span>
+      </div>
+    </div>
+
+    <!-- AGE MCQs -->
+    <div id="age-mcq" class="mcq-band"><div class="ln"></div><span class="tag">Age — Practice MCQs (8)</span><div class="ln"></div></div>
+    <p style="font-size:13.5px;color:var(--muted)">Option pe click karo — sahi/galat turant dikhega + Hinglish solution khulega. Ye saare upar wali theory se hi banaye gaye hain.</p>
+
+    <!-- AGE Q1 -->
+    <div class="mcq">
+      <span class="qno">Q1</span><span class="badge b-pyq">PYQ-type</span>
+      <div class="qtext">A aur B ki aayu ka ratio 4:5 hai. 8 saal baad ratio 5:6 ho jaata hai. A ki present age kya hai?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>24 saal</button>
+        <button class="opt" data-c="0"><span class="key">B</span>28 saal</button>
+        <button class="opt" data-c="1"><span class="key">C</span>32 saal</button>
+        <button class="opt" data-c="0"><span class="key">D</span>40 saal</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: C — 32 saal</span><br>(4x+8)/(5x+8) = 5/6 → 6(4x+8)=5(5x+8) → 24x+48 = 25x+40 → <b>x = 8</b>. A = 4×8 = <b>32</b>. (Type 2 — ratio change.)</div></div>
+    </div>
+
+    <!-- AGE Q2 -->
+    <div class="mcq">
+      <span class="qno">Q2</span><span class="badge b-pyq">PYQ-type</span>
+      <div class="qtext">Pita ki aayu putra se 4 guna hai. 16 saal baad pita putra ka 2 guna ho jaayega. Putra ki present age?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>6 saal</button>
+        <button class="opt" data-c="1"><span class="key">B</span>8 saal</button>
+        <button class="opt" data-c="0"><span class="key">C</span>10 saal</button>
+        <button class="opt" data-c="0"><span class="key">D</span>12 saal</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: B — 8 saal</span><br>Putra = x, Pita = 4x. (4x+16) = 2(x+16) → 4x+16 = 2x+32 → 2x = 16 → <b>x = 8</b>. (Type 3 — father/son.)</div></div>
+    </div>
+
+    <!-- AGE Q3 -->
+    <div class="mcq">
+      <span class="qno">Q3</span><span class="badge b-new">New-pattern</span>
+      <div class="qtext">Teen logon A, B, C ki aayu ka ratio 1:2:3 hai aur sum 90 hai. Sabse bade vyakti ki aayu?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>30 saal</button>
+        <button class="opt" data-c="0"><span class="key">B</span>40 saal</button>
+        <button class="opt" data-c="1"><span class="key">C</span>45 saal</button>
+        <button class="opt" data-c="0"><span class="key">D</span>50 saal</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: C — 45 saal</span><br>x+2x+3x = 90 → 6x = 90 → <b>x = 15</b>. Sabse bada = 3x = <b>45</b>. (Type 1 — ratio + sum.)</div></div>
+    </div>
+
+    <!-- AGE Q4 -->
+    <div class="mcq">
+      <span class="qno">Q4</span><span class="badge b-pyq">PYQ-type</span>
+      <div class="qtext">10 saal pehle A, B ki aadhi aayu ka tha. Present ratio 3:4 hai. Dono ki present aayu ka yog?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>25 saal</button>
+        <button class="opt" data-c="0"><span class="key">B</span>30 saal</button>
+        <button class="opt" data-c="1"><span class="key">C</span>35 saal</button>
+        <button class="opt" data-c="0"><span class="key">D</span>45 saal</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: C — 35 saal</span><br>A=3x, B=4x. 3x−10 = ½(4x−10) → 3x−10 = 2x−5 → <b>x = 5</b>. A=15, B=20, yog = <b>35</b>. (Type 5 — past & present.)</div></div>
+    </div>
+
+    <!-- AGE Q5 -->
+    <div class="mcq">
+      <span class="qno">Q5</span><span class="badge b-new">New-pattern</span>
+      <div class="qtext">5 vyaktiyon ki average aayu 30 saal hai. Ek naya vyakti judne par average 28 ho jaata hai. Naye vyakti ki aayu?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>16 saal</button>
+        <button class="opt" data-c="1"><span class="key">B</span>18 saal</button>
+        <button class="opt" data-c="0"><span class="key">C</span>20 saal</button>
+        <button class="opt" data-c="0"><span class="key">D</span>22 saal</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: B — 18 saal</span><br>5 ka total = 5×30 = 150. 6 ka total = 6×28 = 168. Naya vyakti = 168 − 150 = <b>18</b>. (Type 4 — average.)</div></div>
+    </div>
+
+    <!-- AGE Q6 -->
+    <div class="mcq">
+      <span class="qno">Q6</span><span class="badge b-pyq">PYQ-type</span>
+      <div class="qtext">Putra ki aayu pita ki 1/3 hai. 5 saal pehle pita putra ka 4 guna tha. Pita ki present age?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>36 saal</button>
+        <button class="opt" data-c="0"><span class="key">B</span>40 saal</button>
+        <button class="opt" data-c="1"><span class="key">C</span>45 saal</button>
+        <button class="opt" data-c="0"><span class="key">D</span>50 saal</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: C — 45 saal</span><br>Pita = F, Putra = F/3. 5 saal pehle: F−5 = 4(F/3 − 5) → ×3: 3F−15 = 4F−60 → <b>F = 45</b>. (Type 3/5 mix.)</div></div>
+    </div>
+
+    <!-- AGE Q7 -->
+    <div class="mcq">
+      <span class="qno">Q7</span><span class="badge b-new">New-pattern</span>
+      <div class="qtext">Do vyaktiyon ki present ages ka ratio 5:7 hai. 12 saal pehle ratio 1:2 tha. Dono ki present ages ka yog?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>36 saal</button>
+        <button class="opt" data-c="1"><span class="key">B</span>48 saal</button>
+        <button class="opt" data-c="0"><span class="key">C</span>40 saal</button>
+        <button class="opt" data-c="0"><span class="key">D</span>56 saal</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: B — 48 saal</span><br>(5x−12)/(7x−12) = 1/2 → 2(5x−12) = 7x−12 → 10x−24 = 7x−12 → 3x = 12 → <b>x = 4</b>. Ages = 20, 28. Yog = <b>48</b>. (Type 2 — ratio change, past.)</div></div>
+    </div>
+
+    <!-- AGE Q8 -->
+    <div class="mcq">
+      <span class="qno">Q8</span><span class="badge b-pyq">PYQ-type</span>
+      <div class="qtext">Ek aadmi ki aayu apne bete se 3 guna hai. 15 saal baad woh bete ka 2 guna ho jaayega. Aadmi ki present age?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>36 saal</button>
+        <button class="opt" data-c="0"><span class="key">B</span>42 saal</button>
+        <button class="opt" data-c="1"><span class="key">C</span>45 saal</button>
+        <button class="opt" data-c="0"><span class="key">D</span>48 saal</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: C — 45 saal</span><br>Aadmi = 3s. 3s+15 = 2(s+15) → 3s+15 = 2s+30 → <b>s = 15</b>. Aadmi = 3×15 = <b>45</b>. (Type 3 — father/son.)</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== SPEED ===================== -->
+  <section id="speed">
+    <div class="sec-head">
+      <span class="sec-num">2</span>
+      <h2>Speed – Distance – Time (saare variations)</h2>
+      <span class="sec-mark">~3 marks</span>
+    </div>
+
+    <div class="def">
+      <div class="lbl">Definition / Base concept</div>
+      <p><strong>Speed (chaal)</strong> = kitni distance ek unit time me tay hoti hai. Teeno aapas me jude hain — koi do pata ho toh teesra nikal jaayega. Bas teen formula yaad rakho aur unit (km/hr ya m/s) ka dhyan rakho.</p>
+    </div>
+
+    <div class="figure">
+      <svg viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Speed Distance Time triangle">
+        <polygon points="180,30 40,250 320,250" fill="#EAF1F9" stroke="#1F5FA8" stroke-width="2.5"/>
+        <line x1="40" y1="155" x2="320" y2="155" stroke="#1F5FA8" stroke-width="2"/>
+        <line x1="180" y1="155" x2="180" y2="250" stroke="#1F5FA8" stroke-width="2"/>
+        <text x="180" y="115" text-anchor="middle" font-family="Bricolage Grotesque" font-size="34" font-weight="800" fill="#1F5FA8">D</text>
+        <text x="180" y="135" text-anchor="middle" font-family="Inter" font-size="12" fill="#4A5468">Distance</text>
+        <text x="108" y="218" text-anchor="middle" font-family="Bricolage Grotesque" font-size="30" font-weight="800" fill="#D9920C">S</text>
+        <text x="108" y="236" text-anchor="middle" font-family="Inter" font-size="11" fill="#4A5468">Speed</text>
+        <text x="252" y="218" text-anchor="middle" font-family="Bricolage Grotesque" font-size="30" font-weight="800" fill="#1E9E68">T</text>
+        <text x="252" y="236" text-anchor="middle" font-family="Inter" font-size="11" fill="#4A5468">Time</text>
+      </svg>
+      <div class="cap">Triangle trick: D ko ungli se dhako → S × T · S dhako → D ÷ T · T dhako → D ÷ S</div>
+    </div>
+
+    <div class="formula">
+      <span class="fl"><b>Speed</b> <span class="op">=</span> Distance <span class="op">/</span> Time</span>
+      <span class="fl"><b>Distance</b> <span class="op">=</span> Speed <span class="op">×</span> Time</span>
+      <span class="fl"><b>Time</b> <span class="op">=</span> Distance <span class="op">/</span> Speed</span>
+    </div>
+
+    <h3>Unit Conversion (bahut zaroori)</h3>
+    <div class="rule-box">
+      <div class="lbl">⚡ Convert karo bina galti</div>
+      <p><strong>km/hr → m/s</strong> : <span class="mono">× 5/18</span> &nbsp;|&nbsp; <strong>m/s → km/hr</strong> : <span class="mono">× 18/5</span><br>Reason: 1 km = 1000 m, 1 hr = 3600 s, toh 1 km/hr = 1000/3600 = <span class="mono">5/18</span> m/s.</p>
+    </div>
+    <p>Example: <span class="mono">72 km/hr = 72 × 5/18 = 20 m/s</span>. Ulta: <span class="mono">10 m/s = 10 × 18/5 = 36 km/hr</span>.</p>
+
+    <h3>Type 1 — Basic D-S-T</h3>
+    <div class="ex">
+      <div class="ex-q"><b>Q.</b> Ek car 240 km, 4 ghante me tay karti hai. Speed kya hai?</div>
+      <div class="ex-s">
+        <p class="step"><span class="mono">Speed = Distance / Time = 240 / 4 = 60</span></p>
+        <span class="ans">✓ 60 km/hr</span>
+      </div>
+    </div>
+
+    <h3>Type 2 — Average Speed</h3>
+    <p>Average speed kabhi (a+b)/2 nahi hota agar <strong>distance barabar</strong> ho. Niche dono cases yaad rakho:</p>
+    <div class="formula">
+      <span class="fl cmt">// Hamesha sahi:</span>
+      <span class="fl"><b>Avg Speed</b> <span class="op">=</span> Total Distance <span class="op">/</span> Total Time</span>
+      <span class="fl cmt">// Barabar distance, speeds a & b:</span>
+      <span class="fl"><b>Avg</b> <span class="op">=</span> 2ab <span class="op">/</span> (a + b) &nbsp;<span class="cmt">(harmonic)</span></span>
+      <span class="fl cmt">// Barabar time, speeds a & b:</span>
+      <span class="fl"><b>Avg</b> <span class="op">=</span> (a + b) <span class="op">/</span> 2 &nbsp;<span class="cmt">(simple)</span></span>
+    </div>
+    <div class="ex">
+      <div class="ex-q"><b>Q.</b> Ek aadmi aadha raasta 10 km/hr se aur baaki aadha 15 km/hr se tay karta hai. Average speed?</div>
+      <div class="ex-s">
+        <p class="step">Distance barabar → formula <span class="mono">2ab/(a+b)</span></p>
+        <p class="step"><span class="mono">= 2×10×15 / (10+15) = 300/25 = 12</span></p>
+        <span class="ans">✓ 12 km/hr (note: 12.5 nahi!)</span>
+      </div>
+    </div>
+
+    <h3>Type 3 — Proportionality (shortcut)</h3>
+    <div class="card" style="margin-top:10px">
+      <p style="margin:0 0 6px"><strong>Same distance</strong> → Speed ∝ 1/Time (zyada speed = kam time)</p>
+      <p style="margin:0 0 6px"><strong>Same time</strong> → Distance ∝ Speed</p>
+      <p style="margin:0"><strong>Same speed</strong> → Distance ∝ Time</p>
+    </div>
+    <div class="ex">
+      <div class="ex-q"><b>Q.</b> Ek raasta 60 km/hr se 6 ghante me tay hota hai. Same raasta 4 ghante me tay karne ki speed?</div>
+      <div class="ex-s">
+        <p class="step">Distance = <span class="mono">60 × 6 = 360 km</span> (fix)</p>
+        <p class="step"><span class="mono">Speed = 360 / 4 = 90</span></p>
+        <span class="ans">✓ 90 km/hr</span>
+      </div>
+    </div>
+
+    <h3>Type 4 — Relative Speed</h3>
+    <div class="formula">
+      <span class="fl"><b>Same direction</b> <span class="op">→</span> relative speed = |a − b|</span>
+      <span class="fl"><b>Opposite direction</b> <span class="op">→</span> relative speed = a + b</span>
+    </div>
+
+    <h3>Type 5 — Trains (sabse common)</h3>
+    <div class="card">
+      <p style="margin:0 0 6px"><strong>Pole / khada aadmi cross</strong> (point object) → distance = <strong>train ki length</strong></p>
+      <p style="margin:0 0 6px"><strong>Platform / bridge cross</strong> → distance = <strong>train + platform</strong> ki length</p>
+      <p style="margin:0"><strong>Do train ek dusre ko cross</strong> → distance = <strong>dono lengths ka yog</strong>, speed = relative speed</p>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Train crossing platform">
+        <!-- platform -->
+        <rect x="60" y="135" width="520" height="14" rx="3" fill="#E5DFD2"/>
+        <text x="320" y="172" text-anchor="middle" font-family="Inter" font-size="12" font-weight="600" fill="#7A8294">Platform length (L₂)</text>
+        <line x1="60" y1="160" x2="580" y2="160" stroke="#7A8294" stroke-width="1"/>
+        <line x1="60" y1="155" x2="60" y2="165" stroke="#7A8294" stroke-width="1"/>
+        <line x1="580" y1="155" x2="580" y2="165" stroke="#7A8294" stroke-width="1"/>
+        <!-- train -->
+        <rect x="90" y="95" width="150" height="36" rx="8" fill="#1F5FA8"/>
+        <rect x="100" y="103" width="22" height="16" rx="3" fill="#9DB6D6"/>
+        <rect x="130" y="103" width="22" height="16" rx="3" fill="#9DB6D6"/>
+        <rect x="160" y="103" width="22" height="16" rx="3" fill="#9DB6D6"/>
+        <circle cx="120" cy="135" r="7" fill="#161F36"/><circle cx="210" cy="135" r="7" fill="#161F36"/>
+        <text x="165" y="85" text-anchor="middle" font-family="Inter" font-size="12" font-weight="700" fill="#1F5FA8">Train (L₁)</text>
+        <path d="M250 113 L300 113" stroke="#D9920C" stroke-width="3" marker-end="url(#arr2)"/>
+        <defs><marker id="arr2" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#D9920C"/></marker></defs>
+        <text x="430" y="60" font-family="JetBrains Mono" font-size="13" font-weight="700" fill="#18223B">Distance = L₁ + L₂</text>
+      </svg>
+      <div class="cap">Platform cross karte time train apni poori length + platform ki length chalti hai</div>
+    </div>
+    <div class="ex">
+      <div class="ex-q"><b>Q.</b> 150 m lambi train ek khambe (pole) ko 15 sec me cross karti hai. Speed km/hr me?</div>
+      <div class="ex-s">
+        <p class="step">Pole → distance = train length = 150 m</p>
+        <p class="step"><span class="mono">Speed = 150/15 = 10 m/s</span></p>
+        <p class="step"><span class="mono">10 × 18/5 = 36 km/hr</span></p>
+        <span class="ans">✓ 36 km/hr</span>
+      </div>
+    </div>
+
+    <h3>Type 6 — Boats &amp; Streams</h3>
+    <div class="formula">
+      <span class="fl"><b>Downstream</b> (dhaara ke saath) = b + s</span>
+      <span class="fl"><b>Upstream</b> (dhaara ke against) = b − s</span>
+      <span class="fl cmt">// b = boat speed (still water), s = stream</span>
+      <span class="fl"><b>Boat</b> = (down + up) / 2 &nbsp;·&nbsp; <b>Stream</b> = (down − up) / 2</span>
+    </div>
+    <div class="figure">
+      <svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Boat upstream downstream">
+        <rect x="0" y="60" width="600" height="60" fill="#EAF1F9"/>
+        <path d="M0 90 Q 30 80 60 90 T 120 90 T 180 90 T 240 90 T 300 90 T 360 90 T 420 90 T 480 90 T 540 90 T 600 90" fill="none" stroke="#9DB6D6" stroke-width="2"/>
+        <text x="300" y="142" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#7A8294">River flow →</text>
+        <!-- downstream boat -->
+        <g transform="translate(140,70)"><path d="M0 14 L46 14 L40 26 L6 26 Z" fill="#1E9E68"/><rect x="20" y="2" width="3" height="12" fill="#0f6f47"/><path d="M23 2 L37 9 L23 14 Z" fill="#2E9E6B"/></g>
+        <text x="163" y="58" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#1E9E68">Downstream (b+s)</text>
+        <path d="M195 100 L240 100" stroke="#1E9E68" stroke-width="3" marker-end="url(#arr3)"/>
+        <!-- upstream boat -->
+        <g transform="translate(420,70)"><path d="M0 14 L46 14 L40 26 L6 26 Z" fill="#D6453E"/><rect x="20" y="2" width="3" height="12" fill="#a82f29"/><path d="M23 2 L9 9 L23 14 Z" fill="#D6453E"/></g>
+        <text x="443" y="58" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#D6453E">Upstream (b−s)</text>
+        <path d="M415 100 L370 100" stroke="#D6453E" stroke-width="3" marker-end="url(#arr3)"/>
+        <defs><marker id="arr3" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4A5468"/></marker></defs>
+      </svg>
+      <div class="cap">Dhaara ke saath jana = tezz (b+s) · against jana = dheema (b−s)</div>
+    </div>
+    <div class="ex">
+      <div class="ex-q"><b>Q.</b> Ek naav 16 km downstream 2 ghante me aur wapas (upstream) 4 ghante me aati hai. Still water me naav ki speed?</div>
+      <div class="ex-s">
+        <p class="step">Down speed = 16/2 = 8, Up speed = 16/4 = 4</p>
+        <p class="step">Boat = (8+4)/2 = <strong>6</strong></p>
+        <span class="ans">✓ 6 km/hr</span>
+      </div>
+    </div>
+
+    <h3>Type 7 — Late &amp; Early (time difference)</h3>
+    <p>"S1 se jaaye toh late, S2 se jaaye toh early" — dono ke beech ka <strong>time ka antar</strong> equation banao.</p>
+    <div class="formula">
+      <span class="fl"><b>D/S₁ − D/S₂</b> = total time difference</span>
+      <span class="fl cmt">// minutes ko hours me convert karna mat bhoolna</span>
+    </div>
+    <div class="ex">
+      <div class="ex-q"><b>Q.</b> Ek aadmi 5 km/hr se chale toh office 6 min late, 6 km/hr se chale toh 4 min early. Office ki doori?</div>
+      <div class="ex-s">
+        <p class="step">Time diff = 6 + 4 = 10 min = 1/6 hr</p>
+        <p class="step"><span class="mono">d/5 − d/6 = 1/6 → d/30 = 1/6 → d = 5</span></p>
+        <span class="ans">✓ 5 km</span>
+      </div>
+    </div>
+
+    <!-- SPEED MCQs -->
+    <div id="speed-mcq" class="mcq-band"><div class="ln"></div><span class="tag">Speed-Dist-Time — Practice MCQs (12)</span><div class="ln"></div></div>
+    <p style="font-size:13.5px;color:var(--muted)">Saare upar covered types se. Option click karo → solution Hinglish me khulega.</p>
+
+    <!-- S Q1 -->
+    <div class="mcq">
+      <span class="qno">Q1</span><span class="badge b-pyq">PYQ-type</span>
+      <div class="qtext">72 km/hr ko m/s me badlo.</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>18 m/s</button>
+        <button class="opt" data-c="1"><span class="key">B</span>20 m/s</button>
+        <button class="opt" data-c="0"><span class="key">C</span>25 m/s</button>
+        <button class="opt" data-c="0"><span class="key">D</span>36 m/s</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: B — 20 m/s</span><br>72 × 5/18 = <b>20</b>. (Unit conversion — km/hr → m/s.)</div></div>
+    </div>
+
+    <!-- S Q2 -->
+    <div class="mcq">
+      <span class="qno">Q2</span><span class="badge b-new">New-pattern</span>
+      <div class="qtext">Ek car 240 km, 4 ghante me tay karti hai. Speed (km/hr)?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>50</button>
+        <button class="opt" data-c="1"><span class="key">B</span>60</button>
+        <button class="opt" data-c="0"><span class="key">C</span>70</button>
+        <button class="opt" data-c="0"><span class="key">D</span>80</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: B — 60</span><br>Speed = 240/4 = <b>60</b> km/hr. (Type 1 — basic.)</div></div>
+    </div>
+
+    <!-- S Q3 -->
+    <div class="mcq">
+      <span class="qno">Q3</span><span class="badge b-pyq">PYQ-type</span>
+      <div class="qtext">150 m lambi train ek pole ko 15 sec me cross karti hai. Speed km/hr me?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>30</button>
+        <button class="opt" data-c="1"><span class="key">B</span>36</button>
+        <button class="opt" data-c="0"><span class="key">C</span>40</button>
+        <button class="opt" data-c="0"><span class="key">D</span>45</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: B — 36</span><br>Pole → distance = 150 m. Speed = 150/15 = 10 m/s = 10×18/5 = <b>36</b> km/hr. (Type 5 — train + pole.)</div></div>
+    </div>
+
+    <!-- S Q4 -->
+    <div class="mcq">
+      <span class="qno">Q4</span><span class="badge b-new">New-pattern</span>
+      <div class="qtext">200 m lambi train 300 m ke platform ko 25 sec me cross karti hai. Speed (m/s)?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>18</button>
+        <button class="opt" data-c="1"><span class="key">B</span>20</button>
+        <button class="opt" data-c="0"><span class="key">C</span>22</button>
+        <button class="opt" data-c="0"><span class="key">D</span>25</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: B — 20 m/s</span><br>Distance = 200+300 = 500 m. Speed = 500/25 = <b>20</b> m/s. (Type 5 — train + platform.)</div></div>
+    </div>
+
+    <!-- S Q5 -->
+    <div class="mcq">
+      <span class="qno">Q5</span><span class="badge b-pyq">PYQ-type</span>
+      <div class="qtext">Ek vyakti aadha raasta 10 km/hr aur baaki aadha 15 km/hr se tay karta hai. Average speed?</div>
+      <div class="opts">
+        <button class="opt" data-c="1"><span class="key">A</span>12 km/hr</button>
+        <button class="opt" data-c="0"><span class="key">B</span>12.5 km/hr</button>
+        <button class="opt" data-c="0"><span class="key">C</span>13 km/hr</button>
+        <button class="opt" data-c="0"><span class="key">D</span>25 km/hr</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: A — 12 km/hr</span><br>Distance barabar → 2ab/(a+b) = 2×10×15/25 = 300/25 = <b>12</b>. (12.5 ka trap; simple average mat lena.) (Type 2.)</div></div>
+    </div>
+
+    <!-- S Q6 -->
+    <div class="mcq">
+      <span class="qno">Q6</span><span class="badge b-new">New-pattern</span>
+      <div class="qtext">Do trains (120 m aur 80 m) opposite directions me 40 km/hr aur 20 km/hr se chal rahi hain. Ek dusre ko cross karne ka time?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>10 sec</button>
+        <button class="opt" data-c="1"><span class="key">B</span>12 sec</button>
+        <button class="opt" data-c="0"><span class="key">C</span>14 sec</button>
+        <button class="opt" data-c="0"><span class="key">D</span>15 sec</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: B — 12 sec</span><br>Opposite → rel speed = 40+20 = 60 km/hr = 60×5/18 = 50/3 m/s. Distance = 120+80 = 200 m. Time = 200 ÷ (50/3) = <b>12</b> sec. (Type 4+5.)</div></div>
+    </div>
+
+    <!-- S Q7 -->
+    <div class="mcq">
+      <span class="qno">Q7</span><span class="badge b-pyq">PYQ-type</span>
+      <div class="qtext">Naav ki still water speed 10 km/hr, dhaara (stream) 2 km/hr. 24 km downstream jaane me kitna time?</div>
+      <div class="opts">
+        <button class="opt" data-c="1"><span class="key">A</span>2 ghante</button>
+        <button class="opt" data-c="0"><span class="key">B</span>2.5 ghante</button>
+        <button class="opt" data-c="0"><span class="key">C</span>3 ghante</button>
+        <button class="opt" data-c="0"><span class="key">D</span>4 ghante</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: A — 2 ghante</span><br>Downstream = 10+2 = 12 km/hr. Time = 24/12 = <b>2</b> ghante. (Type 6 — boats.)</div></div>
+    </div>
+
+    <!-- S Q8 -->
+    <div class="mcq">
+      <span class="qno">Q8</span><span class="badge b-new">New-pattern</span>
+      <div class="qtext">Ek naav 16 km downstream 2 ghante me aur upstream 4 ghante me tay karti hai. Still water me naav ki speed?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>5 km/hr</button>
+        <button class="opt" data-c="1"><span class="key">B</span>6 km/hr</button>
+        <button class="opt" data-c="0"><span class="key">C</span>7 km/hr</button>
+        <button class="opt" data-c="0"><span class="key">D</span>8 km/hr</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: B — 6 km/hr</span><br>Down = 16/2 = 8, Up = 16/4 = 4. Boat = (8+4)/2 = <b>6</b>. (Stream = (8−4)/2 = 2.) (Type 6.)</div></div>
+    </div>
+
+    <!-- S Q9 -->
+    <div class="mcq">
+      <span class="qno">Q9</span><span class="badge b-pyq">PYQ-type</span>
+      <div class="qtext">54 km/hr se chal rahi train ek khade aadmi ko 12 sec me cross karti hai. Train ki length?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>120 m</button>
+        <button class="opt" data-c="0"><span class="key">B</span>150 m</button>
+        <button class="opt" data-c="1"><span class="key">C</span>180 m</button>
+        <button class="opt" data-c="0"><span class="key">D</span>200 m</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: C — 180 m</span><br>54 km/hr = 54×5/18 = 15 m/s. Length = 15×12 = <b>180</b> m. (Type 5 — train + man.)</div></div>
+    </div>
+
+    <!-- S Q10 -->
+    <div class="mcq">
+      <span class="qno">Q10</span><span class="badge b-new">New-pattern</span>
+      <div class="qtext">Ek raasta 60 km/hr se 6 ghante me tay hota hai. Wahi raasta 4 ghante me tay karne ke liye speed?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>80 km/hr</button>
+        <button class="opt" data-c="0"><span class="key">B</span>85 km/hr</button>
+        <button class="opt" data-c="1"><span class="key">C</span>90 km/hr</button>
+        <button class="opt" data-c="0"><span class="key">D</span>100 km/hr</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: C — 90 km/hr</span><br>Distance = 60×6 = 360 km. Speed = 360/4 = <b>90</b>. (Type 3 — proportionality.)</div></div>
+    </div>
+
+    <!-- S Q11 -->
+    <div class="mcq">
+      <span class="qno">Q11</span><span class="badge b-pyq">PYQ-type</span>
+      <div class="qtext">A aur B ek hi point se same direction me 5 km/hr aur 8 km/hr se chalte hain. 2 ghante baad unke beech doori?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>3 km</button>
+        <button class="opt" data-c="1"><span class="key">B</span>6 km</button>
+        <button class="opt" data-c="0"><span class="key">C</span>10 km</button>
+        <button class="opt" data-c="0"><span class="key">D</span>13 km</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: B — 6 km</span><br>Same direction → rel speed = 8−5 = 3 km/hr. Doori = 3×2 = <b>6</b> km. (Type 4 — relative speed.)</div></div>
+    </div>
+
+    <!-- S Q12 -->
+    <div class="mcq">
+      <span class="qno">Q12</span><span class="badge b-new">New-pattern</span>
+      <div class="qtext">Ek aadmi 5 km/hr se chale toh 6 min late, 6 km/hr se chale toh 4 min early pahunchta hai. Office ki doori?</div>
+      <div class="opts">
+        <button class="opt" data-c="0"><span class="key">A</span>4 km</button>
+        <button class="opt" data-c="1"><span class="key">B</span>5 km</button>
+        <button class="opt" data-c="0"><span class="key">C</span>6 km</button>
+        <button class="opt" data-c="0"><span class="key">D</span>7 km</button>
+      </div>
+      <div class="mcq-explain"><div class="inner"><span class="ansline">Sahi: B — 5 km</span><br>Time diff = 6+4 = 10 min = 1/6 hr. d/5 − d/6 = 1/6 → d/30 = 1/6 → d = <b>5</b> km. (Type 7 — late/early.)</div></div>
+    </div>
+  </section>
+
+  <!-- QUICK REVISION -->
+  <section id="revise">
+    <div class="sec-head">
+      <span class="sec-num">3</span>
+      <h2>Exam se pehle 60-second revision</h2>
+      <span class="sec-mark">cheat sheet</span>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h4 style="margin-top:0;color:var(--amber)">Age — yaad rakho</h4>
+        <p style="margin:0">• Difference हमेशा constant, ratio badalta hai<br>• Ek hi <span class="mono">x</span> maan kar equation banao<br>• Average → Total pe kaam karo<br>• "n saal pehle/baad" → ±n dono pe</p>
+      </div>
+      <div class="card">
+        <h4 style="margin-top:0;color:var(--blue)">Speed — yaad rakho</h4>
+        <p style="margin:0">• km/hr→m/s = ×5/18, ulta ×18/5<br>• Equal distance avg = 2ab/(a+b)<br>• Pole→length, Platform→length+platform<br>• Down = b+s, Up = b−s</p>
+      </div>
+    </div>
+    <div class="rule-box">
+      <div class="lbl">⚡ Sabse common trap</div>
+      <p>Average speed me <strong>(a+b)/2 ka jhansa</strong> — jab distance barabar ho toh hamesha <span class="mono">2ab/(a+b)</span> lagao. Aur unit hamesha match karo (sec ke saath m, ghante ke saath km).</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Computer Anudeshak (Level-2) 2026 · Numeracy → Age + Speed-Distance-Time · 20 MCQs covered · har MCQ ki theory upar di gayi hai.<br>Banaya gaya tere study system ke liye — Download button se save kar le ya Save-as-PDF kar le. All the best Himanshu 💪</p>
+  </footer>
+
+</div>
+
+<button class="floatbtn" onclick="downloadPage()">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>
+  Download
+</button>
+
+<script>
+  // ---- MCQ interactivity ----
+  document.querySelectorAll('.mcq').forEach(function(mcq){
+    var opts = mcq.querySelectorAll('.opt');
+    var explain = mcq.querySelector('.mcq-explain');
+    opts.forEach(function(opt){
+      opt.addEventListener('click', function(){
+        if(mcq.dataset.done) return;
+        mcq.dataset.done = "1";
+        var isCorrect = opt.dataset.c === "1";
+        opts.forEach(function(o){
+          o.disabled = true;
+          if(o.dataset.c === "1") o.classList.add('correct');
+        });
+        if(!isCorrect) opt.classList.add('wrong');
+        if(explain) explain.classList.add('show');
+      });
+    });
+  });
+
+  // ---- Weightage bars animate on scroll ----
+  var bars = document.querySelectorAll('.wfill');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.style.width = e.target.dataset.w + '%';
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:.3});
+    bars.forEach(function(b){ io.observe(b); });
+  } else {
+    bars.forEach(function(b){ b.style.width = b.dataset.w + '%'; });
+  }
+
+  // ---- Self-download of this page ----
+  function downloadPage(){
+    var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    var blob = new Blob([html], {type:'text/html;charset=utf-8'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'Numeracy_Age_Speed_Notes.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  }
+</script>
+</body>
+</html>

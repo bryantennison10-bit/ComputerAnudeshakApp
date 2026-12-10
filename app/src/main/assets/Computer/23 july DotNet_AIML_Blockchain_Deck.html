@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DotNet + AI/ML + Blockchain — Computer Anudeshak 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+:root{
+  --bg:#0a0e14; --panel:#111823; --panel2:#0d1420; --cyan:#22d3ee; --gold:#eab308; --violet:#a78bfa;
+  --text:#dbe4ee; --muted:#7f93a8; --good:#34d399; --bad:#f87171; --border:#1f2b3a;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;margin:0;padding:0 0 80px;}
+.hero{padding:28px 20px 18px;background:linear-gradient(160deg,#0d1420,#0a0e14);border-bottom:2px solid var(--border);position:relative}
+.hero h1{color:var(--cyan);font-size:1.5rem;margin:0 0 6px}
+.hero p{color:var(--muted);margin:2px 0;font-size:.85rem}
+.badges{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.badge{border:1px solid var(--border);padding:4px 10px;border-radius:20px;font-size:.72rem;color:var(--gold)}
+#scoreTracker{position:fixed;top:12px;right:12px;background:var(--panel);border:1px solid var(--cyan);border-radius:10px;padding:8px 14px;font-size:.78rem;z-index:99;box-shadow:0 0 12px rgba(34,211,238,.15)}
+#scoreTracker b{color:var(--cyan)}
+.downloadBtn{position:fixed;bottom:16px;right:16px;background:var(--cyan);color:#00131a;border:none;padding:12px 18px;border-radius:30px;font-family:inherit;font-weight:800;cursor:pointer;font-size:.85rem;z-index:99;box-shadow:0 4px 14px rgba(34,211,238,.4)}
+.wrap{max-width:920px;margin:0 auto;padding:18px 16px}
+.topicNav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px;background:var(--panel2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.topicNav a{color:var(--violet);text-decoration:none;font-size:.72rem;border:1px solid var(--border);padding:5px 10px;border-radius:6px}
+.topicNav a:hover{border-color:var(--violet)}
+.section{margin:34px 0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:20px}
+.section h2{color:var(--gold);font-size:1.2rem;margin-top:0;border-bottom:1px dashed var(--border);padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.weight{font-size:.68rem;background:#1a2433;color:var(--cyan);padding:3px 9px;border-radius:14px;border:1px solid var(--border)}
+.weight.high{color:var(--bad);border-color:var(--bad)}
+.weight.med{color:var(--gold);border-color:var(--gold)}
+.weight.low{color:var(--good);border-color:var(--good)}
+h3{color:var(--cyan);font-size:1rem;margin:20px 0 8px}
+h4{color:var(--violet);font-size:.9rem;margin:14px 0 6px}
+p,li{font-size:.86rem;line-height:1.65;color:var(--text)}
+.def{background:#0d1420;border-left:3px solid var(--gold);padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0;font-size:.85rem}
+.def b{color:var(--gold)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.8rem}
+th,td{border:1px solid var(--border);padding:7px 9px;text-align:left}
+th{background:#152030;color:var(--cyan)}
+.svgwrap{background:#0d1420;border:1px solid var(--border);border-radius:10px;padding:12px;margin:14px 0;text-align:center}
+.mcq{margin:14px 0;padding:14px;background:#0d1420;border:1px solid var(--border);border-radius:10px}
+.mcq .qtag{font-size:.65rem;padding:2px 8px;border-radius:10px;margin-right:8px}
+.tag-pyq{background:#3b1a1a;color:var(--bad);border:1px solid var(--bad)}
+.tag-new{background:#122a26;color:var(--good);border:1px solid var(--good)}
+.mcq p.q{font-weight:700;margin:6px 0 10px;color:var(--text)}
+.opts{display:grid;gap:6px}
+.opt{padding:8px 10px;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:.8rem}
+.opt:hover{border-color:var(--cyan)}
+.opt.correct{background:#0e2a1f;border-color:var(--good);color:var(--good)}
+.opt.wrong{background:#2a0e0e;border-color:var(--bad);color:var(--bad)}
+.expl{margin-top:8px;font-size:.78rem;color:var(--muted);display:none;padding-top:8px;border-top:1px dashed var(--border)}
+code{color:var(--gold);background:#152030;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<div id="scoreTracker">Score: <b id="scoreVal">0</b> / <span id="totalVal">0</span></div>
+<button class="downloadBtn" onclick="downloadDeck()">⬇ Download Deck</button>
+
+<div class="hero">
+<h1>🖥️ DotNet + AI/ML + Blockchain — Programming Extra</h1>
+<p>RSSB Computer Anudeshak 2026 · Naya Pattern (Advt. 07/2026) · Conceptual Level Coverage</p>
+<div class="badges">
+<span class="badge">Exam: 22–23 Aug 2026</span>
+<span class="badge">Negative Marking: 1/3</span>
+<span class="badge">Paper-II Technical Section</span>
+</div>
+</div>
+
+<div class="topicNav">
+<a href="#dotnet">.NET Framework</a>
+<a href="#aiml">AI/ML</a>
+<a href="#blockchain">Blockchain</a>
+<a href="#pyq">Full Practice Set</a>
+</div>
+
+<div class="wrap">
+
+<div class="def" style="margin-top:0">
+<b>Weightage note:</b> Yeh teeno topics 2026 syllabus mein <b>"Programming Fundamentals"</b> ke naye addition hain (official syllabus confirm karta hai: C, C++, Java, DotNet, AI, ML, Python, Blockchain, OOPs, IDE — conceptual level). AI/ML topic se ab 2 confirmed RSSB PYQs (Senior Computer Instructor 2022 — father of AI, ML definition) mil chuke hain, jo is baat ko pakka karte hain ki yeh topic actually poochha jaata hai. DotNet aur Blockchain ke liye abhi koi verified RSSB PYQ nahi mila (bilkul naye additions hain), isliye unke MCQs <span style="color:var(--good)">new-pattern</span> hain jo official syllabus wording aur standard conceptual definitions par based hain. Overall Programming Fundamentals section paper-II ka core chunk hai — DSA/OOPs/C-C++-Java ke saath combine karke dekho, isliye moderate-to-high weightage treat karo.
+</div>
+
+<!-- ================= DOTNET ================= -->
+<div class="section" id="dotnet">
+<h2>1. .NET Framework Basics <span class="weight med">Weightage: Medium</span></h2>
+
+<h3>.NET Framework kya hai?</h3>
+<div class="def"><b>.NET Framework</b> ek Microsoft software development platform hai jisme applications banane, run karne aur manage karne ke liye ek runtime environment aur ek bada class library milta hai. Yeh Windows applications, web applications, aur services banane ke kaam aata hai.</div>
+
+<h3>Do Main Components</h3>
+<table>
+<tr><th>Component</th><th>Kaam</th></tr>
+<tr><td><b>CLR</b> (Common Language Runtime)</td><td>.NET ka execution engine — code ko manage/run karta hai (memory management, garbage collection, security, exception handling)</td></tr>
+<tr><td><b>FCL / BCL</b> (Framework/Base Class Library)</td><td>Pre-built classes aur functions ka collection jo common programming tasks ke liye use hote hain</td></tr>
+</table>
+
+<div class="svgwrap">
+<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg">
+<style>.b{fill:#0d1420;stroke:#22d3ee;stroke-width:1.5;rx:8}.t{fill:#dbe4ee;font-family:'JetBrains Mono',monospace;font-size:12px;text-anchor:middle}.tg{fill:#eab308}</style>
+<rect x="20" y="10" width="600" height="45" class="b" stroke="#eab308"/>
+<text x="320" y="37" class="t tg">Source Code (C#, VB.NET, F#...)</text>
+<text x="320" y="70" class="t" fill="#a78bfa">↓ Compiled to</text>
+<rect x="150" y="80" width="340" height="40" class="b"/>
+<text x="320" y="105" class="t">MSIL / IL Code (Intermediate Language)</text>
+<text x="320" y="135" class="t" fill="#a78bfa">↓ Executed by</text>
+<rect x="100" y="145" width="440" height="45" class="b" stroke="#34d399"/>
+<text x="320" y="163" class="t" fill="#34d399">CLR (Common Language Runtime)</text>
+<text x="320" y="182" class="t" style="font-size:10px">JIT Compiler → Native Machine Code + Garbage Collector + Security</text>
+</svg>
+</div>
+
+<h3>.NET Languages (CLS-compliant)</h3>
+<div class="def">.NET multi-language platform hai — C#, VB.NET, F#, C++/CLI jaise languages CLR par run ho sakte hain kyunki sab common MSIL mein compile hote hain (CLS = Common Language Specification follow karte hain).</div>
+
+<h3>Key Terms</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>CTS</td><td>Common Type System — sab .NET languages ke liye common data types define karta hai</td></tr>
+<tr><td>JIT</td><td>Just-In-Time compiler — MSIL ko run-time par native code mein convert karta hai</td></tr>
+<tr><td>Garbage Collector</td><td>CLR ka automatic memory management feature — unused objects ko memory se remove karta hai</td></tr>
+<tr><td>Assembly</td><td>.NET application ka compiled output (.exe/.dll) jisme MSIL + metadata hota hai</td></tr>
+<tr><td>ADO.NET</td><td>.NET ka data access technology — database se connect karne ke liye</td></tr>
+<tr><td>ASP.NET</td><td>.NET ka web application development framework</td></tr>
+</table>
+
+<div class="mcq" data-correct="2">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q1. CLR ka full form kya hai?</p>
+<div class="opts">
+<div class="opt">(A) Common Language Register</div>
+<div class="opt">(B) Common Language Runtime</div>
+<div class="opt">(C) Central Language Runtime</div>
+<div class="opt">(D) Class Language Runtime</div>
+</div>
+<div class="expl">CLR = Common Language Runtime — .NET ka execution engine jo memory management, security aur exception handling manage karta hai.</div>
+</div>
+
+<div class="mcq" data-correct="3">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q2. .NET source code compile hokar sabse pehle kis form mein convert hota hai?</p>
+<div class="opts">
+<div class="opt">(A) Native machine code</div>
+<div class="opt">(B) Bytecode</div>
+<div class="opt">(C) MSIL (Microsoft Intermediate Language)</div>
+<div class="opt">(D) Assembly language directly</div>
+</div>
+<div class="expl">Source code pehle MSIL mein compile hota hai, phir JIT compiler run-time par MSIL ko native machine code mein convert karta hai.</div>
+</div>
+
+<div class="mcq" data-correct="4">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q3. .NET mein automatic memory management kaun karta hai?</p>
+<div class="opts">
+<div class="opt">(A) JIT Compiler</div>
+<div class="opt">(B) CTS</div>
+<div class="opt">(C) Assembly Loader</div>
+<div class="opt">(D) Garbage Collector</div>
+</div>
+<div class="expl">Garbage Collector CLR ka part hai jo unused/unreferenced objects ko automatically memory se hata deta hai.</div>
+</div>
+<div class="mcq" data-correct="3">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q3c. .NET mein Common Type System (CTS) ka kya kaam hai?</p>
+<div class="opts">
+<div class="opt">(A) MSIL ko native code mein convert karna</div>
+<div class="opt">(B) Memory ko automatically free karna</div>
+<div class="opt">(C) Sab .NET languages ke liye common data types define karna</div>
+<div class="opt">(D) Web application banana</div>
+</div>
+<div class="expl">CTS ensure karta hai ki C#, VB.NET jaise alag languages ke data types CLR level par ek dusre se compatible rahein.</div>
+</div>
+
+<div class="mcq" data-correct="2">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q3d. .NET ka woh technology jo database se connect karne ke liye use hoti hai -</p>
+<div class="opts">
+<div class="opt">(A) ASP.NET</div>
+<div class="opt">(B) ADO.NET</div>
+<div class="opt">(C) WinForms</div>
+<div class="opt">(D) LINQ only</div>
+</div>
+<div class="expl">ADO.NET .NET Framework ka data access component hai jo applications ko databases se connect karne deta hai.</div>
+</div>
+</div>
+
+<!-- ================= AI/ML ================= -->
+<div class="section" id="aiml">
+<h2>2. AI/ML Fundamentals <span class="weight high">Weightage: High</span></h2>
+
+<h3>Artificial Intelligence (AI) kya hai?</h3>
+<div class="def"><b>AI</b> woh field hai jisme machines ko human-like intelligence dene ki koshish ki jaati hai — reasoning, learning, problem-solving, perception, aur decision-making.</div>
+
+<h3>Machine Learning (ML) kya hai?</h3>
+<div class="def"><b>ML</b> AI ka ek subset hai jisme system data se automatically seekhta hai (patterns pehchan kar) bina explicitly programmed hue. "Experience se improve hona" ML ka core idea hai.</div>
+
+<div class="svgwrap">
+<svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">
+<circle cx="320" cy="100" r="90" fill="none" stroke="#eab308" stroke-width="2"/>
+<text x="320" y="35" text-anchor="middle" fill="#eab308" font-family="'JetBrains Mono'" font-size="13">Artificial Intelligence</text>
+<circle cx="300" cy="115" r="60" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text x="300" y="90" text-anchor="middle" fill="#22d3ee" font-family="'JetBrains Mono'" font-size="12">Machine Learning</text>
+<circle cx="290" cy="135" r="32" fill="none" stroke="#a78bfa" stroke-width="2"/>
+<text x="290" y="140" text-anchor="middle" fill="#a78bfa" font-family="'JetBrains Mono'" font-size="10">Deep Learning</text>
+</svg>
+</div>
+
+<h3>ML ke Types</h3>
+<table>
+<tr><th>Type</th><th>Definition</th><th>Example</th></tr>
+<tr><td><b>Supervised Learning</b></td><td>Labeled data (input + correct output) se model train hota hai</td><td>Spam detection, house price prediction</td></tr>
+<tr><td><b>Unsupervised Learning</b></td><td>Unlabeled data mein hidden patterns/groups dhundta hai (koi correct output nahi diya jaata)</td><td>Customer segmentation, clustering</td></tr>
+<tr><td><b>Reinforcement Learning</b></td><td>Agent environment ke saath interact karke reward/penalty se seekhta hai</td><td>Game-playing AI, robotics</td></tr>
+</table>
+
+<h4>Supervised Learning ke sub-types</h4>
+<table>
+<tr><th>Sub-type</th><th>Output</th></tr>
+<tr><td>Classification</td><td>Discrete/categorical output (Yes/No, Spam/Not Spam)</td></tr>
+<tr><td>Regression</td><td>Continuous numeric output (price, temperature)</td></tr>
+</table>
+
+<h4>Unsupervised Learning ke sub-types</h4>
+<table>
+<tr><th>Sub-type</th><th>Kaam</th></tr>
+<tr><td>Clustering</td><td>Similar data points ko groups mein baantna (e.g. K-Means)</td></tr>
+<tr><td>Association</td><td>Data items ke beech relationship dhundhna (e.g. market basket analysis)</td></tr>
+</table>
+
+<h3>AI Agent Types (Important — is topic pe PYQ already dekhi gayi hai)</h3>
+<table>
+<tr><th>Agent Type</th><th>Kaam karta hai</th></tr>
+<tr><td>Simple Reflex Agent</td><td>Current perception par based, direct action (koi memory nahi)</td></tr>
+<tr><td>Model Based Agent</td><td>Internal state maintain karta hai world ka</td></tr>
+<tr><td>Goal Based Agent</td><td>Goal achieve karne ke liye actions choose karta hai</td></tr>
+<tr><td>Utility Based Agent</td><td>Happy/unhappy state — best outcome maximize karta hai (utility function use karta hai)</td></tr>
+<tr><td>Learning Agent</td><td>Experience se seekh kar performance improve karta hai</td></tr>
+</table>
+
+<h3>Key ML Terms</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Training Data</td><td>Model ko seekhaane ke liye use hone wala dataset</td></tr>
+<tr><td>Testing Data</td><td>Trained model ki accuracy check karne ke liye alag data</td></tr>
+<tr><td>Overfitting</td><td>Model training data ko itna "yaad" kar leta hai ki naye data par performance kharab ho jaati hai</td></tr>
+<tr><td>Underfitting</td><td>Model itna simple hai ki pattern hi nahi pakad pata</td></tr>
+<tr><td>Neural Network</td><td>Human brain se inspired layers of nodes (neurons) jo Deep Learning ka base hai</td></tr>
+<tr><td>Feature</td><td>Input data ka ek measurable property/column</td></tr>
+<tr><td>Label</td><td>Supervised learning mein correct output value</td></tr>
+</table>
+
+<div class="mcq" data-correct="3">
+<span class="qtag tag-pyq">PYQ — Senior 2022</span>
+<p class="q">Q3a. Who is known as the father of Artificial Intelligence (AI)? / आर्टिफिशियल इंटेलिजेंस (AI) के जनक कौन हैं?</p>
+<div class="opts">
+<div class="opt">(A) Ada Fisher</div>
+<div class="opt">(B) Alan Turing</div>
+<div class="opt">(C) John McCarthy</div>
+<div class="opt">(D) Allen Newell</div>
+</div>
+<div class="expl">Confirmed RSSB PYQ (Senior Computer Instructor 2022, Q17). John McCarthy ne 1956 mein "Artificial Intelligence" term coin kiya tha — isliye unhe AI ka father maana jaata hai.</div>
+</div>
+
+<div class="mcq" data-correct="4">
+<span class="qtag tag-pyq">PYQ — Senior 2022</span>
+<p class="q">Q3b. Machine Learning is a field of artificial intelligence consisting of learning algorithms that -</p>
+<div class="opts">
+<div class="opt">(A) Improve their performance</div>
+<div class="opt">(B) At executing some task</div>
+<div class="opt">(C) Over time with experience</div>
+<div class="opt">(D) All of the above</div>
+</div>
+<div class="expl">Confirmed RSSB PYQ (Senior Computer Instructor 2022, Q50). Poora definition teeno options mil kar banata hai — ML woh algorithms hain jo experience ke saath, task execute karte waqt apni performance improve karte hain, isliye answer "All of the above".</div>
+</div>
+
+<div class="mcq" data-correct="4">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q3c. Deep Learning kis cheez se inspired architecture use karta hai?</p>
+<div class="opts">
+<div class="opt">(A) Blockchain nodes</div>
+<div class="opt">(B) Database tables</div>
+<div class="opt">(C) Operating system kernel</div>
+<div class="opt">(D) Human brain ke neurons (Neural Networks)</div>
+</div>
+<div class="expl">Deep Learning ML ka subset hai jo multi-layer Neural Networks use karta hai — inka structure human brain ke neurons se inspired hota hai.</div>
+</div>
+
+<div class="mcq" data-correct="1">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q3d. Supervised learning ke us sub-type ka naam batao jisme output continuous numeric value hota hai (jaise price prediction)?</p>
+<div class="opts">
+<div class="opt">(A) Regression</div>
+<div class="opt">(B) Classification</div>
+<div class="opt">(C) Clustering</div>
+<div class="opt">(D) Association</div>
+</div>
+<div class="expl">Regression continuous numeric output predict karta hai; Classification discrete/categorical output deta hai.</div>
+</div>
+
+<div class="mcq" data-correct="2">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q4. Jis learning method mein model ko labeled data (input-output pairs) diya jaata hai, use kehte hain -</p>
+<div class="opts">
+<div class="opt">(A) Reinforcement Learning</div>
+<div class="opt">(B) Supervised Learning</div>
+<div class="opt">(C) Unsupervised Learning</div>
+<div class="opt">(D) Semi-random Learning</div>
+</div>
+<div class="expl">Supervised learning mein har input ke saath correct output (label) diya jaata hai, jisse model seekhta hai.</div>
+</div>
+
+<div class="mcq" data-correct="3">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q5. Customer segmentation (bina label ke groups banana) kis type ki learning ka example hai?</p>
+<div class="opts">
+<div class="opt">(A) Supervised Learning</div>
+<div class="opt">(B) Reinforcement Learning</div>
+<div class="opt">(C) Unsupervised Learning (Clustering)</div>
+<div class="opt">(D) Deep Learning only</div>
+</div>
+<div class="expl">Clustering unsupervised learning ka sub-type hai jisme bina labels ke similar data points groups mein baante jaate hain.</div>
+</div>
+
+<div class="mcq" data-correct="3">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q6. Ek model jo training data ko itna zyada seekh leta hai ki naye/unseen data par accuracy gir jaati hai, use kya kehte hain?</p>
+<div class="opts">
+<div class="opt">(A) Underfitting</div>
+<div class="opt">(B) Regression</div>
+<div class="opt">(C) Overfitting</div>
+<div class="opt">(D) Clustering</div>
+</div>
+<div class="expl">Overfitting: model training data ke noise/details ko bhi "yaad" kar leta hai, isliye generalization kharab ho jaati hai.</div>
+</div>
+</div>
+
+<!-- ================= BLOCKCHAIN ================= -->
+<div class="section" id="blockchain">
+<h2>3. Block Chain Basics <span class="weight med">Weightage: Medium</span></h2>
+
+<h3>Blockchain kya hai?</h3>
+<div class="def"><b>Blockchain</b> ek distributed, decentralized digital ledger hai jisme data "blocks" ki form mein store hota hai aur ye blocks cryptographic hashing se ek dusre se chain ki tarah connected hote hain. Ek baar data add hone ke baad usse change karna practically impossible hota hai (immutability).</div>
+
+<div class="svgwrap">
+<svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg">
+<g font-family="'JetBrains Mono'" font-size="11" fill="#dbe4ee">
+<rect x="20" y="40" width="150" height="80" rx="8" fill="#0d1420" stroke="#eab308" stroke-width="1.5"/>
+<text x="95" y="65" text-anchor="middle" fill="#eab308">Block 1</text>
+<text x="95" y="82" text-anchor="middle" font-size="9">Prev Hash: 000</text>
+<text x="95" y="96" text-anchor="middle" font-size="9">Data + Hash: A1</text>
+<line x1="170" y1="80" x2="230" y2="80" stroke="#22d3ee" stroke-width="2"/>
+<polygon points="230,75 230,85 240,80" fill="#22d3ee"/>
+<rect x="245" y="40" width="150" height="80" rx="8" fill="#0d1420" stroke="#eab308" stroke-width="1.5"/>
+<text x="320" y="65" text-anchor="middle" fill="#eab308">Block 2</text>
+<text x="320" y="82" text-anchor="middle" font-size="9">Prev Hash: A1</text>
+<text x="320" y="96" text-anchor="middle" font-size="9">Data + Hash: B2</text>
+<line x1="395" y1="80" x2="455" y2="80" stroke="#22d3ee" stroke-width="2"/>
+<polygon points="455,75 455,85 465,80" fill="#22d3ee"/>
+<rect x="470" y="40" width="150" height="80" rx="8" fill="#0d1420" stroke="#eab308" stroke-width="1.5"/>
+<text x="545" y="65" text-anchor="middle" fill="#eab308">Block 3</text>
+<text x="545" y="82" text-anchor="middle" font-size="9">Prev Hash: B2</text>
+<text x="545" y="96" text-anchor="middle" font-size="9">Data + Hash: C3</text>
+</g>
+</svg>
+</div>
+
+<h3>Block ki Structure</h3>
+<table>
+<tr><th>Part</th><th>Kaam</th></tr>
+<tr><td>Data</td><td>Actual transaction/information</td></tr>
+<tr><td>Hash</td><td>Us block ka unique cryptographic fingerprint</td></tr>
+<tr><td>Previous Hash</td><td>Pichhle block ka hash — isse chain banti hai</td></tr>
+</table>
+
+<h3>Hashing</h3>
+<div class="def"><b>Hashing</b> ek function hai jo kisi bhi size ke data ko fixed-length unique string (hash) mein convert karta hai. Agar block ka data thoda bhi change ho, uska hash bilkul alag ho jaata hai — isliye tampering turant pakdi jaati hai. Common hashing algorithm: <code>SHA-256</code>.</div>
+
+<h3>Decentralization</h3>
+<div class="def">Traditional system (bank) mein ek central authority data control karti hai. Blockchain mein ledger ki copy network ke <b>saare nodes/computers</b> ke paas hoti hai — koi ek single point of control nahi hota. Isse transparency aur trust badhta hai.</div>
+
+<h3>Key Terms</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Node</td><td>Blockchain network ka koi bhi participant computer</td></tr>
+<tr><td>Consensus Mechanism</td><td>Network mein sab nodes ko naye block par agree karwaane ka process (e.g. Proof of Work, Proof of Stake)</td></tr>
+<tr><td>Mining</td><td>Naya block create karne aur usse verify karne ka process (Proof of Work mein)</td></tr>
+<tr><td>Smart Contract</td><td>Self-executing code jo blockchain par predefined conditions poori hone par automatically chalta hai</td></tr>
+<tr><td>Immutability</td><td>Ek baar block chain mein add hone ke baad data change nahi kiya ja sakta</td></tr>
+<tr><td>Ledger</td><td>Saare transactions ka record</td></tr>
+</table>
+
+<div class="mcq" data-correct="3">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q7. Blockchain mein ek block dusre block se kis cheez ke through connected hota hai?</p>
+<div class="opts">
+<div class="opt">(A) IP Address</div>
+<div class="opt">(B) MAC Address</div>
+<div class="opt">(C) Cryptographic Hash</div>
+<div class="opt">(D) URL</div>
+</div>
+<div class="expl">Har block apne pichhle block ka hash store karta hai — isi se chain banti hai. Data change hote hi hash alag ho jaata hai, tampering pakdi jaati hai.</div>
+</div>
+
+<div class="mcq" data-correct="3">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q8. Blockchain ki "decentralization" property ka matlab kya hai?</p>
+<div class="opts">
+<div class="opt">(A) Data sirf ek server par store hota hai</div>
+<div class="opt">(B) Data encrypt nahi hota</div>
+<div class="opt">(C) Ledger ki copy network ke sabhi nodes ke paas hoti hai, koi single control point nahi</div>
+<div class="opt">(D) Sirf government control karti hai</div>
+</div>
+<div class="expl">Decentralization mein koi single central authority nahi hoti — data poori network mein distributed hota hai.</div>
+</div>
+
+<div class="mcq" data-correct="4">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q9. Self-executing code jo blockchain par predefined conditions poori hone par chalta hai, use kehte hain -</p>
+<div class="opts">
+<div class="opt">(A) Node</div>
+<div class="opt">(B) Ledger</div>
+<div class="opt">(C) Mining</div>
+<div class="opt">(D) Smart Contract</div>
+</div>
+<div class="expl">Smart Contract — condition-based automatic execution logic jo blockchain par deploy hoti hai (e.g. Ethereum).</div>
+</div>
+
+<div class="mcq" data-correct="3">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q9b. Blockchain mein commonly use hone wala hashing algorithm kaun sa hai?</p>
+<div class="opts">
+<div class="opt">(A) RSA</div>
+<div class="opt">(B) DES</div>
+<div class="opt">(C) SHA-256</div>
+<div class="opt">(D) HTTP</div>
+</div>
+<div class="expl">SHA-256 blockchain mein har block ka fixed-length unique hash generate karne ke liye use hota hai.</div>
+</div>
+
+<div class="mcq" data-correct="4">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q9c. Network ke sabhi nodes ko naye block par agree karwaane ke process ko kya kehte hain?</p>
+<div class="opts">
+<div class="opt">(A) Hashing</div>
+<div class="opt">(B) Smart Contract</div>
+<div class="opt">(C) Ledger</div>
+<div class="opt">(D) Consensus Mechanism</div>
+</div>
+<div class="expl">Consensus Mechanism (Proof of Work, Proof of Stake, etc.) blockchain network mein sab nodes ko new block par agree karwaata hai.</div>
+</div>
+</div>
+
+<!-- ================= FULL PRACTICE SET ================= -->
+<div class="section" id="pyq">
+<h2>4. Mixed Revision Practice Set <span class="weight med">Cross-topic</span></h2>
+<p style="color:var(--muted)">In sab teeno topics se mix revision questions — exam mein direct definition-based ya "which of the following" type expect karo.</p>
+
+<div class="mcq" data-correct="3">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q10. .NET application ka compiled output (.exe/.dll jisme MSIL + metadata hota hai) kya kehlata hai?</p>
+<div class="opts">
+<div class="opt">(A) Package</div>
+<div class="opt">(B) Module</div>
+<div class="opt">(C) Assembly</div>
+<div class="opt">(D) Library</div>
+</div>
+<div class="expl">Assembly .NET ka deployment unit hai jisme compiled MSIL code + metadata hota hai.</div>
+</div>
+
+<div class="mcq" data-correct="1">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q11. Reinforcement Learning mein agent kaise seekhta hai?</p>
+<div class="opts">
+<div class="opt">(A) Environment se reward/penalty milne par</div>
+<div class="opt">(B) Sirf labeled data se</div>
+<div class="opt">(C) Sirf clustering se</div>
+<div class="opt">(D) Kabhi nahi seekhta</div>
+</div>
+<div class="expl">Reinforcement Learning: agent apne actions ke against reward ya penalty paakar apni strategy improve karta hai.</div>
+</div>
+
+<div class="mcq" data-correct="1">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q12. Blockchain mein naya block verify/create karne ka process (Proof of Work model mein) kya kehlata hai?</p>
+<div class="opts">
+<div class="opt">(A) Mining</div>
+<div class="opt">(B) Hashing only</div>
+<div class="opt">(C) Compiling</div>
+<div class="opt">(D) Clustering</div>
+</div>
+<div class="expl">Mining — network ke nodes puzzle solve karke naya block verify aur add karte hain (Proof of Work consensus).</div>
+</div>
+
+<div class="mcq" data-correct="2">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q13. CLR ka JIT compiler kya karta hai?</p>
+<div class="opts">
+<div class="opt">(A) Source code ko directly MSIL mein convert karta hai</div>
+<div class="opt">(B) MSIL ko run-time par native machine code mein convert karta hai</div>
+<div class="opt">(C) Garbage collect karta hai</div>
+<div class="opt">(D) Blockchain hash generate karta hai</div>
+</div>
+<div class="expl">JIT (Just-In-Time) compiler MSIL ko execution ke time par native code mein convert karta hai.</div>
+</div>
+
+<div class="mcq" data-correct="4">
+<span class="qtag tag-new">New Pattern</span>
+<p class="q">Q14. In mein se konsa AI agent type "happy aur unhappy state" (utility) ke concept se related hai?</p>
+<div class="opts">
+<div class="opt">(A) Simple Reflex Agent</div>
+<div class="opt">(B) Model Based Agent</div>
+<div class="opt">(C) Learning Agent</div>
+<div class="opt">(D) Utility Based Agent</div>
+</div>
+<div class="expl">Utility Based Agent apne states ko "utility" value assign karke best/happiest outcome choose karta hai.</div>
+</div>
+</div>
+
+</div>
+
+<script>
+let score=0,total=0;
+document.querySelectorAll('.mcq').forEach(mcq=>{
+  const correctIdx = parseInt(mcq.dataset.correct)-1;
+  const opts = mcq.querySelectorAll('.opt');
+  const expl = mcq.querySelector('.expl');
+  total++;
+  opts.forEach((opt,i)=>{
+    opt.addEventListener('click',()=>{
+      if(mcq.dataset.answered) return;
+      mcq.dataset.answered="1";
+      opts.forEach((o,j)=>{
+        if(j===correctIdx) o.classList.add('correct');
+        else if(j===i) o.classList.add('wrong');
+      });
+      if(i===correctIdx) score++;
+      document.getElementById('scoreVal').textContent=score;
+      expl.style.display='block';
+    });
+  });
+});
+document.getElementById('totalVal').textContent=total;
+
+function downloadDeck(){
+  const html = '<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  const blob = new Blob([html],{type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'DotNet_AIML_Blockchain_Deck.html';
+  a.click();
+}
+</script>
+</body>
+</html>

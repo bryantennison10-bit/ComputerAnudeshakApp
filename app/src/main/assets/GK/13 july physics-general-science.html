@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General Science - Physics | RSSB Computer Anudeshak 2026</title>
+<style>
+:root{
+  --bg:#0a0e14; --panel:#111823; --panel2:#0d131c;
+  --cyan:#22d3ee; --gold:#facc15; --violet:#a78bfa;
+  --text:#e2e8f0; --muted:#8b98a9; --green:#4ade80; --red:#f87171;
+  --border:#1e2a3a;
+}
+*{box-sizing:border-box;}
+body{
+  background:var(--bg); color:var(--text); font-family:'JetBrains Mono',monospace;
+  margin:0; padding:0 0 80px 0; line-height:1.6;
+}
+@font-face{font-family:'JetBrains Mono';src:local('JetBrains Mono');}
+header{
+  padding:28px 20px; text-align:center; border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,#0d1420,#0a0e14);
+}
+header h1{color:var(--cyan); margin:0 0 6px 0; font-size:1.6em;}
+header p{color:var(--muted); margin:0; font-size:0.9em;}
+.container{max-width:900px; margin:0 auto; padding:20px;}
+.weightage{
+  background:var(--panel); border:1px solid var(--border); border-radius:10px;
+  padding:16px; margin-bottom:24px;
+}
+.weightage h2{color:var(--gold); margin-top:0; font-size:1.1em;}
+.wbar{display:flex; align-items:center; gap:10px; margin:8px 0; font-size:0.85em;}
+.wbar-label{width:170px; color:var(--text); flex-shrink:0;}
+.wbar-track{flex:1; background:#1a2432; border-radius:6px; height:14px; overflow:hidden;}
+.wbar-fill{height:100%; background:linear-gradient(90deg,var(--cyan),var(--violet)); border-radius:6px;}
+.wbar-pct{width:38px; text-align:right; color:var(--muted);}
+.topic{
+  background:var(--panel); border:1px solid var(--border); border-radius:10px;
+  padding:20px; margin-bottom:22px;
+}
+.topic h2{
+  color:var(--cyan); border-bottom:1px solid var(--border); padding-bottom:8px;
+  font-size:1.25em; margin-top:0;
+}
+.topic h3{color:var(--gold); font-size:1.05em; margin-top:20px;}
+.def{
+  background:var(--panel2); border-left:3px solid var(--violet); padding:10px 14px;
+  margin:10px 0; border-radius:0 6px 6px 0; font-size:0.92em;
+}
+.def b{color:var(--violet);}
+.formula{
+  background:#0b1220; border:1px dashed var(--cyan); color:var(--cyan);
+  padding:10px 14px; border-radius:6px; margin:10px 0; text-align:center;
+  font-size:1.05em;
+}
+svg{display:block; margin:14px auto; max-width:100%;}
+.mcq-block{
+  background:var(--panel2); border:1px solid var(--border); border-radius:8px;
+  padding:14px 16px; margin:14px 0;
+}
+.mcq-q{font-size:0.92em; margin-bottom:8px;}
+.tag{
+  display:inline-block; font-size:0.68em; padding:2px 8px; border-radius:10px;
+  margin-left:6px; vertical-align:middle;
+}
+.tag-pyq{background:#3a2a05; color:var(--gold); border:1px solid var(--gold);}
+.tag-new{background:#0a2e3a; color:var(--cyan); border:1px solid var(--cyan);}
+.opts{display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.88em;}
+.opt{
+  padding:7px 10px; border:1px solid var(--border); border-radius:6px; cursor:pointer;
+  background:#0d1420; transition:0.15s;
+}
+.opt:hover{border-color:var(--cyan);}
+.opt.correct{background:#0f2a1a; border-color:var(--green); color:var(--green);}
+.opt.wrong{background:#2a0f0f; border-color:var(--red); color:var(--red);}
+.explain{
+  font-size:0.82em; color:var(--muted); margin-top:8px; padding-top:8px;
+  border-top:1px dashed var(--border); display:none;
+}
+.score-tracker{
+  position:fixed; top:16px; right:16px; background:var(--panel);
+  border:1px solid var(--cyan); border-radius:10px; padding:10px 16px;
+  font-size:0.85em; z-index:100; box-shadow:0 4px 20px rgba(0,0,0,0.4);
+}
+.score-tracker span{color:var(--gold); font-weight:bold;}
+.download-btn{
+  position:fixed; bottom:20px; right:20px; background:linear-gradient(135deg,var(--cyan),var(--violet));
+  color:#0a0e14; font-weight:bold; padding:12px 22px; border-radius:30px; border:none;
+  cursor:pointer; font-family:inherit; font-size:0.9em; box-shadow:0 4px 20px rgba(34,211,238,0.3);
+  z-index:100;
+}
+.pyq-note{font-size:0.8em; color:var(--muted); margin-top:4px;}
+table{width:100%; border-collapse:collapse; font-size:0.85em; margin:10px 0;}
+td,th{border:1px solid var(--border); padding:6px 10px; text-align:left;}
+th{color:var(--gold); background:var(--panel2);}
+</style>
+</head>
+<body>
+
+<div class="score-tracker">Score: <span id="score">0</span> / <span id="total">0</span></div>
+
+<header>
+<h1>⚛ General Science — Physics</h1>
+<p>RSSB Computer Anudeshak 2026 (Paper-I) · Hinglish Notes + PYQ/New-Pattern MCQs</p>
+</header>
+
+<div class="container">
+
+<div class="weightage">
+<h2>📊 Topic Weightage (General Science section, Paper-I)</h2>
+<div class="wbar"><div class="wbar-label">Physics (overall)</div><div class="wbar-track"><div class="wbar-fill" style="width:45%"></div></div><div class="wbar-pct">45%</div></div>
+<div class="wbar"><div class="wbar-label">Newton's Laws + Motion eqns</div><div class="wbar-track"><div class="wbar-fill" style="width:30%"></div></div><div class="wbar-pct">30%</div></div>
+<div class="wbar"><div class="wbar-label">Light (Reflection/Refraction)</div><div class="wbar-track"><div class="wbar-fill" style="width:22%"></div></div><div class="wbar-pct">22%</div></div>
+<div class="wbar"><div class="wbar-label">Electricity (Ohm's law etc.)</div><div class="wbar-track"><div class="wbar-fill" style="width:20%"></div></div><div class="wbar-pct">20%</div></div>
+<div class="wbar"><div class="wbar-label">SI Units</div><div class="wbar-track"><div class="wbar-fill" style="width:13%"></div></div><div class="wbar-pct">13%</div></div>
+<div class="wbar"><div class="wbar-label">Escape Velocity / Space</div><div class="wbar-track"><div class="wbar-fill" style="width:15%"></div></div><div class="wbar-pct">15%</div></div>
+<p class="pyq-note">Note: General Science, Rajasthan RSSB Paper-I ke GK section ka hissa hai (History/Geo/Science/Current Affairs mix). Physics usually 1-2 direct questions deta hai per exam, lekin concept-based cheezein (escape velocity jaisa 2022 PYQ Q23) baar baar repeat hoti hain — isliye fundamentals pakka rakho.</p>
+</div>
+
+<!-- ============ TOPIC 1: NEWTON'S LAWS ============ -->
+<div class="topic">
+<h2>1️⃣ Newton's 3 Laws of Motion</h2>
+
+<div class="def"><b>Newton's 1st Law (Law of Inertia):</b> Koi bhi object apni rest ya uniform motion ki state mein tab tak rahega jab tak koi external unbalanced force uspar na lage. Isse "Inertia" kehte hain — object ki tendency to resist change in its state of motion.</div>
+
+<svg viewBox="0 0 400 120" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="120" fill="#0d1420"/>
+<line x1="20" y1="90" x2="380" y2="90" stroke="#8b98a9" stroke-width="2"/>
+<rect x="40" y="60" width="50" height="30" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<text x="65" y="80" fill="#22d3ee" font-size="12" text-anchor="middle">Rest</text>
+<text x="65" y="45" fill="#e2e8f0" font-size="11" text-anchor="middle">F = 0 → No motion change</text>
+<rect x="260" y="60" width="50" height="30" fill="none" stroke="#facc15" stroke-width="2"/>
+<line x1="315" y1="75" x2="355" y2="75" stroke="#facc15" stroke-width="3" marker-end="url(#arrow1)"/>
+<text x="285" y="80" fill="#facc15" font-size="12" text-anchor="middle">v const</text>
+<text x="330" y="45" fill="#e2e8f0" font-size="11" text-anchor="middle">Uniform motion continues</text>
+<defs><marker id="arrow1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#facc15"/></marker></defs>
+</svg>
+
+<div class="def"><b>Newton's 2nd Law:</b> Force ek object ke momentum change ki rate ke barabar hota hai, aur force ki direction wahi hoti hai jis direction mein momentum change hota hai.</div>
+<div class="formula">F = m × a &nbsp;&nbsp;(Force = mass × acceleration)</div>
+
+<div class="def"><b>Newton's 3rd Law:</b> Har action ka ek equal aur opposite reaction hota hai. Do bodies jab interact karti hain, dono par equal magnitude lekin opposite direction ki forces lagti hain.</div>
+
+<svg viewBox="0 0 380 100" xmlns="http://www.w3.org/2000/svg">
+<rect width="380" height="100" fill="#0d1420"/>
+<circle cx="150" cy="50" r="25" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<circle cx="230" cy="50" r="25" fill="none" stroke="#a78bfa" stroke-width="2"/>
+<line x1="175" y1="40" x2="205" y2="40" stroke="#22d3ee" stroke-width="2" marker-end="url(#a2)"/>
+<line x1="205" y1="60" x2="175" y2="60" stroke="#a78bfa" stroke-width="2" marker-end="url(#a3)"/>
+<text x="150" y="90" fill="#22d3ee" font-size="11" text-anchor="middle">Action</text>
+<text x="230" y="90" fill="#a78bfa" font-size="11" text-anchor="middle">Reaction</text>
+<defs>
+<marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#22d3ee"/></marker>
+<marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#a78bfa"/></marker>
+</defs>
+</svg>
+
+<div class="mcq-block">
+<div class="mcq-q">Q1. Rocket kis Newton's law ke principle par kaam karta hai? <span class="tag tag-new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">1st Law</div>
+<div class="opt" data-correct="false">2nd Law</div>
+<div class="opt" data-correct="true">3rd Law</div>
+<div class="opt" data-correct="false">Law of Gravitation</div>
+</div>
+<div class="explain">Rocket gases ko peeche throw karta hai (action), gases rocket ko aage push karte hain (reaction) — yeh 3rd Law hai.</div>
+</div>
+
+<div class="mcq-block">
+<div class="mcq-q">Q2. Seatbelt pehnna zaroori hai kyunki achanak brake lagne par body aage badhti hai — yeh kis law ka udaharan hai? <span class="tag tag-new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">1st Law (Inertia)</div>
+<div class="opt" data-correct="false">2nd Law</div>
+<div class="opt" data-correct="false">3rd Law</div>
+<div class="opt" data-correct="false">None</div>
+</div>
+<div class="explain">Body apni motion ki state continue rakhna chahti hai (inertia of motion) jab tak external force (seatbelt) na lage.</div>
+</div>
+
+<h3>Motion Equations (Class-X Physics)</h3>
+<div class="def">Agar object uniform acceleration <b>a</b> se move kare, initial velocity <b>u</b>, final velocity <b>v</b>, time <b>t</b>, aur displacement <b>s</b> ho, toh teen equations use hote hain:</div>
+<div class="formula">v = u + at</div>
+<div class="formula">s = ut + ½at²</div>
+<div class="formula">v² = u² + 2as</div>
+
+<div class="mcq-block">
+<div class="mcq-q">Q3. Ek car 10 m/s se start hoti hai aur 5 sec mein 20 m/s ho jaati hai. Acceleration kitna hai? <span class="tag tag-new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">1 m/s²</div>
+<div class="opt" data-correct="true">2 m/s²</div>
+<div class="opt" data-correct="false">4 m/s²</div>
+<div class="opt" data-correct="false">10 m/s²</div>
+</div>
+<div class="explain">a = (v-u)/t = (20-10)/5 = 2 m/s² (v = u+at se derive)</div>
+</div>
+
+</div>
+
+<!-- ============ TOPIC 2: LIGHT ============ -->
+<div class="topic">
+<h2>2️⃣ Light — Reflection, Refraction & Lenses</h2>
+
+<div class="def"><b>Reflection:</b> Jab light kisi surface se takra kar wapas usi medium mein laut aati hai. Laws of Reflection: (1) Angle of incidence = Angle of reflection, (2) Incident ray, reflected ray aur normal same plane mein hote hain.</div>
+
+<svg viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg">
+<rect width="300" height="140" fill="#0d1420"/>
+<line x1="20" y1="100" x2="280" y2="100" stroke="#8b98a9" stroke-width="2"/>
+<line x1="150" y1="20" x2="150" y2="100" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4"/>
+<line x1="80" y1="40" x2="150" y2="100" stroke="#22d3ee" stroke-width="2" marker-end="url(#a4)"/>
+<line x1="150" y1="100" x2="220" y2="40" stroke="#facc15" stroke-width="2" marker-end="url(#a5)"/>
+<text x="130" y="35" fill="#e2e8f0" font-size="10">Normal</text>
+<text x="80" y="30" fill="#22d3ee" font-size="10">Incident</text>
+<text x="200" y="30" fill="#facc15" font-size="10">Reflected</text>
+<text x="140" y="118" fill="#8b98a9" font-size="10">Mirror surface</text>
+<defs>
+<marker id="a4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#22d3ee"/></marker>
+<marker id="a5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#facc15"/></marker>
+</defs>
+</svg>
+
+<div class="def"><b>Refraction:</b> Jab light ek medium se dusre medium mein jaati hai (jaise air se water), toh uski speed change hone ki wajah se woh apni direction bend kar leti hai (bend towards/away from normal, medium ki density par depend karta hai).</div>
+
+<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="300" height="160" fill="#0d1420"/>
+<rect x="20" y="80" width="260" height="60" fill="#0a2e3a" opacity="0.5"/>
+<text x="30" y="75" fill="#8b98a9" font-size="10">Air</text>
+<text x="30" y="135" fill="#8b98a9" font-size="10">Water</text>
+<line x1="150" y1="20" x2="150" y2="140" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4"/>
+<line x1="90" y1="30" x2="150" y2="80" stroke="#22d3ee" stroke-width="2" marker-end="url(#a6)"/>
+<line x1="150" y1="80" x2="175" y2="140" stroke="#a78bfa" stroke-width="2" marker-end="url(#a7)"/>
+<text x="80" y="25" fill="#22d3ee" font-size="10">Incident ray</text>
+<text x="180" y="130" fill="#a78bfa" font-size="10">Refracted ray</text>
+<defs>
+<marker id="a6" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#22d3ee"/></marker>
+<marker id="a7" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#a78bfa"/></marker>
+</defs>
+</svg>
+
+<h3>Lenses</h3>
+<table>
+<tr><th>Type</th><th>Shape</th><th>Behaviour</th><th>Use</th></tr>
+<tr><td>Convex (Converging)</td><td>Beech mota</td><td>Parallel rays ko ek point (focus) par converge karta hai</td><td>Magnifying glass, Hypermetropia correction</td></tr>
+<tr><td>Concave (Diverging)</td><td>Beech patla</td><td>Parallel rays ko diverge karta hai</td><td>Myopia correction</td></tr>
+</table>
+<div class="formula">1/v − 1/u = 1/f &nbsp;(Lens formula)</div>
+<div class="formula">Power of lens P = 1/f (f in metres, unit = Dioptre D)</div>
+
+<div class="mcq-block">
+<div class="mcq-q">Q4. Mirage (registan mein paani jaisa dikhna) kis phenomenon ki wajah se hota hai? <span class="tag tag-new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">Reflection</div>
+<div class="opt" data-correct="true">Total Internal Reflection / Refraction</div>
+<div class="opt" data-correct="false">Diffraction</div>
+<div class="opt" data-correct="false">Polarization</div>
+</div>
+<div class="explain">Hot air layers ki wajah se light bend hoti hai (refraction), jisse door paani jaisa illusion banta hai.</div>
+</div>
+
+<div class="mcq-block">
+<div class="mcq-q">Q5. Myopia (short-sightedness) correct karne ke liye kaunsa lens use hota hai? <span class="tag tag-new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">Convex lens</div>
+<div class="opt" data-correct="true">Concave lens</div>
+<div class="opt" data-correct="false">Cylindrical lens</div>
+<div class="opt" data-correct="false">Bifocal lens</div>
+</div>
+<div class="explain">Myopia mein image retina ke aage banti hai — concave lens diverge karke image ko retina tak le jaata hai.</div>
+</div>
+
+</div>
+
+<!-- ============ TOPIC 3: ELECTRICITY ============ -->
+<div class="topic">
+<h2>3️⃣ Electricity — Ohm's Law & Circuits</h2>
+
+<div class="def"><b>Ohm's Law:</b> Constant temperature par, kisi conductor se flow hone wali current (I) uske dono ends ke beech potential difference (V) ke directly proportional hoti hai.</div>
+<div class="formula">V = I × R &nbsp;(V=Voltage, I=Current, R=Resistance)</div>
+<div class="def"><b>Units:</b> Voltage → Volt (V), Current → Ampere (A), Resistance → Ohm (Ω)</div>
+
+<svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="160" fill="#0d1420"/>
+<text x="80" y="30" fill="#facc15" font-size="12" text-anchor="middle">Series Circuit</text>
+<line x1="30" y1="60" x2="60" y2="60" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="60" y="50" width="30" height="20" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<line x1="90" y1="60" x2="110" y2="60" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="110" y="50" width="30" height="20" fill="none" stroke="#22d3ee" stroke-width="2"/>
+<line x1="140" y1="60" x2="30" y2="60" stroke="#e2e8f0" stroke-width="0"/>
+<path d="M30,60 L30,90 L140,90 L140,60" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+<text x="85" y="105" fill="#8b98a9" font-size="10" text-anchor="middle">Same current, R total = R1+R2</text>
+
+<text x="230" y="30" fill="#facc15" font-size="12" text-anchor="middle">Parallel Circuit</text>
+<line x1="180" y1="55" x2="200" y2="55" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="200" y="45" width="30" height="20" fill="none" stroke="#a78bfa" stroke-width="2"/>
+<line x1="230" y1="55" x2="260" y2="55" stroke="#e2e8f0" stroke-width="2"/>
+<line x1="180" y1="90" x2="200" y2="90" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="200" y="80" width="30" height="20" fill="none" stroke="#a78bfa" stroke-width="2"/>
+<line x1="230" y1="90" x2="260" y2="90" stroke="#e2e8f0" stroke-width="2"/>
+<path d="M180,55 L180,90 M260,55 L260,90" stroke="#e2e8f0" stroke-width="2"/>
+<text x="220" y="120" fill="#8b98a9" font-size="10" text-anchor="middle">Same voltage, 1/Rtotal=1/R1+1/R2</text>
+</svg>
+
+<div class="formula">Series: R_total = R1 + R2 + R3 ...</div>
+<div class="formula">Parallel: 1/R_total = 1/R1 + 1/R2 + 1/R3 ...</div>
+<div class="def"><b>Power:</b> P = V × I = I²R = V²/R &nbsp;(Unit: Watt)</div>
+
+<div class="mcq-block">
+<div class="mcq-q">Q6. Ek resistor se 2A current flow ho raha hai jab 10V lagaya jaata hai. Resistance kitna hoga? <span class="tag tag-new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">20 Ω</div>
+<div class="opt" data-correct="true">5 Ω</div>
+<div class="opt" data-correct="false">0.2 Ω</div>
+<div class="opt" data-correct="false">12 Ω</div>
+</div>
+<div class="explain">R = V/I = 10/2 = 5 Ω</div>
+</div>
+
+<div class="mcq-block">
+<div class="mcq-q">Q7. Do 4Ω resistors ko series mein jodne par total resistance kya hoga? <span class="tag tag-new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">2 Ω</div>
+<div class="opt" data-correct="false">4 Ω</div>
+<div class="opt" data-correct="true">8 Ω</div>
+<div class="opt" data-correct="false">16 Ω</div>
+</div>
+<div class="explain">Series mein resistances simply add hoti hain: 4+4=8Ω</div>
+</div>
+
+</div>
+
+<!-- ============ TOPIC 4: SI UNITS ============ -->
+<div class="topic">
+<h2>4️⃣ SI Units (International System of Units)</h2>
+<div class="def">SI System mein 7 base (fundamental) units hote hain, jinse baaki sab derived units banti hain.</div>
+<table>
+<tr><th>Quantity</th><th>SI Unit</th><th>Symbol</th></tr>
+<tr><td>Length</td><td>Metre</td><td>m</td></tr>
+<tr><td>Mass</td><td>Kilogram</td><td>kg</td></tr>
+<tr><td>Time</td><td>Second</td><td>s</td></tr>
+<tr><td>Electric Current</td><td>Ampere</td><td>A</td></tr>
+<tr><td>Temperature</td><td>Kelvin</td><td>K</td></tr>
+<tr><td>Amount of Substance</td><td>Mole</td><td>mol</td></tr>
+<tr><td>Luminous Intensity</td><td>Candela</td><td>cd</td></tr>
+</table>
+<h3>Kuch Important Derived Units</h3>
+<table>
+<tr><th>Quantity</th><th>Unit</th></tr>
+<tr><td>Force</td><td>Newton (N)</td></tr>
+<tr><td>Work/Energy</td><td>Joule (J)</td></tr>
+<tr><td>Power</td><td>Watt (W)</td></tr>
+<tr><td>Pressure</td><td>Pascal (Pa)</td></tr>
+<tr><td>Frequency</td><td>Hertz (Hz)</td></tr>
+</table>
+
+<div class="mcq-block">
+<div class="mcq-q">Q8. SI unit of Electric Current kya hai? <span class="tag tag-new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">Volt</div>
+<div class="opt" data-correct="true">Ampere</div>
+<div class="opt" data-correct="false">Ohm</div>
+<div class="opt" data-correct="false">Watt</div>
+</div>
+<div class="explain">Ampere (A) — 7 base SI units mein se ek.</div>
+</div>
+
+<div class="mcq-block">
+<div class="mcq-q">Q9. Work/Energy ki SI unit kya hai? <span class="tag tag-new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="true">Joule</div>
+<div class="opt" data-correct="false">Newton</div>
+<div class="opt" data-correct="false">Watt</div>
+<div class="opt" data-correct="false">Pascal</div>
+</div>
+<div class="explain">Joule (J) = derived unit = kg·m²/s²</div>
+</div>
+
+</div>
+
+<!-- ============ TOPIC 5: ESCAPE VELOCITY ============ -->
+<div class="topic">
+<h2>5️⃣ Escape Velocity</h2>
+<div class="def"><b>Escape Velocity:</b> Woh minimum velocity jo kisi object ko chahiye hoti hai kisi celestial body (jaise Earth) ke gravitational pull se permanently escape karne ke liye, bina kisi further propulsion ke.</div>
+<div class="formula">v_escape = √(2GM/R)</div>
+<div class="def"><b>Earth ki Escape Velocity ≈ 11.2 km/sec (approx. 11.2 km/s)</b></div>
+
+<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg">
+<rect width="300" height="160" fill="#0d1420"/>
+<circle cx="150" cy="120" r="35" fill="#0a2e3a" stroke="#22d3ee" stroke-width="2"/>
+<text x="150" y="125" fill="#22d3ee" font-size="10" text-anchor="middle">Earth</text>
+<path d="M150,85 Q160,50 200,20" fill="none" stroke="#facc15" stroke-width="2" marker-end="url(#a8)"/>
+<text x="210" y="20" fill="#facc15" font-size="10">v ≥ 11.2 km/s → escapes</text>
+<path d="M150,85 Q145,70 148,60" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="3" marker-end="url(#a9)"/>
+<text x="100" y="45" fill="#a78bfa" font-size="9">v &lt; 11.2 km/s → falls back</text>
+<defs>
+<marker id="a8" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#facc15"/></marker>
+<marker id="a9" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#a78bfa"/></marker>
+</defs>
+</svg>
+
+<div class="mcq-block">
+<div class="mcq-q">Q10. Earth ki escape velocity kitni hai? <span class="tag tag-pyq">PYQ 2022 Paper-1 (Q23)</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">11.9 km/sec</div>
+<div class="opt" data-correct="false">13.6 km/sec</div>
+<div class="opt" data-correct="false">19.2 km/sec</div>
+<div class="opt" data-correct="true">11.2 km/sec</div>
+</div>
+<div class="explain">Sahi answer 11.2 km/sec hai (verified value; scanned paper par candidate ka pen-mark "A" galat hai — kabhi bhi candidate markings ko answer key mat maano).</div>
+</div>
+
+<div class="mcq-block">
+<div class="mcq-q">Q11. Escape velocity kis cheez par depend karti hai? <span class="tag tag-new">New Pattern</span></div>
+<div class="opts">
+<div class="opt" data-correct="false">Object ke mass par</div>
+<div class="opt" data-correct="true">Planet ke mass aur radius par</div>
+<div class="opt" data-correct="false">Object ke color par</div>
+<div class="opt" data-correct="false">Time of day par</div>
+</div>
+<div class="explain">v = √(2GM/R) — sirf planet ke mass(M) aur radius(R) par depend karti hai, object ke apne mass par nahi.</div>
+</div>
+
+</div>
+
+</div>
+
+<button class="download-btn" onclick="downloadPage()">⬇ Download Notes</button>
+
+<script>
+let score=0, total=0;
+document.querySelectorAll('.mcq-block').forEach(block=>{
+  const opts=block.querySelectorAll('.opt');
+  const explain=block.querySelector('.explain');
+  let answered=false;
+  opts.forEach(opt=>{
+    opt.addEventListener('click',()=>{
+      if(answered) return;
+      answered=true;
+      total++;
+      const correct = opt.getAttribute('data-correct')==='true';
+      if(correct){ opt.classList.add('correct'); score++; }
+      else { opt.classList.add('wrong');
+        opts.forEach(o=>{ if(o.getAttribute('data-correct')==='true') o.classList.add('correct'); });
+      }
+      explain.style.display='block';
+      document.getElementById('score').textContent=score;
+      document.getElementById('total').textContent=total;
+    });
+  });
+});
+function downloadPage(){
+  const html = document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'physics-general-science.html';
+  a.click();
+}
+</script>
+</body>
+</html>

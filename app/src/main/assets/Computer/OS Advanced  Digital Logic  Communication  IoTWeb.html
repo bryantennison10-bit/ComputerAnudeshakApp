@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Anudeshak 2026 — Paper 2 Crash Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;600;700&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b1e3d;
+    --navy-2:#122a52;
+    --cream:#f6f3ea;
+    --amber:#e8a33d;
+    --teal:#2e8b8b;
+    --brick:#c1503a;
+    --ink:#1c1f26;
+    --line:#d8d2c2;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Noto Sans', sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:'Zilla Slab', serif;
+    margin:0 0 .4em 0;
+    color:var(--navy);
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:var(--teal);}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(160deg,var(--navy) 0%, var(--navy-2) 55%, #1a3a6b 100%);
+    color:var(--cream);
+    padding:56px 24px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 40px);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:980px; margin:0 auto; position:relative;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.78rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:10px;
+  }
+  .hero h1{color:#fff; font-size:2.3rem; max-width:760px;}
+  .hero p.sub{color:#c9d4ea; max-width:620px; margin-top:8px;}
+  .badge-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px;}
+  .badge{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);
+    padding:8px 14px;
+    border-radius:999px;
+    font-size:.82rem;
+    font-family:'JetBrains Mono', monospace;
+    color:#e9e2cf;
+  }
+  #downloadBtn{
+    margin-top:26px;
+    background:var(--amber);
+    color:#241705;
+    border:none;
+    padding:13px 26px;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;
+    font-size:.92rem;
+    border-radius:8px;
+    cursor:pointer;
+    letter-spacing:.03em;
+    box-shadow:0 6px 0 #a86e1e;
+    transition:transform .08s ease;
+  }
+  #downloadBtn:hover{transform:translateY(-2px);}
+  #downloadBtn:active{transform:translateY(2px); box-shadow:0 3px 0 #a86e1e;}
+
+  /* TOC / WEIGHTAGE */
+  .toc{
+    max-width:980px; margin:-26px auto 0; padding:0 24px 30px;
+    position:relative; z-index:2;
+  }
+  .toc-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 26px;
+    box-shadow:0 14px 30px rgba(11,30,61,.12);
+  }
+  .toc-card h2{font-size:1.15rem; margin-bottom:14px;}
+  .wt-row{
+    display:grid;
+    grid-template-columns:170px 1fr 90px;
+    align-items:center;
+    gap:14px;
+    padding:9px 0;
+    border-bottom:1px dashed var(--line);
+    font-size:.92rem;
+  }
+  .wt-row:last-child{border-bottom:none;}
+  .wt-row a{color:var(--ink); text-decoration:none; font-weight:600;}
+  .wt-bar-bg{background:#ece7d9; border-radius:6px; height:10px; overflow:hidden;}
+  .wt-bar{height:100%; border-radius:6px; background:linear-gradient(90deg,var(--teal),var(--amber));}
+  .wt-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.72rem;
+    text-align:right;
+    color:#6b6250;
+  }
+
+  main{max-width:980px; margin:0 auto; padding:10px 24px 80px;}
+
+  section.topic{margin-top:56px; scroll-margin-top:20px;}
+  .topic-head{
+    display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    border-bottom:3px solid var(--navy);
+    padding-bottom:10px; margin-bottom:20px;
+  }
+  .topic-head h2{font-size:1.7rem;}
+  .topic-weight{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.78rem;
+    background:var(--navy);
+    color:var(--cream);
+    padding:5px 12px;
+    border-radius:999px;
+  }
+
+  .subtopic{margin-top:30px;}
+  .subtopic h3{
+    font-size:1.18rem;
+    display:flex; align-items:center; gap:10px;
+  }
+  .subtopic h3::before{
+    content:"";
+    width:8px; height:8px;
+    background:var(--brick);
+    border-radius:50%;
+    flex:none;
+  }
+  .def-box{
+    background:#fff;
+    border-left:4px solid var(--teal);
+    padding:14px 18px;
+    border-radius:0 10px 10px 0;
+    margin:12px 0;
+    font-size:.96rem;
+  }
+  .def-box b{color:var(--navy);}
+  ul.points{margin:10px 0; padding-left:20px;}
+  ul.points li{margin-bottom:6px; font-size:.96rem;}
+  table.cmp{
+    width:100%; border-collapse:collapse; margin:14px 0; font-size:.9rem; background:#fff;
+  }
+  table.cmp th, table.cmp td{
+    border:1px solid var(--line); padding:8px 10px; text-align:left;
+  }
+  table.cmp th{background:var(--navy); color:#fff; font-family:'JetBrains Mono', monospace; font-size:.78rem;}
+  table.cmp tr:nth-child(even) td{background:#faf8f1;}
+
+  .diagram-wrap{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:14px;
+    margin:16px 0;
+    text-align:center;
+  }
+  .diagram-wrap svg{max-width:100%; height:auto;}
+  .diagram-cap{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.74rem;
+    color:#6b6250;
+    margin-top:6px;
+  }
+
+  /* MCQ */
+  .mcq-block{
+    margin-top:26px;
+    background:linear-gradient(180deg,#fff, #fbf9f2);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 22px;
+  }
+  .mcq-block > h4{
+    font-family:'JetBrains Mono', monospace;
+    text-transform:uppercase;
+    font-size:.85rem;
+    letter-spacing:.06em;
+    color:var(--brick);
+    margin-bottom:14px;
+  }
+  .q{margin-bottom:16px; padding-bottom:14px; border-bottom:1px dashed var(--line);}
+  .q:last-child{border-bottom:none; margin-bottom:0;}
+  .q-text{font-weight:600; margin-bottom:6px; font-size:.95rem;}
+  .q-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.68rem;
+    background:#ece7d9;
+    color:#6b6250;
+    padding:2px 8px;
+    border-radius:999px;
+    margin-left:6px;
+    vertical-align:middle;
+  }
+  .opts{list-style:none; padding:0; margin:0 0 6px; display:grid; gap:4px; font-size:.9rem;}
+  .opts li{padding:4px 8px; border-radius:6px;}
+  details{margin-top:4px;}
+  summary{
+    cursor:pointer; font-family:'JetBrains Mono', monospace; font-size:.78rem;
+    color:var(--teal); font-weight:600; outline:none;
+  }
+  details[open] summary{color:var(--brick);}
+  .ans{
+    background:#eef7f2; border:1px solid #bfe3cf; padding:8px 12px; border-radius:8px;
+    margin-top:6px; font-size:.88rem;
+  }
+
+  footer{
+    text-align:center; padding:30px 20px 50px; color:#6b6250; font-size:.85rem;
+  }
+
+  @media print{
+    #downloadBtn, .toc{display:none !important;}
+    .hero{background:var(--navy) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    section.topic{page-break-inside:avoid;}
+  }
+  @media (max-width:640px){
+    .wt-row{grid-template-columns:110px 1fr 70px; font-size:.82rem;}
+    .hero h1{font-size:1.6rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">RSMSSB • Computer Anudeshak (Basic / Senior) — Exam: 22–23 August 2026</div>
+    <h1>Paper‑2 Crash Notes: OS Advanced + Digital Logic + Communication + IoT/Web</h1>
+    <p class="sub">Sirf woh topics jo aapne diye — poora coverage, Hinglish mein, definitions + diagrams + previous-year style aur naye pattern ke MCQs ke saath. Exam-fighting mode ON. 🎯</p>
+    <div class="badge-row">
+      <span class="badge">100 Q / 100 Marks (Paper 2)</span>
+      <span class="badge">Negative Marking: −1/3</span>
+      <span class="badge">Qualifying: 40%</span>
+      <span class="badge">44+ Practice MCQs Inside (incl. Real PYQs)</span>
+    </div>
+    <button id="downloadBtn" onclick="window.print()">⬇ Download / Save as PDF</button>
+  </div>
+</div>
+
+<div class="toc">
+  <div class="toc-card">
+    <h2>Topic Weightage (is set ke andar) — Kahan zyada time lagana hai</h2>
+    <div class="wt-row">
+      <a href="#os">1. OS Advanced</a>
+      <div class="wt-bar-bg"><div class="wt-bar" style="width:92%"></div></div>
+      <div class="wt-tag">🔴 HIGH</div>
+    </div>
+    <div class="wt-row">
+      <a href="#dl">2. Digital Logic</a>
+      <div class="wt-bar-bg"><div class="wt-bar" style="width:88%"></div></div>
+      <div class="wt-tag">🔴 HIGH</div>
+    </div>
+    <div class="wt-row">
+      <a href="#comm">3. Communication</a>
+      <div class="wt-bar-bg"><div class="wt-bar" style="width:70%"></div></div>
+      <div class="wt-tag">🔴 HIGH</div>
+    </div>
+    <div class="wt-row">
+      <a href="#iot">4. IoT / Web Extra</a>
+      <div class="wt-bar-bg"><div class="wt-bar" style="width:45%"></div></div>
+      <div class="wt-tag">🟡 QUICK RECALL</div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ============================================================= -->
+<!-- SECTION 1: OS ADVANCED -->
+<!-- ============================================================= -->
+<section class="topic" id="os">
+  <div class="topic-head">
+    <h2>1. OS Advanced</h2>
+    <span class="topic-weight">Weightage: High — 8–10 Q expected</span>
+  </div>
+
+  <div class="subtopic" id="rpc">
+    <h3>1.1 Client‑Server Architecture &amp; RPC</h3>
+    <div class="def-box">
+      <b>Client‑Server Model:</b> Ek distributed architecture hai jisme <b>client</b> service/resource request karta hai aur <b>server</b> woh service provide karta hai, dono network se connected hote hain.<br><br>
+      <b>RPC (Remote Procedure Call):</b> Ek protocol/mechanism hai jisse ek program dusre address space (jaise remote computer) me located procedure/function ko is tarah call kar sakta hai jaise woh local call ho. Programmer ko network coding ka detail nahi likhna padta.
+    </div>
+    <ul class="points">
+      <li><b>Stub:</b> Client-side aur server-side dono par ek proxy function hota hai jo actual network communication chhupata hai.</li>
+      <li><b>Marshalling:</b> Parameters ko network transmit karne layak format me convert karna. <b>Unmarshalling</b> uska reverse hai.</li>
+      <li>RPC synchronous hota hai (client tab tak wait karta hai jab tak server response nahi deta) — jabki RMI (Remote Method Invocation) uska Java object-oriented version hai.</li>
+      <li>2-tier architecture: Client + Server. 3-tier: Client + Application Server + Database Server.</li>
+    </ul>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="60" width="140" height="80" rx="10" fill="#122a52"/>
+        <text x="90" y="95" fill="#f6f3ea" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">CLIENT</text>
+        <text x="90" y="115" fill="#e8a33d" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Client Stub</text>
+
+        <rect x="480" y="60" width="140" height="80" rx="10" fill="#122a52"/>
+        <text x="550" y="95" fill="#f6f3ea" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle">SERVER</text>
+        <text x="550" y="115" fill="#e8a33d" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Server Stub</text>
+
+        <line x1="160" y1="80" x2="480" y2="80" stroke="#2e8b8b" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="320" y="72" fill="#1c1f26" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Call + Marshalled params →</text>
+
+        <line x1="480" y1="120" x2="160" y2="120" stroke="#c1503a" stroke-width="2" marker-end="url(#arrow2)"/>
+        <text x="320" y="140" fill="#1c1f26" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">← Result (unmarshalled)</text>
+
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2e8b8b"/></marker>
+          <marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c1503a"/></marker>
+        </defs>
+      </svg>
+      <div class="diagram-cap">Fig 1.1 — RPC call flow: Client stub request bhejta hai, Server stub receive karke execute karta hai, result wapas aata hai.</div>
+    </div>
+  </div>
+
+  <div class="subtopic" id="rtos">
+    <h3>1.2 Real‑Time Operating System (RTOS)</h3>
+    <div class="def-box">
+      <b>RTOS:</b> Aisa OS jo task ko ek <b>fixed/deterministic time limit</b> ke andar process karne ki guarantee deta hai. Yahan correctness sirf result par nahi, <b>time par result milne</b> par bhi depend karti hai.
+    </div>
+    <table class="cmp">
+      <tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td>Hard Real-Time</td><td>Deadline miss = system failure (koi tolerance nahi)</td><td>Missile control, Airbag system</td></tr>
+      <tr><td>Soft Real-Time</td><td>Deadline miss ho to performance degrade hoti hai, failure nahi</td><td>Video streaming, Online booking</td></tr>
+    </table>
+    <ul class="points">
+      <li>Characteristics: Deterministic, Responsive, Predictable, Fault-tolerant.</li>
+      <li>Examples: VxWorks, RTLinux, QNX, FreeRTOS.</li>
+    </ul>
+  </div>
+
+  <div class="subtopic" id="disk">
+    <h3>1.3 Disk Scheduling Algorithms</h3>
+    <div class="def-box">
+      <b>Disk Scheduling:</b> OS ka woh method jisse multiple I/O requests ke beech disk head ki movement (seek time) minimize karke efficiency badhayi jaati hai.
+    </div>
+    <table class="cmp">
+      <tr><th>Algorithm</th><th>Logic</th><th>Nature</th></tr>
+      <tr><td><b>FCFS</b> (First Come First Serve)</td><td>Requests jis order me aayi, usi order me service — simple par seek time zyada ho sakta hai</td><td>Fair, non-optimal</td></tr>
+      <tr><td><b>SSTF</b> (Shortest Seek Time First)</td><td>Current position se sabse nazdeek request pehle serve hoti hai</td><td>Efficient par starvation possible</td></tr>
+      <tr><td><b>SCAN</b> (Elevator Algorithm)</td><td>Head ek direction me end tak jaata hai, requests serve karta hua, phir direction reverse karta hai</td><td>Balanced, no starvation</td></tr>
+    </table>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="90" x2="610" y2="90" stroke="#d8d2c2" stroke-width="2"/>
+        <!-- ticks -->
+        <g font-family="JetBrains Mono, monospace" font-size="10" fill="#6b6250">
+          <text x="30" y="110" text-anchor="middle">0</text>
+          <text x="145" y="110" text-anchor="middle">45</text>
+          <text x="260" y="110" text-anchor="middle">90</text>
+          <text x="375" y="110" text-anchor="middle">130</text>
+          <text x="490" y="110" text-anchor="middle">160</text>
+          <text x="610" y="110" text-anchor="middle">199</text>
+        </g>
+        <!-- SSTF path example: start 90 -> 130 -> 160 -> 45 -->
+        <circle cx="260" cy="90" r="5" fill="#c1503a"/>
+        <text x="260" y="70" text-anchor="middle" font-size="11" fill="#c1503a" font-family="JetBrains Mono, monospace">start=90</text>
+        <path d="M260,90 L375,90" stroke="#2e8b8b" stroke-width="2" marker-end="url(#a3)"/>
+        <path d="M375,90 L490,90" stroke="#2e8b8b" stroke-width="2" marker-end="url(#a3)"/>
+        <path d="M490,90 L145,90" stroke="#e8a33d" stroke-width="2" marker-end="url(#a4)"/>
+        <defs>
+          <marker id="a3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#2e8b8b"/></marker>
+          <marker id="a4" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#e8a33d"/></marker>
+        </defs>
+      </svg>
+      <div class="diagram-cap">Fig 1.2 — SSTF example: Head 90 par hai, queue = {130,160,45}. Nazdeek-nazdeek serve: 90→130→160→45. Total seek = 40+30+115 = 185 cylinders.</div>
+    </div>
+    <div class="def-box">
+      <b>System Type ke hisaab se scheduling technique</b> (yeh disk scheduling se alag hai, par exam me साथ me match karwaya jaata hai):
+    </div>
+    <table class="cmp">
+      <tr><th>System / Processing Type</th><th>Typically use hoti hai</th><th>Kyun</th></tr>
+      <tr><td>Batch Processing</td><td>FIFO</td><td>Jobs bina interaction ke jis order me submit hui, usi order me process hoti hain</td></tr>
+      <tr><td>Time Sharing</td><td>Round Robin</td><td>Har process ko fixed time-slice (quantum) baari-baari milta hai — fair aur interactive response</td></tr>
+      <tr><td>Interrupt Processing</td><td>LIFO</td><td>Nested interrupts ek stack ki tarah handle hote hain — sabse aakhri (last) interrupt pehle serve hota hai</td></tr>
+      <tr><td>Disk Scheduling</td><td>SCAN</td><td>Upar dekha — elevator jaisa balanced movement</td></tr>
+    </table>
+  </div>
+
+  <div class="subtopic" id="boot">
+    <h3>1.4 Booting Process</h3>
+    <div class="def-box">
+      <b>Booting:</b> Computer power-on hone ke baad OS ko memory me load karke usable state tak pahunchane ka process.
+    </div>
+    <ul class="points">
+      <li><b>Cold Boot:</b> Power-off state se system start karna (full POST hota hai).</li>
+      <li><b>Warm Boot:</b> Restart / Ctrl+Alt+Del se reboot — poora POST nahi hota.</li>
+      <li>Sequence: <span class="mono">Power ON → POST (Power‑On Self Test) → BIOS/UEFI → Bootloader (MBR/GRUB) → Kernel load → Init process → Login screen</span></li>
+      <li><b>POST:</b> Hardware (RAM, keyboard, disk) ki basic health check karta hai.</li>
+    </ul>
+  </div>
+
+  <div class="subtopic" id="shell">
+    <h3>1.5 Bourne Shell</h3>
+    <div class="def-box">
+      <b>Bourne Shell (sh):</b> Unix ka original command-line interpreter (1977, Stephen Bourne dwara banaya gaya), jo commands accept karke unhe kernel tak pahunchata hai. File: <span class="mono">/bin/sh</span>
+    </div>
+    <ul class="points">
+      <li>Shell scripting me variables, loops (<span class="mono">for, while</span>), conditions (<span class="mono">if-then-fi</span>) support karta hai.</li>
+      <li>Script pehli line: <span class="mono">#!/bin/sh</span> (shebang) — batata hai kaunsa interpreter use hoga.</li>
+      <li>Newer shells: Bash (Bourne Again Shell), Korn shell (ksh), C shell (csh) — Bourne shell ke extensions hain.</li>
+    </ul>
+  </div>
+
+  <div class="subtopic" id="backup">
+    <h3>1.6 Backup &amp; Restore</h3>
+    <table class="cmp">
+      <tr><th>Type</th><th>Definition</th></tr>
+      <tr><td>Full Backup</td><td>Poora data ek baar me copy karna — sabse zyada storage/time leta hai, restore sabse fast</td></tr>
+      <tr><td>Incremental Backup</td><td>Sirf last backup (kisi bhi type) ke baad hue changes copy hote hain — fastest backup, restore me sab increments chahiye</td></tr>
+      <tr><td>Differential Backup</td><td>Last <i>full</i> backup ke baad hue sab changes copy hote hain — restore me sirf full + latest differential chahiye</td></tr>
+    </table>
+    <ul class="points">
+      <li><b>Restore:</b> Backup se original data/system state wapas laane ka process (data loss/crash ke baad).</li>
+    </ul>
+  </div>
+
+  <!-- MCQ OS -->
+  <div class="mcq-block">
+    <h4>Practice MCQs — OS Advanced</h4>
+
+    <div class="q"><div class="q-text">Q1. RPC ka full form kya hai? <span class="q-tag">Basic</span></div>
+      <ul class="opts"><li>A) Remote Program Call</li><li>B) Remote Procedure Call</li><li>C) Rapid Process Control</li><li>D) Remote Process Communication</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Remote Procedure Call.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q2. Client aur server stub ka main kaam kya hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) Data encrypt karna</li><li>B) Network communication ki jatilta chhupana (marshalling/unmarshalling)</li><li>C) Server ko restart karna</li><li>D) Client ko disconnect karna</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q3. Missile guidance system kaunsa RTOS type use karta hai? <span class="q-tag">PYQ Style</span></div>
+      <ul class="opts"><li>A) Soft Real-Time</li><li>B) Hard Real-Time</li><li>C) Batch OS</li><li>D) Time-sharing OS</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Hard Real-Time (deadline miss = failure).</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q4. Video streaming application ka OS type generally kaunsa hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) Hard Real-Time</li><li>B) Soft Real-Time</li><li>C) Distributed OS</li><li>D) Multiprocessor OS</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Soft Real-Time.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q5. Head position 50 hai, queue = {41, 90, 20}. SSTF algorithm se agli request kaunsi serve hogi? <span class="q-tag">Numeric</span></div>
+      <ul class="opts"><li>A) 90</li><li>B) 41</li><li>C) 20</li><li>D) Koi nahi</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — 41 (50 se distance 9, sabse kam).</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q6. SCAN algorithm ko kis naam se bhi jaana jaata hai? <span class="q-tag">PYQ Style</span></div>
+      <ul class="opts"><li>A) Elevator Algorithm</li><li>B) Circular Algorithm</li><li>C) Look Algorithm</li><li>D) FIFO Algorithm</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: A — Elevator Algorithm.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q7. Booting sequence me BIOS ke baad kya load hota hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) Application software</li><li>B) Bootloader</li><li>C) Login screen</li><li>D) User files</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Bootloader (jaise GRUB/MBR), phir kernel load hota hai.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q8. POST ka full form kya hai? <span class="q-tag">Basic</span></div>
+      <ul class="opts"><li>A) Power-On Self Test</li><li>B) Process Operation System Test</li><li>C) Primary Output System Test</li><li>D) Post Operating System Trigger</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: A.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q9. Bourne Shell ka default file path kya hai? <span class="q-tag">Basic</span></div>
+      <ul class="opts"><li>A) /bin/bash</li><li>B) /bin/sh</li><li>C) /usr/shell</li><li>D) /etc/sh</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — /bin/sh.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q10. Aap Monday ko full backup lete hain. Mangalvar se Guruvar tak har din sirf pichhle din ke changes backup karte hain — yeh kaunsa backup type hai? <span class="q-tag">Applied</span></div>
+      <ul class="opts"><li>A) Differential Backup</li><li>B) Full Backup</li><li>C) Incremental Backup</li><li>D) Mirror Backup</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: C — Incremental Backup (har baar sirf pichle backup ke baad ka change).</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q11. Match the following — A. Disk Scheduling, B. Batch Processing, C. Time Sharing, D. Interrupt Processing  ⇄  1. Round Robin, 2. Scan, 3. LIFO, 4. FIFO <span class="q-tag">Real PYQ 2022</span></div>
+      <ul class="opts"><li>A) A-3, B-4, C-2, D-1</li><li>B) A-4, B-3, C-2, D-1</li><li>C) A-2, B-4, C-1, D-3</li><li>D) A-3, B-4, C-1, D-2</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: C — Disk Scheduling→Scan, Batch Processing→FIFO, Time Sharing→Round Robin, Interrupt Processing→LIFO. (Senior Computer Instructor 2022 paper se actual question)</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- SECTION 2: DIGITAL LOGIC -->
+<!-- ============================================================= -->
+<section class="topic" id="dl">
+  <div class="topic-head">
+    <h2>2. Digital Logic</h2>
+    <span class="topic-weight">Weightage: High — 8–10 Q expected</span>
+  </div>
+
+  <div class="subtopic" id="kmap">
+    <h3>2.1 K-Map (Karnaugh Map)</h3>
+    <div class="def-box">
+      <b>K-Map:</b> Boolean expressions ko <b>graphical/visual method</b> se simplify karne ka tool hai, jisme adjacent cells sirf 1 bit se differ karte hain (Gray code order). Truth table se seedha grouping karke minimal SOP/POS nikala jaata hai.
+    </div>
+    <ul class="points">
+      <li><b>SOP</b> (Sum of Products): 1's ko group karke expression banate hain — OR of ANDs.</li>
+      <li><b>POS</b> (Product of Sums): 0's ko group karke expression banate hain — AND of ORs.</li>
+      <li>Grouping hamesha 1, 2, 4, 8, 16... (power of 2) cells me hoti hai — jitna bada group, utna simple term.</li>
+      <li>2-variable: 4 cells | 3-variable: 8 cells | 4-variable: 16 cells.</li>
+    </ul>
+    <div class="def-box">
+      <b>Prime Implicant:</b> K-map me sabse bada possible group (1,2,4,8...cells) jo aur bada nahi ho sakta — yani woh group jise kisi bhi adjacent group ke saath aur combine nahi kiya ja sakta.<br><br>
+      <b>Essential Prime Implicant (EPI):</b> Woh Prime Implicant jisme <b>kam se kam ek aisa minterm (1)</b> ho jo <b>sirf usi</b> Prime Implicant se cover hota hai — kisi doosre Prime Implicant se cover nahi hota. Final minimal expression banane ke liye <b>saare Essential Prime Implicants lena zaroori</b> hota hai (baaki non-essential PIs me se zaroorat ke hisaab se choose karte hain).
+    </div>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg">
+        <text x="170" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#0b1e3d">4-Variable K-Map (AB / CD)</text>
+        <g font-family="JetBrains Mono, monospace" font-size="11" fill="#1c1f26">
+          <!-- header -->
+          <text x="90" y="45" text-anchor="middle">00</text><text x="150" y="45" text-anchor="middle">01</text>
+          <text x="210" y="45" text-anchor="middle">11</text><text x="270" y="45" text-anchor="middle">10</text>
+          <text x="45" y="75" text-anchor="middle">00</text><text x="45" y="105" text-anchor="middle">01</text>
+          <text x="45" y="135" text-anchor="middle">11</text><text x="45" y="165" text-anchor="middle">10</text>
+        </g>
+        <!-- grid -->
+        <g fill="#fff" stroke="#0b1e3d" stroke-width="1.4">
+          <rect x="60" y="55" width="60" height="30"/><rect x="120" y="55" width="60" height="30"/><rect x="180" y="55" width="60" height="30"/><rect x="240" y="55" width="60" height="30"/>
+          <rect x="60" y="85" width="60" height="30"/><rect x="120" y="85" width="60" height="30"/><rect x="180" y="85" width="60" height="30"/><rect x="240" y="85" width="60" height="30"/>
+          <rect x="60" y="115" width="60" height="30"/><rect x="120" y="115" width="60" height="30"/><rect x="180" y="115" width="60" height="30"/><rect x="240" y="115" width="60" height="30"/>
+          <rect x="60" y="145" width="60" height="30"/><rect x="120" y="145" width="60" height="30"/><rect x="180" y="145" width="60" height="30"/><rect x="240" y="145" width="60" height="30"/>
+        </g>
+        <!-- example group of four 1s (highlighted) -->
+        <rect x="120" y="85" width="120" height="60" fill="none" stroke="#c1503a" stroke-width="3" rx="6"/>
+        <g font-family="JetBrains Mono, monospace" font-size="12" fill="#1c1f26" text-anchor="middle">
+          <text x="150" y="105">1</text><text x="210" y="105">1</text>
+          <text x="150" y="135">1</text><text x="210" y="135">1</text>
+        </g>
+      </svg>
+      <div class="diagram-cap">Fig 2.1 — Highlighted group of 4 adjacent 1's = ek simplified term (jaise BC̄). Yehi K-map simplification ka core idea hai.</div>
+    </div>
+  </div>
+
+  <div class="subtopic" id="ttlcmos">
+    <h3>2.2 TTL vs CMOS</h3>
+    <table class="cmp">
+      <tr><th>Parameter</th><th>TTL (Transistor-Transistor Logic)</th><th>CMOS (Complementary MOS)</th></tr>
+      <tr><td>Base Component</td><td>Bipolar Junction Transistors (BJT)</td><td>MOSFETs (NMOS + PMOS pair)</td></tr>
+      <tr><td>Power Consumption</td><td>Zyada (static power draw)</td><td>Bahut kam (mainly switching ke time)</td></tr>
+      <tr><td>Speed</td><td>Fast switching</td><td>TTL se thoda slow (par improving)</td></tr>
+      <tr><td>Noise Immunity</td><td>Kam</td><td>Zyada</td></tr>
+      <tr><td>Supply Voltage</td><td>Fixed ~5V</td><td>Flexible (3V–15V range)</td></tr>
+    </table>
+  </div>
+
+  <div class="subtopic" id="subtractor">
+    <h3>2.3 Subtractor Circuits</h3>
+    <div class="def-box">
+      <b>Subtractor:</b> Digital circuit jo binary numbers ka subtraction karta hai.
+    </div>
+    <table class="cmp">
+      <tr><th>Type</th><th>Inputs</th><th>Outputs</th><th>Logic</th></tr>
+      <tr><td>Half Subtractor</td><td>A, B (2 inputs)</td><td>Difference, Borrow</td><td>Diff = A⊕B, Borrow = A′·B</td></tr>
+      <tr><td>Full Subtractor</td><td>A, B, Borrow-in (3 inputs)</td><td>Difference, Borrow-out</td><td>2 Half Subtractors + OR gate se banta hai</td></tr>
+    </table>
+    <ul class="points">
+      <li>Half subtractor <b>borrow-in</b> handle nahi karta, isliye multi-bit subtraction ke liye Full Subtractor chahiye.</li>
+      <li>Full Subtractor Truth Table (A,B,Bin → D,Bout): 000→0,0 | 001→1,1 | 010→1,1 | 011→0,1 | 100→1,0 | 101→0,0 | 110→0,0 | 111→1,1</li>
+    </ul>
+  </div>
+
+  <div class="subtopic" id="seqdesign">
+    <h3>2.4 Sequential Circuit Design (Flip-Flops)</h3>
+    <div class="def-box">
+      <b>Sequential Circuit:</b> Aisa circuit jiska output current input ke saath-saath <b>past state (memory)</b> par bhi depend karta hai — combinational circuit ke opposite (jisme sirf current input matter karta hai).
+    </div>
+    <table class="cmp">
+      <tr><th>Flip-Flop</th><th>Key Behaviour</th></tr>
+      <tr><td>SR (Set-Reset)</td><td>S=1,R=0→Set(1); S=0,R=1→Reset(0); S=R=1 → Invalid state</td></tr>
+      <tr><td>D (Data/Delay)</td><td>Output = Input ka delayed copy (race condition avoid karta hai)</td></tr>
+      <tr><td>JK</td><td>SR ka improved version; J=K=1 par output <b>toggle</b> hota hai (invalid state fix)</td></tr>
+      <tr><td>T (Toggle)</td><td>T=1 par har clock pulse me output toggle; T=0 par no change</td></tr>
+    </table>
+    <ul class="points">
+      <li><b>Latch vs Flip-Flop:</b> Latch level-triggered hota hai, Flip-Flop edge-triggered (clock pulse ke rising/falling edge par change).</li>
+      <li>Sequential design steps: State diagram → State table → Excitation table → K-map simplification → Circuit.</li>
+    </ul>
+  </div>
+
+  <div class="mcq-block">
+    <h4>Practice MCQs — Digital Logic</h4>
+
+    <div class="q"><div class="q-text">Q12. K-Map me adjacent cells ke beech kitne bits ka difference hota hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) 2</li><li>B) 1</li><li>C) 3</li><li>D) 0</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — 1 bit (Gray code sequence).</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q13. 4-variable K-map me total kitne cells hote hain? <span class="q-tag">Basic</span></div>
+      <ul class="opts"><li>A) 8</li><li>B) 16</li><li>C) 32</li><li>D) 4</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — 16 (2⁴).</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q14. SOP expression banane ke liye K-map me kya group karte hain? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) 0's</li><li>B) 1's</li><li>C) Don't cares only</li><li>D) X's</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — 1's ko group karke SOP milta hai.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q15. CMOS ka main advantage TTL ke comparison me kya hai? <span class="q-tag">PYQ Style</span></div>
+      <ul class="opts"><li>A) Zyada power consumption</li><li>B) Kam power consumption</li><li>C) Sirf 5V par kaam</li><li>D) Kam noise immunity</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Kam power consumption CMOS ka bada advantage hai.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q16. TTL circuits kis component par based hote hain? <span class="q-tag">Basic</span></div>
+      <ul class="opts"><li>A) MOSFET</li><li>B) BJT (Bipolar Junction Transistor)</li><li>C) Diode only</li><li>D) Capacitor</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q17. Half Subtractor me Borrow output ka expression kya hai? <span class="q-tag">Numeric</span></div>
+      <ul class="opts"><li>A) A·B</li><li>B) A′·B</li><li>C) A⊕B</li><li>D) A+B</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Borrow = A′·B.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q18. Full Subtractor kis se bana hota hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) 2 Full Adders</li><li>B) 2 Half Subtractors + OR gate</li><li>C) 3 Half Subtractors</li><li>D) Sirf ek XOR gate</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q19. SR Flip-Flop me S=1, R=1 hone par kya hota hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) Set state</li><li>B) Reset state</li><li>C) Invalid/undefined state</li><li>D) Toggle</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: C — Invalid state (race condition).</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q20. JK Flip-Flop me J=K=1 par output ka kya behaviour hota hai? <span class="q-tag">PYQ Style</span></div>
+      <ul class="opts"><li>A) No change</li><li>B) Set</li><li>C) Reset</li><li>D) Toggle</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: D — Toggle (SR ki invalid state yahan fix ho jaati hai).</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q21. Latch aur Flip-Flop me main difference kya hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) Latch edge-triggered, Flip-Flop level-triggered</li><li>B) Latch level-triggered, Flip-Flop edge-triggered</li><li>C) Dono same hote hain</li><li>D) Latch me clock nahi hota, Flip-Flop me bhi nahi</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q22. In K-Map, jo group kisi kam se kam ek minterm ko cover karta hai jo kisi aur Prime Implicant se cover nahi hota, use kya kehte hain? <span class="q-tag">Real PYQ 2022</span></div>
+      <ul class="opts"><li>A) Prime Implicant</li><li>B) Essential Prime Implicant</li><li>C) Redundant Prime Implicant</li><li>D) Selective Prime Implicant</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Essential Prime Implicant. (Senior Computer Instructor 2022 paper se actual question)</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- SECTION 3: COMMUNICATION -->
+<!-- ============================================================= -->
+<section class="topic" id="comm">
+  <div class="topic-head">
+    <h2>3. Communication</h2>
+    <span class="topic-weight">Weightage: High — 6–8 Q expected</span>
+  </div>
+
+  <div class="subtopic" id="capacity">
+    <h3>3.1 Channel Capacity</h3>
+    <div class="def-box">
+      <b>Channel Capacity:</b> Ek communication channel se maximum data rate (bits/sec) jo error-free transmit kiya ja sakta hai.<br><br>
+      <b>Shannon's Theorem:</b> <span class="mono">C = B log₂(1 + S/N)</span> — jahan B = Bandwidth (Hz), S/N = Signal-to-Noise Ratio.
+    </div>
+    <ul class="points">
+      <li>Bandwidth badhne ya SNR badhne se channel capacity badhti hai.</li>
+      <li><b>Nyquist Theorem</b> (noiseless channel ke liye): <span class="mono">C = 2B log₂M</span>, jahan M = signal levels.</li>
+    </ul>
+  </div>
+
+  <div class="subtopic" id="attenuation">
+    <h3>3.2 Attenuation</h3>
+    <div class="def-box">
+      <b>Attenuation:</b> Signal ki strength/power ka distance ke saath transmission medium me travel karte hue kam hona (signal loss). Measure hota hai <b>decibel (dB)</b> me.
+    </div>
+    <ul class="points">
+      <li>Formula: <span class="mono">Attenuation (dB) = 10 log₁₀(P_out/P_in)</span></li>
+      <li>Attenuation kam karne ke liye <b>repeaters/amplifiers</b> use kiye jaate hain.</li>
+      <li>Cause: resistance, medium ki quality, distance, frequency.</li>
+    </ul>
+  </div>
+
+  <div class="subtopic" id="pcm">
+    <h3>3.3 PCM &amp; Delta Modulation</h3>
+    <div class="def-box">
+      <b>PCM (Pulse Code Modulation):</b> Analog signal ko digital signal me convert karne ka standard technique — 3 steps: <b>Sampling → Quantization → Encoding</b>.
+    </div>
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 600 140" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20,70 Q80,20 140,70 T260,70 T380,70 T500,70" stroke="#2e8b8b" stroke-width="2" fill="none"/>
+        <g fill="#c1503a">
+          <circle cx="60" cy="45" r="3"/><circle cx="100" cy="90" r="3"/><circle cx="140" cy="70" r="3"/>
+          <circle cx="180" cy="35" r="3"/><circle cx="220" cy="90" r="3"/><circle cx="260" cy="70" r="3"/>
+          <circle cx="300" cy="40" r="3"/><circle cx="340" cy="90" r="3"/><circle cx="380" cy="70" r="3"/>
+          <circle cx="420" cy="35" r="3"/><circle cx="460" cy="90" r="3"/>
+        </g>
+        <g stroke="#e8a33d" stroke-width="1" stroke-dasharray="2,2">
+          <line x1="60" y1="45" x2="60" y2="110"/><line x1="100" y1="90" x2="100" y2="110"/>
+          <line x1="140" y1="70" x2="140" y2="110"/><line x1="180" y1="35" x2="180" y2="110"/>
+          <line x1="220" y1="90" x2="220" y2="110"/><line x1="260" y1="70" x2="260" y2="110"/>
+        </g>
+        <text x="300" y="125" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6b6250">Sampling points (analog wave se discrete samples liye jaate hain)</text>
+      </svg>
+      <div class="diagram-cap">Fig 3.1 — PCM Sampling: Analog wave se fixed intervals par samples liye jaate hain, phir quantize + binary encode hote hain.</div>
+    </div>
+    <table class="cmp">
+      <tr><th>Step</th><th>Kaam</th></tr>
+      <tr><td>Sampling</td><td>Analog signal ko fixed time intervals par measure karna (Nyquist rate: sampling rate ≥ 2×max frequency)</td></tr>
+      <tr><td>Quantization</td><td>Sample values ko nearest fixed levels me round karna</td></tr>
+      <tr><td>Encoding</td><td>Quantized values ko binary code me convert karna</td></tr>
+    </table>
+    <div class="def-box">
+      <b>Quantizing (Quantization) Noise/Error:</b> Jab sample value ko nearest fixed level me round kiya jaata hai, to actual value aur rounded value ke beech ka difference ek error create karta hai — isse <b>Quantizing Noise</b> kehte hain. Yeh sirf <b>PCM</b> me hota hai (kyunki sirf PCM me quantization step hota hai; TDM/FDM sirf multiplexing techniques hain, unme quantization hota hi nahi).
+    </div>
+    <div class="def-box">
+      <b>Delta Modulation:</b> PCM ka simplified version — har sample ka <b>actual value nahi</b>, balki previous sample se <b>difference (1-bit: +δ ya −δ)</b> transmit hota hai. Kam bits chahiye, par "slope overload" aur "granular noise" jaisi limitations hoti hain.
+    </div>
+  </div>
+
+  <div class="subtopic" id="wdm">
+    <h3>3.4 WDM (Wavelength Division Multiplexing)</h3>
+    <div class="def-box">
+      <b>WDM:</b> Ek multiplexing technique jisme <b>ek hi optical fiber</b> par multiple data signals ko <b>alag-alag wavelengths (light colours)</b> par simultaneously transmit kiya jaata hai — fiber optic communication me bandwidth badhane ka main tarika.
+    </div>
+    <ul class="points">
+      <li><b>DWDM</b> (Dense WDM): Bahut close-spaced wavelengths, high capacity long-haul networks ke liye.</li>
+      <li><b>CWDM</b> (Coarse WDM): Kam channels, wider spacing, cheaper — short distance ke liye.</li>
+    </ul>
+  </div>
+
+  <div class="subtopic" id="gsm">
+    <h3>3.5 GSM vs CDMA</h3>
+    <table class="cmp">
+      <tr><th>Parameter</th><th>GSM</th><th>CDMA</th></tr>
+      <tr><td>Full Form</td><td>Global System for Mobile Communication</td><td>Code Division Multiple Access</td></tr>
+      <tr><td>Access Method</td><td>TDMA + FDMA (time & frequency slots)</td><td>Unique code diya jaata hai har user ko, sabhi same frequency/time use karte hain</td></tr>
+      <tr><td>SIM Card</td><td>Zaroori (removable SIM)</td><td>Generally nahi (device registered hota hai network par)</td></tr>
+      <tr><td>Security/Capacity</td><td>Standard</td><td>Better spectrum efficiency &amp; security (spread spectrum)</td></tr>
+    </table>
+  </div>
+
+  <div class="mcq-block">
+    <h4>Practice MCQs — Communication</h4>
+
+    <div class="q"><div class="q-text">Q23. Shannon's Theorem ka formula kya hai? <span class="q-tag">Numeric</span></div>
+      <ul class="opts"><li>A) C = 2B log₂M</li><li>B) C = B log₂(1+S/N)</li><li>C) C = B/N</li><li>D) C = S×N</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q24. Attenuation ka matlab kya hai? <span class="q-tag">Basic</span></div>
+      <ul class="opts"><li>A) Signal ki strength badhna</li><li>B) Signal ki strength ka kam hona (loss)</li><li>C) Signal ka frequency badalna</li><li>D) Signal ka encrypt hona</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q25. Attenuation kis unit me measure hoti hai? <span class="q-tag">Basic</span></div>
+      <ul class="opts"><li>A) Hertz</li><li>B) Decibel (dB)</li><li>C) Volt</li><li>D) Ohm</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q26. PCM ke 3 steps sahi order me kaunse hain? <span class="q-tag">PYQ Style</span></div>
+      <ul class="opts"><li>A) Encoding → Sampling → Quantization</li><li>B) Sampling → Quantization → Encoding</li><li>C) Quantization → Encoding → Sampling</li><li>D) Sampling → Encoding → Quantization</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Sampling → Quantization → Encoding.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q27. Delta Modulation me har sample ke liye kitne bits transmit hote hain? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) 8 bits</li><li>B) 4 bits</li><li>C) 1 bit</li><li>D) 16 bits</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: C — sirf 1 bit (+δ ya −δ, difference batata hai).</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q28. WDM technique kis medium me primarily use hoti hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) Copper wire</li><li>B) Optical fiber</li><li>C) Coaxial cable</li><li>D) Radio wave</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Optical fiber.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q29. DWDM aur CWDM me kya difference hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) DWDM me wavelength spacing zyada hoti hai</li><li>B) CWDM me channels zyada hote hain</li><li>C) DWDM me channels zyada, wavelength spacing kam hoti hai</li><li>D) Dono same hain</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: C.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q30. GSM me access method kya use hota hai? <span class="q-tag">PYQ Style</span></div>
+      <ul class="opts"><li>A) CDMA</li><li>B) TDMA + FDMA</li><li>C) Pure FDMA only</li><li>D) OFDM only</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q31. CDMA me har user ko kya diya jaata hai jisse woh alag pehchana jaaye? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) Alag time slot</li><li>B) Alag frequency</li><li>C) Unique code</li><li>D) Alag SIM number</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: C — Unique spreading code.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q32. Nyquist sampling rate kya hoti hai (signal ki max frequency = f)? <span class="q-tag">Numeric</span></div>
+      <ul class="opts"><li>A) ≥ f</li><li>B) ≥ 2f</li><li>C) ≥ f/2</li><li>D) = f²</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — sampling rate ≥ 2f (Nyquist Criterion).</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q33. If the channel band is limited to 6 kHz and signal to noise ratio is 16, what would be the capacity of the channel? <span class="q-tag">Real PYQ 2022</span></div>
+      <ul class="opts"><li>A) 15.15 kbps</li><li>B) 24.74 kbps</li><li>C) 30.12 kbps</li><li>D) 52.18 kbps</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — C = B log₂(1+S/N) = 6000 × log₂(17) = 6000 × 4.087 ≈ 24,525 bps ≈ 24.5 kbps, jo diye gaye options me sabse nazdeek 24.74 kbps (B) se match karta hai (Shannon's Theorem). (Senior Computer Instructor 2022 paper se actual question)</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q34. Quantizing noise occurs in — <span class="q-tag">Real PYQ 2022</span></div>
+      <ul class="opts"><li>A) PCM</li><li>B) TDM</li><li>C) FDM</li><li>D) PPM</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: A — PCM (quantization step ke round-off error se yeh noise aati hai). (Senior Computer Instructor 2022 paper se actual question)</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q35. GSM technology was a standard developed by — <span class="q-tag">Real PYQ 2022</span></div>
+      <ul class="opts"><li>A) United Kingdom</li><li>B) United States</li><li>C) Europe</li><li>D) Australia</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: C — Europe. (Senior Computer Instructor 2022 paper se actual question)</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q36. Select the false statement about CDMA technology — I. CDMA optimizes bandwidth usage by transmitting over entire frequency range. II. Har user apne signal ko modulate karne ke liye alag code use karta hai. III. CDMA offers less security than GSM. IV. SIM card CDMA device ke liye hamesha zaroori hota hai. <span class="q-tag">Real PYQ 2022</span></div>
+      <ul class="opts"><li>A) Only (I)</li><li>B) Only (II)</li><li>C) (I) and (II)</li><li>D) (III) and (IV)</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: D — (III) aur (IV) galat statements hain: CDMA GSM se zyada secure hota hai, aur CDMA device me generally SIM card zaroori nahi hota. (Senior Computer Instructor 2022 paper se actual question)</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================= -->
+<!-- SECTION 4: IoT / WEB EXTRA -->
+<!-- ============================================================= -->
+<section class="topic" id="iot">
+  <div class="topic-head">
+    <h2>4. IoT / Web Extra (Quick Recall)</h2>
+    <span class="topic-weight">Weightage: Medium — 4–6 Q expected</span>
+  </div>
+
+  <div class="subtopic" id="multimedia">
+    <h3>4.1 Multimedia &amp; Graphics</h3>
+    <div class="def-box">
+      <b>Multimedia:</b> Text, audio, video, image, animation — in sabka combined use jo information ko interactive tarike se present kare.
+    </div>
+    <ul class="points">
+      <li><b>Raster (Bitmap) Graphics:</b> Pixels se bane images — jaise JPEG, PNG, BMP. Zoom karne par quality kharab hoti hai.</li>
+      <li><b>Vector Graphics:</b> Mathematical equations/paths se bane — jaise SVG, AI. Zoom karne par bhi quality same rehti hai.</li>
+      <li>Common formats: Image — JPEG, PNG, GIF | Audio — MP3, WAV | Video — MP4, AVI, MOV.</li>
+    </ul>
+  </div>
+
+  <div class="subtopic" id="voip">
+    <h3>4.2 Voice Mail &amp; Video Conferencing</h3>
+    <div class="def-box">
+      <b>Voice Mail:</b> Ek system jo caller ka voice message digitally record karke store karta hai, jab receiver available na ho — baad me suna ja sakta hai.<br><br>
+      <b>Video Conferencing:</b> Do ya zyada locations ke beech real-time audio-video communication technology (jaise Zoom, Google Meet), jisse remote meetings possible hoti hain.
+    </div>
+  </div>
+
+  <div class="subtopic" id="ecommerce">
+    <h3>4.3 e-Commerce Intro</h3>
+    <div class="def-box">
+      <b>e-Commerce:</b> Internet ke through goods/services ki buying-selling.
+    </div>
+    <table class="cmp">
+      <tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td>B2B</td><td>Business to Business</td><td>Alibaba, IndiaMART</td></tr>
+      <tr><td>B2C</td><td>Business to Consumer</td><td>Amazon, Flipkart</td></tr>
+      <tr><td>C2C</td><td>Consumer to Consumer</td><td>OLX, eBay</td></tr>
+      <tr><td>C2B</td><td>Consumer to Business</td><td>Freelancing platforms (Fiverr)</td></tr>
+    </table>
+  </div>
+
+  <div class="subtopic" id="search">
+    <h3>4.4 Search Engines &amp; Services</h3>
+    <div class="def-box">
+      <b>Search Engine:</b> Software jo internet par keywords ke basis par relevant webpages find karta hai (jaise Google, Bing).
+    </div>
+    <ul class="points">
+      <li>Working: <b>Crawling</b> (web crawler/spider webpages find karta hai) → <b>Indexing</b> (data organize hota hai) → <b>Ranking</b> (algorithm se best results order me dikhaye jaate hain).</li>
+      <li>Internet services: Email, FTP (file transfer), Chat/Messaging, VoIP, Cloud storage.</li>
+    </ul>
+  </div>
+
+  <div class="subtopic" id="website">
+    <h3>4.5 Website Creation &amp; Maintenance</h3>
+    <ul class="points">
+      <li><b>HTML (HyperText Markup Language):</b> Webpage ka basic structure banane ki language (tags: <span class="mono">&lt;html&gt;, &lt;body&gt;, &lt;head&gt;</span>).</li>
+      <li><b>Domain Name:</b> Website ka readable address (jaise example.com); <b>Hosting:</b> Website files ko server par store karke internet par available karna.</li>
+      <li>Maintenance steps: Regular content update, broken-link check, security patching, backup, performance/speed optimization, SEO update.</li>
+    </ul>
+  </div>
+
+  <div class="mcq-block">
+    <h4>Practice MCQs — IoT / Web Extra</h4>
+
+    <div class="q"><div class="q-text">Q37. Zoom karne par quality kharab hone wala graphic format kaunsa hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) Vector</li><li>B) Raster</li><li>C) SVG</li><li>D) Dono same</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Raster/Bitmap graphics.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q38. SVG kaunse graphic type ka example hai? <span class="q-tag">Basic</span></div>
+      <ul class="opts"><li>A) Raster</li><li>B) Vector</li><li>C) Audio format</li><li>D) Video format</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Vector graphic.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q39. Amazon kis type ke e-Commerce ka example hai? <span class="q-tag">PYQ Style</span></div>
+      <ul class="opts"><li>A) B2B</li><li>B) C2C</li><li>C) B2C</li><li>D) C2B</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: C — B2C (Business to Consumer).</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q40. OLX kis type ke e-Commerce model ka example hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) B2B</li><li>B) C2C</li><li>C) B2C</li><li>D) B2G</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Consumer to Consumer.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q41. Search engine ka woh part jo web pages dhundhta hai, kya kehlata hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) Indexer</li><li>B) Crawler/Spider</li><li>C) Ranker</li><li>D) Server</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Web Crawler (Spider).</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q42. Website ke basic structure banane ke liye kaunsi language use hoti hai? <span class="q-tag">Basic</span></div>
+      <ul class="opts"><li>A) HTML</li><li>B) SQL</li><li>C) Python</li><li>D) UML</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: A — HTML.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q43. "example.com" jaisa readable web address kya kehlata hai? <span class="q-tag">Basic</span></div>
+      <ul class="opts"><li>A) Hosting</li><li>B) Domain Name</li><li>C) IP Address</li><li>D) Server Name</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B — Domain Name.</div></details>
+    </div>
+
+    <div class="q"><div class="q-text">Q44. Video Conferencing ka main purpose kya hai? <span class="q-tag">Concept</span></div>
+      <ul class="opts"><li>A) Offline file storage</li><li>B) Real-time audio-video communication remote locations ke beech</li><li>C) Sirf text messaging</li><li>D) Email bhejna</li></ul>
+      <details><summary>Answer dekhein</summary><div class="ans">Sahi Uttar: B.</div></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Made for Computer Anudeshak (Basic &amp; Senior) 2026 preparation — Exam: 22–23 August 2026 · Total 44 MCQs across 4 topics, including real questions from the Senior Computer Instructor 2022 paper · All the best! 🎯
+</footer>
+
+</body>
+</html>

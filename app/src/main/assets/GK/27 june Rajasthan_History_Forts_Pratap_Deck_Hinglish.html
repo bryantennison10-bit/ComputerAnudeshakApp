@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajasthan History Deck — Forts + Maharana Pratap | Computer Anudeshak 2026</title>
+<style>
+  :root{
+    --bg:#0a0e14;
+    --panel:#11161d;
+    --panel2:#161d26;
+    --panel3:#1b232e;
+    --border:#232c38;
+    --cyan:#22d3ee;
+    --cyan-dim:#0e7490;
+    --gold:#f5c542;
+    --gold-dim:#8a6d1f;
+    --violet:#a78bfa;
+    --violet-dim:#6d5bb8;
+    --text:#dbe4ee;
+    --text-dim:#8a96a3;
+    --green:#4ade80;
+    --red:#f87171;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    line-height:1.6; scroll-behavior:smooth;}
+  code, .mono{font-family:'Fira Code','Consolas',monospace;}
+  h1,h2,h3,h4{font-family:'Consolas','Fira Code',monospace; letter-spacing:.3px;}
+
+  .topbar{
+    background:linear-gradient(135deg,#0d1420,#10151e 60%,#120e1a);
+    border-bottom:2px solid var(--cyan-dim);
+    padding:18px 20px 16px;
+    position:relative;
+  }
+  .topbar h1{margin:0 0 6px; font-size:1.5rem; color:var(--cyan);
+    text-shadow:0 0 12px rgba(34,211,238,.25);}
+  .topbar .sub{color:var(--gold); font-size:.95rem; margin-bottom:10px;}
+  .examMeta{display:flex; flex-wrap:wrap; gap:10px; font-size:.82rem; color:var(--text-dim);}
+  .examMeta span{background:var(--panel2); border:1px solid var(--border); padding:4px 10px; border-radius:20px;}
+  .examMeta b{color:var(--violet);}
+  .legend{margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; font-size:.78rem;}
+  .legend .tag{padding:3px 9px; border-radius:5px; font-weight:600;}
+
+  #downloadBtn{
+    position:fixed; top:18px; right:18px; z-index:999;
+    background:linear-gradient(135deg,var(--gold),#d6a92a);
+    color:#1a1406; border:none; padding:10px 16px; border-radius:8px;
+    font-weight:700; cursor:pointer; font-size:.85rem;
+    box-shadow:0 4px 14px rgba(245,197,66,.35);
+  }
+  #downloadBtn:hover{filter:brightness(1.08);}
+  #scoreFloat{
+    position:fixed; bottom:18px; right:18px; z-index:999;
+    background:var(--panel2); border:1px solid var(--cyan-dim);
+    color:var(--cyan); padding:10px 16px; border-radius:10px;
+    font-family:'Consolas',monospace; font-size:.85rem; font-weight:700;
+    box-shadow:0 4px 18px rgba(0,0,0,.5); min-width:150px; text-align:center;
+  }
+  #scoreFloat small{display:block; color:var(--text-dim); font-weight:400; font-size:.68rem; margin-top:2px;}
+
+  main{max-width:980px; margin:0 auto; padding:24px 18px 80px;}
+
+  section{margin-bottom:46px;}
+  section h2{
+    font-size:1.25rem; color:var(--text); border-left:4px solid var(--cyan);
+    padding:6px 0 6px 12px; margin:0 0 14px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  }
+  h3.subtopic{
+    color:var(--gold); font-size:1.05rem; margin:26px 0 10px;
+    border-bottom:1px dashed var(--gold-dim); padding-bottom:6px;
+  }
+  .weight{font-size:.68rem; padding:3px 9px; border-radius:20px; font-weight:700; font-family:'Consolas',monospace;}
+  .weight.high{background:rgba(245,197,66,.15); color:var(--gold); border:1px solid var(--gold-dim);}
+  .weight.med{background:rgba(167,139,250,.15); color:var(--violet); border:1px solid var(--violet-dim);}
+  .weight.low{background:rgba(138,150,163,.15); color:var(--text-dim); border:1px solid var(--border);}
+
+  .theory{
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    padding:16px 18px; margin-bottom:16px; font-size:.94rem;
+  }
+  .theory.facts{border-left:3px solid var(--violet);}
+  .theory ul{margin:6px 0; padding-left:20px;}
+  .theory li{margin-bottom:5px;}
+  .theory .term{color:var(--cyan); font-weight:700;}
+  .theory .def{color:var(--text-dim); font-style:italic;}
+  .note{
+    background:rgba(248,113,113,.08); border:1px solid rgba(248,113,113,.35);
+    border-radius:8px; padding:10px 14px; font-size:.82rem; color:#f3b3b3; margin:10px 0;
+  }
+  .note b{color:var(--red);}
+
+  table.refTable{width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:.85rem;}
+  table.refTable th{background:var(--panel3); color:var(--cyan); text-align:left; padding:8px 10px; border:1px solid var(--border);}
+  table.refTable td{padding:7px 10px; border:1px solid var(--border); color:var(--text);}
+  table.refTable tr:nth-child(even) td{background:rgba(255,255,255,.02);}
+
+  .mcq{
+    background:var(--panel2); border:1px solid var(--border); border-radius:10px;
+    padding:14px 16px; margin-bottom:14px;
+  }
+  .qtag{display:inline-block; font-size:.62rem; font-weight:700; padding:2px 8px; border-radius:12px; margin-right:8px; vertical-align:middle;}
+  .qtag.pyq{background:rgba(74,222,128,.15); color:var(--green); border:1px solid #2f7a4f;}
+  .qtag.new{background:rgba(34,211,238,.15); color:var(--cyan); border:1px solid var(--cyan-dim);}
+  .mcq-q{margin:0 0 10px; font-size:.93rem; color:var(--text);}
+  .mcq-src{display:block; font-size:.7rem; color:var(--text-dim); margin-top:4px;}
+  .options{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  @media (max-width:560px){.options{grid-template-columns:1fr;}}
+  .opt{
+    background:var(--panel3); border:1px solid var(--border); border-radius:7px;
+    padding:8px 12px; font-size:.86rem; cursor:pointer; transition:.15s;
+  }
+  .opt:hover{border-color:var(--cyan-dim);}
+  .opt.correct{background:rgba(74,222,128,.15); border-color:var(--green); color:var(--green); font-weight:600;}
+  .opt.wrong{background:rgba(248,113,113,.15); border-color:var(--red); color:var(--red);}
+  .opt.disabled{cursor:default; pointer-events:none;}
+  .explain{
+    display:none; margin-top:10px; padding:10px 12px; background:rgba(167,139,250,.08);
+    border-left:3px solid var(--violet); border-radius:6px; font-size:.82rem; color:#cfc6f0;
+  }
+
+  .diagramWrap{
+    background:var(--panel); border:1px solid var(--border); border-radius:10px;
+    padding:14px; margin:14px 0; overflow-x:auto;
+  }
+  .diagramWrap p.caption{margin:8px 0 0; font-size:.75rem; color:var(--text-dim); text-align:center;}
+
+  footer{
+    border-top:1px solid var(--border); padding:24px 18px 60px; max-width:980px; margin:0 auto;
+    font-size:.82rem; color:var(--text-dim);
+  }
+  footer .warnBox{
+    background:rgba(245,197,66,.07); border:1px solid var(--gold-dim); border-radius:8px;
+    padding:12px 16px; margin-bottom:12px; color:#e8d9a3;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <h1>🏰 Rajasthan History Deck — Forts &amp; Maharana Pratap</h1>
+  <div class="sub">Bala Quila • Mehrangarh • Sonargarh • Chavand • Rajasthan History ka Full Revision</div>
+  <div class="examMeta">
+    <span>Exam: <b>RSSB Computer Anudeshak 2026</b> (Advt. 07/2026)</span>
+    <span>Date: <b>22–23 Aug 2026</b></span>
+    <span>Paper: <b>Paper-1 (Rajasthan GK)</b></span>
+    <span>Negative marking: <b>1/3</b></span>
+  </div>
+  <div class="legend">
+    <span class="tag qtag pyq">PYQ VERIFIED = actual RSSB papers se confirmed</span>
+    <span class="tag qtag new">NEW PATTERN = practice question, same theory</span>
+    <span class="tag weight high">⭐⭐⭐ HIGH weightage</span>
+    <span class="tag weight med">⭐⭐ MEDIUM weightage</span>
+  </div>
+</div>
+
+<button id="downloadBtn" onclick="downloadDeck()">📥 Yeh Deck Download Karo</button>
+<div id="scoreFloat">Score: 0 / 0<small>neeche attempt karo track karne ke liye</small></div>
+
+<main>
+
+<!-- SECTION 1: FORTS -->
+<section id="forts">
+  <h2>1️⃣ Rajasthan ke Pramukh Qile <span class="weight high">⭐⭐⭐ HIGH</span></h2>
+
+  <div class="theory facts">
+    <p><span class="term">UNESCO World Heritage — "Hill Forts of Rajasthan"</span> <span class="def">(2013 mein inscribed, 37th session, Phnom Penh)</span>: <b>6 qilon</b> ka ek group jo alag-alag Rajput military/defence strategies ko represent karta hai.</p>
+    <table class="refTable">
+      <tr><th>Qila</th><th>Location</th><th>Banaya / Key Ruler</th><th>Vansh</th></tr>
+      <tr><td>Chittorgarh</td><td>Chittorgarh</td><td>Guhilot rulers; Rana Kumbha &amp; Rana Sanga ne mazboot kiya</td><td>Sisodia (Mewar)</td></tr>
+      <tr><td>Kumbhalgarh</td><td>Rajsamand</td><td>Rana Kumbha (15th c.) — duniya ki 2nd longest wall</td><td>Sisodia (Mewar)</td></tr>
+      <tr><td>Ranthambore</td><td>Sawai Madhopur</td><td>Chauhan rulers</td><td>Chauhan</td></tr>
+      <tr><td>Gagron</td><td>Jhalawar</td><td>Khichi Chauhans (3 taraf paani)</td><td>Chauhan (Khichi)</td></tr>
+      <tr><td>Amber</td><td>Jaipur</td><td>Raja Man Singh I</td><td>Kachwaha</td></tr>
+      <tr><td>Jaisalmer (Sonargarh)</td><td>Jaisalmer</td><td>Rawal Jaisal, 1156 AD</td><td>Bhati</td></tr>
+    </table>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>"Hill Forts of Rajasthan" ko UNESCO World Heritage Site kab declare kiya gaya, aur kitne qile included hain?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) 2010 — 5 qile</div>
+      <div class="opt" data-i="1">B) 2013 — 6 qile</div>
+      <div class="opt" data-i="2">C) 2015 — 7 qile</div>
+      <div class="opt" data-i="3">D) 2008 — 4 qile</div>
+    </div>
+    <div class="explain">2013 mein 37th session mein inscribed — Chittorgarh, Kumbhalgarh, Ranthambore, Gagron, Amber, Jaisalmer.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>UNESCO Hill Forts mein se kaun sa qila <b>Kachwaha</b> vansh se associated hai?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Gagron</div>
+      <div class="opt" data-i="1">B) Amber</div>
+      <div class="opt" data-i="2">C) Ranthambore</div>
+      <div class="opt" data-i="3">D) Kumbhalgarh</div>
+    </div>
+    <div class="explain">Amber Fort, Raja Man Singh I ne banaya — yahi Kachwaha vansh ka entry hai list mein.</div>
+  </div>
+
+  <!-- BALA QUILA -->
+  <h3 class="subtopic">🏰 Bala Quila (Alwar Fort)</h3>
+  <div class="theory">
+    <ul>
+      <li><span class="term">Location:</span> Aravalli Range ki ek pahadi par, Alwar shahar ke upar — <span class="def">"Bala Quila" ka matlab hai "Jawan Qila"</span>.</li>
+      <li><span class="term">Origin:</span> Pehle Nikumbh Rajputon ke paas tha; <b>Hasan Khan Mewati</b> ne lagbhag <b>1550 AD</b> mein rebuild/fortify kiya.</li>
+      <li><span class="term">1775 AD mein capture kiya</span> <b>Pratap Singh</b> (Kachhwaha Rajput) ne, jinhone yahan <b>Alwar shahar/state</b> ki neenv rakhi.</li>
+      <li><span class="term">Mughal connection:</span> Babur ek raat yahan ruke; Prince Salim (baad mein Emperor <b>Jahangir</b>) ko Akbar ne 3 saal ke liye yahan exile kiya — us kamre ko <b>Salim Mahal</b> kehte hain.</li>
+      <li><span class="term">6 darwaze:</span> Jai Pol, Laxman Pol, Suraj Pol, Chand Pol, Andheri Gate, Krishna(Kishan) Pol.</li>
+      <li><span class="term">Key structures:</span> Nikumbh Mahal Palace, Suraj Kund, Salim Sagar Pond.</li>
+      <li>Size: ~5 km lamba, ~1.5 km chauda.</li>
+    </ul>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Bala Quila (Alwar Fort) kis Mughal prince ke exile se associated hai, jo baad mein emperor bane?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Khusrau</div>
+      <div class="opt" data-i="1">B) Salim (baad mein Jahangir)</div>
+      <div class="opt" data-i="2">C) Murad</div>
+      <div class="opt" data-i="3">D) Daniyal</div>
+    </div>
+    <div class="explain">Akbar ne Prince Salim ko yahan bheja, jo ~3 saal yahan rahe; us kamre ko aaj bhi Salim Mahal kehte hain.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Bala Quila ko lagbhag 1550 AD mein kisne rebuild/fortify kiya?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Rao Jodha</div>
+      <div class="opt" data-i="1">B) Hasan Khan Mewati</div>
+      <div class="opt" data-i="2">C) Rawal Jaisal</div>
+      <div class="opt" data-i="3">D) Raja Man Singh I</div>
+    </div>
+    <div class="explain">Hasan Khan Mewati ne 1550s mein qila rebuild kiya; baad mein yeh Mughal, Maratha aur Jat ke haath se Kachhwaha ke paas aaya.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>1775 AD mein Bala Quila kisne capture kiya aur Alwar state ki sthapna ki?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Pratap Singh (Kachhwaha)</div>
+      <div class="opt" data-i="1">B) Sawai Jai Singh II</div>
+      <div class="opt" data-i="2">C) Maharana Raj Singh I</div>
+      <div class="opt" data-i="3">D) Maharaja Ajit Singh</div>
+    </div>
+    <div class="explain">Pratap Singh, ek Kachhwaha Rajput, ne 1775 AD mein qila capture karke Alwar shahar/state ki sthapna ki.</div>
+  </div>
+
+  <!-- MEHRANGARH -->
+  <h3 class="subtopic">🏰 Mehrangarh Fort (Jodhpur)</h3>
+  <div class="theory">
+    <ul>
+      <li><span class="term">1459 AD mein banaya</span> <b>Rao Jodha</b> ne, Marwar ke 15ve Rathore ruler — unhone capital <b>Mandore</b> se shift karke is pahadi jagah banai, jisse <b>Jodhpur</b> shahar bana.</li>
+      <li><span class="term">Matlab:</span> "Mehrangarh" = <span class="def">"Suraj ka Qila"</span> (Mihir = Surya; Rathores ki mythical Suryavanshi lineage ko tribute).</li>
+      <li><span class="term">Foundation legend:</span> Sant <b>Karni Mata</b> ne neenv rakhi, jab resident hermit Cheeria Nathji ko pahadi se hataya gaya (aur kaha jata hai ki unhone paani ki kami ka shrap diya).</li>
+      <li><span class="term">Key builders over time:</span> Rao Maldeo (16th c. mein diwarein mazboot ki) → Maharaja Jaswant Singh (zyadatar present structure, 17th c.) → Maharaja <b>Ajit Singh</b> (Mughals par vijay ki yaad mein <i>Fateh Pol</i> banaya, 1707) → Maharaja Man Singh (<i>Jai Pol</i> banaya, 1806, Jaipur-Bikaner armies par vijay).</li>
+      <li><span class="term">Andar ke mahal:</span> Moti Mahal, Phool Mahal, Sheesh Mahal, Takhat Vilas, Jhanki Mahal — aur verified exam question ke according <b>Sarvottam Vilas, Gaj Vilas, Jawahar Vilas</b> bhi.</li>
+      <li>Total 7 darwaze. TIME magazine ne (2007) <b>"Best Fortress in Asia"</b> declare kiya. Aaj Maharaja Gaj Singh II ke Mehrangarh Museum Trust dwara manage kiya jata hai.</li>
+    </ul>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag pyq">PYQ VERIFIED</span>"Sarvottam Vilas, Gaj Vilas, Jawahar Vilas" kaunse qile mein situated hain?
+      <span class="mcq-src">Source: RSSB Computer Anudeshak Paper-1, 18 June 2022, Q47</span></p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Jalore fort</div>
+      <div class="opt" data-i="1">B) Mehrangarh fort</div>
+      <div class="opt" data-i="2">C) Sonargarh fort</div>
+      <div class="opt" data-i="3">D) Bala Quila</div>
+    </div>
+    <div class="explain">Confirmed answer: (B) Mehrangarh fort, Jodhpur.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Mehrangarh Fort (1459 AD) kis Rathore ruler ne banaya, jinhone Marwar ki capital Mandore se shift ki?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Rao Chunda</div>
+      <div class="opt" data-i="1">B) Rao Jodha</div>
+      <div class="opt" data-i="2">C) Rao Maldeo</div>
+      <div class="opt" data-i="3">D) Maharaja Jaswant Singh</div>
+    </div>
+    <div class="explain">Rao Jodha, 15th Rathore ruler, ne 1459 AD mein Mehrangarh aur Jodhpur dono ki sthapna ki.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Mehrangarh mein "Fateh Pol" darwaza (1707 mein banaya) kiski Mughals par vijay ki yaad mein hai?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Rao Jodha</div>
+      <div class="opt" data-i="1">B) Maharaja Ajit Singh</div>
+      <div class="opt" data-i="2">C) Maharaja Man Singh</div>
+      <div class="opt" data-i="3">D) Maharaja Jaswant Singh</div>
+    </div>
+    <div class="explain">Maharaja Ajit Singh — Section 5 mein unki "Forgotten Hero of Marwar" ki story bhi padhna.</div>
+  </div>
+
+  <!-- SONARGARH -->
+  <h3 class="subtopic">🏰 Sonargarh / Sonar Quila (Jaisalmer Fort)</h3>
+  <div class="theory">
+    <ul>
+      <li><span class="term">1156 AD mein banaya</span> <b>Rawal Jaisal</b> ne, ek Bhati Rajput, Thar Desert mein <b>Trikuta Hill</b> par — unhone apni capital <b>Lodhruva (Lodurva)</b> se yahan shift ki.</li>
+      <li><span class="term">Naam:</span> Sonar Quila / Sone ka Quila <span class="def">("Golden Fort" — peele sandstone se bana hai jo sunset par sone jaisa chamakta hai)</span>; Swarn Durg, Trikutgarh bhi kehte hain.</li>
+      <li>Rajasthan ka <b>2nd oldest fort</b> mana jata hai.</li>
+      <li><span class="term">1294–99 AD ki Siege</span> Alauddin Khilji dwara (ek Bhati raid ke jawaab mein jo Delhi-bound treasure caravan par ki gayi thi) — <b>Jauhar</b> (mahilaon ka samuhik balidan) aur <b>Saka</b> (aadmiyon ki antim ladai, Mularaja ke netritva mein) ke saath khatam hui.</li>
+      <li>Mughal Emperor <b>Humayun ne 1541 AD mein</b> hamla kiya; Rawal Lunakaran ne resistance kiya.</li>
+      <li>1570 AD mein Akbar se treaty (ek Bhati rajkumari Mughal family mein byahi); Mughal influence 1762 tak raha, jab Maharawal Mulraj ne Bhati control phir se establish kiya.</li>
+      <li><b>British East India Company se 1818</b> mein Maharawal Mulraj ke under treaty.</li>
+      <li>Duniya ke kuch <b>"Living Forts"</b> mein se ek — abhi bhi inhabited hai. UNESCO World Heritage Site (2013). Satyajit Ray ki film ke zariye <i>"Sonar Kella"</i> ke naam se famous hua.</li>
+    </ul>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Jaisalmer Fort (Sonargarh) 1156 AD mein kis ruler ne banaya?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Rao Jodha</div>
+      <div class="opt" data-i="1">B) Rawal Jaisal</div>
+      <div class="opt" data-i="2">C) Hasan Khan Mewati</div>
+      <div class="opt" data-i="3">D) Raja Man Singh I</div>
+    </div>
+    <div class="explain">Rawal Jaisal, Bhati clan ke, ne qila aur Jaisalmer shahar dono ki sthapna ki.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Alauddin Khilji dwara 1299 AD mein Jaisalmer Fort ki siege kaunse do Rajput pratikaar ke saath khatam hui?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Jauhar aur Saka</div>
+      <div class="opt" data-i="1">B) Hurda Conference aur Gentlemen's Agreement</div>
+      <div class="opt" data-i="2">C) Panchayat aur Jagir system</div>
+      <div class="opt" data-i="3">D) Mansabdari aur Vassalage</div>
+    </div>
+    <div class="explain">Jauhar (mahilayen) aur Saka (aadmiyon ki antim ladai) — yehi pattern baad mein Chittorgarh mein bhi dekha gaya.</div>
+  </div>
+
+  <div class="mcq" data-correct="2">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Kaun sa qila Satyajit Ray ki famous film ki wajah se "Sonar Kella" ke naam se popular hai?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Mehrangarh</div>
+      <div class="opt" data-i="1">B) Bala Quila</div>
+      <div class="opt" data-i="2">C) Jaisalmer Fort (Sonargarh)</div>
+      <div class="opt" data-i="3">D) Chittorgarh</div>
+    </div>
+    <div class="explain">"Sonar Kella" (1974), Satyajit Ray ki Bengali film, yahan shoot hui aur yeh nickname poore desh mein famous ho gaya.</div>
+  </div>
+</section>
+
+<!-- SECTION 2: MAHARANA PRATAP & CHAVAND -->
+<section id="pratap">
+  <h2>2️⃣ Maharana Pratap &amp; Chavand <span class="weight high">⭐⭐⭐ HIGH</span></h2>
+
+  <div class="theory">
+    <ul>
+      <li><span class="term">Janam:</span> 9 May 1540, Kumbhalgarh mein — pita <b>Udai Singh II</b>, mata Jaiwanta Bai. <b>Sisodia</b> clan ke, Mewar ke 54ve ruler.</li>
+      <li><span class="term">Rajyabhishek 1572</span> <b>Gogunda</b> mein (Holi ke din) — nobles ne unke sautele bhai Jagmal Singh ko bypass kiya, jo phir Akbar ke darbar mein chala gaya.</li>
+      <li>Patni: Ajabde Bai Punwar of Bijolia. Ghoda: <b>Chetak</b>. Successor: bete Amar Singh I.</li>
+      <li><span class="term">Haldighati ka Yuddh — 18 June 1576</span>, Gogunda ke paas. Pratap ki forces vs Mughal sena jis ka netritva <b>Man Singh I of Amber</b> ne kiya. Technically Mughal maidan par rahe, lekin Pratap ko pakad ya maar nahi sake — Chetak unhe bachate hue shaheed ho gaya.</li>
+      <li><span class="term">Dewair ka Yuddh — 1582:</span> Pratap ne Dewair ke Mughal outpost ko vapas le liya, jisse Mewar mein <b>saare 36 Mughal military posts</b> khali ho gaye.</li>
+      <li><span class="term">Reconquest (1585–97):</span> Pratap ne Kumbhalgarh, Udaipur, Gogunda aur bhi jagah vapas li — lekin <b>Chittor</b> kabhi vapas nahi le sake.</li>
+      <li><span class="term">Chavand (1585 CE):</span> Rathors se capture kiya; Pratap ki <b>3rd aur antim rajdhani</b> bani. Unhone guerrilla administration ke liye 10 km radius mein ~16 hideouts banaye, aur yahan <b>Chamunda Devi Temple</b> banaya.</li>
+      <li><span class="term">Nidhan:</span> 19 January 1597, Chavand mein — ek shikar durghatna mein lagi chot se, 56 saal ki umra mein. Mrityu shayya par unhone Amar Singh I ko kaha ki Mughals ke saamne kabhi mat jhukna aur Chittor vapas lena.</li>
+      <li>Unke bete Amar Singh I ne <b>1615 CE mein Udaipur</b> ko capital vapas banaya, ek Mewar-Mughal shanti sandhi ke baad.</li>
+      <li><b>Chavand school of art</b> unke darbar mein phali-phuli, jisme kafi kavi, kalakar aur lekhak panah paye.</li>
+    </ul>
+  </div>
+
+  <div class="diagramWrap">
+    <svg viewBox="0 0 760 150" width="100%" height="150">
+      <line x1="40" y1="75" x2="720" y2="75" stroke="#2a3442" stroke-width="3"/>
+      <circle cx="80" cy="75" r="9" fill="#a78bfa"/>
+      <text x="80" y="45" fill="#a78bfa" font-size="13" text-anchor="middle" font-family="Consolas,monospace">Chittor</text>
+      <text x="80" y="100" fill="#8a96a3" font-size="11" text-anchor="middle">1568 mein gaya</text>
+      <circle cx="280" cy="75" r="9" fill="#22d3ee"/>
+      <text x="280" y="45" fill="#22d3ee" font-size="13" text-anchor="middle" font-family="Consolas,monospace">Gogunda</text>
+      <text x="280" y="100" fill="#8a96a3" font-size="11" text-anchor="middle">coronation 1572</text>
+      <circle cx="430" cy="75" r="7" fill="#f87171"/>
+      <text x="430" y="45" fill="#f87171" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Haldighati</text>
+      <text x="430" y="100" fill="#8a96a3" font-size="11" text-anchor="middle">yuddh 1576</text>
+      <circle cx="580" cy="75" r="9" fill="#f5c542"/>
+      <text x="580" y="45" fill="#f5c542" font-size="13" text-anchor="middle" font-family="Consolas,monospace">Chavand</text>
+      <text x="580" y="100" fill="#8a96a3" font-size="11" text-anchor="middle">capital 1585 → nidhan 1597</text>
+      <circle cx="700" cy="75" r="9" fill="#4ade80"/>
+      <text x="690" y="45" fill="#4ade80" font-size="13" text-anchor="end" font-family="Consolas,monospace">Udaipur</text>
+      <text x="690" y="100" fill="#8a96a3" font-size="11" text-anchor="end">Amar Singh I, 1615</text>
+    </svg>
+    <p class="caption">Mewar ki shifting capitals Maharana Pratap ke reign ke around (timeline, scale ke hisaab se nahi)</p>
+  </div>
+
+  <div class="note">
+    <b>⚠️ Verification note:</b> Is RSSB 2022 question (Paper-1, Q15) ke scanned copy mein ek candidate ka pen-mark "1594 AD" option ke paas dikha — lekin candidate ke pen-markings purane papers par <b>reliable answer key nahi hoti</b>. Historically verified date, multiple independent sources se confirmed, <b>1585 AD</b> hai (Battle of Dewair ke baad). 1585 AD yaad rakho.
+  </div>
+
+  <div class="mcq" data-correct="3">
+    <p class="mcq-q"><span class="qtag pyq">PYQ VERIFIED</span>Maharana Pratap ne Chavand mein apni nai rajdhani kab established ki?
+      <span class="mcq-src">Source: RSSB Computer Anudeshak Paper-1, 18 June 2022, Q15</span></p>
+    <div class="options">
+      <div class="opt" data-i="0">A) 1576 AD</div>
+      <div class="opt" data-i="1">B) 1594 AD</div>
+      <div class="opt" data-i="2">C) 1582 AD</div>
+      <div class="opt" data-i="3">D) 1585 AD</div>
+    </div>
+    <div class="explain">Verified answer: 1585 AD. Upar ka caution note zaroor padhna.</div>
+  </div>
+
+  <div class="mcq" data-correct="2">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Maharana Pratap ko 1572 mein Mewar ka 54th ruler kis jagah crown kiya gaya?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Chittor</div>
+      <div class="opt" data-i="1">B) Udaipur</div>
+      <div class="opt" data-i="2">C) Gogunda</div>
+      <div class="opt" data-i="3">D) Kumbhalgarh</div>
+    </div>
+    <div class="explain">Gogunda mein Holi par crown kiya, sautele bhai Jagmal Singh ko bypass karke.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Haldighati ka Yuddh (18 June 1576) ek Mughal sena ke khilaf hua jo command ki ja rahi thi —</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Jagannath Kachhwaha</div>
+      <div class="opt" data-i="1">B) Man Singh I of Amber</div>
+      <div class="opt" data-i="2">C) Abdul Rahim Khan-i-Khanan</div>
+      <div class="opt" data-i="3">D) Raja Bhagwant Das</div>
+    </div>
+    <div class="explain">Haldighati mein Mughal forces ki command Man Singh I of Amber ne ki.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Maharana Pratap ki jeet ke baad Dewair ke Yuddh (1582) ka kya bada nateeja nikla?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Chittorgarh ki capturing</div>
+      <div class="opt" data-i="1">B) Mewar se saare 36 Mughal outposts ka khali hona</div>
+      <div class="opt" data-i="2">C) Akbar ki maut</div>
+      <div class="opt" data-i="3">D) Akbar ke saath shanti sandhi</div>
+    </div>
+    <div class="explain">Dewair vapas lene se Mewar ke saare 36 Mughal military posts khali ho gaye.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Kis Mewar ruler ne 1615 CE mein Mughals ke saath peace treaty ke baad Chavand se Udaipur capital shift kiya?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Maharana Pratap</div>
+      <div class="opt" data-i="1">B) Amar Singh I</div>
+      <div class="opt" data-i="2">C) Rana Sanga</div>
+      <div class="opt" data-i="3">D) Udai Singh II</div>
+    </div>
+    <div class="explain">Amar Singh I, Pratap ke bete, ne Jahangir se sulah ki aur 1615 mein Udaipur wapas aaye.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Maharana Pratap ke ghode ka kya naam tha, jo Haldighati se unhe bachate hue shaheed ho gaya?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Badal</div>
+      <div class="opt" data-i="1">B) Chetak</div>
+      <div class="opt" data-i="2">C) Kesari</div>
+      <div class="opt" data-i="3">D) Toofan</div>
+    </div>
+    <div class="explain">Chetak — Indian history ke sabse celebrated ghodo mein se ek.</div>
+  </div>
+</section>
+
+<!-- SECTION 3: DYNASTIES -->
+<section id="dynasties">
+  <h2>3️⃣ Rajasthan ke Pramukh Rajput Vansh <span class="weight med">⭐⭐ MEDIUM</span></h2>
+
+  <div class="theory">
+    <table class="refTable">
+      <tr><th>Vansh</th><th>Kshetra</th><th>Capital(s)</th><th>Key Founder</th></tr>
+      <tr><td>Sisodia (Guhilot)</td><td>Mewar</td><td>Chittor → Udaipur → Chavand → Udaipur</td><td>Bappa Rawal (legendary founder)</td></tr>
+      <tr><td>Rathore</td><td>Marwar</td><td>Mandore → Jodhpur</td><td>Rao Chunda (Mandore) / Rao Jodha (Jodhpur, 1459)</td></tr>
+      <tr><td>Kachwaha</td><td>Dhundhar / Jaipur</td><td>Amber → Jaipur (1727)</td><td>Dulha Rai (Amber) / Sawai Jai Singh II (Jaipur)</td></tr>
+      <tr><td>Bhati</td><td>Jaisalmer</td><td>Lodhruva → Jaisalmer (1156)</td><td>Rawal Jaisal</td></tr>
+      <tr><td>Hada Chauhan</td><td>Hadoti (Bundi–Kota)</td><td>Bundi</td><td>Rao Deva</td></tr>
+      <tr><td>Chauhan (main)</td><td>Ajmer / Delhi</td><td>Ajmer</td><td>Prithviraj Chauhan III (sabse famous)</td></tr>
+    </table>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Amber mein Kachwaha rule ki sthapna ka credit kise jata hai?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Dulha Rai</div>
+      <div class="opt" data-i="1">B) Sawai Jai Singh II</div>
+      <div class="opt" data-i="2">C) Raja Man Singh I</div>
+      <div class="opt" data-i="3">D) Prithviraj Chauhan</div>
+    </div>
+    <div class="explain">Dulha Rai ko traditionally Amber mein Kachwaha rule ki sthapna ka credit jata hai.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Sawai Jai Singh II ne Kachwaha capital Amber se 1727 mein kaunse naye planned shahar mein shift ki?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Udaipur</div>
+      <div class="opt" data-i="1">B) Jaipur</div>
+      <div class="opt" data-i="2">C) Jodhpur</div>
+      <div class="opt" data-i="3">D) Bikaner</div>
+    </div>
+    <div class="explain">Jaipur, India ka pehla planned city, Sawai Jai Singh II ne 1727 mein banaya.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Rawal Jaisal ke Jaisalmer banane se pehle, Bhati vansh ki capital kahan thi?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Mandore</div>
+      <div class="opt" data-i="1">B) Lodhruva (Lodurva)</div>
+      <div class="opt" data-i="2">C) Chittor</div>
+      <div class="opt" data-i="3">D) Amber</div>
+    </div>
+    <div class="explain">Lodhruva purani Bhati capital thi 1156 AD mein Jaisalmer banne se pehle.</div>
+  </div>
+
+  <div class="mcq" data-correct="2">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Hada Chauhans (Bundi–Kota) ne Rajasthan ke kis kshetra mein apna raaj established kiya?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Marwar</div>
+      <div class="opt" data-i="1">B) Mewar</div>
+      <div class="opt" data-i="2">C) Hadoti</div>
+      <div class="opt" data-i="3">D) Dhundhar</div>
+    </div>
+    <div class="explain">Hadoti region (Bundi aur Kota) ka naam Hada Chauhans ke naam par hai.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Kaun sa vansh Mewar par raja karta tha, jiska legendary founder Bappa Rawal tha?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Rathore</div>
+      <div class="opt" data-i="1">B) Sisodia (Guhilot)</div>
+      <div class="opt" data-i="2">C) Kachwaha</div>
+      <div class="opt" data-i="3">D) Bhati</div>
+    </div>
+    <div class="explain">Guhilot clan ki Sisodia shaakha; Bappa Rawal legendary founder figure hain.</div>
+  </div>
+</section>
+
+<!-- SECTION 4: BATTLES -->
+<section id="battles">
+  <h2>4️⃣ Pramukh Yuddhon ki Chronology <span class="weight high">⭐⭐⭐ HIGH</span></h2>
+
+  <div class="theory">
+    <ul>
+      <li><span class="term">Tarain ka Pehla Yuddh — 1191:</span> Prithviraj Chauhan III ne Muhammad Ghori ko haraaya.</li>
+      <li><span class="term">Tarain ka Doosra Yuddh — 1192:</span> Ghori ne Prithviraj Chauhan III ko haraaya aur maara — decisive battle, Delhi Sultanate ka raasta khola.</li>
+      <li><span class="term">Khanwa ka Yuddh — 1527:</span> Babur ne Mewar ke Rana Sanga ko haraaya, superior artillery/gunpowder tactics ki madad se — Mughal foothold India mein pakka kiya.</li>
+      <li><span class="term">Haldighati ka Yuddh — 1576:</span> Akbar ki forces (Man Singh I) vs Maharana Pratap (Section 2 dekho).</li>
+      <li><span class="term">Dewair ka Yuddh — 1582:</span> Maharana Pratap ne outpost vapas liya, Mughals ne Mewar khali kiya.</li>
+    </ul>
+  </div>
+
+  <div class="diagramWrap">
+    <svg viewBox="0 0 760 130" width="100%" height="130">
+      <line x1="40" y1="65" x2="720" y2="65" stroke="#2a3442" stroke-width="3"/>
+      <circle cx="100" cy="65" r="8" fill="#a78bfa"/>
+      <text x="100" y="40" fill="#a78bfa" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Tarain-II</text>
+      <text x="100" y="90" fill="#8a96a3" font-size="11" text-anchor="middle">1192</text>
+      <circle cx="320" cy="65" r="8" fill="#22d3ee"/>
+      <text x="320" y="40" fill="#22d3ee" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Khanwa</text>
+      <text x="320" y="90" fill="#8a96a3" font-size="11" text-anchor="middle">1527</text>
+      <circle cx="540" cy="65" r="8" fill="#f87171"/>
+      <text x="540" y="40" fill="#f87171" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Haldighati</text>
+      <text x="540" y="90" fill="#8a96a3" font-size="11" text-anchor="middle">1576</text>
+      <circle cx="660" cy="65" r="8" fill="#f5c542"/>
+      <text x="660" y="40" fill="#f5c542" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Dewair</text>
+      <text x="660" y="90" fill="#8a96a3" font-size="11" text-anchor="middle">1582</text>
+    </svg>
+    <p class="caption">Chronological order: Tarain-II (1192) → Khanwa (1527) → Haldighati (1576) → Dewair (1582)</p>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <p class="mcq-q"><span class="qtag pyq">PYQ VERIFIED</span>Neeche diye gaye yuddhon ki chronology identify karo — (1) Haldighati ka Yuddh (2) Khanwa ka Yuddh (3) Tarain ka Doosra Yuddh.
+      <span class="mcq-src">Source: RSSB Computer Anudeshak Paper-1, 18 June 2022, Q39</span></p>
+    <div class="options">
+      <div class="opt" data-i="0">A) 3, 2, 1</div>
+      <div class="opt" data-i="1">B) 1, 3, 2</div>
+      <div class="opt" data-i="2">C) 1, 2, 3</div>
+      <div class="opt" data-i="3">D) 2, 3, 1</div>
+    </div>
+    <div class="explain">Tarain-II = 1192 → Khanwa = 1527 → Haldighati = 1576. Purana se naya = items (3, 2, 1) → Option A.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Tarain ka Pehla Yuddh (1191) kis Rajput ruler ne Muhammad Ghori ke khilaf jeeta?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Prithviraj Chauhan III</div>
+      <div class="opt" data-i="1">B) Jaichand of Kannauj</div>
+      <div class="opt" data-i="2">C) Rana Sanga</div>
+      <div class="opt" data-i="3">D) Rao Jodha</div>
+    </div>
+    <div class="explain">Prithviraj Chauhan III ne 1191 mein pehla round jeeta; Ghori wapas aaya aur 1192 mein decisively jeet gaya.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Tarain ka Doosra Yuddh (1192) kis ruler ki haara se Delhi Sultanate ki neenv padi?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Rana Sanga</div>
+      <div class="opt" data-i="1">B) Prithviraj Chauhan III</div>
+      <div class="opt" data-i="2">C) Maharana Pratap</div>
+      <div class="opt" data-i="3">D) Hemu</div>
+    </div>
+    <div class="explain">Prithviraj Chauhan III ki 1192 mein haara ko turning point mana jata hai jisne Delhi Sultanate ka darwaza khola.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Khanwa ka Yuddh (1527) Babur aur Mewar ke kis Rajput ruler ke beech hua?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Rana Sanga</div>
+      <div class="opt" data-i="1">B) Maharana Pratap</div>
+      <div class="opt" data-i="2">C) Udai Singh II</div>
+      <div class="opt" data-i="3">D) Rana Kumbha</div>
+    </div>
+    <div class="explain">Rana Sanga of Mewar ne Khanwa mein Rajput confederacy ko lead kiya Babur ke khilaf.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Khanwa (1527) mein Babur ki jeet se kaunsa technology/military factor sabse zyada associated hai?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Naval power</div>
+      <div class="opt" data-i="1">B) Artillery aur field-gun tactics ka use</div>
+      <div class="opt" data-i="2">C) Sirf hathi sena</div>
+      <div class="opt" data-i="3">D) Guerrilla warfare</div>
+    </div>
+    <div class="explain">Babur ke matchlocks aur field artillery, yehi combination Panipat 1526 mein bhi use kiya tha, Khanwa mein bhi decisive rahi.</div>
+  </div>
+</section>
+
+<!-- SECTION 5: PERSONALITIES -->
+<section id="personalities">
+  <h2>5️⃣ Famous Personalities &amp; "Bhule hue Veer" <span class="weight med">⭐⭐ MEDIUM</span></h2>
+
+  <div class="theory">
+    <ul>
+      <li><span class="term">Maharaja Ajit Singh</span> — Maharaja Jaswant Singh of Marwar ke posthumous bete; bachpan mein Aurangzeb ne unhe seize/convert karne ki koshish ki, lekin loyal nobles (khaaskar <b>Durgadas Rathore</b>) ne unhe chupaaya aur bachaya. Bade hokar unhone Marwar throne vapas liya aur 1707 mein <b>Mehrangarh fort</b> Mughals se vapas liya, <i>Fateh Pol</i> gate banaya. <span class="def">"Forgotten Hero of Marwar"</span> kehte hain kyunki unka role Pratap ya Durgadas se kam highlighted hai.</li>
+      <li><span class="term">Durgadas Rathore</span> — woh loyal Rathore general/minister jo infant Ajit Singh ko chupaake bachaya, baad mein Marwar throne dilaya.</li>
+      <li><span class="term">Maharana Raj Singh I</span> — Mewar ke Sisodia ruler (17th century) jinhone Aurangzeb ke Mughal pressure ke khilaf <b>Sisodia-Rathore Alliance</b> banaya; <b>Rajsamand Lake</b> bhi banaya.</li>
+      <li><span class="term">Bhamashah</span> — Maharana Pratap ke legendary treasurer, jo Haldighati ke baad apni personal daulat se Pratap ki guerrilla campaign fund karne ke liye mashoor hain.</li>
+      <li><span class="term">Hurda Conference (1734)</span> — Rajputana mein Maratha dakhal ke khilaf Rajput rulers ki ek conference, jo Mewar ke Maharana <b>Jagat Singh II</b> ne bulaai.</li>
+    </ul>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag pyq">PYQ VERIFIED</span>"Marwar ka Forgotten Hero" kise kaha jata hai?
+      <span class="mcq-src">Source: RSSB Computer Anudeshak Paper-1, 18 June 2022, Q48</span></p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Rao Gangdev</div>
+      <div class="opt" data-i="1">B) Maharaja Ajit Singh</div>
+      <div class="opt" data-i="2">C) Rao Chandrasen</div>
+      <div class="opt" data-i="3">D) Sur Singh</div>
+    </div>
+    <div class="explain">Confirmed answer: (B) Maharaja Ajit Singh of Marwar.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <p class="mcq-q"><span class="qtag pyq">PYQ VERIFIED</span>17th century ki "Sisodia-Rathore Alliance" mein Mewar ka ruler kaun tha?
+      <span class="mcq-src">Source: RSSB Computer Anudeshak Paper-1, 18 June 2022, Q33</span></p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Maharana Raj Singh I</div>
+      <div class="opt" data-i="1">B) Maharana Amar Singh II</div>
+      <div class="opt" data-i="2">C) Maharana Jagat Singh I</div>
+      <div class="opt" data-i="3">D) Maharana Sangram Singh II</div>
+    </div>
+    <div class="explain">Confirmed answer: (A) Maharana Raj Singh I — Rajsamand Lake banane ke liye bhi yaad kiye jate hain.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Infant Ajit Singh ko Aurangzeb se kisne bachaya aur baad mein Marwar throne vapas dilaya?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Durgadas Rathore</div>
+      <div class="opt" data-i="1">B) Bhamashah</div>
+      <div class="opt" data-i="2">C) Rana Punja</div>
+      <div class="opt" data-i="3">D) Hakim Khan Sur</div>
+    </div>
+    <div class="explain">Durgadas Rathore is loyalty ke kaam ke liye celebrated hain.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Bhamashah, woh legendary treasurer jinhone apni personal daulat se guerrilla campaign fund ki, kis Mewar king ke saath the?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Rana Sanga</div>
+      <div class="opt" data-i="1">B) Maharana Pratap</div>
+      <div class="opt" data-i="2">C) Udai Singh II</div>
+      <div class="opt" data-i="3">D) Amar Singh I</div>
+    </div>
+    <div class="explain">Bhamashah ne Haldighati ke baad Pratap ki sena fund ki, jab Mewar ka khazana khaali ho gaya tha.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>"Hurda Conference" (1734) — Maratha dakhal ke khilaf Rajput rulers ka ek alliance — kis Mewar ruler ne bulaai?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Maharana Jagat Singh II</div>
+      <div class="opt" data-i="1">B) Maharana Raj Singh I</div>
+      <div class="opt" data-i="2">C) Maharana Pratap</div>
+      <div class="opt" data-i="3">D) Sawai Jai Singh II</div>
+    </div>
+    <div class="explain">Mewar ke Maharana Jagat Singh II ne 1734 mein Rajput rulers ki yeh conference bulaai.</div>
+  </div>
+</section>
+
+<!-- SECTION 6: TREATIES -->
+<section id="treaties">
+  <h2>6️⃣ Treaties, Alliances &amp; British Relations <span class="weight med">⭐⭐ MEDIUM-LOW</span></h2>
+
+  <div class="theory">
+    <ul>
+      <li><span class="term">1818 ki Treaties</span> — zyaadatar Rajput princely states ne 1818 mein <b>British East India Company</b> ke saath subordinate-alliance treaties kiye, British paramountcy accept ki protection ke badle (jaise Jaisalmer ke Maharawal Mulraj).</li>
+      <li><span class="term">Gentlemen's Agreement (September 1942)</span> — <b>Hiralal Shastri</b> (President, Jaipur Praja Mandal) aur <b>Mirza Ismail</b> (Diwan/Prime Minister of Jaipur State) ke beech signed. Terms: British war effort mein state se koi financial help nahi, Praja Mandal ki peaceful activity allowed, responsible governance ki taraf steps, Maharaja ka seedha opposition nahi. Yeh <b>Jaipur</b> se related hai, Jhalawar se nahi.</li>
+    </ul>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag pyq">PYQ VERIFIED</span>Inme se kaunsa/se statement "Gentlemen's Agreement" ke baare mein sach nahi hai/hain? (1) Yeh agreement 1942 AD mein hua. (2) Yeh Jhalawar ki princely state se related hai. (3) Is agreement ke mutabik princely government British ki future mein help nahi karegi.
+      <span class="mcq-src">Source: RSSB Computer Anudeshak Paper-1, 18 June 2022, Q31</span></p>
+    <div class="options">
+      <div class="opt" data-i="0">A) (1) aur (2)</div>
+      <div class="opt" data-i="1">B) Sirf (2)</div>
+      <div class="opt" data-i="2">C) Sirf (3)</div>
+      <div class="opt" data-i="3">D) Inme se koi nahi</div>
+    </div>
+    <div class="explain">Confirmed answer: (B) Sirf (2) jhooth hai. 1942 ka Gentlemen's Agreement Hiralal Shastri aur Mirza Ismail ke beech <b>Jaipur</b> mein hua, Jhalawar mein nahi. Statements (1) aur (3) sahi hain.</div>
+  </div>
+
+  <div class="mcq" data-correct="0">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>1942 ka Gentlemen's Agreement Hiralal Shastri aur Jaipur State ke kis Diwan/Prime Minister ke beech sign hua?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) Mirza Ismail</div>
+      <div class="opt" data-i="1">B) V.T. Krishnamachari</div>
+      <div class="opt" data-i="2">C) Gyan Nath</div>
+      <div class="opt" data-i="3">D) Mohan Lal Sukhadia</div>
+    </div>
+    <div class="explain">Mirza Ismail, Jaipur ke Diwan/PM (1942–46), ne Hiralal Shastri ke saath agreement sign kiya.</div>
+  </div>
+
+  <div class="mcq" data-correct="1">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Zyaadatar Rajput princely states ne British East India Company ke saath subordinate alliance treaties mainly kis saal sign kiye?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) 1857</div>
+      <div class="opt" data-i="1">B) 1818</div>
+      <div class="opt" data-i="2">C) 1947</div>
+      <div class="opt" data-i="3">D) 1900</div>
+    </div>
+    <div class="explain">1818 — jis saal zyaadatar Rajputana states ne British paramountcy accept ki.</div>
+  </div>
+
+  <div class="mcq" data-correct="2">
+    <p class="mcq-q"><span class="qtag new">NEW PATTERN</span>Jaisalmer ke Bhati ruler Maharawal Mulraj ne British East India Company ke saath British paramountcy accept karte hue treaty kis saal sign ki?</p>
+    <div class="options">
+      <div class="opt" data-i="0">A) 1570</div>
+      <div class="opt" data-i="1">B) 1762</div>
+      <div class="opt" data-i="2">C) 1818</div>
+      <div class="opt" data-i="3">D) 1857</div>
+    </div>
+    <div class="explain">1818 — us saal Rajputana mein baaki treaties ke saath hi yeh bhi hui.</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="warnBox">
+    ⚠️ <b>OMR reminder:</b> Actual exam OMR sheet par, kisi bhi unattempted question ke liye "E" option darken karna hoga — 10% se zyada blank chhodne par (bina E ke) disqualification ka risk hai.
+  </div>
+  <p><b>PYQs verify kaise hue:</b> Saare "PYQ VERIFIED" questions upar actual scanned RSSB Computer Anudeshak Paper-1 (18 June 2022) booklet se hain. Jahan scan par kisi candidate ki pen-marking independently verified history se alag lagi (jaise Chavand capital ka saal), wahan yeh deck clearly flag karta hai aur cross-checked, source-confirmed answer use karta hai — purane papers par candidate ki markings official answer key nahi hoti.</p>
+  <p>Exam: RSSB Computer Anudeshak 2026 (Advt. 07/2026) — written exam 22–23 August 2026. All the best, Himanshu! 🚀</p>
+</footer>
+
+<script>
+  let totalMcq = 0, attempted = 0, correctCount = 0;
+
+  function updateScore(){
+    document.getElementById('scoreFloat').innerHTML =
+      'Score: ' + correctCount + ' / ' + attempted +
+      '<small>' + totalMcq + ' questions total</small>';
+  }
+
+  document.querySelectorAll('.mcq').forEach(function(mcqEl){
+    totalMcq++;
+    const correctIdx = parseInt(mcqEl.getAttribute('data-correct'));
+    const opts = mcqEl.querySelectorAll('.opt');
+    let answered = false;
+    opts.forEach(function(opt){
+      opt.addEventListener('click', function(){
+        if(answered) return;
+        answered = true;
+        attempted++;
+        const chosenIdx = parseInt(opt.getAttribute('data-i'));
+        opts.forEach(function(o){ o.classList.add('disabled'); });
+        if(chosenIdx === correctIdx){
+          opt.classList.add('correct');
+          correctCount++;
+        } else {
+          opt.classList.add('wrong');
+          opts[correctIdx].classList.add('correct');
+        }
+        const ex = mcqEl.querySelector('.explain');
+        if(ex) ex.style.display = 'block';
+        updateScore();
+      });
+    });
+  });
+  updateScore();
+
+  function downloadDeck(){
+    const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], {type:'text/html'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Rajasthan_History_Forts_Pratap_Deck_Hinglish.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+</script>
+
+</body>
+</html>

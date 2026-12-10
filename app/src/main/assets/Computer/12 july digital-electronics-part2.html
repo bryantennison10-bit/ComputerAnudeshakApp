@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Electronics Part-2 | Computer Anudeshak 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1120;
+    --bg2:#0d1526;
+    --panel:#111c30;
+    --panel2:#0e1728;
+    --trace:#1c2b45;
+    --amber:#e8a33d;
+    --amber-dim:#8a6425;
+    --cyan:#52d6e8;
+    --green:#5fd68c;
+    --red:#ea6b64;
+    --text:#e8edf7;
+    --muted:#8ea0bd;
+    --border:#20304d;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, #14213b 0%, transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 10%, #12233a 0%, transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+  }
+  .circuit-bg{
+    position:fixed; inset:0; z-index:-1; opacity:.35; pointer-events:none;
+    background-image:
+      linear-gradient(var(--trace) 1px, transparent 1px),
+      linear-gradient(90deg, var(--trace) 1px, transparent 1px);
+    background-size:42px 42px;
+    mask-image:radial-gradient(ellipse 100% 60% at 50% 0%, black 20%, transparent 75%);
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif; margin:0 0 .4em; letter-spacing:.2px;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:var(--cyan);}
+
+  /* Top bar */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 22px;
+    background:rgba(10,17,32,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--amber);}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);}
+  nav.crumbs{display:flex; gap:4px; flex-wrap:wrap;}
+  nav.crumbs a{
+    font-size:12.5px; color:var(--muted); text-decoration:none; padding:6px 10px;
+    border:1px solid var(--border); border-radius:20px; font-family:'JetBrains Mono',monospace;
+    transition:.2s;
+  }
+  nav.crumbs a:hover{color:var(--cyan); border-color:var(--cyan);}
+  .dl-btn{
+    display:flex; align-items:center; gap:8px;
+    background:var(--amber); color:#1a1206; font-weight:700; border:none;
+    padding:9px 16px; border-radius:8px; cursor:pointer; font-size:13px;
+    font-family:'Space Grotesk',sans-serif;
+    box-shadow:0 0 0 rgba(232,163,61,0); transition:.2s;
+  }
+  .dl-btn:hover{box-shadow:0 0 20px rgba(232,163,61,.45); transform:translateY(-1px);}
+
+  /* Hero */
+  .hero{padding:64px 22px 30px; max-width:1100px; margin:0 auto; text-align:center;}
+  .eyebrow{
+    display:inline-block; font-family:'JetBrains Mono',monospace; font-size:12px;
+    color:var(--cyan); border:1px solid var(--border); padding:5px 14px; border-radius:20px;
+    letter-spacing:1.5px; margin-bottom:18px;
+  }
+  .hero h1{font-size:44px; background:linear-gradient(90deg,#fff, var(--amber) 60%, var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .hero p.sub{color:var(--muted); font-size:17px; max-width:760px; margin:0 auto;}
+  .hero .hin{color:var(--text); font-size:15.5px; max-width:780px; margin:14px auto 0; background:var(--panel); border:1px solid var(--border); padding:14px 20px; border-radius:12px;}
+
+  /* Weightage strip */
+  .weightage{max-width:1100px; margin:36px auto 10px; padding:0 22px;}
+  .weightage h2{font-size:20px; color:var(--amber); text-align:center;}
+  .weightage .note{text-align:center; color:var(--muted); font-size:13.5px; margin-bottom:22px;}
+  .wgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  @media(max-width:800px){.wgrid{grid-template-columns:1fr 1fr;}}
+  .wcard{
+    background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px;
+    position:relative; overflow:hidden;
+  }
+  .wcard::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--bar,var(--amber));}
+  .wcard h4{font-size:15px; margin-bottom:4px;}
+  .wcard .stars{color:var(--amber); letter-spacing:2px; font-size:14px;}
+  .wcard .qty{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); margin-top:6px;}
+  .bar-track{height:6px; background:var(--panel2); border-radius:4px; margin-top:10px; overflow:hidden;}
+  .bar-fill{height:100%; background:var(--bar,var(--amber));}
+
+  /* Section */
+  section.topic{max-width:1100px; margin:0 auto; padding:60px 22px 10px; scroll-margin-top:70px;}
+  .topic-head{display:flex; align-items:baseline; gap:14px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:26px; flex-wrap:wrap;}
+  .topic-num{font-family:'JetBrains Mono',monospace; color:var(--amber-dim); font-size:13px; border:1px solid var(--border); padding:3px 10px; border-radius:6px;}
+  .topic-head h2{font-size:28px; margin:0;}
+  .topic-head .tag{margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--green); border:1px solid var(--green); padding:4px 10px; border-radius:20px;}
+
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin-bottom:20px;}
+  .card h3{color:var(--cyan); font-size:18px;}
+  .card h4{color:var(--amber); font-size:15px; margin-top:18px;}
+  .card p{color:#cfd8ea; font-size:15px;}
+  .grid2{display:grid; grid-template-columns:1.1fr .9fr; gap:20px;}
+  @media(max-width:800px){.grid2{grid-template-columns:1fr;}}
+
+  .formula-box{
+    background:linear-gradient(135deg,#131f36,#0e1728);
+    border:1px solid var(--amber-dim); border-radius:10px; padding:14px 18px; margin:12px 0;
+    font-family:'JetBrains Mono',monospace; font-size:14.5px; color:var(--amber);
+  }
+  .formula-box span.lbl{color:var(--muted); font-family:'Inter',sans-serif; font-size:12px; display:block; margin-bottom:4px;}
+
+  table{width:100%; border-collapse:collapse; margin:12px 0; font-size:14px;}
+  th,td{border:1px solid var(--border); padding:8px 10px; text-align:center;}
+  th{background:var(--panel2); color:var(--cyan); font-family:'JetBrains Mono',monospace; font-size:12.5px;}
+  td{color:#dbe3f2;}
+  tr:nth-child(even) td{background:#0e1729;}
+
+  svg{width:100%; height:auto; display:block;}
+  .diagram{background:#0b1428; border:1px solid var(--border); border-radius:10px; padding:14px;}
+  .diagram figcaption{text-align:center; font-size:12.5px; color:var(--muted); margin-top:8px; font-family:'JetBrains Mono',monospace;}
+
+  ul.points{margin:10px 0; padding-left:20px; color:#cfd8ea; font-size:14.5px;}
+  ul.points li{margin-bottom:6px;}
+  .callout{
+    border-left:3px solid var(--cyan); background:#0d1c2c; padding:10px 16px; border-radius:0 8px 8px 0;
+    font-size:13.5px; color:var(--muted); margin:14px 0;
+  }
+  .callout b{color:var(--cyan);}
+
+  /* MCQ */
+  .mcq-wrap{margin-top:26px;}
+  .mcq-wrap h3{color:var(--amber); font-size:17px; display:flex; align-items:center; gap:10px;}
+  .mcq-wrap h3::before{content:"◈"; color:var(--green);}
+  details.q{
+    background:var(--panel2); border:1px solid var(--border); border-radius:10px;
+    margin-bottom:10px; padding:0; overflow:hidden;
+  }
+  details.q summary{
+    cursor:pointer; padding:13px 16px; font-size:14.5px; color:var(--text);
+    list-style:none; display:flex; gap:10px;
+  }
+  details.q summary::-webkit-details-marker{display:none;}
+  details.q summary::before{content:"▸"; color:var(--cyan); flex-shrink:0; transition:.2s;}
+  details.q[open] summary::before{transform:rotate(90deg);}
+  details.q .opts{padding:0 16px 12px 34px; font-size:13.8px; color:#b9c5da;}
+  details.q .opts div{margin:3px 0;}
+  details.q .ans{
+    background:#0a1d16; border-top:1px solid #1f4030; padding:10px 16px; font-size:13.8px; color:var(--green);
+  }
+  details.q .ans b{color:#8ff0b6;}
+  .pyq-badge{font-family:'JetBrains Mono',monospace; font-size:10px; background:var(--amber); color:#1a1206; padding:2px 7px; border-radius:10px; margin-left:8px;}
+  .new-badge{font-family:'JetBrains Mono',monospace; font-size:10px; background:var(--cyan); color:#04222a; padding:2px 7px; border-radius:10px; margin-left:8px;}
+
+  /* Cheat sheet */
+  .cheat{max-width:1100px; margin:60px auto; padding:0 22px;}
+  .cheat h2{color:var(--amber); text-align:center; font-size:26px;}
+  .cheat .note{text-align:center;color:var(--muted); font-size:13.5px; margin-bottom:20px;}
+
+  footer{text-align:center; color:var(--muted); font-size:12.5px; padding:40px 20px; border-top:1px solid var(--border); margin-top:40px; font-family:'JetBrains Mono',monospace;}
+
+  .scoretab{display:flex;justify-content:center;gap:10px;margin:20px 0;flex-wrap:wrap;}
+  .scoretab .pill{background:var(--panel); border:1px solid var(--border); padding:8px 16px; border-radius:20px; font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--muted);}
+  .scoretab .pill b{color:var(--cyan);}
+</style>
+</head>
+<body>
+<div class="circuit-bg"></div>
+
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> DIGITAL&nbsp;ELECTRONICS · PART-2</div>
+  <nav class="crumbs">
+    <a href="#ff">Flip-Flops</a>
+    <a href="#mux">Mux/Demux</a>
+    <a href="#endec">Encoder/Decoder</a>
+    <a href="#adder">Adders</a>
+    <a href="#mock">Mock Test</a>
+  </nav>
+  <button class="dl-btn" onclick="downloadPage()">⭳ Download Notes</button>
+</div>
+
+<div class="hero">
+  <span class="eyebrow">COMPUTER ANUDESHAK 2026 · SENIOR / BASIC INSTRUCTOR</span>
+  <h1>Flip-Flops, Multiplexers &amp; Adders</h1>
+  <p class="sub">Complete Hinglish notes + diagrams + previous-year-style aur new-pattern MCQs — sirf ek revision mein exam-ready.</p>
+  <div class="hin">
+    <b>Kaise use karein:</b> Har topic ke neeche uske turant baad practice MCQs diye gaye hain — theory padho, phir wahin ke wahin questions solve karo. Answer dekhne ke liye question par click karo. Sabse last mein ek <b>Mixed Mock Test</b> bhi hai jo real paper pattern (negative marking wali) follow karta hai.
+  </div>
+</div>
+
+<div class="weightage">
+  <h2>Topic-Wise Weightage (RSMSSB Pattern Analysis)</h2>
+  <p class="note">2022 ke Basic/Senior Instructor papers (118B, 119B) aur 2026 ke naye announced pattern ke digital-logic trend par based estimate</p>
+  <div class="wgrid">
+    <div class="wcard" style="--bar:#e8a33d">
+      <h4>Flip-Flops</h4>
+      <div class="stars">★★★★☆</div>
+      <div class="qty">Expected: 3–4 Qs</div>
+      <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+    </div>
+    <div class="wcard" style="--bar:#52d6e8">
+      <h4>Multiplexer/Demux</h4>
+      <div class="stars">★★★★★</div>
+      <div class="qty">Expected: 3–5 Qs</div>
+      <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+    </div>
+    <div class="wcard" style="--bar:#5fd68c">
+      <h4>Encoder/Decoder</h4>
+      <div class="stars">★★★☆☆</div>
+      <div class="qty">Expected: 2–3 Qs</div>
+      <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+    </div>
+    <div class="wcard" style="--bar:#ea6b64">
+      <h4>Half/Full Adder</h4>
+      <div class="stars">★★★★☆</div>
+      <div class="qty">Expected: 2–4 Qs</div>
+      <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:20px;">
+    <b>Note:</b> RSMSSB Computer Anudeshak Paper-II (Technical) mein "Digital Electronics" ka combined weightage generally 8–12 questions ka hota hai — 2022 ke 118B/119B papers mein stack, K-map, boolean algebra, number systems already asked ho chuke hain, isliye 2026 mein Flip-Flop, MUX, Encoder-Decoder aur Adder jaise remaining core topics se questions ka strong chance hai.
+  </div>
+</div>
+
+<!-- ============ FLIP FLOPS ============ -->
+<section class="topic" id="ff">
+  <div class="topic-head">
+    <span class="topic-num">01</span>
+    <h2>Flip-Flops (SR / JK / D / T)</h2>
+    <span class="tag">High Weightage</span>
+  </div>
+
+  <div class="card">
+    <h3>Flip-Flop kya hota hai?</h3>
+    <p>Flip-Flop ek <b>sequential logic circuit</b> hai jo <b>1-bit binary data</b> (0 ya 1) ko store karta hai. Combinational circuit (jaise MUX, Adder) ka output sirf current input par depend karta hai, lekin Flip-Flop ka output <b>current input + present state (purani memory)</b> dono par depend karta hai. Isiliye Flip-Flop ko "memory element" ya "latch" bhi kehte hain — ye Registers, Counters aur RAM banane mein use hota hai.</p>
+    <ul class="points">
+      <li>Clock signal ke basis par ye <b>Level-triggered</b> (Latch) ya <b>Edge-triggered</b> (True Flip-Flop) ho sakta hai.</li>
+      <li>Har flip-flop ke 2 outputs hote hain: Q (normal) aur Q' (complement).</li>
+      <li>4 main types exam ke liye important: <b>SR, JK, D, T</b>.</li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>1️⃣ SR Flip-Flop (Set-Reset)</h3>
+      <p>Do inputs — <b>S (Set)</b> aur <b>R (Reset)</b>. NOR gates se banta hai (active-HIGH) ya NAND gates se (active-LOW).</p>
+      <table>
+        <tr><th>S</th><th>R</th><th>Q(next)</th><th>State</th></tr>
+        <tr><td>0</td><td>0</td><td>Q (no change)</td><td>Hold</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr>
+        <tr><td>1</td><td>1</td><td>Invalid</td><td>Race/Forbidden ⚠</td></tr>
+      </table>
+      <div class="formula-box"><span class="lbl">Characteristic Equation</span>Q(next) = S + R'·Q &nbsp; (condition: S·R = 0)</div>
+      <div class="callout"><b>Exam trick:</b> S=1,R=1 wali state "invalid/forbidden/race condition" kehlati hai kyunki dono outputs ek saath change karne ki koshish karte hain — yahi problem JK flip-flop solve karta hai.</div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 260 200">
+        <rect x="10" y="10" width="240" height="180" rx="8" fill="none" stroke="#20304d"/>
+        <!-- NOR gate 1 -->
+        <path d="M60 40 Q90 40 90 60 Q90 80 60 80 Q75 60 60 40 Z" fill="#111c30" stroke="#52d6e8" stroke-width="1.5"/>
+        <text x="68" y="64" fill="#52d6e8" font-size="10" font-family="JetBrains Mono">NOR</text>
+        <!-- NOR gate 2 -->
+        <path d="M60 120 Q90 120 90 140 Q90 160 60 160 Q75 140 60 120 Z" fill="#111c30" stroke="#52d6e8" stroke-width="1.5"/>
+        <text x="68" y="144" fill="#52d6e8" font-size="10" font-family="JetBrains Mono">NOR</text>
+        <!-- inputs -->
+        <text x="15" y="45" fill="#e8a33d" font-size="12" font-family="JetBrains Mono">S ▸</text>
+        <text x="15" y="165" fill="#e8a33d" font-size="12" font-family="JetBrains Mono">R ▸</text>
+        <line x1="35" y1="42" x2="60" y2="48" stroke="#8ea0bd"/>
+        <line x1="35" y1="162" x2="60" y2="156" stroke="#8ea0bd"/>
+        <!-- cross feedback -->
+        <line x1="90" y1="66" x2="200" y2="66" stroke="#5fd68c"/>
+        <line x1="200" y1="66" x2="200" y2="130" stroke="#5fd68c"/>
+        <line x1="200" y1="130" x2="60" y2="130" stroke="#5fd68c"/>
+        <line x1="90" y1="146" x2="200" y2="146" stroke="#ea6b64" stroke-dasharray="3,2"/>
+        <line x1="200" y1="146" x2="215" y2="146" stroke="#ea6b64" stroke-dasharray="3,2"/>
+        <line x1="215" y1="146" x2="215" y2="52" stroke="#ea6b64" stroke-dasharray="3,2"/>
+        <line x1="215" y1="52" x2="60" y2="52" stroke="#ea6b64" stroke-dasharray="3,2"/>
+        <!-- outputs -->
+        <text x="205" y="60" fill="#fff" font-size="12" font-family="JetBrains Mono">Q</text>
+        <text x="205" y="150" fill="#fff" font-size="12" font-family="JetBrains Mono">Q'</text>
+      </svg>
+      <figcaption>Basic SR Latch (Cross-coupled NOR gates)</figcaption>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>2️⃣ JK Flip-Flop</h3>
+      <p>SR flip-flop ki "invalid state" problem fix karta hai. Jab J=K=1 hota hai, output <b>toggle</b> (ulta) ho jaata hai.</p>
+      <table>
+        <tr><th>J</th><th>K</th><th>Q(next)</th><th>State</th></tr>
+        <tr><td>0</td><td>0</td><td>Q</td><td>Hold</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr>
+        <tr><td>1</td><td>1</td><td>Q'</td><td>Toggle</td></tr>
+      </table>
+      <div class="formula-box"><span class="lbl">Characteristic Equation</span>Q(next) = J·Q' + K'·Q</div>
+    </div>
+    <div class="card">
+      <h3>Master-Slave JK Flip-Flop</h3>
+      <p>JK Flip-Flop mein ek problem hoti hai — <b>"Race-around condition"</b>: agar clock pulse duration, gate ke propagation delay se lambi ho aur J=K=1, toh output multiple baar toggle ho sakta hai.</p>
+      <p><b>Solution:</b> Do JK flip-flops (Master + Slave) ko cascade karke, opposite clock (Master ko normal clock, Slave ko inverted clock) dete hain — isse race-around condition eliminate ho jaati hai.</p>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>3️⃣ D Flip-Flop (Data/Delay)</h3>
+      <p>Sirf ek input <b>D</b> hota hai. Output, input ko ek clock cycle "delay" ke saath follow karta hai — is wajah se SR ki invalid state hi nahi bachti.</p>
+      <table>
+        <tr><th>D</th><th>Q(next)</th></tr>
+        <tr><td>0</td><td>0</td></tr>
+        <tr><td>1</td><td>1</td></tr>
+      </table>
+      <div class="formula-box"><span class="lbl">Characteristic Equation</span>Q(next) = D</div>
+      <p><b>Use:</b> Registers, memory storage, shift registers mein sabse zyada use hota hai.</p>
+    </div>
+    <div class="card">
+      <h3>4️⃣ T Flip-Flop (Toggle)</h3>
+      <p>JK ke J aur K pins ko aapas mein jodkar (J=K=T) banaya jaata hai. Ek hi input <b>T</b> hota hai.</p>
+      <table>
+        <tr><th>T</th><th>Q(next)</th><th>State</th></tr>
+        <tr><td>0</td><td>Q</td><td>Hold</td></tr>
+        <tr><td>1</td><td>Q'</td><td>Toggle</td></tr>
+      </table>
+      <div class="formula-box"><span class="lbl">Characteristic Equation</span>Q(next) = T ⊕ Q</div>
+      <p><b>Use:</b> Counters banane ke liye sabse best (frequency divider bhi kehlata hai).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Excitation Table — Quick Revision (exam mein bahut pucha jata hai)</h3>
+    <table>
+      <tr><th>Q</th><th>Q(next)</th><th>S</th><th>R</th><th>J</th><th>K</th><th>D</th><th>T</th></tr>
+      <tr><td>0</td><td>0</td><td>0</td><td>X</td><td>0</td><td>X</td><td>0</td><td>0</td></tr>
+      <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>X</td><td>1</td><td>1</td></tr>
+      <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>X</td><td>1</td><td>0</td><td>1</td></tr>
+      <tr><td>1</td><td>1</td><td>X</td><td>0</td><td>X</td><td>0</td><td>1</td><td>0</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--muted)">X = Don't Care condition</p>
+  </div>
+
+  <div class="mcq-wrap">
+    <h3>Practice MCQs — Flip-Flops</h3>
+
+    <details class="q"><summary>Q1. Which flip-flop is free from the race-around condition problem inherently?<span class="new-badge">NEW</span></summary>
+      <div class="opts"><div>(A) SR Flip-Flop</div><div>(B) JK Flip-Flop</div><div>(C) D Flip-Flop</div><div>(D) Master-Slave JK Flip-Flop</div></div>
+      <div class="ans"><b>Answer: (C) D Flip-Flop.</b> D flip-flop mein sirf ek input hota hai jo directly output ban jaata hai, isliye invalid ya toggle state ka sawal hi nahi uthta. (D-FF is inherently free; Master-Slave JK removes it but JK itself has the problem.)</div>
+    </details>
+
+    <details class="q"><summary>Q2. In an SR flip-flop built with NOR gates, the state S=1, R=1 is called -</summary>
+      <div class="opts"><div>(A) Set state</div><div>(B) Reset state</div><div>(C) Invalid/Race condition</div><div>(D) Hold state</div></div>
+      <div class="ans"><b>Answer: (C) Invalid/Race condition.</b> Dono outputs simultaneously 0 karne ki koshish karte hain jo latch ki basic assumption (Q aur Q' complementary) todta hai.</div>
+    </details>
+
+    <details class="q"><summary>Q3. The characteristic equation of JK flip-flop is -</summary>
+      <div class="opts"><div>(A) Q(next) = J + K'Q</div><div>(B) Q(next) = JQ' + K'Q</div><div>(C) Q(next) = D</div><div>(D) Q(next) = T⊕Q</div></div>
+      <div class="ans"><b>Answer: (B) Q(next) = JQ' + K'Q</b></div>
+    </details>
+
+    <details class="q"><summary>Q4. A T flip-flop is obtained from JK flip-flop by -</summary>
+      <div class="opts"><div>(A) Connecting J=0, K=1</div><div>(B) Connecting J and K together</div><div>(C) Removing clock input</div><div>(D) Adding an extra NOT gate at output only</div></div>
+      <div class="ans"><b>Answer: (B) Connecting J and K together (J=K=T).</b></div>
+    </details>
+
+    <details class="q"><summary>Q5. If J=1, K=0 in a JK flip-flop, the next state Q(next) will be -</summary>
+      <div class="opts"><div>(A) 0</div><div>(B) 1</div><div>(C) Toggle</div><div>(D) No change</div></div>
+      <div class="ans"><b>Answer: (B) 1 (Set state).</b></div>
+    </details>
+
+    <details class="q"><summary>Q6. Which of the following is a level-triggered device rather than edge-triggered?</summary>
+      <div class="opts"><div>(A) Latch</div><div>(B) Register</div><div>(C) Edge-triggered D flip-flop</div><div>(D) Counter</div></div>
+      <div class="ans"><b>Answer: (A) Latch.</b> Latch clock ke HIGH/LOW level tak sensitive hota hai; Flip-flop clock ke edge (rising/falling) par trigger hota hai.</div>
+    </details>
+
+    <details class="q"><summary>Q7. Master-Slave JK flip-flop uses which type of clocking for Master and Slave respectively?</summary>
+      <div class="opts"><div>(A) Same clock, same polarity</div><div>(B) Master gets positive edge, Slave gets negative edge (or inverted clock)</div><div>(C) No clock needed for slave</div><div>(D) Both get inverted clock</div></div>
+      <div class="ans"><b>Answer: (B).</b> Master normal clock se aur Slave inverted (complement) clock se trigger hota hai — isse race-around condition avoid hoti hai.</div>
+    </details>
+
+    <details class="q"><summary>Q8. In SR flip-flop excitation table, if Q=0 and Q(next)=1, then S and R will be -</summary>
+      <div class="opts"><div>(A) S=0, R=1</div><div>(B) S=1, R=0</div><div>(C) S=X, R=0</div><div>(D) S=0, R=X</div></div>
+      <div class="ans"><b>Answer: (B) S=1, R=0.</b> 0 se 1 par jaane ke liye Set operation chahiye.</div>
+    </details>
+
+    <details class="q"><summary>Q9. A flip-flop is a basic unit of - <span class="pyq-badge">PYQ Style</span></summary>
+      <div class="opts"><div>(A) Combinational circuit</div><div>(B) Sequential circuit</div><div>(C) Arithmetic circuit only</div><div>(D) None of these</div></div>
+      <div class="ans"><b>Answer: (B) Sequential circuit,</b> because output depends on present input and previous state (memory).</div>
+    </details>
+
+    <details class="q"><summary>Q10. Which flip-flop is also known as a "delay" flip-flop?</summary>
+      <div class="opts"><div>(A) SR</div><div>(B) JK</div><div>(C) D</div><div>(D) T</div></div>
+      <div class="ans"><b>Answer: (C) D flip-flop.</b></div>
+    </details>
+
+    <details class="q"><summary>Q11. Number of flip-flops required to build a MOD-16 counter is -</summary>
+      <div class="opts"><div>(A) 3</div><div>(B) 4</div><div>(C) 8</div><div>(D) 16</div></div>
+      <div class="ans"><b>Answer: (B) 4.</b> Formula: 2ⁿ ≥ MOD number → 2⁴ = 16, so n = 4 flip-flops.</div>
+    </details>
+
+    <details class="q"><summary>Q12. In a T flip-flop, if T=1 is applied continuously at each clock pulse, the output -</summary>
+      <div class="opts"><div>(A) Remains 0</div><div>(B) Remains 1</div><div>(C) Toggles at every clock pulse</div><div>(D) Becomes undefined</div></div>
+      <div class="ans"><b>Answer: (C) Toggles at every clock pulse</b> — isliye T-FF ko frequency divider bhi kehte hain.</div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ MULTIPLEXER ============ -->
+<section class="topic" id="mux">
+  <div class="topic-head">
+    <span class="topic-num">02</span>
+    <h2>Multiplexer (MUX) &amp; Demultiplexer</h2>
+    <span class="tag">Highest Weightage</span>
+  </div>
+
+  <div class="card">
+    <h3>Multiplexer kya hai?</h3>
+    <p>Multiplexer ek <b>combinational circuit</b> hai jo <b>2ⁿ input lines</b> mein se ek input ko select karke usse ek single output line par bhejta hai. Select karne ke liye <b>n select lines</b> use hoti hain. Isse "Data Selector" bhi kehte hain.</p>
+    <div class="formula-box"><span class="lbl">Key Formula</span>2ⁿ : 1 MUX ⇒ n Select Lines needed</div>
+    <ul class="points">
+      <li><b>4:1 MUX</b> → 4 inputs, <b>2 select lines</b> (S₁S₀), 1 output</li>
+      <li><b>8:1 MUX</b> → 8 inputs, <b>3 select lines</b> (S₂S₁S₀), 1 output</li>
+      <li><b>16:1 MUX</b> → 16 inputs, <b>4 select lines</b></li>
+      <li><b>32:1 MUX</b> → 32 inputs, <b>5 select lines</b></li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>4:1 MUX Truth Table</h3>
+      <table>
+        <tr><th>S₁</th><th>S₀</th><th>Output Y</th></tr>
+        <tr><td>0</td><td>0</td><td>I₀</td></tr>
+        <tr><td>0</td><td>1</td><td>I₁</td></tr>
+        <tr><td>1</td><td>0</td><td>I₂</td></tr>
+        <tr><td>1</td><td>1</td><td>I₃</td></tr>
+      </table>
+      <div class="formula-box"><span class="lbl">Boolean Expression</span>Y = S₁'S₀'I₀ + S₁'S₀I₁ + S₁S₀'I₂ + S₁S₀I₃</div>
+    </div>
+    <div class="diagram">
+      <svg viewBox="0 0 260 200">
+        <polygon points="60,20 60,180 160,140 160,60" fill="#111c30" stroke="#52d6e8" stroke-width="1.5"/>
+        <text x="85" y="105" fill="#fff" font-size="13" font-family="JetBrains Mono">MUX</text>
+        <text x="20" y="40" fill="#e8a33d" font-size="11" font-family="JetBrains Mono">I0</text>
+        <text x="20" y="80" fill="#e8a33d" font-size="11" font-family="JetBrains Mono">I1</text>
+        <text x="20" y="120" fill="#e8a33d" font-size="11" font-family="JetBrains Mono">I2</text>
+        <text x="20" y="160" fill="#e8a33d" font-size="11" font-family="JetBrains Mono">I3</text>
+        <line x1="35" y1="36" x2="60" y2="40" stroke="#8ea0bd"/>
+        <line x1="35" y1="76" x2="60" y2="76" stroke="#8ea0bd"/>
+        <line x1="35" y1="116" x2="60" y2="116" stroke="#8ea0bd"/>
+        <line x1="35" y1="156" x2="60" y2="150" stroke="#8ea0bd"/>
+        <line x1="160" y1="100" x2="215" y2="100" stroke="#5fd68c"/>
+        <text x="220" y="104" fill="#5fd68c" font-size="12" font-family="JetBrains Mono">Y</text>
+        <line x1="95" y1="180" x2="95" y2="200" stroke="#52d6e8"/>
+        <line x1="110" y1="180" x2="110" y2="200" stroke="#52d6e8"/>
+        <text x="82" y="198" fill="#52d6e8" font-size="10" font-family="JetBrains Mono">S1 S0</text>
+      </svg>
+      <figcaption>4:1 Multiplexer Block Diagram</figcaption>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Demultiplexer (DEMUX)</h3>
+      <p>MUX ka bilkul opposite kaam karta hai — <b>1 input</b> ko <b>2ⁿ output lines</b> mein se kisi ek par select lines ki madad se bhejta hai. "Data Distributor" bhi kehte hain.</p>
+      <ul class="points">
+        <li><b>1:4 DEMUX</b> → 1 input, 2 select lines, 4 outputs</li>
+        <li><b>1:8 DEMUX</b> → 1 input, 3 select lines, 8 outputs</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>MUX se Boolean Function Implement Karna</h3>
+      <p>2ⁿ:1 MUX se n-variable Boolean function directly implement ho sakta hai — bas variables ko select lines par lagao aur truth table ke output values (0/1) ko data inputs par lagao. Ye exam mein numerical form mein bhi puchha ja sakta hai.</p>
+      <div class="callout"><b>Exam Trick:</b> "Combinational circuit jisme 2ⁿ input lines aur ek single output line ho" → Answer hamesha <b>Multiplexer</b> hota hai (118B paper Q30 jaisa question).</div>
+    </div>
+  </div>
+
+  <div class="mcq-wrap">
+    <h3>Practice MCQs — Multiplexer/Demultiplexer</h3>
+
+    <details class="q"><summary>Q1. A combinational circuit that has 2ⁿ input lines and a single output line is called - <span class="pyq-badge">PYQ 2022</span></summary>
+      <div class="opts"><div>(A) Multiplexer</div><div>(B) Demultiplexer</div><div>(C) Encoder</div><div>(D) Decoder</div></div>
+      <div class="ans"><b>Answer: (A) Multiplexer.</b> (2022 Basic Instructor paper 118B, Q30 pattern)</div>
+    </details>
+
+    <details class="q"><summary>Q2. Number of select lines required for a 16:1 multiplexer is -</summary>
+      <div class="opts"><div>(A) 2</div><div>(B) 3</div><div>(C) 4</div><div>(D) 8</div></div>
+      <div class="ans"><b>Answer: (C) 4.</b> 2⁴ = 16 → n = 4.</div>
+    </details>
+
+    <details class="q"><summary>Q3. Multiplexer is also known as -</summary>
+      <div class="opts"><div>(A) Data Distributor</div><div>(B) Data Selector</div><div>(C) Priority Encoder</div><div>(D) Parallel Adder</div></div>
+      <div class="ans"><b>Answer: (B) Data Selector.</b></div>
+    </details>
+
+    <details class="q"><summary>Q4. In a 4:1 MUX, if S₁S₀ = 10, the output Y equals -</summary>
+      <div class="opts"><div>(A) I₀</div><div>(B) I₁</div><div>(C) I₂</div><div>(D) I₃</div></div>
+      <div class="ans"><b>Answer: (C) I₂.</b></div>
+    </details>
+
+    <details class="q"><summary>Q5. An 8:1 multiplexer requires how many select lines?</summary>
+      <div class="opts"><div>(A) 2</div><div>(B) 3</div><div>(C) 4</div><div>(D) 8</div></div>
+      <div class="ans"><b>Answer: (B) 3.</b> 2³ = 8.</div>
+    </details>
+
+    <details class="q"><summary>Q6. A Demultiplexer performs the function opposite of -</summary>
+      <div class="opts"><div>(A) Decoder</div><div>(B) Encoder</div><div>(C) Multiplexer</div><div>(D) Flip-flop</div></div>
+      <div class="ans"><b>Answer: (C) Multiplexer.</b></div>
+    </details>
+
+    <details class="q"><summary>Q7. To implement a Boolean function of 4 variables using a multiplexer directly (one variable per data-select trick not used), the minimum size MUX required is -</summary>
+      <div class="opts"><div>(A) 4:1</div><div>(B) 8:1</div><div>(C) 16:1</div><div>(D) 32:1</div></div>
+      <div class="ans"><b>Answer: (C) 16:1.</b> 4 variables ⇒ 2⁴ = 16 combinations ⇒ 16:1 MUX with 4 select lines.</div>
+    </details>
+
+    <details class="q"><summary>Q8. In a 1:8 Demultiplexer, the number of output lines is -</summary>
+      <div class="opts"><div>(A) 1</div><div>(B) 3</div><div>(C) 4</div><div>(D) 8</div></div>
+      <div class="ans"><b>Answer: (D) 8.</b></div>
+    </details>
+
+    <details class="q"><summary>Q9. Which IC is a commonly known 8:1 multiplexer?</summary>
+      <div class="opts"><div>(A) 74151</div><div>(B) 7447</div><div>(C) 74138</div><div>(D) 7483</div></div>
+      <div class="ans"><b>Answer: (A) 74151.</b> (74138 is a 3-to-8 decoder, 7447 is BCD-to-7-segment decoder, 7483 is 4-bit binary adder — good to remember for elimination-based questions.)</div>
+    </details>
+
+    <details class="q"><summary>Q10. In telecommunication, multiplexers are mainly used for -</summary>
+      <div class="opts"><div>(A) Combining multiple signals to transmit over a single line</div><div>(B) Storing binary data</div><div>(C) Amplifying signals</div><div>(D) Encoding text into ASCII</div></div>
+      <div class="ans"><b>Answer: (A).</b> MUX multiple data streams ko ek single communication line/channel share karne dete hain.</div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ ENCODER/DECODER ============ -->
+<section class="topic" id="endec">
+  <div class="topic-head">
+    <span class="topic-num">03</span>
+    <h2>Encoder &amp; Decoder</h2>
+    <span class="tag">Moderate Weightage</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Encoder</h3>
+      <p>Encoder ek combinational circuit hai jo <b>2ⁿ input lines</b> (jinme se sirf ek time par active hoti hai) ko <b>n-bit binary code</b> mein convert karta hai. Ye Multiplexer ka opposite kaam <i>nahi</i>, balki Decoder ka opposite kaam karta hai.</p>
+      <ul class="points">
+        <li><b>8-to-3 Encoder (Octal to Binary):</b> 8 input lines → 3 output lines</li>
+        <li><b>Priority Encoder:</b> Agar ek se zyada inputs active ho jayein, toh sabse highest-priority (usually highest index) input ko encode karta hai. Example: IC 74148.</li>
+      </ul>
+      <div class="formula-box"><span class="lbl">Relation</span>2ⁿ Inputs → n Outputs</div>
+    </div>
+    <div class="card">
+      <h3>Decoder</h3>
+      <p>Decoder Encoder ka <b>opposite</b> hai — <b>n input lines</b> ko lekar maximum <b>2ⁿ output lines</b> generate karta hai, jinme se sirf ek time par active (HIGH/LOW) hoti hai.</p>
+      <ul class="points">
+        <li><b>2-to-4 Decoder:</b> 2 inputs → 4 outputs</li>
+        <li><b>3-to-8 Decoder:</b> 3 inputs → 8 outputs (e.g., IC 74138)</li>
+        <li><b>BCD to 7-Segment Decoder</b> (IC 7447): calculators/digital clocks mein digits display karne ke liye</li>
+      </ul>
+      <div class="formula-box"><span class="lbl">Relation</span>n Inputs → 2ⁿ Outputs (max)</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="diagram">
+      <svg viewBox="0 0 260 190">
+        <rect x="70" y="30" width="110" height="130" rx="6" fill="#111c30" stroke="#e8a33d" stroke-width="1.5"/>
+        <text x="90" y="100" fill="#fff" font-size="13" font-family="JetBrains Mono">3-to-8</text>
+        <text x="90" y="115" fill="#fff" font-size="13" font-family="JetBrains Mono">DECODER</text>
+        <text x="20" y="55" fill="#52d6e8" font-size="11" font-family="JetBrains Mono">A0</text>
+        <text x="20" y="95" fill="#52d6e8" font-size="11" font-family="JetBrains Mono">A1</text>
+        <text x="20" y="135" fill="#52d6e8" font-size="11" font-family="JetBrains Mono">A2</text>
+        <line x1="35" y1="50" x2="70" y2="50" stroke="#8ea0bd"/>
+        <line x1="35" y1="90" x2="70" y2="90" stroke="#8ea0bd"/>
+        <line x1="35" y1="130" x2="70" y2="130" stroke="#8ea0bd"/>
+        <text x="188" y="42" fill="#5fd68c" font-size="10" font-family="JetBrains Mono">D0</text>
+        <text x="188" y="60" fill="#5fd68c" font-size="10" font-family="JetBrains Mono">D1</text>
+        <text x="188" y="78" fill="#5fd68c" font-size="10" font-family="JetBrains Mono">D2</text>
+        <text x="188" y="96" fill="#5fd68c" font-size="10" font-family="JetBrains Mono">...</text>
+        <text x="188" y="114" fill="#5fd68c" font-size="10" font-family="JetBrains Mono">D7</text>
+        <line x1="180" y1="40" x2="185" y2="40" stroke="#5fd68c"/>
+        <line x1="180" y1="58" x2="185" y2="58" stroke="#5fd68c"/>
+        <line x1="180" y1="76" x2="185" y2="76" stroke="#5fd68c"/>
+        <line x1="180" y1="112" x2="185" y2="112" stroke="#5fd68c"/>
+      </svg>
+      <figcaption>3-to-8 Decoder (3 inputs → 8 outputs)</figcaption>
+    </div>
+    <div class="card">
+      <h3>Encoder vs Decoder — Difference</h3>
+      <table>
+        <tr><th>Point</th><th>Encoder</th><th>Decoder</th></tr>
+        <tr><td>Direction</td><td>2ⁿ → n</td><td>n → 2ⁿ</td></tr>
+        <tr><td>Function</td><td>Binary code generate</td><td>Binary code decode</td></tr>
+        <tr><td>Example</td><td>Octal-to-Binary (8-3)</td><td>BCD-to-7-Segment</td></tr>
+        <tr><td>Special type</td><td>Priority Encoder</td><td>BCD Decoder</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="mcq-wrap">
+    <h3>Practice MCQs — Encoder/Decoder</h3>
+
+    <details class="q"><summary>Q1. An Encoder converts -</summary>
+      <div class="opts"><div>(A) Binary code into 2ⁿ lines</div><div>(B) 2ⁿ input lines into n-bit binary code</div><div>(C) Analog signal into digital</div><div>(D) One flip-flop state into another</div></div>
+      <div class="ans"><b>Answer: (B).</b></div>
+    </details>
+
+    <details class="q"><summary>Q2. A 3-to-8 line decoder has how many output lines?</summary>
+      <div class="opts"><div>(A) 3</div><div>(B) 6</div><div>(C) 8</div><div>(D) 16</div></div>
+      <div class="ans"><b>Answer: (C) 8.</b></div>
+    </details>
+
+    <details class="q"><summary>Q3. Which encoder assigns priority to the highest-order active input when multiple inputs are active simultaneously?</summary>
+      <div class="opts"><div>(A) Simple Encoder</div><div>(B) Priority Encoder</div><div>(C) Decoder</div><div>(D) Multiplexer</div></div>
+      <div class="ans"><b>Answer: (B) Priority Encoder.</b></div>
+    </details>
+
+    <details class="q"><summary>Q4. IC 7447 is commonly used as a -</summary>
+      <div class="opts"><div>(A) 4:1 Multiplexer</div><div>(B) BCD to 7-Segment Decoder</div><div>(C) Full Adder</div><div>(D) JK Flip-Flop</div></div>
+      <div class="ans"><b>Answer: (B) BCD to 7-Segment Decoder.</b></div>
+    </details>
+
+    <details class="q"><summary>Q5. A 2-to-4 line decoder has how many select/input lines?</summary>
+      <div class="opts"><div>(A) 1</div><div>(B) 2</div><div>(C) 4</div><div>(D) 8</div></div>
+      <div class="ans"><b>Answer: (B) 2.</b></div>
+    </details>
+
+    <details class="q"><summary>Q6. Octal-to-Binary encoder has how many input and output lines respectively?</summary>
+      <div class="opts"><div>(A) 3 inputs, 8 outputs</div><div>(B) 8 inputs, 3 outputs</div><div>(C) 4 inputs, 2 outputs</div><div>(D) 2 inputs, 4 outputs</div></div>
+      <div class="ans"><b>Answer: (B) 8 inputs, 3 outputs.</b></div>
+    </details>
+
+    <details class="q"><summary>Q7. Decoder is a circuit that converts -</summary>
+      <div class="opts"><div>(A) Binary information from n input lines to a maximum of 2ⁿ unique output lines</div><div>(B) Analog signal to digital signal</div><div>(C) 2ⁿ inputs into n-bit code</div><div>(D) None of these</div></div>
+      <div class="ans"><b>Answer: (A).</b></div>
+    </details>
+
+    <details class="q"><summary>Q8. Which of the following ICs is a widely known 3-to-8 line decoder?</summary>
+      <div class="opts"><div>(A) 74151</div><div>(B) 74138</div><div>(C) 7483</div><div>(D) 555</div></div>
+      <div class="ans"><b>Answer: (B) 74138.</b></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ ADDERS ============ -->
+<section class="topic" id="adder">
+  <div class="topic-head">
+    <span class="topic-num">04</span>
+    <h2>Half Adder &amp; Full Adder</h2>
+    <span class="tag">High Weightage</span>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Half Adder</h3>
+      <p>Do single bits <b>A</b> aur <b>B</b> ko add karta hai. Sirf 2 outputs deta hai: <b>Sum</b> aur <b>Carry</b>. Ye <b>carry-input</b> ko handle nahi kar sakta — isliye "Half" kehlata hai.</p>
+      <table>
+        <tr><th>A</th><th>B</th><th>Sum</th><th>Carry</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+      </table>
+      <div class="formula-box"><span class="lbl">Formulas</span>Sum = A ⊕ B<br>Carry = A · B</div>
+      <p><b>Circuit:</b> 1 XOR gate (Sum) + 1 AND gate (Carry).</p>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 260 190">
+        <path d="M60 40 L90 40 L110 60 L90 80 L60 80 Q75 60 60 40" fill="#111c30" stroke="#52d6e8" stroke-width="1.5"/>
+        <text x="66" y="64" fill="#52d6e8" font-size="9" font-family="JetBrains Mono">XOR</text>
+        <path d="M60 100 Q95 100 95 130 Q95 160 60 160 L60 100 Z" fill="#111c30" stroke="#e8a33d" stroke-width="1.5"/>
+        <text x="66" y="134" fill="#e8a33d" font-size="9" font-family="JetBrains Mono">AND</text>
+        <text x="15" y="45" fill="#fff" font-size="11" font-family="JetBrains Mono">A</text>
+        <text x="15" y="165" fill="#fff" font-size="11" font-family="JetBrains Mono">B</text>
+        <line x1="25" y1="42" x2="60" y2="48" stroke="#8ea0bd"/>
+        <line x1="25" y1="42" x2="25" y2="108" stroke="#8ea0bd"/>
+        <line x1="25" y1="108" x2="60" y2="112" stroke="#8ea0bd"/>
+        <line x1="25" y1="162" x2="60" y2="150" stroke="#8ea0bd"/>
+        <line x1="25" y1="162" x2="25" y2="148" stroke="#8ea0bd"/>
+        <line x1="25" y1="148" x2="60" y2="120" stroke="#8ea0bd"/>
+        <line x1="110" y1="60" x2="210" y2="60" stroke="#5fd68c"/>
+        <text x="215" y="64" fill="#5fd68c" font-size="11" font-family="JetBrains Mono">SUM</text>
+        <line x1="95" y1="130" x2="210" y2="130" stroke="#ea6b64"/>
+        <text x="215" y="134" fill="#ea6b64" font-size="11" font-family="JetBrains Mono">CARRY</text>
+      </svg>
+      <figcaption>Half Adder = XOR (Sum) + AND (Carry)</figcaption>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Full Adder</h3>
+      <p>Teen bits add karta hai: <b>A</b>, <b>B</b> aur <b>Carry-in (Cin)</b> — isliye multi-bit binary addition mein use hota hai. Do outputs: <b>Sum</b> aur <b>Carry-out (Cout)</b>.</p>
+      <table>
+        <tr><th>A</th><th>B</th><th>Cin</th><th>Sum</th><th>Cout</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+      </table>
+      <div class="formula-box"><span class="lbl">Formulas</span>Sum = A ⊕ B ⊕ Cin<br>Cout = AB + BCin + ACin</div>
+    </div>
+    <div class="card">
+      <h3>Full Adder Construction &amp; Applications</h3>
+      <ul class="points">
+        <li>Full Adder = <b>2 Half Adders + 1 OR gate</b> se banta hai.</li>
+        <li>Multiple Full Adders ko cascade (jodkar) karke <b>Ripple Carry Adder</b> banaya jaata hai — jo multi-bit (jaise 4-bit, 8-bit) binary numbers add karta hai. IC 7483 ek 4-bit binary adder hai.</li>
+        <li><b>Half Subtractor:</b> Difference = A⊕B, Borrow = A'B</li>
+        <li><b>Full Subtractor:</b> teen bits (A, B, Bin) se Difference aur Borrow-out generate karta hai.</li>
+      </ul>
+      <div class="callout"><b>Yaad rakhne ka tarika:</b> Half Adder mein sirf 2 inputs (A,B), Full Adder mein 3 inputs (A,B,Cin) — jitne inputs, connect karne wale sequential adders utni hi jagah carry propagate karte hain.</div>
+    </div>
+  </div>
+
+  <div class="mcq-wrap">
+    <h3>Practice MCQs — Half/Full Adder</h3>
+
+    <details class="q"><summary>Q1. The Sum output of a Half Adder is given by -</summary>
+      <div class="opts"><div>(A) A AND B</div><div>(B) A OR B</div><div>(C) A XOR B</div><div>(D) A NAND B</div></div>
+      <div class="ans"><b>Answer: (C) A XOR B.</b></div>
+    </details>
+
+    <details class="q"><summary>Q2. A Half Adder cannot handle -</summary>
+      <div class="opts"><div>(A) Two input bits</div><div>(B) A carry-input from a previous stage</div><div>(C) Sum output</div><div>(D) Carry output</div></div>
+      <div class="ans"><b>Answer: (B) A carry-input from previous stage.</b> Yahi wajah hai Full Adder use hota hai multi-bit addition ke liye.</div>
+    </details>
+
+    <details class="q"><summary>Q3. A Full Adder can be constructed using -</summary>
+      <div class="opts"><div>(A) 2 Half Adders + 1 OR gate</div><div>(B) 1 Half Adder + 2 AND gates</div><div>(C) 3 XOR gates only</div><div>(D) 1 NAND gate only</div></div>
+      <div class="ans"><b>Answer: (A) 2 Half Adders + 1 OR gate.</b></div>
+    </details>
+
+    <details class="q"><summary>Q4. In a Full Adder, if A=1, B=1, Cin=1, then Sum and Cout are -</summary>
+      <div class="opts"><div>(A) Sum=0, Cout=0</div><div>(B) Sum=1, Cout=1</div><div>(C) Sum=1, Cout=0</div><div>(D) Sum=0, Cout=1</div></div>
+      <div class="ans"><b>Answer: (B) Sum=1, Cout=1.</b> (1⊕1⊕1=1; Cout = AB+BCin+ACin = 1+1+1 = 1)</div>
+    </details>
+
+    <details class="q"><summary>Q5. Cascading multiple Full Adders to add multi-bit binary numbers forms a -</summary>
+      <div class="opts"><div>(A) Ripple Carry Adder</div><div>(B) Priority Encoder</div><div>(C) Multiplexer Tree</div><div>(D) Shift Register</div></div>
+      <div class="ans"><b>Answer: (A) Ripple Carry Adder.</b></div>
+    </details>
+
+    <details class="q"><summary>Q6. The Carry output of a Half Adder is given by -</summary>
+      <div class="opts"><div>(A) A ⊕ B</div><div>(B) A + B</div><div>(C) A · B</div><div>(D) (A ⊕ B)'</div></div>
+      <div class="ans"><b>Answer: (C) A · B (AND operation).</b></div>
+    </details>
+
+    <details class="q"><summary>Q7. IC 7483 is generally known as a -</summary>
+      <div class="opts"><div>(A) 4-bit Binary Adder</div><div>(B) Decade Counter</div><div>(C) 8:1 Multiplexer</div><div>(D) BCD Decoder</div></div>
+      <div class="ans"><b>Answer: (A) 4-bit Binary Adder.</b></div>
+    </details>
+
+    <details class="q"><summary>Q8. Borrow in a Half Subtractor is expressed as -</summary>
+      <div class="opts"><div>(A) A·B</div><div>(B) A'·B</div><div>(C) A⊕B</div><div>(D) A+B</div></div>
+      <div class="ans"><b>Answer: (B) A'·B.</b></div>
+    </details>
+
+    <details class="q"><summary>Q9. How many inputs does a Full Adder circuit have?</summary>
+      <div class="opts"><div>(A) 1</div><div>(B) 2</div><div>(C) 3</div><div>(D) 4</div></div>
+      <div class="ans"><b>Answer: (C) 3</b> (A, B and Carry-in).</div>
+    </details>
+
+    <details class="q"><summary>Q10. The Sum output of a Full Adder is equivalent to which logic function of A, B, Cin?</summary>
+      <div class="opts"><div>(A) A NAND B NAND Cin</div><div>(B) A ⊕ B ⊕ Cin</div><div>(C) A · B · Cin</div><div>(D) (A + B + Cin)'</div></div>
+      <div class="ans"><b>Answer: (B) A ⊕ B ⊕ Cin.</b></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ CHEAT SHEET ============ -->
+<div class="cheat">
+  <h2>📋 One-Page Revision Table</h2>
+  <p class="note">Exam se pehle sirf ye table dekh lo — sab yaad aa jaayega</p>
+  <table>
+    <tr><th>Circuit</th><th>Type</th><th>Formula</th><th>Special Point</th></tr>
+    <tr><td>SR Flip-Flop</td><td>Sequential</td><td>Q(next)=S+R'Q</td><td>S=R=1 → Invalid/Race</td></tr>
+    <tr><td>JK Flip-Flop</td><td>Sequential</td><td>Q(next)=JQ'+K'Q</td><td>J=K=1 → Toggle</td></tr>
+    <tr><td>D Flip-Flop</td><td>Sequential</td><td>Q(next)=D</td><td>No invalid state</td></tr>
+    <tr><td>T Flip-Flop</td><td>Sequential</td><td>Q(next)=T⊕Q</td><td>Used in Counters</td></tr>
+    <tr><td>Multiplexer</td><td>Combinational</td><td>2ⁿ:1, n select lines</td><td>Data Selector</td></tr>
+    <tr><td>Demultiplexer</td><td>Combinational</td><td>1:2ⁿ, n select lines</td><td>Data Distributor</td></tr>
+    <tr><td>Encoder</td><td>Combinational</td><td>2ⁿ → n</td><td>Priority Encoder variant</td></tr>
+    <tr><td>Decoder</td><td>Combinational</td><td>n → 2ⁿ</td><td>e.g. BCD to 7-Segment</td></tr>
+    <tr><td>Half Adder</td><td>Combinational</td><td>Sum=A⊕B, Carry=AB</td><td>No carry-in</td></tr>
+    <tr><td>Full Adder</td><td>Combinational</td><td>Sum=A⊕B⊕Cin, Cout=AB+BCin+ACin</td><td>2 Half Adders + OR gate</td></tr>
+  </table>
+</div>
+
+<!-- ============ MOCK TEST ============ -->
+<section class="topic" id="mock">
+  <div class="topic-head">
+    <span class="topic-num">05</span>
+    <h2>Mixed Mock Test (Exam Pattern)</h2>
+    <span class="tag">All 4 Topics</span>
+  </div>
+  <div class="scoretab">
+    <div class="pill">Questions: <b>10</b></div>
+    <div class="pill">Marks: <b>1 each</b></div>
+    <div class="pill">Negative Marking: <b>1/3</b></div>
+    <div class="pill">Duration: <b>10 min</b></div>
+  </div>
+
+  <div class="mcq-wrap">
+    <details class="q"><summary>1. Q(next) = T ⊕ Q is the characteristic equation of which flip-flop?</summary>
+      <div class="opts"><div>(A) SR</div><div>(B) JK</div><div>(C) D</div><div>(D) T</div></div>
+      <div class="ans"><b>Answer: (D) T Flip-Flop</b></div>
+    </details>
+    <details class="q"><summary>2. A 32:1 multiplexer requires ______ select lines.</summary>
+      <div class="opts"><div>(A) 4</div><div>(B) 5</div><div>(C) 6</div><div>(D) 32</div></div>
+      <div class="ans"><b>Answer: (B) 5</b> (2⁵=32)</div>
+    </details>
+    <details class="q"><summary>3. Which circuit converts n inputs into a maximum of 2ⁿ outputs?</summary>
+      <div class="opts"><div>(A) Encoder</div><div>(B) Decoder</div><div>(C) Multiplexer</div><div>(D) Flip-Flop</div></div>
+      <div class="ans"><b>Answer: (B) Decoder</b></div>
+    </details>
+    <details class="q"><summary>4. Half Adder consists of which two gates?</summary>
+      <div class="opts"><div>(A) OR, NOT</div><div>(B) XOR, AND</div><div>(C) NAND, NOR</div><div>(D) AND, OR</div></div>
+      <div class="ans"><b>Answer: (B) XOR, AND</b></div>
+    </details>
+    <details class="q"><summary>5. Which flip-flop has NO invalid/undefined input combination?</summary>
+      <div class="opts"><div>(A) SR</div><div>(B) JK</div><div>(C) D</div><div>(D) None</div></div>
+      <div class="ans"><b>Answer: (C) D Flip-Flop</b></div>
+    </details>
+    <details class="q"><summary>6. Priority Encoder is a special type of -</summary>
+      <div class="opts"><div>(A) Decoder</div><div>(B) Encoder</div><div>(C) Multiplexer</div><div>(D) Adder</div></div>
+      <div class="ans"><b>Answer: (B) Encoder</b></div>
+    </details>
+    <details class="q"><summary>7. A Full Adder produces Cout = 1 when -</summary>
+      <div class="opts"><div>(A) At least two of A, B, Cin are 1</div><div>(B) Exactly one of A, B, Cin is 1</div><div>(C) All are 0</div><div>(D) Never</div></div>
+      <div class="ans"><b>Answer: (A) At least two of A, B, Cin are 1</b></div>
+    </details>
+    <details class="q"><summary>8. Master-Slave configuration is used to eliminate which problem in JK flip-flop?</summary>
+      <div class="opts"><div>(A) Race-around condition</div><div>(B) Propagation delay</div><div>(C) Power loss</div><div>(D) Noise</div></div>
+      <div class="ans"><b>Answer: (A) Race-around condition</b></div>
+    </details>
+    <details class="q"><summary>9. A Demultiplexer has 1 input and how many select lines for 8 outputs?</summary>
+      <div class="opts"><div>(A) 2</div><div>(B) 3</div><div>(C) 4</div><div>(D) 8</div></div>
+      <div class="ans"><b>Answer: (B) 3</b> (2³=8)</div>
+    </details>
+    <details class="q"><summary>10. Sum output of Full Adder using half adders is obtained from -</summary>
+      <div class="opts"><div>(A) Output of 1st Half Adder's Sum XORed with Cin</div><div>(B) AND of A and B directly</div><div>(C) OR of A and B directly</div><div>(D) None of these</div></div>
+      <div class="ans"><b>Answer: (A).</b> 1st HA: A⊕B, then that result ⊕ Cin gives final Sum of Full Adder.</div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  Digital Electronics Part-2 · Hinglish Notes for Computer Anudeshak 2026 (RSMSSB) &nbsp;·&nbsp; Prepared with reference to 2022 Basic/Senior Instructor Papers (118B / 119B) &amp; 2026 pattern updates
+</footer>
+
+<script>
+function downloadPage(){
+  const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const blob = new Blob([htmlContent], {type: "text/html"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "Digital-Electronics-Part2-Notes.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
